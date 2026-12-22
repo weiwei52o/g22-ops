@@ -1,0 +1,12 @@
+序号,来源名称,版本/日期,归档或路径,内部路径,条目/文件规模,目标文件命中,结论类型,说明
+1,现役 ch1 服务端,现役,D:\g22\_newshop\server\GameServer64_ch1\data\script,Puzzle\boss;Puzzle\RP_boss,8672 文件 / boss 282 / RP_boss 38,仅非后缀普通版,非原件,与 2019 官方包逐名一致
+2,house 服,现役,D:\g22\_newshop\server\GameServer64_house\data\script,同上,同源镜像,0,非原件,与 ch1 同源
+3,LoginServer64 data,现役,D:\g22\_newshop\server\LoginServer64\data,全树,12630 文件,0,无候选,仅 db 侧引用
+4,LoginServer64 data_2025原版,2025,D:\g22\_newshop\server\LoginServer64\data_2025原版,全树,12568 文件,0,无候选,客户端数据不含 script
+5,G20 服务端原始 data,2016-05-09,D:\g22\_newshop\server\MabiPacker\G20服务端原始data,script\puzzle,17560 文件 / boss 281 / RP_boss 38,0,无候选,仅比现役少 dunbarton_math_music_dungeon.mint
+6,官方发行包 2019,D:\g22\server新商城.part01-03.rar,2019-08-23 (3072+3072+2353.9 MB),GameServer64_ch1\data\script\Puzzle,7z l 全包,251251 条目 / boss 282 / RP_boss 38,0,无候选,与现役 boss 目录双向差集为空（决定性证据）
+7,MabiPacker data.pack,客户端 data,D:\g22\_newshop\server\MabiPacker\data.pack,PACK 索引,426905020 B / 8601 条目 (.mint 0),0,不适用,客户端 data 包不含脚本
+8,_extract_data data.pack,客户端 data,D:\g22\_extract_data\data.pack,PACK 索引,425947765 B / 8350 条目 (.mint 0),0,不适用,同上
+9,客户端 13 个 pack,G22 客户端,G22-256 全量索引,全条目,.mint = 0,0,不适用,客户端不携带脚本
+10,mint 脚本缓存 ×4,现役+备份,GameServer64_ch1\cache\script_cache\mint@cache.xml 等 4 份,条目名,1600903/1713343/1667703/1715835 B / puzzle\boss 提及 282,0（命中的 1 次均为既有其它文件）,不适用,本部署从未编译过这 4 个脚本
+11,公开网络,论坛二次分享,RaGEZONE Mabinogi G22 real SERVER+CLIENT (2025-12-04),—,GB 级大包,文件名级 0 命中,无候选,来源不明且无法证明官方身份，按禁令未下载
