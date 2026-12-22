@@ -60,3 +60,11 @@ _netrc
 # 运行日志
 *.log
 UserNofify-Log.txt
+
+# ==== G22-250 凭据隔离 ====
+# 站点 secrets（configSource 外置的凭据文件）
+**/secrets/
+**/secrets/**
+_secrets/
+**/g22.secrets.json
+*.secrets.json
