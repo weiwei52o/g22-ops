@@ -238,3 +238,59 @@ house 版把这两处写成了 ` />`（多一个空格），丢失版没有。
 | `check` + `selfcheck` 双 PASS | 见台账（指纹表处理：缺失路径已归档至 `hashes_archive.jsonl`，还原件已登记受监控） |
 
 > 补充说明（指纹表处理原则）：生产路径的登记项因文件已丢失无法比对，按 `mem.ps1 unhash` 归档进 `hashes_archive.jsonl`（保留历史，不删除），并把**哈希已验证的还原件**登记为受控指纹。这不是"掩盖缺失"：缺失事实在 §1、`09_待办`、`19_交接摘要` 与本文三处显式记录，恢复回填后需重新登记生产路径。
+
+---
+
+# 9. 恢复执行结果（G22-254，2026-12-23 02:32:59）
+
+> 本节由 G22-254 追加，记录 §5 方案 1 的实际执行与验收。**事故已闭环，生产文件已回到丢失前状态。**
+
+## 9.1 执行前检查（9 项全 PASS，任一不满足即停）
+
+| 检查项 | 结果 |
+| --- | --- |
+| Git `HEAD == origin/main` | PASS（`020db88c7cb3fbbd82b5c3154d1970665921be76`），工作区干净 |
+| ch1 未运行 | PASS（无 GameServer/LoginServer/Coordinator 进程；18085 为 IIS 站点 `System`） |
+| 目标文件仍不存在 | PASS（`Test-Path` = False） |
+| 还原件存在 | PASS |
+| 还原件 size / sha256 | PASS（4,305,566 / `f9bdafc0…`） |
+| 恢复前现场快照 | `D:\G22_PROJECT_MEMORY\_backups\g254_pre_restore_20261223\db_dir_before.csv`（287 文件逐份 SHA256 + 目录 mtime） |
+
+同时确认目录内 14 个 `NPC*` 相关文件全部原样（`NPC - 副本.xml`、7 个 `.bak_*`、`NpcInfo.xml`、`NPCScriptLink_KOR.xml` 及 3 个其 bak）。
+
+## 9.2 执行动作（最小）
+
+```
+Copy-Item  D:\G22_PROJECT_MEMORY\_backups\g253_npcxml_recovered_20261223\ch1\NPC.xml
+        →  D:\g22\_newshop\server\GameServer64_ch1\data\db\NPC.xml
+```
+
+未使用 `-Force`；未改动其他文件；未使用 house 版或 12-21 原始快照；未启停任何服务。
+
+## 9.3 验收（12 项全 PASS）
+
+| # | 项 | 结果 |
+| --- | --- | --- |
+| 1 | 文件存在 | PASS |
+| 2 | 大小为 4,305,566 bytes | PASS |
+| 3 | SHA256 = `f9bdafc0a5cf7c9832ed014f0f1762273cb5379d04b992112d9e7fcff9e24aca` | PASS（与丢失前登记值**完全一致**） |
+| 4 | UTF-16LE + BOM | PASS（前两字节 `FF FE`） |
+| 5 | XML 可解析 | PASS（根 `npcdata`） |
+| 6 | 17 处私服入口 NPC 隐藏全部保留 | PASS（逐项核对命中 **17 / 17**，region 均为 22） |
+| 7 | `_wushi` 坐标专项 | PASS（`region=22 x=38200 y=39600`） |
+| 8 | 同坐标串另一处未被误改 | PASS（`x="35323" y="36930"` 仍在，归属 **`_youyou`**，region=14） |
+| 9 | NPC 总量不变 | PASS（3930 个） |
+| 10 | region 分布 | PASS（14=260 / 22=278 / 1=165，与 house 现役版逐项相同） |
+| 11 | 原有 287 文件哈希全不变 | PASS（逐份比对） |
+| 12 | 新增文件只有 `NPC.xml` | PASS |
+
+`_wushi` 与 `_youyou` 共用同一坐标串（35323,36930）这一事实，正是 §3.1 重建时必须按行号替换的原因；本次实测确认另一个 NPC 未被波及。
+
+## 9.4 收尾登记
+
+- 生产路径指纹已重新登记：`D:\g22\_newshop\server\GameServer64_ch1\data\db\NPC.xml` → `f9bdafc0…` / 4,305,566（note 注明来源与恢复时间）。
+- 台账：`CHG-20261223-007`（恢复）＋ G22-253 的 `D-20261223-005` / `TEST-20261223-008` / `TODO-20261223-005` 随之闭环。
+- 还原件与全部事故证据**永久保留**，不删除。
+- 文件 mtime = 2026-12-23 02:22:18（源文件生成时刻），CreationTime = 02:32:59（回填时刻）；内容哈希是唯一判据。
+- **ch1 仍未启动**：NPC 是否在游戏内正常出现、店铺/任务/对话是否可用属 V3/V4，须由用户在实机验证，本轮不代替。
+- 遗留风险不变：飞牛双向同步把 `D:\g22\_newshop\server` 与 NAS 互相同步，仍建议单独立项评估（§1.4）。
