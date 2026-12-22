@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="GuildList.aspx.cs" Inherits="WebService.GuildList.GuildList" %>

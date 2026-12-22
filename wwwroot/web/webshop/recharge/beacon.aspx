@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" CodeFile="beacon.aspx.cs" Inherits="Beacon" %>

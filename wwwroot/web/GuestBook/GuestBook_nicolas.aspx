@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="GuestBook_nicolas.aspx.cs" Inherits="GuestBook_GuestBook_nicolas" %>

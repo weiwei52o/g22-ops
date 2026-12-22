@@ -1,0 +1,55 @@
+﻿D:\g22 —— 「G22 新商城版」的整套安装材料
+（这个目录原来的路径是 D:\NEWG22）
+真正在跑的服务端是 D:\g20s2，这里的东西现在没用上。
+
+【材料本体 —— 6 个，占 21 GB 的 99%】
+
+  Mabinogi新商城客户端.zip      8177.3 MB   G22 客户端完整包
+                                             517 文件，含 Mabinogi\Client.exe、Mabinogi.exe
+  server新商城.part01.rar       3072 MB   G22 服务端完整包（三卷分卷）
+  server新商城.part02.rar       3072 MB   解压方法：三个放一起，只对 part01 点解压，
+  server新商城.part03.rar       2353.9 MB 7-Zip 会自动找 02、03
+  客户端data补丁.rar              69 MB   客户端 data 目录的补丁
+  _tmp_extract\                 4982.2 MB  已解出来的客户端资源包（见下条）
+
+【_tmp_extract 里的三个 pack —— 全 D 盘只此一份，绝对不能删】
+
+  data.pack     406.2 MB
+  gfxa.pack    2087.2 MB
+  gfxb.pack    2488.8 MB
+
+  这三个是 G22 客户端跑起来必需的资源包（data 是数据，gfx a/b 是图形）。
+  原始 zip 里并不包含它们 —— 全盘搜索 gfxa.pack 只有 D:\g22\_tmp_extract 这一处。
+  删了这三个，G22 客户端起不来；没有任何备份可恢复。
+
+【文档】
+
+  简易教程.txt     从装依赖到架 IIS 的完整步骤：装 NDP472/dotnet/SSMS/VC2010/SQL2022、
+                   还原 server\sqlback 的库、webshop 存储过程 1 改 11、SQL2022 配置器里
+                   启用 TCP/IP 并重启、服务器角色装 IIS 全套、RCSWork(Client)/(Server)
+                   的 Install.bat 用管理员跑、默认盘符 I
+  1.png            教程配图
+
+【脚本】
+
+  g22_sql2022.ps1 / g22_sql2022_named.ps1   装 SQL2022 的脚本
+  g22_start_sql.ps1                          启动 SQL 服务用
+
+【_logs\ —— 解压和安装过程的日志，18 个，留着排查用】
+
+  client_extract.log / patch_extract.log / server_extract.log
+     7-Zip 解包的记录（server_extract.log 有 18.3 MB，是服务端包的完整文件清单）
+  sql2022_install_log.txt / sql2022_named_log.txt / sql2022_run.txt /
+  sql2022_named_run.txt / sql2022_err.txt / sql2022_state.txt
+     装 SQL2022 的过程和报错
+  sql_start.txt / sql_start_run.txt / sqlcheck.txt
+     查 SQL 服务和连通性
+  named_check.txt / dev_check.txt / g20_backup.txt
+  server_inv.txt / server_inv2.txt                 服务端包内文件清单
+  G22魔改知识档案.md.bak_20261102_before_s14       11-02 时的旧档案快照
+
+【结论】
+
+想省空间只能删「材料本体」，删了就要重下这 21 GB；
+4.98 GB 那三个 pack 删了不可恢复，别动。
+留着当素材库就行，顶层现在只有 11 项。

@@ -1,0 +1,62 @@
+# ==== G22-249 基线 .gitignore ====
+# 生产大目录永不入库（本仓库是受控副本，以下规则用于防止误提交）
+data/
+**/data/
+**/data_2025*/
+*bak*/
+**/_backups/
+**/_quarantine/
+**/logs/
+**/ErrorLogs/
+
+# 二进制与资源
+*.exe
+*.dll
+*.pdb
+*.pack
+*.pack1
+*.chunks
+*.zip
+*.rar
+*.7z
+*.gz
+*.mdf
+*.ldf
+*.dat
+*.bin
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.bmp
+*.dds
+*.wav
+*.mp3
+
+# 备份与临时
+*.bak
+*.bak_*
+*.bak.*
+*.restored*
+*.orig
+*.pending
+*.downloading
+*.tmp
+*.part
+*~
+*.old
+
+# 机密
+priv.xml
+**/priv.xml
+*.pfx
+*.snk
+*.pem
+*.key
+_netrc
+.git-credentials
+
+# 运行日志
+*.log
+UserNofify-Log.txt

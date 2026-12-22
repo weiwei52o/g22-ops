@@ -1,0 +1,16 @@
+; G22 启动器服务器地址（幽幽服）—— 双击即可用，不需要改任何东西
+; 主地址=本机回环；连不上自动改用 *_fallback（同一台服务器的局域网地址）
+logip=127.0.0.1
+logport=21000
+chatport=8002
+sublocale=ServerGroup01
+features=Regular, China
+ver=243
+logip_fallback=192.168.1.7
+
+; 客户端目录（启动器不在客户端根目录时靠这行定位；分发到别的机器时删掉这行）
+client_dir=D:\g22\_extract_client\Mabinogi
+
+; 启动器更新 / 注册 / 书本 / 涂鸦 / 商城 全走 G22 IIS 18085
+base_url=http://127.0.0.1:18085
+base_url_fallback=http://192.168.1.7:18085

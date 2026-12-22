@@ -1,0 +1,10 @@
+import re
+pack=open(r'D:\g22\_tmp_wording\urls_pack.xml','rb').read().decode('utf-16')
+loose=open(r'D:\MabinogiPotato\data\db\urls.xml','rb').read().decode('utf-16')
+print('pack 首行:', pack[:120].replace('\n',' | '))
+print('loose 首行:', loose[:120].replace('\n',' | '))
+pk=set(re.findall(r'<Url [^>]*Locale="china"[^>]*>', pack))
+lk=set(re.findall(r'<Url [^>]*Locale="china"[^>]*>', loose))
+print('china 段数 pack/loose', len(pk), len(lk))
+print('差集样例:', list(lk-pk)[:1] and 'loose 多出的段' or '无')
+print('pack 独有段数', len(pk-lk))

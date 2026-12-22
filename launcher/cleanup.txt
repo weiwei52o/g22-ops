@@ -1,0 +1,6 @@
+# G22 launcher cleanup list
+# 每行一个相对客户端根目录的路径；命中的文件会被直接删除。
+# 以 # 开头的行是注释。当前没有需要强制清理的文件。
+#
+# 注意：这个文件由启动器 RunCleanup() 每次启动拉取 4 次（GET /Launcher/cleanup.txt），
+# 文件缺失时会报 404 并在日志里写 "cleanup fail: 404"。

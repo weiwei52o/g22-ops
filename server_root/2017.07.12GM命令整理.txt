@@ -1,0 +1,542 @@
+GM命令自己收集 
+>add_item /id:40364 /c1:10000000 /c2:10000000 /c3:10000000 /b:50000
+>mc set(ap,300)添加ap
+
+命令
+穿刺等级
+ITEMDB,数据的 XML 里面加 lance_piercing=&quot;XXX&quot;
+
+滑天下之大稽(417016920)  18:00:22
+有没有人知道那个npc跑商小鬼的那个文件是哪个啊？
+25F<fffff@thactclub.cn>  18:01:21
+去npcscriptlink_kor.xml找 dunbarton_goblin xxxxx_goblin XXX是城市的英文,然后对应的 mint就是
+
+>add_item /id:4000024 /b:1
+>add_item /id:97813 /b:1
+
+XXX是数字
+
+获得道具ID:后面是物品代码，紧接着是三个颜色，然后输释放属性，最后是数量
+
+刷新5的命令
+raload_script
+GM命令自己收集
+>mc set(ap,300)添加ap
+keywords 通关key
+optionset 释放卷
+
+用到了itemdb.xml,在文件中找到你想要找的东西,比如想要搜索剑,则ctrl+f搜索sword,然后查看他的”物品id”,同时还能改变物品颜色.
+
+例如: add_item /id:[物品id] /c1~c3:[颜色十六进制码] /b:[数量]
+>add_item /id:46002 /c1:00FF0000 /c2:00FF0000 /c3:00FFFFFF /prefix:20417 /suffix:20417 /b:50000
+
+龙骨 85735
+熟练锤子 85151
+高级鉴定
+>add_item /id:85572 /b:100
+美容点
+>add_item /id:2070 /b:50000 /drop
+杜卡特
+>add_item /id:64607 /b:100
+箭
+>add_item /id:45113 /b:5000
+弩箭
+>add_item /id:45116 /b:5000
+城市翅膀
+>add_item /id:85033 /b:5000
+地下翅膀
+>add_item /id:85034 /b:5000
+
+魔法释放卷轴
+
+>add_item /id:62005 /prefix:20417 /suffix:20417
+
+支票
+
+>add_item /id:2004 /b:5000000
+部分商品代码
+鉴定 
+85565 普通
+85566 高级
+85567 开孔
+
+
+忘却的迷药
+85104
+
+艾文的羽毛
+75462
+武道活动赛
+>add_item /id:63560
+服装栏开启道具
+91617
+光滑的皮革
+64078
+扩展钥匙
+91210
+
+改存档Option 有个id 0接头 1接尾 6铁匠改 7坚定
+
+例如
+>add_item /id:2070 /b:50000
+>add_item /id:91133 蛋
+>add_item /id:2031 /b:5000000
+>add_item /id:46002 /c1:65308dff
+
+添加代码为2015（225格子背包）的道具
+>add_item /id:2015
+
+染色系列
+>add_item /id:40010 /c1:0 /c2:FF909090 /c3:FFFFFFFF
+
+添加代码为91144（好像是个什么蛋，看不懂）的道具，数量10个
+>add_item /id:91144 /b:10
+
+支票10000W
+>add_item /id:2004 /b:100000000
+
+>add_item /id:46002 /c1:65308DFF /c2:65308DFF /c3:65308DFF /prefix:20417 /suffix:20417 
+>add_item /id:63030 /c1:6100B808 /c2:6100B808 /c3:6100B808/b:1
+>add_item /id:63030 /c1:66900008 /c2:00DBC9C0 /c3:00FFAE4D /prefix:20417 /suffix:20417 /b:1
+>add_item /id:物品ID /prefix:接头ID /suffix:结尾ID
+>add_item /id:40224 /prefix:20417 /suffix:20417
+>add_item /id:40006 /prefix:10
+
+打开GM界面
+>gm
+
+获得道具ID:后面是物品代码，紧接着是三个颜色，然后输释放属性，最后是数量
+63001021  210102
+
+蓝白浅渐闪8941FFD8 ，
+蓝渐变呼吸闪6140B02A ，
+蓝渐变快闪65308DFF ，
+礼蓝闪8F802D39 ，
+天蓝闪0000CCFF，
+蓝渐变特慢闪82F2558D
+
+红固；    OOFFOOOO 
+玫瑰红：OOFF66CC 
+天蓝：   OOOO33FF 
+蓝固：    OOOO33CC 
+黄固：   OOFFCCOO 
+黑固：   10000000 
+白固：   OOFFFFFF 
+黄白闪：6E10FDF4 
+蓝白闪：82F2558D 
+水银闪：63001021 
+黑白抽闪：660000FF 
+褐棕闪：6240001B
+紫红闪：83317370
+
+
+
+红黑闪6100B808/O0278F5A/0095CC56
+黑闪66900008/00DBC9C0/00FFAE4D
+>set_keyword /add /id:3373
+
+召唤怪物，中间的是怪物英文名，N后面数数量
+>summon KingMimic /n:1
+>summon Master_Lich
+
+add_quest [任务ID]
+打开gamequest目录,选择QUEST type的值
+
+获得某一个任务，数字是任务代码。
+>add_quest 301000
+添加任务202202 打猎任务5只灰狐狸
+>add_quest 202202
+
+例如:
+>add_quest 202202
+>add_quest /id:71009
+
+直接完成G12，会开启神器栏
+>set_keyword /add /id:3373
+>set_keyword /add /id:3374
+>set_keyword /add /id:3375
+>set_keyword /add /id:3376
+直接开启三个格子的代码
+
+
+学习技能，ID后面是技能ID，a后面是技能等级，R是让这个技能消失
+>set_skill /id:23043 /a:15
+删除技能30101
+>set_skill /id:30101 /r
+>set_skill /id:45001 /a:15
+>set_skill /id:30101 /r
+
+
+
+
+JL武器获得经验
+>mc egoexpitem(soc,10000000) 社会经验
+>mc egoexpitem(str,10000000)力量
+>mc egoexpitem(int,10000000)智力
+>mc egoexpitem(dex,10000000)敏捷
+>mc egoexpitem(will,10000000)意志
+>mc egoexpitem(luck,10000000)幸运
+>mc help()
+>mc addshadowquest(793010)
+>mc set(str,500)
+>mc set(int,500)
+>mc set(will,500)
+>mc set(dex,500)
+>mc set(luck,500)
+>mc set(life,500)
+>mc set(mana,500)
+>mc set(stamina,500)
+>mc set(exp,30000000)
+>mc test_talk_to_npc(_duncan)
+>mc set(attack max,500)
+>mc domint(data/script/test.mint::addskill)
+
+
+
+改变体型，身高1是17岁0是10岁，剩下的是胖瘦程度1是标准
+>set_body /h:0.2 /f:0.7 /u:1.2 /l:1
+
+
+获得状态
+>set_condition /a:81+11+128
+
+清除状态
+>set_condition /c
+
+A后面是状态效果 可以一次打多个，中间用+链接即可
+
+添加状态透明
+>set_condition /a:23
+
+
+获得头衔，删除头衔，60000是GM头衔的代码
+>set_title /id:60000 /add
+>set_title /id:10101 /add
+>set_title /id:11010 /remove
+
+announce”输入你要说的话”
+等于是GM的世界喊话的样子吧.
+
+例如:
+>announce "阿西吧,骗子死全家."
+
+
+召唤怪物，中间的是怪物英文名，N后面数数量
+>summon WhiteDireWolf /n:1
+>summon GoldenRatMan /n:3
+>summon Master_Lich_G16 /n:10 大师级里奇
+>summon trump_GrimReaper /n:10 死神，剧场
+>summon GrimReaper_normalMission /n:10
+>summon Grandmaster_Master_Lich_G16  /n:10
+>summon Grandmaster_AmethistGolem02 /n:10
+
+活动开启，compensation后面是活动代码，在E:\MabinogiServer\RCCWork\GameServer_Ch1\data\db里面可以找到compensation，打开之后里面可以看到活动具体内容
+>set_event /type:compensation /id:30000 /start 
+>set_event /type:compensation /id:30000 /stop
+>set_event /type:compensation /id:30000 /start
+>set_event /type:compensation /id:53022 /start
+
+移动到npc1处
+>move /r:15 /x:1000 /y:1000
+移动到NPC1身边
+>move /to:npc1
+
+移动到duncan（邓肯，新手村村长）身边
+>move /to:_duncan
+
+移动到devilcat身边，注意这张地图我从没来过，不清楚是什么鬼
+>move /to:_devilcat
+
+维护服务器，300秒后踢出服务器
+>shutdown /all /t:300
+
+释放卷轴属性代码
+0000	生命
+0001	生命最大值
+0002	魔法
+0003	魔法最大值
+0004	体力
+0005	体力最大值
+0006	饥饿度
+0007	等级
+0008	经验值
+0009	年龄
+000a	力量
+000b	敏捷
+000c	智慧
+000d	意志
+000e	幸运
+000f	最小攻击
+0010	最大攻击
+0011	最小负伤率
+0012	最大负伤率
+0013	暴击率
+0014	保护
+0015	防御
+0016	伤害平衡
+001b	火属性
+001c	冰属性
+001d	雷属性
+001e	中毒
+001f	deadly
+0020	药水中毒
+0021	麻痹
+0022	沉默
+0023	石化
+0024	胆小
+0025	狂暴
+0026	混乱
+0027	2倍战斗经验值
+0028	慢
+0029	幸运
+002a	噩运
+002b	酋长的祝福
+002c	爆炸
+002d	爆炸
+002e	虚拟景象
+002f	虚弱
+0030	PVP惩罚
+0031	衰弱
+0032	暗黑骑士解除
+0033	战斗经验值1.1倍
+0034	魔法防御
+0035	魔法攻击力
+0056	看起来稍微强了一点
+0057	探险等级
+0058	毒免疫
+0059	石化免疫
+005a	减少魔法消耗
+005b	减少体力消耗
+005c	爆炸抵抗
+005d	抵抗践踏
+005e	火属性炼金术伤害
+005f	土属性炼金术伤害
+0060	风属性炼金术伤害
+0061	水属性炼金术伤害
+0062	制作结晶成功率
+0063	合成成功率
+0064	分解成功率
+0067	魔法伤害
+0068	风暴冻结时间（要写负数）
+0069	风暴范围
+006a	栅栏耐久度
+006b	体力值消耗量（要写负数）
+006c	攻击速度
+ffaa	看起来稍微弱了一点
+
+Gm
+打开GM的各项设置
+
+server_state
+查看玩家在线情况等
+
+
+set_condition /a:[账号] /c
+给账号设置一个条件.具体信息请参阅charactercondition.xml,你可以设置,也可以用/c来清除.
+
+例如:
+set_condition /a:81+11+128
+set_condition /c
+
+set_skill /id:[技能ID] /a:[等级] /r
+
+给角色增加一个技能,具体信息参考skillinfo.xml,/r移除技能
+
+例如:
+set_skill /id:30101 /a:15
+set_skill /id:30101 /r
+>mc domint(data/script/test.mint::addskill)
+
+set_title /id: /add /remove
+给角色增加一个称号,具体参考title.xml, /remove移除称号
+
+例如:
+set_title /id:60001 /add
+set_title /id:11010 /add
+set_title /id:11010 /remove
+
+summon [怪物名称] /n:[数目]
+召唤怪物,具体参考monster.xml
+
+例如:
+summon Goblin
+summon GoldenRatMan /n:3
+
+
+move /to: /r: /x: /y:
+移动
+
+例如:
+move /r:14 /x:38000 /y:38800
+move /r:47 /x:10690 /y:14310
+move /r:3203 /x:85275 /y:74700
+move /r:3400 /x:179200 /y:206400
+move /to:npc1
+move /to:_duncan
+move /to:_devilcat
+
+shutdown /all /t:[秒]
+
+关闭服务器
+
+例如:
+
+shutdown /all /t:300
+
+DB_XMLServer，
+Authenticator，
+LoginServer，
+Coordinator，
+GameServer_Ch1，
+NPCClient_Ch1，
+服务端启动的时候就是用到这几个文件夹里面的那些程序
+1千万支票>add_item /id:2004 /b:10000000 5万钱袋>add_item /id:2030 /b:50000
+
+SetParamOnEquip(wAttMax, -(14~18))(wAttMax, -(1~2))负伤
+(AttMax, -(1~6))AttMin
+(Crit, +4)
+(Rate, -(24~30))
+(Def, -(8~10))防御
+(Prot, -(6~8))
+(LifeMax, -(16~20))
+(ManaMax, -(3~4))
+(StaminaMax, -(10~15))
+AddBonusOnAlchemy(alchemy_fire, +6);火属性
+AddBonusOnAlchemy(alchemy_wind, +5)风属性
+AddBonusOnAlchemy(alchemy_water, +9)水属性
+SetParamOnEquip(CombatPower, -800);战力
+(Critical, +5)暴击
+(Prot, +3)保护
+SetParamOnEquip(barrier_life, +120)栅栏生命
+
+&#xA;: : SetParamOnEquip(Str, +5);"
+
+
+
+OptionList=": : SetParamOnEquip(LifeMax, -5);&#xA;: : SetParamOnEquip(ManaMax, -5);&#xA;: : SetParamOnEquip(StaminaMax, -5);&#xA;: IsGreaterEqualSkillLv(23003, 10) : SetParamOnEquip(Crit, +4);" 
+
+东方龙套
+14039身16532手18552头17095脚
+
+npcshop.AddItem(tabname, 64018,100);
+D:\LQSF20160504\MabinogiServer\RCCWork\GameServer_Ch1\data\script\korea\npc\tirchonaill
+
+
+>set_keyword /add /id:3373
+>set_keyword /add /id:3374
+>set_keyword /add /id:3375
+>set_keyword /add /id:3376
+
+
+
+
+释放卷轴属性代码
+0000	生命
+0001	生命最大值
+0002	魔法
+0003	魔法最大值
+0004	体力
+0005	体力最大值
+0006	饥饿度
+0007	等级
+0008	经验值
+0009	年龄
+000a	力量
+000b	敏捷
+000c	智慧
+000d	意志
+000e	幸运
+000f	最小攻击
+0010	最大攻击
+0011	最小负伤率
+0012	最大负伤率
+0013	暴击率
+0014	保护
+0015	防御
+0016	伤害平衡
+001b	火属性
+001c	冰属性
+001d	雷属性
+001e	中毒
+001f	deadly
+0020	药水中毒
+0021	麻痹
+0022	沉默
+0023	石化
+0024	胆小
+0025	狂暴
+0026	混乱
+0027	2倍战斗经验值
+0028	慢
+0029	幸运
+002a	噩运
+002b	酋长的祝福
+002c	爆炸
+002d	爆炸
+002e	虚拟景象
+002f	虚弱
+0030	PVP惩罚
+0031	衰弱
+0032	暗黑骑士解除
+0033	战斗经验值1.1倍
+0034	魔法防御
+0035	魔法攻击力
+0056	看起来稍微强了一点
+0057	探险等级
+0058	毒免疫
+0059	石化免疫
+005a	减少魔法消耗
+005b	减少体力消耗
+005c	爆炸抵抗
+005d	抵抗践踏
+005e	火属性炼金术伤害
+005f	土属性炼金术伤害
+0060	风属性炼金术伤害
+0061	水属性炼金术伤害
+0062	制作结晶成功率
+0063	合成成功率
+0064	分解成功率
+0067	魔法伤害
+0068	风暴冻结时间（要写负数）
+0069	风暴范围
+006a	栅栏耐久度
+006b	体力值消耗量（要写负数）
+006c	攻击速度
+ffaa	看起来稍微弱了一点
+
+附：变态版释放卷轴
+<OptionSet ID="20417" 
+Name="Bitter" 
+LocalName="_LT[xml.optionset.7397]" 
+LocalName2="_LT[xml.optionset.8184]" 
+OptionList=": : SetParamOnEquip(AttMin, +10988);
+&#xA;: : SetParamOnEquip(AttMax, +10988);
+&#xA;: : AddBonusOnAlchemy(alchemy_water, +12360);
+&#xA;: : AddBonusOnAlchemy(alchemy_wind, +12360);
+&#xA;: : AddBonusOnAlchemy(alchemy_earth, +12360);
+&#xA;: : AddBonusOnAlchemy(alchemy_fire, +12360);
+&#xA;: : SetParamOnEquip(LifeMax, +8000);
+&#xA;: : SetParamOnEquip(StaminaMax, +8000);
+&#xA;: : SetParamOnEquip(ManaMax, +8000);
+&#xA;: : SetParamOnEquip(Crit, +30);
+&#xA;: : SetParamOnEquip(lance_piercing, +7);
+&#xA;: : SetParamOnEquip(MagicAttack, +12306);
+&#xA;: : SetParamOnEquip(staminause_revised, (-80)%);
+&#xA;: : SetSetItemEffectOnEquip(mana_saving, +10);
+&#xA;: : SetParamOnEquip(CombatPower, -10000);
+&#xA;: : SetSetItemEffectOnEquip(fast_attack, +10);
+&#xA;: : SetParamOnEquip(Rate, +10);
+&#xA;: : SetSetItemEffectOnEquip(bombexpert, +10);
+&#xD;&#xA;: : SetSetItemEffectOnEquip(stompdefence, +10);
+&#xD;&#xA;: : SetSetItemEffectOnEquip(poison_immune, +10);
+&#xA;: : SetParamOnEquip(Prot, +1);
+&#xA;: : SetParamOnEquip(Def, +1);" 
+OptionDesc="_LT[xml.optionset.8971]" 
+AllowItem="*/big_cooking_kneader/*" 
+BlockItem="*/bolt/*|*/arrow/*|*/robe/*|*/powder/*|*/guild/pendant/*|*/fishing/bait/*" 
+Rarity="0" Usage="0" Probability="0" 
+Level="4" 
+IsAlwaysSuccess="false" 
+IsIgnoreLevel="false" 
+RepairCostRate="-100" 
+ScrollId="" Generation="11" Season="1" SubSeason="0" />

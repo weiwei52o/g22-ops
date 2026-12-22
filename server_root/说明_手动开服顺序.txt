@@ -1,0 +1,50 @@
+G22 服务端 · 手动开服说明（2026-11-28 17:45 更新）
+
+一、服务端在哪
+  运行树：D:\g22\_newshop\server
+  下面每个文件夹就是一个组件，bat 都放在这一层。
+
+二、按顺序双击（必须按序，后一个依赖前一个）
+  01_数据服_XMLDB.bat        -> 13001，本窗口别关
+  02_消息服_Messenger.bat    -> 8002，本窗口别关
+  03_认证服_Authenticator.bat-> 15001，本窗口别关
+  04_登录服_LoginServer.bat  -> 21000 / 12021，本窗口别关
+  05_协调服_Coordinator.bat  -> 11110 / 11200，本窗口别关
+  05b_商城_Redis_CashShop.bat-> Redis 8379 + 商城 7189，协调服起来后再双击
+  004_拍卖行_Auction.bat     -> 11700（可选，看第三节第 4 条，默认不启）
+  06_主频道_CH1.bat          -> 21020 / 11022，自检 3~8 分钟，别杀
+  07_房屋服_HOUSE.bat        -> 11031 / 11033，自检 3~8 分钟，别杀
+  08_NPC客端_CH1.bat         -> 世界里的 NPC 靠它跑，最后起
+
+  09_停止全部服务端.bat      -> 全停（不碰 AbioticFactorServer）
+  脚本一键版：D:\g22\启动G22服务端_并行版.ps1（拍卖行默认不起，要起加 -WithAuction）
+
+三、几个坑（都是实测踩过的）
+  1. 频道服启动后窗口没输出、内存停在 44MB 或 314MB、吃满 1 个核，都是正常的保护壳自检，
+     快的 3 分钟、慢的 8 分钟，出现 21020 / 11031 才算起来。中途杀 = 白等。
+  2. 杀频道服必须按进程名全清（09 号 bat 已这么写）。只结束外壳窗口会留下子进程占住频道槽位。
+  3. 每个 bat 开头会查端口，已在监听直接 SKIP，不会重复起一堆。
+  4. 拍卖行（004）不稳，实测两种结果：
+     a) 17:35 那次：起来后 11700 正常监听、连上 XMLDB:13001 与协调服、零弹窗；
+     b) 17:42 那次：直接崩，ExitCode -1073741819（0xC0000005 访问冲突），
+        窗口/stdout 里三行是 database connect / connection failed from database server / connect fail
+        ——抓不到数据服就直接 AV 崩。
+     另外碰到带 811 号特性的拍卖物品时，还会无限弹 "unknown feature type : 811"。
+     所以默认不起，想试自己双击 004；崩了不影响主服，只是会在 AuctionServer 目录留 mdmp。
+  5. 房屋 NPC 客端（NpcClient_house）：原包里有，但数据是旧版（NPC.xml 4180024），已按 2026-11-30
+     换成 G22 新版并补齐 Production/Synthesis。登录能成功，但客端一直卡在
+     [Waiting For Server Online. [Shenqi][house]]：house 属 CHANNELGROUP=1（housing 房屋频道），
+     登录服只发布 CHANNELGROUP=0 的玩家频道，客端永远等不到 house 上线（原包同款配置，
+     属包本身限制，不是配错）。08b 默认不起，只会白占 1.3GB；房屋本身（11031 进房子）不受影响。
+  6. 客户端连 rd.343499.xyz（hosts 已指 127.0.0.1），别改内网 IP。
+  7. 商城（05b）：7189 是发货引擎，Redis 8379 是它的缓存，**两个都要活着**商城才会给玩家发货；
+     只起网页没起 05b = 玩家扣了点、东西不到账（2026-11-29 那次事故就是这个）。
+     玩家买卡的网页是 http://rd.343499.xyz:18085/webshop/Login.aspx（IIS，随开机自起，不用管）。
+     商城 exe 当前用的是 G20S2 版（G22 原版有作者 IP 锁，启动即崩，已归档为
+     publish\MabinogiCashShop.exe.g22auth_broken，不要换回去）。
+     09 号停止脚本已包含商城两项，关服一起停。
+
+四、开完自查
+  netstat -ano | findstr "21000 21020 11022 11031 11033 13001 15001 8002 11110 7189 8379"
+  频道服日志：D:\g22\_newshop\server\GameServer64_ch1\Log\Common\Log<日期>.noti
+  （窗口里看不到日志，日志只写文件）

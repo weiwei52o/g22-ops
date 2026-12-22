@@ -1,0 +1,11 @@
+# G22 客户端文件删除授权清单
+# 每行一个相对客户端根目录的路径；只有写在这里的文件，启动器才会在清单里消失后删除本地副本。
+# 2026-12-13 授权删除以下文件（DXVK 回滚）
+d3d9.dll
+dxgi.dll
+dxvk.conf
+# 2026-12-13 回滚字体美化
+data/gfx/font/chinesesimplfied.ttf
+data\gfx\font\chinesesimplfied.ttf
+# 2026-12-23 G22-248 授权删除 G20 遗留 2K 贴图包（恢复原版材质）
+package/zz2k_texture.pack

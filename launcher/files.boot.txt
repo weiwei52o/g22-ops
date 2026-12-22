@@ -1,0 +1,4 @@
+# G22 update manifest  format: relative_path|byte_size|sha256
+# launcher-only manifest for unlicensed clients (数据仍然必须授权码)
+# ---------------------------------------------------------------
+G22Launcher.exe|4501504|93946419570a76c5746063357ab66f83568183026ba36d3236422fbd1f8b6167

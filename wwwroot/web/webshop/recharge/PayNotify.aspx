@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="PayNotify.aspx.cs" Inherits="PayNotify" %>

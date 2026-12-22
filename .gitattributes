@@ -1,0 +1,18 @@
+# ==== G22-249 基线 .gitattributes ====
+# 核心原则：Git 绝不改写任何文件的换行与编码
+# 原因：G22 源码混用 CP949/EUC-KR（韩文注释）、UTF-16LE（部分配置）、GBK（中文化 txt）、
+#       UTF-8（自写 ps1/py）。任何 eol/encoding 自动转换都会破坏二进制一致性与签名校验。
+* -text -diff
+
+# 仅对本仓库自写的说明类文件启用文本 diff，并固定 LF
+*.md  text eol=lf diff
+*.csv text eol=lf diff
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+
+# 明确二进制（不参与 diff，便于识别）
+*.pack   binary
+*.pack1  binary
+*.dll    binary
+*.exe    binary
+*.b64    binary

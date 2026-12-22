@@ -1,0 +1,1 @@
+修改HOTOS，添加127.0.0.1 ip.dreamslave.cn。安装 phpstudy 。复制index.html 覆盖到 I:\phpstudy_pro\WWW，phpstudy网站选择HTTS，生成开发者测试证书。启动Nginx。修改redis的 redis.conf 和 商城的 appsettings.json内密码。安装 HTTPDebuggerPro_9.12_Crack 。 启动Redis，启动 HTTPDebuggerPro。启动商城。 商城绑定IP为223.102.182.148，不要修改  先启动服务端 最后启动商城
