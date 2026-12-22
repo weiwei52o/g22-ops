@@ -138,5 +138,6 @@
 
 ## 九、Git
 
-- 提交信息：`[G22-256] …`（short-hash 见文末补记）
-- 仓库：`D:\G22_REPO\g22-ops`，推送后 `HEAD == origin/main`，工作区干净。
+- 提交信息：`[G22-256] 官方Script/World资源完整性核对…`，主提交 **46af44f**
+- 仓库：`D:\G22_REPO\g22-ops` (remote Gitea)。
+- 推送后 `HEAD == origin/main == 46af44f`，工作区干净；docs 内 4 个文件（1 md + 3 csv）随提交入库。
