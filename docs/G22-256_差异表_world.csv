@@ -1,0 +1,28 @@
+﻿资源路径,来源,差异方向,分类,判断理由
+world/math_fuath_boss/_math_fuath_boss_1.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/math_fuath_boss/math_fuath_boss.rgn,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/sidhe_sneachta_n/region_variation_g26_780708.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/tara_castle_greathall/region_variation_g26_780705.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/tara_castle_library/region_variation_g26_780705.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/_the first battle of moytura_0.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/_the first battle of moytura_1.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/_the first battle of moytura_2.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/_the first battle of moytura_3.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/_the first battle of moytura_5.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/_the first battle of moytura_7.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/region_variation_750010.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/the first battle of moytura/the first battle of moytura.rgn,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/ula_ceann_tent/_ula_ceann_tent_01.area,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/ula_ceann_tent/ula_ceann_tent.rgn,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/ula_ceann_tent/ula_ceann_tent_region_variation.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/ula_emainmacha/region_variation_g26_780706.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/ula_sen_mag/region_variation_g26_780709.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/ula_sen_mag/region_variation_g26_780710.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_dun_to_tircho/region_variation_730409.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_dun_to_tircho/region_variation_730410.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_dunbarton/region_variation_730378.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_dunbarton/region_variation_730379.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_dungeon_beginners_hall1/region_variation_730407.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_main/region_variation_730408.xml,470_SQ.pack,仅 pack 有,C,客户端 2026 版新增地图/G23–G26 区域变体；服务端 db 全量扫描对该路径引用数=0，补入无效（缺 Region/任务/入口定义）
+world/uladh_dunbarton/region_variation_g22_780501.xml,(服务端独有),仅服务端有,C,私服自制 780501/780502 原创副本的 region 变体残留；用户已定 780501/780502 暂停后续开发，不删不扩
+world/uladh_dunbarton/region_variation_g22_780502.xml,(服务端独有),仅服务端有,C,私服自制 780501/780502 原创副本的 region 变体残留；用户已定 780501/780502 暂停后续开发，不删不扩

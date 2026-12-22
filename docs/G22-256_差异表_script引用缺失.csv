@@ -1,0 +1,48 @@
+﻿资源路径,引用来源 db 文件,分类,所属地下城/对象,说明
+data\script\Event\2018_taiwan_freeseason.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\Event\2019_Lunar_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\Event\2019_bingo_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\FieldEvent\commerce_party_event.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\Ceann\mercenary_prop_event.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\EmainMacha\ConcertHall\ConcertHallProp.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\Mainstream\C7\extra\g23_MNN_Portal.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\SliabMish\gbd_prop_event.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\Tara_Rath\arcana_prop_event.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\ToryRavine\tory_prop_event.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\Variable\DeactiveQuestboard.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\Korea\NPC\Variable\Event\2018_HalloweenEvent_CommonNpc.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\dungeon2\715500_CromBas.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\dungeon2\730343_MaterialGachaponDungeon.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\dungeon2\780630_G25_EP2_Queening.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\event\13th_anniversary_coin_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2017_twilight__event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2017_usa9thanniversary_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_Bubblepiece.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_SummerPuppy.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_dog_appreciation.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_flora_cheerup.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_giveaways.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_halloween_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_nov_ontime_usa.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_spiritcare_ontime.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2018_xmas_newyear_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2019_svmerge_ev_usa.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2019_valentinesday_usa.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2019_winter_drawing_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\2022_halloween_event.mint,PropDB.xml,A2,,道具/NPC 事件脚本，事件未触发时不加载
+data\script\event\Springofsound_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\eweca_ladeca_flower_care.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\g19_clearevent.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\g21s3_ontime.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\g22_balloon_ontime.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\g22hottime_usa.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\g23_event.mint,ChapterInfoDesc.xml,A2,,章节描述脚本（g23_event）
+data\script\event\give_everynaobless_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\give_everyontime_event.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\japan_13th_ontime.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\taiwan_13th_ontime.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\event\taiwan_18y7m7d_ontime.mint,BasicEventList.xml,A2,,BasicEventList 历年活动脚本，活动未启用时不触发
+data\script\puzzle\RP_boss\G2_37_Bangor_Bari_gfMainStream2012Part1.mint,DungeonDB.xml,A1,G2_37_Bangor_Barri_Dungeon_gfMainStream2012Part1,主线 G2 巴里地下城 2012 重制版 BOSS 房脚本
+data\script\puzzle\boss\Dunbarton_Rabbie_Andras.mint,DungeonDB2.xml,A1,Dunbarton_Rabbie_Andras_Dungeon,地下城 BOSS 房脚本，拉比地下城·安德拉斯的秘密
+data\script\puzzle\boss\MaizPlain_Arneng.mint,Dungeon_ruin.xml,A1,maizplain_dungeon_Arneng_RP,地下城 BOSS 房脚本，麦兹平原遗迹·阿内 RP（主线剧情地下城）
+data\script\puzzle\boss\MaizPlain_Voight.mint,Dungeon_ruin.xml,A1,maizplain_dungeon_Voight_RP,地下城 BOSS 房脚本，麦兹平原遗迹·沃伊特 RP（主线剧情地下城）

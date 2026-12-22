@@ -1,0 +1,14 @@
+﻿所在目录,pack 名,字节大小,条目数,前缀分布,说明
+D:\MabinogiPotato\package,470_SQ.pack,433536262,8409,"world/ 3900, db/ 3029, other 1480",客户端主数据包(2026-12-18)；唯一提供 world 全量条目的官方包
+D:\MabinogiPotato\package,gfx1_SQ.pack,3676964215,64837,other 64837（gfx 贴图/模型）,图形资源包，无 script/world
+D:\MabinogiPotato\package,gfx2_SQ.pack,1397780876,43785,other 43785（gfx）,图形资源包，无 script/world
+D:\MabinogiPotato\package,material1_SQ.pack,773728445,18658,other 18658（材质）,材质包，无 script/world
+D:\MabinogiPotato\package,pack20250523.pack1,18633219,29,"db/ 21, other 8",小补丁包（itemdb/fieldquestclient/layout 等），无 script/world
+D:\MabinogiPotato\package,zz2k_texture.pack,1201639561,6241,other 6241（2K 贴图）,2K 贴图包，已按 D-20261223-001 服务端清单层面退役
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00002.pack,997297588,34740,other 34740,客户端 data 包，无 script/world
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00003.pack,33132830,878,other 878,同上
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00004.pack,12995044,343,other 343,同上
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00005.pack,21621390,500,other 500,同上
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00006.pack,48785844,1439,other 1439,同上
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00007.pack,63301333,1318,other 1318,同上
+D:\g22\_newshop\server\NpcClient_ch1\package,data_00008.pack,282250962,18922,"db/ 14704, world/ 3875, other 343",客户端 data 包；G22-243 已定性 db/ai/** aidescdata 真源
