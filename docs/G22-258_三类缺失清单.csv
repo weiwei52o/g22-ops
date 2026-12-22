@@ -1,0 +1,17 @@
+类别,项,官方值/状态,现役值/状态,分类,处理结论,证据
+NPC,db 全树文件数,12111,12120,非缺失,官方全在现役;唯1差异是 NPC - 복사본.xml 副本命名,官方包清单 g257_rar_list.txt vs 现役 db 全树
+NPC,NPC.xml 实体数,3231,3930,A=0,官方有现役无=0;现役多699全为官方后期(_castle/_soultotem/_*mgr)+私服自制,去注释后 <npc> 解析
+NPC,同名实体 region/area/坐标,3200 唯一名,同,0 差异,官方 NPC 未被挪动或隐藏,逐项元组比较
+NPC,NpcInfo 条目,3942,3943,A=0,现役多 youyou(私服),GeneralName 集合差
+对话,NPCScriptLink 唯一对,3805,3790,官方有现役无 36,-,集合差
+对话,私服禁用绑定,5 条真实脚本,改指 disabled_panel.mint,C,用户既有清理意图 不恢复,black_market/item5000001/item5001001/item5002001/saodang
+对话,写法差异绑定,15 条,-,B,同一绑定路径带/不带 .mint 或大小写不同,caravanjoe_korea2013harvest/couple1_*/iria_ruin_keeper_*/racing_competition_helper0-7/shena2
+对话,官方悬空绑定,16 条,-,C,NPC 实体两侧皆无且官方路径本身错位 不恢复,cai/cai_partner/leymore_partner/caravanjoe_UCD_event/dummy_alltur/emainwoodboy/g1920_*/hamlet_actor_*/skijump_helper*_2012/storyhelper2
+对话,script 全树,9127,8672,A=0,532 条差集全部落在 Event - 副本(265 全同名存在)与 Event修改后(267 中 265 同名) 两个重复目录,g258_script_onlyOff.txt
+对话,内容被改脚本,devcat.mint 等 4 个,-,C,私服改动含注释(devcat 移除无用商店创建+新手福利;Nekojima 解除 china 隐藏),逐行 diff
+商店,PawnShop.xml,279596 B c8e8d4a68ebb,279596 B c8e8d4a68ebb,A=0,字节级完全一致,SHA256
+商店,PersonalShopLicense.xml,101636 B 0e2a4ec36ed5,101636 B 0e2a4ec36ed5,A=0,字节级完全一致,SHA256
+商店,NPC 商店脚本,OpenShop 仅 coco_membership/ropa_membership/ropa,同,A=0,均在位同源,Select-String
+文本,local 全树,197,207,A=0,官方有现役无仅 1 个 新建 文本文档.txt 垃圾文件,g258_local_onlyOff.txt
+文本,内容被改文本,BasicEventList +2/ItemDB -53/SkillLevelDescription +128954/recordbookquest -192,-,C,私服文案/已知BUG-20261223-002/私服补汉化/私服平衡(与db配套),逐行 diff + db 真源核实
+文本,记录书经验真源,RecordBookQuest.xml 194784 B gainexp 6000000,-,C,现役 194684 B gainexp(1,300000) 48 处 与文本一致=完整平衡改动 (待用户裁决是否回官方值),db 扫描
