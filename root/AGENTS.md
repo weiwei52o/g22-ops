@@ -9,19 +9,19 @@
 > **V2.3.1（2026-12-11）：平台无关架构与豆包适配修订**；在 V2.3 全部规则与第 1–25 条原文保留的前提下，明确 AI 入口/Agent/Skill/本地执行器/调度器/守卫/记忆分层，CodeBuddy/Codex 降为可选后端，不绑定单一厂商；豆包能力逐项实测，不把聊天或部分界面操作误判为本地完整读写或后台无人值守。
 > **V2.3（2026-12-11）：在第 1–24 条全部保留的前提下增量追加第 25 条**（本地调度器、Agent 适配器、A0–A3 机器可检查权限、任务状态机、checkpoint/恢复、V0–V4 验证分层、预算与停止条件、自动化自然语言入口）；第 1–24 条原文未删改。
 > **V2.2（2026-12-08）：在第 1–23 条全部保留的前提下增量追加第 24 条**（跨 AI 接手协议、分层记忆、技术知识地图、研究方向库、反汇编与二进制资产登记、知识可信度与过期、稳定 ID、交付闭环、权限分级、自动化 A–E）与台账 `17`–`21`；第 1–23 条原文未删改，仅在版本号、命令清单、同步目标处做增量说明。
-> V2.1（2026-12-07）：在 V2.0 上增量追加性能基准、代码精简、Bug 回归测试、隐式不变量、E0–E4 证据等级与成功修复检索；修正服务端为唯一实际目录 `D:\g22\_newshop\server`（`server_yd`、`_extract_g22srv_full` 均已不存在）。旧规则全部保留。
+> V2.1（2026-12-07）：在 V2.0 上增量追加性能基准、代码精简、Bug 回归测试、隐式不变量、E0–E4 证据等级与成功修复检索；修正服务端为唯一实际目录 `D:\G22_CENTER\01_Server\Production`（`server_yd`、`_extract_g22srv_full` 均已不存在）。旧规则全部保留。
 > V2.1 补全（2026-12-07）：追加历史经验优先门、两轮无新证据止损、聊天临时规则三处同步；版本号仍为 2.1，不升 V2.2。
-> V2.0（2026-12-04）：修正 Skill 实际安装路径，补充自动整理、每周复盘、Skill 升级、跨项目经验调用规则。旧版原文快照见 `D:\G22_PROJECT_MEMORY\_backups\20261204_v2deploy_pre\AGENTS.md`。
+> V2.0（2026-12-04）：修正 Skill 实际安装路径，补充自动整理、每周复盘、Skill 升级、跨项目经验调用规则。旧版原文快照见 `D:\G22_CENTER\03_Project_Memory\_backups\20261204_v2deploy_pre\AGENTS.md`。
 
 ## 1. 项目 identity
 
 - 项目名称：G22
-- 项目根目录：`D:\g22`（由实际文件结构确认：存在 `_newshop`、`_tools`、`_launcher_src6` 等工作树）
-- 客户端目录：`D:\MabinogiPotato`（`data\`、`package\`、`app\`）
-- 服务端目录：`D:\g22\_newshop\server`（**唯一服务端，2026-12-07 确认**；`server_yd` 已彻底删除，`_extract_g22srv_full` 已不存在，不得再按旧路径找或改）
-- 永久记忆目录：`D:\G22_PROJECT_MEMORY`（唯一正式位置，禁止更换、禁止分散；D 盘不可用时必须报告，不得偷偷换盘）
+- 项目根目录：`D:\G22_CENTER`（2026-12-23 G22-278 统一中心；`D:\g22` 仅保留 SQL 实例数据目录 `_db`／`_attach`，属不变量，永不迁移、永不改名）
+- 客户端目录：`D:\G22_CENTER\02_Client\Client`（`data\`、`package\`、`app\`）
+- 服务端目录：`D:\G22_CENTER\01_Server\Production`（**唯一服务端，2026-12-07 确认**；`server_yd` 已彻底删除，`_extract_g22srv_full` 已不存在，不得再按旧路径找或改）
+- 永久记忆目录：`D:\G22_CENTER\03_Project_Memory`（唯一正式位置，禁止更换、禁止分散；D 盘不可用时必须报告，不得偷偷换盘）
 - 服务器硬件：QEMU 虚拟机（6 vCPU / 20–24 GB / SATA 300 GB / e1000），**无独立显卡、无 GPU 加速**，只跑服务端与数据库（§28、`SKILL.md` §46.9）
-- 客户端测试机：用户**另一台有独立显卡的电脑**；本机 `D:\MabinogiPotato` 仅为客户端资源母本，测试包经测试启动器推送（§28）
+- 客户端测试机：用户**另一台有独立显卡的电脑**；本机 `D:\G22_CENTER\02_Client\Client` 仅为客户端资源母本，测试包经测试启动器推送（§28）
 - 记忆技能：`G22-Permanent-Memory`（slug：`g22-permanent-memory`，当前版本 **v2.3.5**，V2.1/V2.2/V2.3 全部规则与历史保留）
   - 当前安装目录（以此为准）：`C:\Users\youyou\AppData\Local\Doubao\User Data\Profile 3\.doubao\agent_mode\workspace\.user_skills\g22-permanent-memory`
   - 脚本入口：`...\g22-permanent-memory\scripts\mem.ps1`（**要求 PowerShell 7**）
@@ -54,7 +54,7 @@
 1. 确认修改目标文件确实属于本项目，且不是另一份解压副本的同类文件。
 2. 查 `03_修改变更记录.md` 与 `_registry\events.jsonl`：这个文件/这个问题以前是否动过、是否失败过。禁止重复修复。
 3. 写清修改原因（为什么要改，不改会怎样）。
-4. 备份：`mem.ps1 backup`，得到 `D:\G22_PROJECT_MEMORY\_backups\<时间戳>`。
+4. 备份：`mem.ps1 backup`，得到 `D:\G22_CENTER\03_Project_Memory\_backups\<时间戳>`。
 5. 记录原始 SHA256（`mem.ps1 hash` 或 `Get-FileHash`）。
 6. 准备回滚方案（还原哪个备份、需要重启哪些服务、是否需要回档数据库）。
 7. 检查相关进程、窗口、端口，确认不会在运行中被覆盖或写入冲突。
@@ -121,7 +121,7 @@
 - 由 Windows 计划任务 `G22_V2_每日整理` 调 `自动化脚本\run_daily.cmd` → `mem.ps1 daily`；每天 22:10 由 `G22_V2_完整性检查` 跑 `selfcheck`。
 - 脚本整理 `_registry\events.jsonl` 当日事件 → 追加 `12_每日整理记录.md`；同日重复执行：无新事件则跳过，有新事件则追加“补充整理”小节，禁止重复整块刷屏。
 - 脚本**不能**读聊天记录做 AI 总结；有人值守时必须由 AI 把长期价值内容（技术结论、失败原因、用户明确要求、环境变化、进度、待办）提取进 `01`/`09`/`10`。
-- 每次执行结果写 `D:\G22_PROJECT_MEMORY\_logs\scheduler.log`（时间、动作、结果、主机）；失败必须留错误信息，不得静默。
+- 每次执行结果写 `D:\G22_CENTER\03_Project_Memory\_logs\scheduler.log`（时间、动作、结果、主机）；失败必须留错误信息，不得静默。
 
 ## 10. 每周复盘规则（周日 22:00）
 
@@ -134,7 +134,7 @@
 
 - 五步：`skillbackup -Version <旧版本>` 备份 → 在 `11_Skill版本与升级记录.md` 记版本/日期/原因/改动点 → 改 SKILL.md 与 scripts（`config.json` 的 `skill_version` 同步）→ `selfcheck` PASS → 失败回滚。
 - 升级不得删除历史规则、用户明确要求、失败历史；不得擅自改记忆目录与安全规范；不得悄悄覆盖旧版本。
-- 历史版本永久保留在 `D:\G22_PROJECT_MEMORY\Skill历史版本\v<版本>_<时间戳>\`（含 manifest.txt，回滚=整目录复制回技能目录并改回 `skill_version`）。
+- 历史版本永久保留在 `D:\G22_CENTER\03_Project_Memory\Skill历史版本\v<版本>_<时间戳>\`（含 manifest.txt，回滚=整目录复制回技能目录并改回 `skill_version`）。
 
 ## 12. 记忆备份规则
 
@@ -144,8 +144,8 @@
 
 ## 13. 跨项目经验调用规则
 
-- 每个项目独立记忆库（`D:\G20S2_PROJECT_MEMORY`、`D:\G22_PROJECT_MEMORY`、`D:\G23_PROJECT_MEMORY`…），配置、数据库、路径、版本、改动与 Bug 记录互不混用。
-- 通用经验放 `D:\G22_PROJECT_MEMORY\跨项目经验库\`；当前以 `D:\g20s2\docs\G20魔改知识档案.md` 只读互链（G20S2 记忆库尚不存在，不代建）。
+- 每个项目独立记忆库（`D:\G20S2_PROJECT_MEMORY`、`D:\G22_CENTER\03_Project_Memory`、`D:\G23_PROJECT_MEMORY`…），配置、数据库、路径、版本、改动与 Bug 记录互不混用。
+- 通用经验放 `D:\G22_CENTER\03_Project_Memory\跨项目经验库\`；当前以 `D:\g20s2\docs\G20魔改知识档案.md` 只读互链（G20S2 记忆库尚不存在，不代建）。
 - 每条经验标验证等级，调用时区分：本项目 `CONFIRMED` 才可直接用；别项目结论只能当候选假设，落到本项目必须重新验证；不得把一个项目的修改直接套到另一个项目而不做兼容性检查。
 
 ## 14. 部署限制（V2.0 记忆系统部署期间，2026-12-04）
@@ -224,7 +224,7 @@
 - 可用 → 按已验证步骤执行，不重新发明；
 - 部分可用 → 只复用根因与验证方法，步骤按当前环境重写，差异写入 `03`；
 - 不可用 → 写清差异再新查，不得机械照搬；
-- 旧路径失效（如 `server_yd` 已删除）→ 改用唯一路径 `D:\g22\_newshop\server` 并记录“路径已更新”；
+- 旧路径失效（如 `server_yd` 已删除）→ 改用唯一路径 `D:\G22_CENTER\01_Server\Production` 并记录“路径已更新”；
 - 复用后仍必须备份、验证、登记。
 
 ### 23.3 两轮无新证据即止损
@@ -238,7 +238,7 @@
 
 ### 23.4 聊天临时规则必须三处同步
 
-聊天中新增的重要规则、口径、禁令或用户偏好，必须在同一任务内同步到：① `SKILL.md` 对应章节；② 本文件；③ `D:\G22_PROJECT_MEMORY\技术知识库\G22永久记忆系统_V2.1_完整迁移包.txt` 与 `…_V2.2_完整迁移包.txt`（V2.2 起以 V2.2 包为现行镜像，V2.1 包保留作历史存档，不得删除）。并择一写入 `06`（定规则）或 `10`（定方法），注明“来源：用户会话 + 日期”。只留在聊天/当天日志/单条事件＝未生效。
+聊天中新增的重要规则、口径、禁令或用户偏好，必须在同一任务内同步到：① `SKILL.md` 对应章节；② 本文件；③ `D:\G22_CENTER\03_Project_Memory\技术知识库\G22永久记忆系统_V2.1_完整迁移包.txt` 与 `…_V2.2_完整迁移包.txt`（V2.2 起以 V2.2 包为现行镜像，V2.1 包保留作历史存档，不得删除）。并择一写入 `06`（定规则）或 `10`（定方法），注明“来源：用户会话 + 日期”。只留在聊天/当天日志/单条事件＝未生效。
 
 ### 23.5 交付自检
 
@@ -255,11 +255,11 @@
 | # | 项目 | 唯一取值 / 落点 |
 | --- | --- | --- |
 | 1 | 项目名称 | G22 |
-| 2 | 项目根 | `D:\g22` |
-| 3 | 客户端 | `D:\MabinogiPotato`（`data\`、`package\`、`app\`） |
-| 4 | 服务端 | `D:\g22\_newshop\server`（唯一） |
+| 2 | 项目根 | `D:\G22_CENTER`（`D:\g22` 仅留 SQL 数据 `_db`/`_attach`） |
+| 3 | 客户端 | `D:\G22_CENTER\02_Client\Client`（`data\`、`package\`、`app\`） |
+| 4 | 服务端 | `D:\G22_CENTER\01_Server\Production`（唯一） |
 | 5 | Skill 路径 | `C:\Users\youyou\AppData\Local\Doubao\User Data\Profile 3\.doubao\agent_mode\workspace\.user_skills\g22-permanent-memory` |
-| 6 | 记忆目录 | `D:\G22_PROJECT_MEMORY` |
+| 6 | 记忆目录 | `D:\G22_CENTER\03_Project_Memory` |
 | 7 | 备份 | `_backups\<时间戳>\`（带 manifest）、`备份\mem_snapshot_*.zip`、`Skill历史版本\v<版本>_<时间戳>\` |
 | 8 | 日志 | `每日工作日志\`、`_logs\scheduler.log`、`_registry\events.jsonl` |
 | 9 | 失败纠正 | `05_失败尝试与纠正记录.md`，不删历史 |
@@ -324,7 +324,7 @@
 
 ### 25.2 自动化目录与状态文件（第46章）
 
-- 自动化根：`D:\G22_AUTONOMOUS\`（`Core\ Config\ Tasks\{Queue,Running,Completed,Blocked,Failed}\ Research\ Backups\ Reports\ Logs\ State\ Temp\`）；它**不是**唯一项目记忆，`D:\G22_PROJECT_MEMORY\` 仍是知识源。
+- 自动化根：`D:\G22_CENTER\05_Tools\G22_AUTONOMOUS\`（`Core\ Config\ Tasks\{Queue,Running,Completed,Blocked,Failed}\ Research\ Backups\ Reports\ Logs\ State\ Temp\`）；它**不是**唯一项目记忆，`D:\G22_CENTER\03_Project_Memory\` 仍是知识源。
 - 部署/运行前先查 D 盘空间；不足停止大复制/解包/构建，不得删旧备份腾空间。
 - checkpoint 字段：`schema_version、project_root、memory_root、agent_adapter、current_task_id、task_status、last_successful_step、last_update、retry_count、run_budget、pending_queue、blocked_queue、last_exit_code`；状态文件原子写入（临时→校验→替换）；互斥锁防重复写入实例；路径规范化防穿越与符号链接逃逸。
 - 配置与日志不得保存明文 API Key、密码、Cookie、令牌。
@@ -332,7 +332,7 @@
 ### 25.3 权限 A0–A3 机器可检查策略（第49章）
 
 - **A0 只读**：读文件/日志/配置/二进制/记忆，算哈希、建清单、静态分析、只读反汇编。
-- **A1 可逆研究写入**：仅在 `D:\G22_AUTONOMOUS\` 内写报告/脚本/分析库/临时副本，独立副本内改代码资源，跑不影响生产数据的测试。
+- **A1 可逆研究写入**：仅在 `D:\G22_CENTER\05_Tools\G22_AUTONOMOUS\` 内写报告/脚本/分析库/临时副本，独立副本内改代码资源，跑不影响生产数据的测试。
 - **A2 受控项目修改**：未获用户逐项授权路径与文件类型前默认禁止；授权后也仅限可回滚、低风险、非账号/存档/数据库文件，改前备份记哈希并确认无占用。
 - **A3 高风险/不可逆**：生产库写入迁移、账号/角色/存档/经济数据、删除原始资源/历史/备份/用户数据、改认证权限安全机制、对运行服务注入/内存写/热补丁/重启、覆盖唯一不可恢复文件、关防护、跑来源不明程序——**一律 BLOCKED，人工授权**。
 - 保护账号 `1111` / `123123` 永不实验，不得改名、复制角色或库直改绕过；与第 24.6 条三级权限并存，冲突取更严。
@@ -382,7 +382,7 @@
 
 > 来源：用户会话 + G22-106 收口（D-20261217-005）。EventLab 隔离测试环境已停用并安全清理；本节为长期硬规则，与第 25、24.6 条安全要求并存，冲突取更严一条。
 
-1. **唯一工作环境**：`D:\g22\_newshop\server` 正式可玩环境是 G22 唯一服务端工作环境；隔离 EventLab 测试副本、隔离库、隔离登录已清理，不再维持第二套测试运行环境。
+1. **唯一工作环境**：`D:\G22_CENTER\01_Server\Production` 正式可玩环境是 G22 唯一服务端工作环境；隔离 EventLab 测试副本、隔离库、隔离登录已清理，不再维持第二套测试运行环境。
 2. **Bug 直接追正式逻辑**：发现真实 Bug 直接在正式环境追踪实际代码/配置/数据库调用与运行依赖，不在隔离或测试副本上修问题。
 3. **改前备份记哈希**：任何改动前先备份、记录原始 SHA256；实施最小修改，改后立即验证。
 4. **不符即回滚**：结果不符合预期立即回滚，不在坏状态上叠加新改动；数据库/不可逆操作必须能指出还原到哪个备份或脚本。
@@ -396,8 +396,20 @@
 
 1. **服务器无 GPU**：正式服务器是 QEMU 虚拟机，只有虚拟显示适配器（GameViewer + Microsoft 基本显示适配器，VRAM 0），无独立显卡、无 GPU 加速。不得假设有 GPU；不得把 GPU 渲染、图形窗口、客户端实机测试排到服务器；显卡直通/GPU 虚拟化属 A3，一律 BLOCKED。
 2. **服务器只做**：服务端进程、游戏数据库及配套服务、服务端日志/监控/备份/维护、服务端资源部署。**不做**：跑游戏客户端、客户端画面与操作测试、当实机测试电脑、为测试搭测试服/隔离服（与第 27 条同一禁令）。
-3. **客户端实机测试在用户另一台有独显的电脑**：AI 备料 → 校验资源/完整性/版本（V1）→ 测试启动器推送 → 用户启动实测（V3/V4）→ AI 读客户端+服务端日志定位 → 最小修复。`D:\MabinogiPotato` 是本机客户端资源母本，只用于改包/打包/校验，**不等于可在服务器跑客户端**。
+3. **客户端实机测试在用户另一台有独显的电脑**：AI 备料 → 校验资源/完整性/版本（V1）→ 测试启动器推送 → 用户启动实测（V3/V4）→ AI 读客户端+服务端日志定位 → 最小修复。`D:\G22_CENTER\02_Client\Client` 是本机客户端资源母本，只用于改包/打包/校验，**不等于可在服务器跑客户端**。
 4. **不覆盖在用客户端**：未经用户明确授权，不得覆盖用户正在使用的客户端，不得推送可能破坏现有客户端的资源。
 5. **正式环境不因分离而放宽**：备份、原始 SHA256、回滚点、有证据才改、最小修改、改后立即验证、不碰保护账号与玩家数据、不擅自启停服务，全部照旧。
 6. **机器检查**：`mem.ps1 baseline` 每次接手打印本架构；`selfcheck` 校验 SKILL 条款、本节指向与 `config.architecture` 字段，缺一即 FAIL。
 7. **历史反例（E0）**：2026-12-06 在本机起 `Client.exe`，约 20 s 弹「显卡不支持运行游戏所必需的功能 errorCode:(18)」（BUG-20261206-004）。服务器上永远得不到客户端画面结论，别再重试。
+## 29. Git / Gitea 版本管理（V2.3.6，2026-12-23 用户任务书 G22-251）
+
+> **权威条款在 `SKILL.md` §51**，机器可读字段在 `config.json → git_repos`；本节只做指向与硬约束，不另立一套（§23.4）。
+
+1. **登记**：本地仓库 `D:\G22_CENTER\04_Repository\g22-ops`；远程飞牛 Gitea `http://192.168.1.2:3000/wenwen/g22-ops.git`，分支 `main`；git 程序 `C:\Program Files\Git\cmd\git.exe`（不在 PATH，必须全路径）。**G22 已用 Gitea 管代码，不是"准备建"**。
+2. **开工顺序**：先 `mem.ps1 baseline` + 读日志 + 读 Skill，再到仓库 `fetch/status` 同步；不在未知漂移的工作区上动手。
+3. **改后闭环**：改动完成必须 `add` → `commit`（`[G22-xxx]` 前缀）→ `push`；重要修改（基线、回滚点、规则文件）独立成一条提交。
+4. **冲突红线**：冲突先 `log --graph --all` + `diff` 分析再合；**禁止 `push --force`、禁止 `reset --hard` 覆盖历史**（A3 级，需用户明确授权）。
+5. **不替代备份**：Git 管代码版本；正式环境备份、原始 SHA256、`_backups\`、记忆目录照旧执行，两者都要。
+6. **生产目录永不 init**：`D:\G22_CENTER\01_Server\Production`（及 `D:\g22` 数据目录）不得 `git init`，也不得用 Git 命令 checkout/reset 改动生产；落回生产走部署流程并获授权。
+7. **敏感不入库**：真实凭据、DPAPI 密文、`secrets/`、`priv.xml`、`*.pfx/*.snk`、数据库文件、`*.pack`、大资源排除；排除项登记 `docs/EXCLUDED.md`。
+8. **不擅自扩建**：只维护 `g22-ops` 一仓；新建 `g22-memory`/`g22-client`/`g22-skill` 须用户明确授权，不引入 CI/CD 自动部署。
