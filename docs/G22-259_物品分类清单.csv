@@ -1,0 +1,31 @@
+类别,对象,官方状态,现役状态,判定,处理结论,证据
+A,itemdb 全部条目,38102 个 Mabi_Item,38102 个,ID集合双向差集=0,A 一致,无改动,g259_diff.py
+A,item 脚本全集,4935 个 item*.mint,4935 个,双向差集=0；4925 个大小一致,A 一致,无改动,g259_itemmint.py
+B,92392 Pawn,Name0=Pawn 1x1 价400万,B 已修复,现役=Eweca's Cristal Ball 2x2 价1万,不回滚=客户端真值,8/8 14字段=客户端
+B,92393 Pawn,Winter Queen's Crystal,B 已修复,2x2 价1000,不回滚,- 
+B,92394 Pawn,Carasek's Treasure Chest,B 已修复,2x2 Bundle100 价1万,不回滚,-
+B,92395 Pawn,Blaze Wing Lucky Box,B 已修复,2x2 价1000,不回滚,-
+B,92396 Pawn,Green Cristal Ball,B 已修复,2x2 价1000,不回滚,-
+B,93848 Pawn,My School days Package For Men,B 已修复,Bundle100 价1万,不回滚,-
+B,50100950 Pawn,1万点券礼箱 Box,B 已修复,2x2 Bundle10000 价500,不回滚,-
+B,60010031 Pawn,1000点券礼箱 Box,B 已修复,2x2 Bundle10000 价500,不回滚,-
+B,item92393-92396 93848 脚本,2006占位版只发金币,完整开箱 RandomItemSet1742/1744/1745,B 已完成,保留,官方更新版
+B,item50002010 脚本,17389 B,18816 B 换回官方版,B 已完成,保留,TOOL-20261214-037
+B,item50100040 脚本,85494 B,86552 B 换回官方版,B 已完成,保留,同上
+B,item50100039 脚本,3076 B,3078 B 仅注释差异,B 已完成,保留,同上
+B,item50100950 脚本,金币10,金币10000,B 已完成 与物品名义对齐,保留,-
+B,item60010031 脚本,金币50,金币1000,B 已完成,保留,-
+C,itemdb 私服新增ID,无,0 件,-,无私服自造物品 ID,g259_diff.py
+C,6 处汉化说明改进,5点卷/韩文,5点券礼包/中文,C 有价值,保留,g259_local3.py
+C,客户端汉化增强,+2868 键,98341 键含48647等全中文,C 有价值,保留,g259_cli2.py
+C,8 件官方物品的私服用途,官方未挂商店,shangdian.mint/blackmarket.mint 出售,C 有实际玩法,保留,引用核查
+C,92392 突袭任务用途,官方有,711004/711006/711009/714000,C 官方玩法,保留,-
+D,无用途魔改物品,无,0 件,D=0,无清理对象,-
+E,AuctionServer itemdb,44077372,44077279 未做 itemfix,E 待实机确认,不动手;下轮先查加载路径,92392=Pawn
+E,Coordinator64 itemdb,44077372,44077279 未做 itemfix,E 同上,不动手,-
+E,NpcClient_ch1_ch2_ch3 itemdb,44077372,44077279 未做 itemfix,E 同上,不动手,-
+E,NpcClient_house itemdb,44077372,44077372 两项都未做,E 同上,不动手,-
+E,publish itemdb,44077372,44077372 两项都未做,E 同上,不动手,-
+E,50100039 引用,0 引用,0 引用,官方亦无引用,E 非缺陷,不动手,-
+E,客户端独有1646 道具,无,官方新版,E 版本分叉,不处理,抽样全官方命名
+E,服务端独有40 道具,无,27新武器+13活动箱,E 版本分叉,不处理,-
