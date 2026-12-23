@@ -1,0 +1,24 @@
+TaskId,SourcePath,TargetPath,Files,MB,Kind,OriginalStillExists,GiteaCovered,SameHashAlternative,Verdict,Note
+G22-277,D:\MabinogiPotato,D:\G22_CENTER\02_Client\Client,1696,10506.4,正式运行资源,否,否,无,A,客户端母本；启动器与玩家端都读它
+G22-277,D:\g22\_newshop\server,D:\G22_CENTER\01_Server\Production,256326,29378.6,正式运行资源,是(D:\g22\_newshop\server 为指向它的 junction，IIS 物理根),否,无,A,唯一正式服务端；未启停
+G22-277,D:\G22_PROJECT_MEMORY,D:\G22_CENTER\03_Project_Memory,40866,4249.6,项目记忆,否,部分(04_Repository\g22-ops\docs 含报告副本),无,A,唯一事实来源；Git 只接管代码/文档副本，不替代原件
+G22-277,D:\G22_REPO\g22-ops,D:\G22_CENTER\04_Repository\g22-ops,2939,7.9,源码仓库,否,是(远程 Gitea main),无,A,.git 与提交历史完整；非大资源
+G22-278,D:\g22\_dist,D:\G22_CENTER\07_Archives\BuildArtifacts\_dist,7,10369.2,构建发布整包,否,否,无,B,2026-12-03 客户端整包 4 卷 zip；唯一发行快照
+G22-278,D:\g22\_dump,D:\G22_CENTER\07_Archives\BuildArtifacts\_dump,4,11177.8,崩溃转储,否,否,有(G22-279 删 2 个重复副本 5588.9MB),B,GameServer(x64).exe 全量 dmp；剩 2 个唯一转储
+G22-278,D:\g22\_build,D:\G22_CENTER\07_Archives\BuildArtifacts\_build,79,74.2,构建中间产物,否,否,无,D,12-03 打包脚本与中间清单
+G22-278,D:\g22\_extract_data,D:\G22_CENTER\07_Archives\BuildArtifacts\_extract_data,2,414.1,解包提取,否,否,无,D,data.pack 提取件 406MB，内容不同于现役
+G22-278,D:\g22\_extract_sqldb,D:\G22_CENTER\07_Archives\BuildArtifacts\_extract_sqldb,14,357.0,解包提取,否,否,有(origshop\small\sqlbak 与 Production\127.0.0.1 同哈希),B,G22-280 删其中 2025-06 库导出 277.8MB
+G22-278,D:\g22\_extract_pet,D:\G22_CENTER\07_Archives\BuildArtifacts\_extract_pet,9,59.9,解包提取,否,否,部分(8/9 文件与现役同哈希),B,itemdb.xml 为 2025-08 旧版唯一件，保留
+G22-278,D:\g22\_tmp_pet,D:\G22_CENTER\07_Archives\BuildArtifacts\_tmp_pet,158,195.3,实验产物,否,否,无,D,宠物卡素材中间件
+G22-278,D:\g22\_tmp_login,D:\G22_CENTER\07_Archives\BuildArtifacts\_tmp_login,30,19.4,实验产物,否,否,无,D,登录链路试验件
+G22-278,D:\g22\_tmp_gmprev,D:\G22_CENTER\07_Archives\BuildArtifacts\_tmp_gmprev,56,5.2,实验产物,否,否,无,D,GM 预览试验件
+G22-278,D:\g22\_tmp_wording,D:\G22_CENTER\07_Archives\BuildArtifacts\_tmp_wording,13,0.1,实验产物,否,否,无,A(可清理),文本替换试验，无产物价值
+G22-278,D:\g22\_unpack,D:\G22_CENTER\07_Archives\BuildArtifacts\_unpack,15,19.4,解包提取,否,否,无,D,旧解包脚本输出
+G22-278,D:\g22\_backups,D:\G22_CENTER\01_Server\Server_Backups\_backups,323,3471.4,备份,否,否,部分, C,12-03/12-14 打包与回滚点；含 470 历史 pack 4 份
+G22-278,D:\g22\_tools,D:\G22_CENTER\05_Tools\Scripts\_tools,14501,3205.1,工具与脚本,否,部分(04_Repository\g22-ops\scripts),部分,B,含 ghidra 工程 518MB、470 改前备份 413MB、dotnet-sdk 714MB(与 RE_Tools 份重复)
+G22-278,D:\G22_AUTONOMOUS,D:\G22_CENTER\05_Tools\G22_AUTONOMOUS,5934,1484.8,自动化框架,否,部分,部分,A(框架)/B(安装包),blender zip 379.9MB 于 G22-280 删除
+G22-278,D:\G22_DIAG,D:\G22_CENTER\05_Tools\G22_DIAG,4457,727.0,诊断资料,否,否,部分,B,pack 清单/导出 XML；orig_list_plain 副本于 G22-280 删除
+G22-278,D:\RE_Tools,D:\G22_CENTER\05_Tools\Utilities\RE_Tools,18598,9267.2,逆向工具链,是(D:\RE_Tools 为指向它的 junction，SQL mabi_20251006 依赖 INV-20261223-008),否,部分,C,内含 SQL 在用 mdf/ldf 1147MB 与 ghidra 工程 4.3GB；dotnet-sdk 714MB 于 G22-280 去重
+G22-277,D:\g22\_origshop 等,D:\G22_CENTER\08_Original_Backups,10540,5273.6,原版备份,否,否,部分,C,_quarantine 4367MB 为隔离区红线
+G22-277,D:\g22\_logs,D:\G22_CENTER\01_Server\Production\_logs,0,0,运行日志,否,否,无,A,滚动日志
+G22-280,(本轮无新增归集),—,0,0,—,—,—,—,无,本轮只做清理与审计，未移动任何目录
