@@ -1,0 +1,10 @@
+序号,进程组件,itemdb相对路径,字节,SHA256,92392_Text_Name0,是否在运行链上加载,分类,判定依据,处理
+1,GameServer ch1,GameServer64_ch1\data\db\itemdb.xml,44076995,94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021,Eweca's Cristal Ball,是,A,CWD=D:\g22\_newshop\server\GameServer64_ch1；ASSET 指向自身 data；GameServer 主数据加载方,不改
+2,GameServer house,GameServer64_house\data\db\itemdb.xml,44076995,94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021,Eweca's Cristal Ball,是,A,CWD=GameServer64_house；ASSET 指向自身 data,不改
+3,AuctionServer,AuctionServer\data\db\itemdb.xml,44077279,3E0C39F3525A5A8AEAB96FF91B1341A4703625D7010E7C95F915CFFCC2E837AD,Pawn,否,C,ASSET=D:\g22\_newshop\server\GameServer64_ch1\data；Auction.exe 导入 GetPrivateProfileStringW 读 ASSET 且导入 esl::CFileSystem::AddLookupPath 注入查找表；itemdb 走相对路径常量 data/db/ItemDB.xml；data 目录无 world 非独立数据根,不改；不删
+4,Coordinator64,Coordinator64\data\db\itemdb.xml,44077279,3E0C39F3525A5A8AEAB96FF91B1341A4703625D7010E7C95F915CFFCC2E837AD,Pawn,否,C,ASSET 同指向 ch1\data；G22-061 已记其不加载副本类数据表,不改；不删
+5,NpcClient_ch1,NpcClient_ch1\data\db\itemdb.xml,44077279,3E0C39F3525A5A8AEAB96FF91B1341A4703625D7010E7C95F915CFFCC2E837AD,Pawn,否,C,headless（render:no + code:1215）不显示道具/不制作/不持有物品；不进入面向玩家的展示路径,不改
+6,NpcClient_ch2,NpcClient_ch2\data\db\itemdb.xml,44077279,3E0C39F3525A5A8AEAB96FF91B1341A4703625D7010E7C95F915CFFCC2E837AD,Pawn,否,C,同 NpcClient_ch1,不改
+7,NpcClient_ch3,NpcClient_ch3\data\db\itemdb.xml,44077279,3E0C39F3525A5A8AEAB96FF91B1341A4703625D7010E7C95F915CFFCC2E837AD,Pawn,否,C,同 NpcClient_ch1,不改
+8,NpcClient_house,NpcClient_house\data\db\itemdb.xml,44077372,8560211C81E4B728DEF78553A480FD837FC59E9CBA9E3BE93469CE4CB96965D6,Pawn,否,C,组件被 $ENABLE_HOUSE_NPC=false 禁用不启动；SHA256 与官方发行包原件完全一致,不改
+9,publish（商城Web）,publish\itemdb.xml,44077372,8560211C81E4B728DEF78553A480FD837FC59E9CBA9E3BE93469CE4CB96965D6,Pawn,否,C,Web 商城侧数据不经服务端进程 itemdb 加载链；SHA256 与官方原件一致,不改
