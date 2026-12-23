@@ -48,6 +48,16 @@ if ($conflict.Count) { Write-Host "`n-- 冲突 $($conflict.Count) 个 --"; $conf
 
 if ($conflict.Count -gt 0) { Write-Host "`n存在冲突，整批中止（未写任何文件）。请人工核对后再决定。"; exit 2 }
 if ($DryRun) { Write-Host "`nDryRun：未写任何文件。"; exit 0 }
+if ($toWrite.Count -eq 0) { Write-Host "`n无需写入（全部已是改后态）。"; exit 0 }
+
+# 服务运行守卫（G22-294-A 增加）：进程在跑时禁止写入，避免「文件已改但进程未生效」的半状态
+$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -in @('GameServer(x64)','ClientD') }
+if ($running) {
+  Write-Host "`n检测到服务端进程在运行，拒绝写入："
+  $running | ForEach-Object { Write-Host ("   {0} (PID {1})" -f $_.ProcessName, $_.Id) }
+  Write-Host "请先用 09_停止全部服务端.bat 停服，再执行 apply。"
+  exit 3
+}
 
 foreach ($r in $toWrite) {
   $src = Join-Path $PkgRoot ('stage\' + $r.端 + '\' + [IO.Path]::GetFileName($r.相对路径))

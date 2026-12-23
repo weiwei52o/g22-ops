@@ -42,6 +42,16 @@ if ($bad.Count)  { Write-Host "`n-- 拒绝 $($bad.Count) 个 --";  $bad  | ForEa
 
 if ($bad.Count -gt 0) { Write-Host "`n存在第三种状态，整批中止，未覆盖任何文件。请人工核对。"; exit 2 }
 if ($DryRun) { Write-Host "`nDryRun：未写任何文件。"; exit 0 }
+if ($todo.Count -eq 0) { Write-Host "`n无需回滚（全部已是改前态）。"; exit 0 }
+
+# 服务运行守卫（G22-294-A 增加）：进程在跑时禁止回滚写入，避免「文件已还原但进程仍用旧内存」的误判
+$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -in @('GameServer(x64)','ClientD') }
+if ($running) {
+  Write-Host "`n检测到服务端进程在运行，拒绝回滚写入："
+  $running | ForEach-Object { Write-Host ("   {0} (PID {1})" -f $_.ProcessName, $_.Id) }
+  Write-Host "请先用 09_停止全部服务端.bat 停服，再执行 rollback。"
+  exit 3
+}
 
 foreach ($r in $todo) {
   $bak  = Join-Path $PkgRoot ('backup\' + $r.端 + '\' + [IO.Path]::GetFileName($r.相对路径))
