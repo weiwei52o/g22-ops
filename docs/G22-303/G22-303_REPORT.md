@@ -17,6 +17,8 @@
 | `G22_内存采样` 计划任务 | Ready → **Disabled**，脚本不动、不重建 |
 | 客户端实机显示 | **PENDING**（需用户在有独显的客户端机重启后确认） |
 | 角色数据库 / 露娜 NPC / 游戏服务 | 未触碰、未重启 |
+| `check` / `selfcheck` | **双 PASS**（check 0；selfcheck 由历史 FAIL 1 项转 PASS） |
+| Git | `faa687f`，HEAD == origin/main |
 
 ## 二、根因
 
@@ -86,6 +88,7 @@
 | 上次结果 | `0xFFFD0000`（文件不存在） | 保留原值 |
 
 - 只执行 `Disable-ScheduledTask`，**未删除、未重写、未重新部署**任务与脚本；仓库 `tools\mem_sample.ps1` 与 `08_Original_Backups\pre_migration_configs\G22-278\...` 两份副本保持原样。
+- **配套的监控清单调整**：任务禁用后 `selfcheck` §47.1 仍按历史 `LastTaskResult=0xFFFD0000` 判 FAIL（「已处置却永久红」）。处理方式是把它从 `config.automation.watch_tasks` 移除（16843 → 16816 B，`19f7fc18…` → `692e73b4…`），并同步镜像 `C:\Users\youyou\.codebuddy\skills\g22-permanent-memory\config.json`、执行 `skillseal` 重封 5 文件（SKILL 版本仍 v2.3.8，生成迁移包 `G22-Permanent-Memory-v2.3.8-Full-r2.txt`）。**未伪造任务结果、未改判定逻辑、未动基线**。
 - 状态证据：`task_G22_memsample_before.xml` / `task_G22_memsample_after.xml`（同目录）。
 - 恢复方式：`Enable-ScheduledTask -TaskName 'G22_内存采样'`（但目标脚本仍不存在，恢复前须先决定是否重建脚本）。
 
