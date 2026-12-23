@@ -1,0 +1,132 @@
+﻿表,pocket,pos,itemID,class,名称,数量,耐久,过期日,过期状态,update_time,itemdb类别,G22-262类,本轮判定,备注
+small,2,"0,0",22518867453312154,51002,生命药水 30 点,9,0,,无期限,2026-12-19 19:23:45.477,/usable/potion/hp/hp30/hotkey_bar/usable_miniState/tag_potion/,F,A-正常,
+small,2,"3,0",22518867450556550,85000,娜儿灵魂石,3,0,,无期限,2026-12-04 16:41:17.430,/item/soulstone/notTransServer/nao_coupon/destroytime_20min/,F,A-正常,
+small,2,"4,0",22518867454829359,85539,新手用娜儿的灵魂石,3,0,,无期限,2026-12-23 11:51:37.830,/item/soulstone/notTransServer/nao_coupon/,,A-正常,
+small,2,"0,1",22518867450731845,60008,蜘蛛丝,5,0,,无期限,2026-12-21 18:51:03.880,/material/spinning/cobweb/stack_item/,F,A-正常,
+small,2,"1,1",22518867451013571,51012,体力药水 30 点,11,0,,无期限,2026-12-14 00:26:22.147,/usable/potion/stamina/stamina30/hotkey_bar/usable_miniState/tag_potio,F,A-正常,
+small,2,"2,1",22518867450730985,63016,圣水,5,0,,无期限,2026-12-14 00:26:22.147,/usable/blessing/potion/,F,A-正常,
+small,2,"3,1",22518867454778424,63044,组队复活羽毛,2,0,,无期限,2026-12-22 15:13:21.213,/usable/resurrection/party/writelog_use/,F,A-正常,
+small,2,"4,1",22518867454829360,51113,新手专用生命药水30点,30,0,,无期限,2026-12-23 11:51:37.827,/usable/potion/hp/hp30/hotkey_bar/usable_miniState/tag_potion/,,A-正常,
+small,2,"5,1",22518867454117527,63028,技能降级果实,0,0,2025-12-26,已过期,2026-12-19 11:30:54.660,/usable/skill_untrain_capsule/expiring/writelog_use/,C,C-过期未回收,官方语义到期销毁，本服从未执行
+small,2,"0,2",22518867450705240,40011020,幸运硬币,51,1000,,无期限,2026-12-14 00:24:49.630,/item/shenqi/able_synthesis/event_coin/not_dropable/,D,A-正常,
+small,2,"1,2",22518867454829361,51114,新手专用魔法药水30点,20,0,,无期限,2026-12-23 11:51:37.830,/usable/potion/mana/mana30/hotkey_bar/usable_miniState/tag_potion/,,A-正常,
+small,2,"2,2",22518867459901002,50100950,10点券礼箱,1,0,,无期限,2026-12-19 00:12:25.837,/usable/script_keep_bundle/no_hotkey/writelog_use/,F,B-数值已回退待实机,脚本已改 count=10，实例 bundle=1 正常
+small,2,"4,2",22518867453312174,86262,转生秘药（未满5000级可用）,0,0,,无期限,2026-12-13 22:46:32.693,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dye,D,A-正常,
+small,2,"5,3",22518867450732171,63000,凤凰羽毛,6,0,,无期限,2026-12-19 19:23:45.480,/usable/resurrection/,F,A-正常,
+small,2,"2,4",22518867454829358,85153,新手专用暗影水晶,2,0,,无期限,2026-12-23 11:51:37.830,/usable/potion/no_hotkey/expiring/writelog_use/shadow_mission_bonus/no,,A-正常,
+small,2,"3,4",22518867454829362,51115,新手专用体力药水30点,20,0,,无期限,2026-12-23 11:51:37.827,/usable/potion/stamina/stamina30/hotkey_bar/usable_miniState/tag_potio,,A-正常,
+small,2,"5,4",22518867454348382,63024,染色药水,0,0,2025-12-27,已过期,2026-12-20 13:06:20.503,/usable/dye_ampul/expiring/writelog_use/destroytime_20min/,C,C-过期未回收,官方语义到期销毁，本服从未执行
+small,2,"0,5",22518867454348383,63019,伊比竞技场硬币,3,0,,无期限,2026-12-20 13:06:20.483,/item/arena_coin/alby_battle_arena/dungeon_pass/,F,A-正常,
+small,2,"1,5",22518867454829364,52097,心型贴纸,5,0,2025-12-24,已过期,2026-12-23 11:51:37.827,/item/usable/expiring/,,C-过期未回收,官方语义到期销毁，本服从未执行
+small,2,"3,5",22518867454550523,91078,频道号角,1,0,,无期限,2026-12-21 14:00:21.550,/usable/shout_horn/1ch_shout_horn/writelog_use/expiring/,F,A-正常,
+small,2,"0,6",22518867454501457,51031,完全恢复药水,1,0,,无期限,2026-12-21 12:17:12.650,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_com,F,A-正常,
+small,2,"2,6",22518867453312172,2006,金币,0,0,,无期限,2026-12-21 18:51:03.880,/pouch/money/purse02/not_given/,C,A-正常,
+small,2,"4,6",22518867450760180,2006,金币,0,0,,无期限,2026-12-22 21:54:33.847,/pouch/money/purse02/not_given/,C,A-正常,
+small,2,"4,8",22518867451115776,2030,金币,0,0,,无期限,2026-12-19 22:27:22.760,/pouch/money/purse03/not_given/,C,A-正常,
+small,3,"0,0",22518867450558276,3900,인간 여자 얼굴,0,0,,无期限,2026-12-14 19:23:53.983,,F,A-正常,
+small,4,"0,0",22518867450558275,2510038,布罗妮发型,0,0,,无期限,2026-12-14 19:23:53.983,,F,A-正常,
+small,49,"4,0",22518867454576481,40100002,,1,0,,无期限,2026-12-21 19:43:28.000,/item/quest_item/,D,A-正常,
+small,49,"5,0",22518867454118359,40100001,,1,0,,无期限,2026-12-19 16:42:59.820,/item/quest_item/,D,A-正常,
+small,50,"1,0",22518867451718126,61502,佩恩给的图画纸,11,0,,无期限,2026-12-07 23:42:48.690,/usable/sketchbook/,F,A-正常,
+small,50,"3,0",22518867451717809,51031,完全恢复药水,1,0,,无期限,2026-12-19 19:23:45.480,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_com,F,A-正常,
+small,50,"5,0",22518867451718137,86262,转生秘药（未满5000级可用）,0,0,,无期限,2026-12-19 19:23:45.480,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dye,D,A-正常,
+small,50,"1,1",22518867451116212,51141,生命药水 100 点 RE,1,0,,无期限,2026-12-06 19:36:45.270,/usable/potion/hp/hp100/re/hotkey_bar/usable_miniState/tag_potion/,F,A-正常,
+small,50,"0,2",22518867451718117,92975,蕾拉的图书收集包裹交换劵,0,0,,无期限,2026-12-19 19:23:45.477,/item/usable/script/,F,A-正常,
+small,50,"3,2",22518867454577152,60010031,50点券礼箱,1,0,,无期限,2026-12-21 18:51:03.880,/usable/script_keep_bundle/no_hotkey/writelog_use/,F,B-数值已回退待实机,脚本已改 count=50，实例 bundle=1 正常
+small,50,"0,3",22518867454577233,66007,建筑用石材,1,0,,无期限,2026-12-21 18:51:03.880,/item/,F,A-正常,
+small,52,"0,0",22518867453838333,91562,衣装栏位使用券(30天),1,0,2026-01-13,已过期,2026-12-14 23:09:13.817,/usable/deco_key/no_hotkey/writelog_use/expiring/destroyable/,C,C-过期未回收,官方语义到期销毁，本服从未执行
+small,71,"0,0",22518867453838332,91212,(임시)유효기간,1,0,2026-01-13,已过期,2026-12-14 20:20:45.713,/usable/no_hotkey/writelog_use/expiring/,C,C-过期未回收,官方语义到期销毁，本服从未执行
+small,72,"0,0",22518867450732035,52072,福格斯免费修理券,0,0,,无期限,2026-12-19 00:12:25.827,/item/coupon/,F,A-正常,
+small,72,"2,0",22518867453363235,86262,转生秘药（未满5000级可用）,0,0,,无期限,2026-12-14 00:26:59.377,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dye,D,A-正常,
+small,72,"3,0",22518867453312157,86262,转生秘药（未满5000级可用）,0,0,,无期限,2026-12-14 23:09:13.817,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dye,D,A-正常,
+small,72,"4,0",22518867453863537,85080,食人魔的高级担保书(可以交易),2,0,,无期限,2026-12-14 23:12:22.040,/usable/potion/no_hotkey/expiring/writelog_use/not_feed/commerce_warra,F,A-正常,
+small,72,"4,8",22518867459900001,50002003,魔法释放抽离工具,1,0,,无期限,2026-12-23 11:51:37.830,/item/usable/script/script_keep_bundle/,B,B-脚本道具保留,
+small,81,"0,0",22518867451089517,66001,农场石,2,0,,无期限,2026-12-06 19:06:45.213,/item/farm_stone/,F,A-正常,
+small,100,"0,7",22518867454577232,62004,魔法粉,1,0,,无期限,2026-12-21 18:51:03.880,/equip/righthand/tool/enchant/powder/powder05/not_enchantable/,F,A-正常,
+small,101,"2,0",22518867459902006,50002010,萤火虫活动,0,0,,无期限,2026-12-19 19:23:45.483,/item/usable/script/script_keep_bundle/destroyable/,B,B-脚本道具保留,
+small,101,"11,0",22518867450785387,93230,食物包裹,0,0,,无期限,2026-12-06 19:06:45.213,/usable/script/no_hotkey/expiring/writelog_use/,F,A-正常,
+small,101,"13,0",22518867450733556,63398,复原之祭坛,1,0,,无期限,2026-12-05 21:58:50.383,/usable/writelog_use/repair_prop/destroyable/,F,A-正常,
+small,101,"11,1",22518867450760179,85031,组队复活羽毛,3,0,,无期限,2026-12-06 19:06:45.213,/usable/resurrection/party/writelog_use/notTransServer/,F,A-正常,
+small,101,"12,1",22518867450760149,50899,新手用浆果,5,0,,无期限,2026-12-06 19:06:45.213,/usable/food/expiring/scan/,F,A-正常,
+small,101,"11,2",22518867450785393,66023,迪尔科内尔归还石,1,0,,无期限,2026-12-06 19:06:45.213,/usable/warp_scroll/for_beginner/recycle/destroyable/show_confirm/,F,A-正常,
+large,2,"1,0",22518867450556547,50008,从娜儿那里得到的面包,0,0,,无期限,2026-12-04 16:41:17.430,/usable/food/cooking/solid/boiled01/,F,A-正常,
+large,2,"5,0",22518867451115825,91057,战斗经验值药水(30分钟),0,0,,无期限,2026-12-06 19:06:45.213,/usable/potion/no_hotkey/writelog_use/combat_double_exp/expiring/,F,A-正常,
+large,2,"5,2",22518867451718455,76000,迪恩的魔法石,0,0,,无期限,2026-12-13 22:29:40.217,/usable/script/no_hotkey/expiring/destroyable/,F,A-正常,
+large,2,"4,4",22518867454869394,63069,金属染色药水,0,0,2025-12-30,已过期,2026-12-23 21:01:03.030,/usable/steel_dye_ampul/expiring/writelog_use/,,C-过期未回收,官方语义到期销毁，本服从未执行
+large,2,"1,7",22518867454118552,50001002,骑士圣物包,0,0,,无期限,2026-12-19 19:23:45.477,/usable/pouch/bag/not_given/unlimited_bag/notTransServer/exclusive_bag,F,A-正常,
+large,2,"0,8",22518867450556552,2096,高档服装包裹,0,0,,无期限,2026-12-04 17:50:49.600,/usable/pouch/bag/extra_bag/exclusive_bag/not_given/luxury_cloth_bag/n,F,A-正常,
+large,2,"2,8",22518867450730984,2056,恶魔猫皮包(7X7),0,0,,无期限,2026-12-04 23:27:36.513,/usable/pouch/bag/personal_shop_available/not_given/notTransServer/,F,A-正常,
+large,5,"0,0",22518867454475607,20001201,萌新轻甲,0,49623,2025-12-28,已过期,2026-12-23 23:09:46.010,/equip/destroyable/not_metalware/armor/lightarmor/leather/smith_repair,C,C-过期未回收,官方语义到期销毁，本服从未执行
+large,6,"0,0",22518867454475609,20001301,萌新护手,0,49794,2025-12-28,已过期,2026-12-23 23:09:46.010,/equip/destroyable/not_metalware/hand/gauntlet/steel/smith_repairable/,C,C-过期未回收,官方语义到期销毁，本服从未执行
+large,7,"0,0",22518867454475608,20001401,萌新战靴,0,49702,2025-12-28,已过期,2026-12-23 23:09:46.010,/equip/destroyable/not_metalware/foot/armorboots/smith_repairable/expi,C,C-过期未回收,官方语义到期销毁，本服从未执行
+large,8,"0,0",22518867454475606,20001101,萌新耳环,0,49822,2025-12-28,已过期,2026-12-23 23:09:46.010,/equip/destroyable/not_metalware/head/headgear/slot_changeable_item/sp,C,C-过期未回收,官方语义到期销毁，本服从未执行
+large,9,"0,0",22518867453863449,19013,夜光长袍,0,8589,,无期限,2026-12-23 23:09:46.010,/equip/robe/human_elf_only/,F,A-正常,
+large,10,"0,0",22518867454091105,41176,皇家学院运动包,0,13972,,无期限,2026-12-22 21:54:33.843,/equip/righthand/weapon/blunt/wood/club03/Club/magicsmith_repairable/f,F,A-正常,
+large,11,"0,0",22518867451115641,40080,罗马短剑,0,7584,,无期限,2026-12-23 23:09:46.010,/equip/righthand/weapon/edged/steel/blade/sword04/Gladius/smith_repair,F,A-正常,
+large,13,"0,0",22518867451115640,40080,罗马短剑,0,8420,,无期限,2026-12-23 23:09:46.010,/equip/righthand/weapon/edged/steel/blade/sword04/Gladius/smith_repair,F,A-正常,
+large,43,"0,0",22518867453863453,80742,皇家学院校服 - 夏季款(女生用),0,16000,,无期限,2026-12-19 00:27:35.237,/equip/armor/cloth/custom_idle_motion/,F,A-正常,
+large,45,"0,0",22518867453863455,17432,皇家学院蝴蝶鞋(女款),0,10000,,无期限,2026-12-19 00:27:35.277,/equip/foot/shoes/,F,A-正常,
+large,46,"0,0",22518867453863452,28623,优雅长直发头型假发（附带眼镜）,0,13987,,无期限,2026-12-19 00:27:35.257,/equip/head/headgear/,F,A-正常,
+large,49,"0,0",22518867450733432,66022,月光传送书,0,0,,无期限,2026-12-05 22:38:12.373,/item/usable/beginnerwarpbook/not_enchantable/quest_item/destroyable/f,F,A-正常,
+large,49,"2,0",22518867450733596,73059,成为石头的女神的故事,0,0,,无期限,2026-12-05 22:38:12.373,/usable/readable/book/G1/quest_item/,F,A-正常,
+large,49,"3,0",22518867451718028,73059,成为石头的女神的故事,0,0,,无期限,2026-12-07 23:35:37.877,/usable/readable/book/G1/quest_item/,F,A-正常,
+large,49,"5,1",22518867454348423,63009,红色女神翅膀,0,0,,无期限,2026-12-20 13:06:20.507,/usable/warp_scroll/party_enable/quest_item/,F,A-正常,
+large,50,"0,0",22518867451718115,1700,洛奇漫画书,0,0,,无期限,2026-12-19 19:23:45.480,/usable/mabinovel/book/not_enchantable/,F,A-正常,
+large,50,"2,0",22518867451115828,92425,移动加速40%药水(10分钟),3,0,,无期限,2026-12-19 19:23:45.477,/usable/potion/no_hotkey/writelog_use/expiring/add_character_condition,F,A-正常,
+large,50,"4,0",22518867451718119,1701,敦巴伦素材集,0,0,,无期限,2026-12-19 19:23:45.480,/mabinovelmaterial/book/not_enchantable/,F,A-正常,
+large,100,"0,0",22518867450760185,12148,露娜气球(5次),0,0,,无期限,2026-12-05 21:58:50.383,/equip/accessary/not_dyeable/not_enchantable/not_repairable/not_dropab,D,A-正常,
+large,100,"2,0",22518867451115827,12148,露娜气球(5次),0,0,,无期限,2026-12-06 19:06:45.217,/equip/accessary/not_dyeable/not_enchantable/not_repairable/not_dropab,D,A-正常,
+large,100,"4,0",22518867451718133,40096,佩恩给的探测仪,0,4777,,无期限,2026-12-07 23:48:30.730,/equip/twohand/weapon/blunt/steel/l_rod/smith_repairable/equip_usable/,F,A-正常,
+large,100,"5,0",22518867451718113,46052,冒险家用圆盾,0,10000,,无期限,2026-12-07 23:48:30.730,/equip/lefthand/shield/kite/Targe_Shield/smith_repairable/hide_backtoo,F,A-正常,
+large,100,"7,0",22518867451718135,40374,@练习用短剑,0,20000,,无期限,2026-12-07 23:48:30.730,/equip/righthand/weapon/edged/steel/blade/sword/Beginers_short_sword/s,F,A-正常,
+large,100,"8,0",22518867451718114,41129,冒险家用阔剑,0,12000,,无期限,2026-12-07 23:35:37.893,/equip/righthand/weapon/edged/steel/blade/sword04/Broad_Sword/smith_re,F,A-正常,
+large,100,"9,0",22518867450558274,1000,旅行者向导,0,0,,无期限,2026-12-05 22:15:49.940,/equip/usable/readable/book/manual01/not_enchantable/,F,A-正常,
+large,100,"0,2",22518867451718144,80826,特殊新手服装 C类型（女式）,0,12000,,无期限,2026-12-07 23:48:30.730,/equip/armor/cloth/,F,A-正常,
+large,100,"2,2",22518867450785897,80825,特殊新手服装 B类型（女式）,0,11900,,无期限,2026-12-07 23:48:30.730,/equip/armor/cloth/,F,A-正常,
+large,100,"5,2",22518867451718145,17482,特殊新手鞋子 C类型（女式）,0,10000,,无期限,2026-12-07 23:48:30.730,/equip/foot/shoes/,F,A-正常,
+large,100,"9,2",22518867451718134,1203,初级探险者指南,0,0,,无期限,2026-12-07 23:42:48.693,/equip/usable/readable/book/not_enchantable/,F,A-正常,
+large,100,"7,3",22518867451115646,16004,镶嵌手镯,0,2683,,无期限,2026-12-07 23:48:30.730,/equip/hand/glove/bracelet/bracelet02/human_elf_only/,F,A-正常,
+large,100,"7,4",22518867451115645,18513,铁钉盔,0,4819,,无期限,2026-12-22 11:23:18.020,/equip/head/helmet/steel/plate12/smith_repairable/,F,A-正常,
+large,100,"9,4",22518867454577234,40019,长棍,0,6000,,无期限,2026-12-21 18:51:03.880,/equip/righthand/weapon/blunt/wood/club02/Stick/smith_repairable/not_d,F,A-正常,
+large,100,"0,5",22518867450785537,17481,特殊新手鞋子 B类型（女式）,0,9543,,无期限,2026-12-07 23:43:19.540,/equip/foot/shoes/,F,A-正常,
+large,100,"2,5",22518867451718110,14140,冒险家用轻铠甲(女款),0,7387,,无期限,2026-12-22 11:23:18.020,/equip/armor/lightarmor/steel/grace/smith_repairable/human_elf_only/sm,F,A-正常,
+large,100,"4,5",22518867451718112,17642,冒险家用克鲁斯重靴,0,5964,,无期限,2026-12-22 11:23:18.020,/equip/foot/armorboots/steel/smith_repairable/human_elf_only/smash_enh,F,A-正常,
+large,100,"6,6",22518867451718111,16639,冒险家用克劳斯木材手套,0,6651,,无期限,2026-12-22 11:23:18.020,/equip/hand/agelimit_gauntlet/leather/wood/magicsmith_repairable/human,F,A-正常,
+large,101,"0,0",22518867454090398,40747,嵌有宝石的人偶操纵杆,0,20000,,无期限,2026-12-19 19:23:45.480,/equip/righthand/weapon/handle/jeweled_handle/smith_repairable/no_scal,F,A-正常,
+large,101,"4,0",22518867454118540,69002,亚凡骑士团的训练石 [难度-中级],0,0,,无期限,2026-12-19 19:23:45.483,/item/ucd_edit/ucd_edit_difficulty/expiring/,F,A-正常,
+large,101,"9,0",22518867450785347,40025,十字镐,0,8182,,无期限,2026-12-06 19:06:45.213,/equip/twohand/tool/blacksmith/blunt/steel/pickaxe/01/weapon/Pickaxe/s,F,A-正常,
+large,3000,"0,0",22518867450556553,86038,装备快速替换工具,0,0,,无期限,2026-12-04 16:41:17.427,/usable/additionalequipment/not_given/not_dropable/hotkey_additionaleq,D,A-正常,
+huge,2,"0,3",22518867454118298,30000002,圣杯,0,0,,无期限,2026-12-19 19:23:45.480,/item/usable/script_keep_bundle/not_holyfire/not_given/not_dropable/ho,D,A-官方已激活圣杯保留,goblet.mint 判空已修(15988B)
+huge,102,"0,0",22518867454118592,30002001,丝塔芙,0,0,,无期限,2026-12-19 19:23:45.477,/item/usable/script_keep_bundle/totem/totem2001/not_holyfire/not_given,D,C-私服活动道具待裁定,私服新增ID，非官方
+huge,102,"2,0",22518867454118593,30002003,温妮,0,0,,无期限,2026-12-19 19:23:45.477,/item/usable/script_keep_bundle/totem/totem2003/not_holyfire/not_given,D,C-私服活动道具待裁定,私服新增ID，非官方
+huge,102,"4,0",22518867454118538,30002002,尼克,0,0,,无期限,2026-12-19 19:23:45.477,/item/usable/script_keep_bundle/totem/totem2002/not_holyfire/not_given,D,C-私服活动道具待裁定,私服新增ID，非官方
+quest,23,"0,0",22518867450785434,70024,打猎任务,0,,,无期限,2026-12-05 22:38:12.373,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867450785433,70024,打猎任务,0,,,无期限,2026-12-05 22:15:19.410,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867450785470,70024,打猎任务,0,,,无期限,2026-12-07 23:42:48.693,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867450785474,70079,空瓶中的字条,0,,,无期限,2026-12-05 22:38:12.373,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867450785883,70079,空瓶中的字条,0,,,无期限,2026-12-05 22:42:05.363,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867450785881,70024,打猎任务,0,,,无期限,2026-12-05 22:42:05.363,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867451115781,70024,打猎任务,0,,,无期限,2026-12-22 21:54:33.847,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867451202266,70024,打猎任务,0,,,无期限,2026-12-06 23:09:30.257,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867451718136,70024,打猎任务,0,,,无期限,2026-12-14 00:08:13.660,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867452147260,70024,打猎任务,0,,,无期限,2026-12-08 23:47:29.430,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867453312156,70024,打猎任务,0,,,无期限,2026-12-13 22:46:32.693,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867453312173,70024,打猎任务,0,,,无期限,2026-12-14 00:26:22.127,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867453312170,70024,打猎任务,0,,,无期限,2026-12-13 22:46:32.693,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867453363234,70024,打猎任务,0,,,无期限,2026-12-18 21:48:22.360,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867453363238,70024,打猎任务,0,,,无期限,2026-12-14 00:26:59.377,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454091176,70024,打猎任务,0,,,无期限,2026-12-19 00:12:25.820,/usable/readable/scroll/mission_paper/04/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454091175,70079,空瓶中的字条,0,,,无期限,2026-12-19 00:12:25.823,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454091173,70079,空瓶中的字条,0,,,无期限,2026-12-19 00:12:25.907,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454091172,70079,空瓶中的字条,0,,,无期限,2026-12-19 00:12:25.933,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454091174,70079,空瓶中的字条,0,,,无期限,2026-12-19 00:12:25.937,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454091171,70079,空瓶中的字条,0,,,无期限,2026-12-19 00:12:25.937,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454117650,70024,打猎任务,0,,,无期限,2026-12-19 11:30:54.663,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454118597,70079,空瓶中的字条,0,,,无期限,2026-12-19 19:23:45.477,/usable/readable/scroll/mission_paper/07/human_only/,E,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454118591,70024,打猎任务,0,,,无期限,2026-12-19 19:23:45.480,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454348645,70024,打猎任务,0,,,无期限,2026-12-20 13:06:20.503,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454803690,70024,打猎任务,0,,,无期限,2026-12-22 21:54:33.843,/usable/readable/scroll/mission_paper/04/human_only/,F,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454829363,70024,打猎任务,0,,,无期限,2026-12-23 11:51:37.827,/usable/readable/scroll/mission_paper/04/human_only/,,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454869356,70079,空瓶中的字条,0,,,无期限,2026-12-23 21:01:02.990,/usable/readable/scroll/mission_paper/07/human_only/,,E-任务袋残留,CharItemQuest pocket23，不占背包
+quest,23,"0,0",22518867454869357,70024,打猎任务,0,,,无期限,2026-12-23 21:01:02.997,/usable/readable/scroll/mission_paper/04/human_only/,,E-任务袋残留,CharItemQuest pocket23，不占背包
+bank,,"0,1",22518867450731902,51102,魔法药草,4,,,无期限,2026-12-12 00:00:50.867,/material/compounding/herb/manaherb/food/cooking/,,A-正常,
