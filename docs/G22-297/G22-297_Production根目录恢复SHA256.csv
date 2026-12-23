@@ -1,0 +1,48 @@
+﻿文件名,云端16:01大小,本地当前大小,恢复级别,来源路径,SHA256,状态,说明
+00_一键启动全部.bat,239,239,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\00_一键启动全部.bat,1470631caa260a27d8de9eca9ccb3f0a745d08a2947f71a18a3a096acda508d7,已恢复,路径替换重建（1处）
+01_数据服_XMLDB.bat,342,342,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\01_数据服_XMLDB.bat,3a6a598a43f9b1f38624dce7d4f6fc52fa14fd52fd6796e634f37fa575d57745,已恢复,路径替换重建（1处）
+02_消息服_Messenger.bat,368,368,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\02_消息服_Messenger.bat,29f8c0e16450f36ff0bca2478da049f6078413273891d9e36c9baaab6a6ae0ec,已恢复,路径替换重建（1处）
+03_认证服_Authenticator.bat,367,367,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\03_认证服_Authenticator.bat,a6ba44547c811a65de5260269883743bde99fae19d85701ed7abfa20a31c07fd,已恢复,路径替换重建（1处）
+04_登录服_LoginServer.bat,426,426,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\04_登录服_LoginServer.bat,a374e5d1f934490298325d6817ac43237f6dcd190e5616d07171902ac3a87633,已恢复,路径替换重建（1处）
+04b_拍卖行_Auction.bat,479,479,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\04b_拍卖行_Auction.bat,516c38e78053adcb1b70472ec27c2bc51f56807f053c207a095aa6ddadbe15e0,已恢复,路径替换重建（1处）
+05_协调服_Coordinator.bat,399,399,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\05_协调服_Coordinator.bat,85023c1062d3d095b0346dc50e8f726ec004b44c1f62b8d0e79a1542ccd89594,已恢复,路径替换重建（1处）
+05b_商城_Redis_CashShop.bat,959,959,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\05b_商城_Redis_CashShop.bat,3821271a2a0cb317a9aa61d5e24da3545ec55914399c8311a5bf018107963554,已恢复,路径替换重建（2处）
+06_主频道_CH1.bat,479,479,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\06_主频道_CH1.bat,1521e97c195d53233bc48ced7a8a27a07dc1bd960957e279280afdb7f743c177,已恢复,路径替换重建（1处）
+07_房屋服_HOUSE.bat,467,467,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\07_房屋服_HOUSE.bat,a57a80e3df2e0e38bac9a8903e72445875cf5c1177f65073b1e0b9100f975f40,已恢复,路径替换重建（1处）
+08_NPC客端_CH1.bat,337,337,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\08_NPC客端_CH1.bat,39fa810ec27269a001a940c7b5a6e36bf231f5cbe568d73c1d2d884dbc1109e6,已恢复,路径替换重建（1处）
+08b_NPC客端_HOUSE.bat,354,354,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\08b_NPC客端_HOUSE.bat,0bfab666b5aebb4467ab5a683fbf87f5ee88a108973c234c5eee5134279ff002,已恢复,路径替换重建（1处）
+08c_NPC客端_CH2.bat,348,348,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\08c_NPC客端_CH2.bat,33e96d8e1586b1762c09ebad7a2a09546d60b9a16b775ce3b538c5263c27a87e,已恢复,路径替换重建（1处）
+08d_NPC客端_CH3.bat,348,348,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\08d_NPC客端_CH3.bat,9778c3260c5401462e96aa17e6b25a78223bbdf074f6ef4df3566b6d029932cb,已恢复,路径替换重建（1处）
+09_停止全部服务端.bat,384,384,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\09_停止全部服务端.bat,d5e4c1760bf5eeb6f8d604e7b23dd395f9da078ed26c51ecdd3bb13109e2bc22,已恢复,原始字节直接复制
+10_频道进度监视.bat,200,,C-待云端取回,,,未恢复,路径替换后 176→200 不成立，内容在迁移后被实质改动；本机无 200B 版本
+2017.07.12GM命令整理.txt,11583,11583,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\2017.07.12GM命令整理.txt,3cc5791b6c967826d7d5c86c7ac2f1ebdcfc6190e2950c79ee39625dc75a0e4c,已恢复,原始字节直接复制
+91_频道诊断_带控制台日志.bat,204,,C-待云端取回,,,未恢复,同上，176 vs 204，差 28B 无法由路径替换解释
+93_diag_inner.bat,299,,C-待云端取回,,,未恢复,路径替换后 243 vs 299，差 56B 无法解释
+99_绑定CPU核心.bat,210,210,B-路径重建（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\99_绑定CPU核心.bat,a0f6f82cb196fe3151dd12eb99fa6c9dac2f9be4758fc8afb849f293f9812283,已恢复,路径替换重建（2处）
+_bind_affinity.ps1,6321,6321,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\_bind_affinity.ps1,f93350db00af882700b60a7c4c2cc70078464ae9f74e6f757f4eb85542e0b658,已恢复,原始字节直接复制
+_bind_affinity.ps1.bak_npcsplit_20261206_2110,2752,,C-待云端取回,,,未恢复,本机无副本
+_start_all.ps1,6202,,C-待云端取回,,,未恢复,路径替换后 6146 vs 6202，差 56B；为核心启动链入口，必须取原文
+_start_all.ps1.bak_20261208_login_first,5255,,C-待云端取回,,,未恢复,本机无副本
+_start_all.ps1.bak_npcsplit_20261206_2110,4686,,C-待云端取回,,,未恢复,本机无副本
+_start_login.ps1,3385,,C-待云端取回,,,未恢复,台帐登记 14:41 版 SHA e8e2b768…/3385B；旧版替换后仅 3327B，缺 58B（14:41 补丁内容）
+item60010031.mint,2120,2120,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\_migration\_tmp\g281\item60010031.mint,dde7ef4a5fcc13321abac2425e0e554c2c5c56dd32caf6e0e09b8372311e2fda,已恢复,原始字节直接复制
+Mabinogi_Server_Port_Rules.bat,6230,6230,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\Mabinogi_Server_Port_Rules.bat,a6b7cf1d8d332bb702ededa778516eb474fc4a706918c37774e6e41a1bdbed65,已恢复,原始字节直接复制
+publish.zip,84666394,,C-待云端取回,,,未恢复,84.6MB 打包快照，本机无副本（publish 目录仍在）
+RCClient.reg,1028,1028,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\RCClient.reg,04b936de34763a1dbaac2e42aeb3dba67ff154eaadc08b7b4e8bda8e38edcc8b,已恢复,原始字节直接复制
+RCServer.reg,1002,1002,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\RCServer.reg,6f20a02ebb96373825afc720f0a783f5070c6b427fab804e4f02315ea31b48dd,已恢复,原始字节直接复制
+Redis-x64-3.2.100.zip,5051433,,C-待云端取回,,,未恢复,本机无副本（子目录 Redis-x64-3.2.100 目录仍在，可重新打包）
+SQL 代理脚本.sql,5277,5277,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\SQL 代理脚本.sql,70a632ee56fc6347ecca762f965406393935188d82f35d0e346f613fcde72516,已恢复,原始字节直接复制
+sqlbak最后备份.zip,37561018,,C-待云端取回,,,未恢复,本机无副本
+sqlbak空数据库.zip,16534444,,C-待云端取回,,,未恢复,本机无副本
+webshop,6414336,,C-待云端取回,,,未恢复,6.4MB 单文件打包件，本机无同尺寸副本（wwwroot\web\webshop 目录仍在）
+wwwroot.zip,61922171,,C-待云端取回,,,未恢复,61.9MB 打包快照，本机无副本
+wwwroot1.zip,62188557,,C-待云端取回,,,未恢复,62.2MB 打包快照，本机无副本
+充值系统源码.zip,5777642,,C-待云端取回,,,未恢复,本机无副本（充值系统源码 目录仍在）
+商城教程.txt,435,435,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\商城教程.txt,e216ad88cb79e451425ff8b7a4171c09f4f92dafe7ba6d00d24cdc6d7cbab690,已恢复,原始字节直接复制
+排行榜服务器代码.zip,14208228,,C-待云端取回,,,未恢复,本机无副本（排行榜服务器代码 目录仍在）
+新版登录器和源码 仿官方样式.zip,26204968,,C-待云端取回,,,未恢复,本机无副本（同名目录仍在）
+架设.txt,1738,1738,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\08_Original_Backups\_origshop\docs_x\server\架设.txt,7f687cf2c9551f0f2deb55a3b7f11da908ef1fd1e1de4576a72f5ac5ae707fd0,已恢复,原始字节直接复制
+清空日志.bat,3981,3981,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\清空日志.bat,f62402243c1b326bdd819e089570414ef56b570b317c4c30f807c21fb018093d,已恢复,原始字节直接复制
+点卷.txt,172,172,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\点卷.txt,9732baeaa3e53e84ee00474b74f5babb4b4335f75a1887cd2a9180379422a554,已恢复,原始字节直接复制
+物品-刷物用快速GM命令.txt,971297,971297,A-原件（尺寸与云端索引一致）,D:\G22_CENTER\04_Repository\g22-ops\server_root\物品-刷物用快速GM命令.txt,635acb6ee595d17280bb141a42fa2d9db0d4e3bc1c053d71a68d0aea8828183c,已恢复,原始字节直接复制
+说明_手动开服顺序.txt,3059,,C-待云端取回,,,未恢复,替换后 3035 vs 3059，差 24B 无法解释
