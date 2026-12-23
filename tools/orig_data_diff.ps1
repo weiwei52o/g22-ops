@@ -1,7 +1,7 @@
 ﻿# 原版对照：把原版 server 包里的 GameServer64_ch1\data 清单与当前服务端 data 目录比对
 # 输出: D:\G22_DIAG\orig_diff\  (missing.txt 原版有现在没有 / changed.txt 大小不同 / added.txt 现在多出来的)
 param(
-    [string]$Archive = 'D:\g22\server新商城.part01.rar',
+    [string]$Archive = 'D:\G22_ORIGINAL_ARCHIVE\Server\server新商城.part01.rar',
     [string]$Prefix  = 'server\GameServer64_ch1\data\',
     [string]$Current = 'D:\g22\_newshop\server\GameServer64_ch1\data',
     [string]$OutDir  = 'D:\G22_DIAG\orig_diff'
