@@ -11,7 +11,8 @@ git：`C:\Program Files\Git\cmd\git.exe`（2.56.1）
 | 序 | commit | 标题 | 内容 |
 |---|---|---|---|
 | 1 | `a99ff89` | `[G22-294] 新手传送与圣杯发放链溯源：_xinshou 位置被搬走非实体缺失；A-限可逆恢复包(4文件)就绪未部署` | `deploy/G22-294/` 13 文件 + `docs/G22-294/` 8 份文档 |
-| 2 | 本文件补提交 | `[G22-294] 补 08_Git提交记录` | `docs/G22-294/08_Git提交记录.md` |
+| 2 | `1fb8abb` | `[G22-294] 补 08_Git提交记录` | `docs/G22-294/08_Git提交记录.md` |
+| 3 | 本条（`[G22-294] 08 记录实际提交 hash`） | 把上两条 hash 写回本文件 | 仅改 `docs/G22-294/08_Git提交记录.md` |
 
 基线（上次任务）：`ed19f04` `[G22-293] 08 记录实际提交 hash`
 
@@ -68,9 +69,9 @@ git：`C:\Program Files\Git\cmd\git.exe`（2.56.1）
 
 ## 五、验收
 
-- `HEAD == origin/main`：`a99ff89c22f866bc6b8143c307a647ddc00cf591`
-- `git status` 干净（08 补提交后）
-- 台账已记 `Git: a99ff89`（CHG-20261223-033 的 Evidence 段后续补记）
+- `HEAD == origin/main`
+- `git status` 干净
+- 台账 `CHG-20261223-033` 的 Evidence 段已记 `Git: a99ff89`
 - `check` / `selfcheck` 双 PASS
 
 ---
