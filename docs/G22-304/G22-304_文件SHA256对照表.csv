@@ -1,0 +1,16 @@
+序号,分类,文件路径,改前大小,改前SHA256,改后大小,改后SHA256,备份文件,说明
+1,服务端,Production\GameServer64_ch1\data\db\NPC.xml,4306588,c5f79674...,4307364,e82ac48e6aabbe23ae356732bc9ac26853f46b251d992c3de680dc61b7e08fb5,01_ch1_NPC.xml,_xinshou 外观与名称替换
+2,服务端,Production\GameServer64_house\data\db\NPC.xml,4306584,fe4722df...,4307360,d514b51809d96623c5796effee3210e6fdfc444451e7159239ddd66e1d203720,02_house_NPC.xml,同上；保持与原状一致的 4 字节差异
+3,服务端,Production\GameServer64_ch1\data\db\NpcInfo.xml,1078412,425e6699...,1078246,38feb04f1cfb710707386f8cb597684ded91367afedc8bf6f81c7332c5bf1eac,03_ch1_NpcInfo.xml,NPC 名称与外观索引校正
+4,服务端,Production\GameServer64_house\data\db\NpcInfo.xml,1078412,425e6699...,1078246,38feb04f1cfb710707386f8cb597684ded91367afedc8bf6f81c7332c5bf1eac,04_house_NpcInfo.xml,与 ch1 同哈希
+5,服务端,Production\GameServer64_ch1\data\script\Zhengzong\xinshou.mint,149737,4b1d1bfb...,149764,680839f9c8a11cdbbe894dba603cc974b79ffa9e9da1c6e4289f9d232ec3ec8f,05_ch1_xinshou.mint,自称由「迪恩：」改「骑士团执事：」
+6,服务端,Production\GameServer64_house\data\script\Zhengzong\xinshou.mint,149737,4b1d1bfb...,149764,680839f9c8a11cdbbe894dba603cc974b79ffa9e9da1c6e4289f9d232ec3ec8f,06_house_xinshou.mint,与 ch1 同哈希
+7,母本,Production\_master\updates\data\local\xml\ItemDB.china.txt,8593218,4e5d6f5e...,8593205,5f398a575e5f28305ed7ec6d7f2d73b0d16c6dc197bac90c6049d06444ef591f,07_master_ItemDB.china.txt,3 件韩文商品名汉化
+8,客户端,02_Client\Client\data\local\xml\ItemDB.china.txt,8593218,4e5d6f5e...,8593205,5f398a575e5f28305ed7ec6d7f2d73b0d16c6dc197bac90c6049d06444ef591f,08_client_ItemDB.china.txt,与母本同哈希
+9,发布链,Production\_master\Launcher\files.txt,177797,ccee8eae...,177797,ed0fa666750b772e90df5fb1df70232e6e1a241fea13e98183f47b2808e5e81e,09_Launcher_files.txt,等长字节替换 ItemDB 行
+10,发布链,Production\_master\Launcher\files.txt.sig,344,0fddbd10...,344,0c83c5fa83993d93488ad9b17a44e17777bed1f9c8598a8ff37e9c9237521cda,10_Launcher_files.txt.sig,重签；手算验签 True
+11,发布链,Production\_master\Launcher_dev\files.txt,177901,abc1c32f...,177901,49984c74415a968ac3a070ff5d00287848364e4e29d280954b4faf853c558df1,11_Launcher_dev_files.txt,同上
+12,发布链,Production\_master\Launcher_dev\files.txt.sig,344,8d8a22a9...,344,2ee0128589e22e466480be0f95b3dbc99a344354f96dcb36e6514f2ea8352d53,12_Launcher_dev_files.txt.sig,重签；手算验签 True
+13,客户端缓存,02_Client\Client\verify_cache.txt,204817,17221882...,204816,a0bca07aa1894b6b6f40da348d20f2d7c817b3fbd4b2fc3d3b150642b99f45c0,13_client_verify_cache.txt,ItemDB 行同步
+14,服务端,Production\GameServer64_house\data\script\Event\Item\item50100950.mint,2796,1a3e3ac1...,2790,bbe0994716b10b85c79d1911c4c931e97bb5eacb8abb212e77adac5fa3ef4bdd,14_house_item50100950.mint,count 10000→10，与 ch1 同哈希
+15,服务端,Production\GameServer64_house\data\script\Event\Item\item60010031.mint,2794,5a023749...,2790,a4e6912d68ae686f67cc1887a9804a191a6775d118943c5fc4735c9755108a00,14_house_item60010031.mint,count 1000→50，与 ch1 同哈希
