@@ -1,0 +1,7 @@
+﻿"文件","字节","ch1","house","备注"
+"g20_DGC.mint","614486","在","不在","G20 剧情副本"
+"g20_event.mint","45830","在","在","入口 server void OnG20MainQuestClear"
+"g21_event.mint","53706","在","在","入口 server void OnG21..."
+"g21_NDT.mint","30868","在","不在","G21 支线"
+"g22_event.mint","33738","在","在","入口 server void OnG22MainQuestClear（410行）"
+"g23_event.mint","0","缺","缺","StartG23 唯一调用点在 ChapterInfoDesc L158"
