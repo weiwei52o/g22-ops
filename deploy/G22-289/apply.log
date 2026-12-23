@@ -1,0 +1,38 @@
+OK   caption 2000001DesertDragon.mint
+OK   caption 2000002PlainDragon.mint
+OK   caption 2000003Vulcan.mint
+OK   caption 2000004Crocodile.mint
+OK   caption 2000005Lion.mint
+OK   caption 2000006Sandworm.mint
+OK   caption 2000007RedDragon.mint
+OK   caption 2002001Math.mint
+OK   caption 2002002Runda.mint
+OK   caption 2002003Challenge.mint
+OK   caption 2002004Paru.mint
+OK   caption 2002005Zombie.mint
+OK   caption 2002006Nekojima.mint
+OK   caption 2002007Fiodhe.mint
+OK   desc 2000001DesertDragon.xml
+OK   desc 2000002PlainDragon.xml
+OK   desc 2000003Vulcan.xml
+OK   desc 2000004Crocodile.xml
+OK   desc 2000005Lion.xml
+OK   desc 2000006Sandworm.xml
+OK   desc 2000007RedDragon.xml
+OK   desc 2002001Math.xml
+OK   desc 2002002Runda.xml
+OK   desc 2002003Challenge.xml
+OK   desc 2002004Paru.xml
+OK   desc 2002005Zombie.xml
+OK   desc 2002006Nekojima.xml
+OK   desc 2002007Fiodhe.xml
+OK   npc-append daiyi2.mint +7
+OK   npc-append daiyi2.mint +7
+OK   npc-replace daiyi2.mint
+OK   npc-replace daiyi2.mint
+OK   npc-append kanna4.mint +7
+OK   npc-append kanna4.mint +7
+OK   npc-replace kanna4.mint
+OK   npc-replace kanna4.mint
+OK   npc-replace kanna4.mint
+OK   npc-replace kanna4.mint

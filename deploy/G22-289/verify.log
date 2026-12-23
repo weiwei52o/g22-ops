@@ -1,0 +1,554 @@
+=== 1) 编码/换行一致性（原文 vs 新文）===
+  2000001DesertDragon.mint         BOM True/True  CRLF 206/206  字节 13268->13278  PASS
+  2000002PlainDragon.mint          BOM True/True  CRLF 206/206  字节 13248->13258  PASS
+  2000003Vulcan.mint               BOM True/True  CRLF 206/206  字节 13216->13222  PASS
+  2000004Crocodile.mint            BOM True/True  CRLF 206/206  字节 13244->13250  PASS
+  2000005Lion.mint                 BOM True/True  CRLF 206/206  字节 13216->13222  PASS
+  2000006Sandworm.mint             BOM True/True  CRLF 206/206  字节 13240->13248  PASS
+  2000007RedDragon.mint            BOM True/True  CRLF 206/206  字节 13236->13248  PASS
+  2002001Math.mint                 BOM True/True  CRLF 251/251  字节 17436->17458  PASS
+  2002002Runda.mint                BOM True/True  CRLF 251/251  字节 17452->17474  PASS
+  2002003Challenge.mint            BOM True/True  CRLF 253/253  字节 17658->17680  PASS
+  2002004Paru.mint                 BOM True/True  CRLF 251/251  字节 17432->17454  PASS
+  2002005Zombie.mint               BOM True/True  CRLF 253/253  字节 17662->17684  PASS
+  2002006Nekojima.mint             BOM True/True  CRLF 251/251  字节 17466->17488  PASS
+  2002007Fiodhe.mint               BOM True/True  CRLF 251/251  字节 17440->17462  PASS
+  2000001DesertDragon.xml          BOM True/True  CRLF 32/32  字节 3376->3404  PASS
+  2000002PlainDragon.xml           BOM True/True  CRLF 32/32  字节 3376->3404  PASS
+  2000003Vulcan.xml                BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2000004Crocodile.xml             BOM True/True  CRLF 32/32  字节 3372->3398  PASS
+  2000005Lion.xml                  BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2000006Sandworm.xml              BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2000007RedDragon.xml             BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2002001Math.xml                  BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  2002002Runda.xml                 BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  2002003Challenge.xml             BOM True/True  CRLF 32/32  字节 3370->3392  PASS
+  2002004Paru.xml                  BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  2002005Zombie.xml                BOM True/True  CRLF 32/32  字节 3368->3390  PASS
+  2002006Nekojima.xml              BOM True/True  CRLF 32/32  字节 3362->3384  PASS
+  2002007Fiodhe.xml                BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  daiyi2.mint                      BOM True/True  CRLF 245/259  字节 18624->19856  FAIL
+  kanna4.mint                      BOM True/True  CRLF 232/246  字节 16694->17970  FAIL
+
+=== 2) 逐行差异（原文 vs 新文）===
+  [mint] 2000001DesertDragon.mint         行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化沙漠龙现身";_desc1 = "\n\n수정기둥을 터치하면 마화사막용 출현";}
+  [mint] 2000002PlainDragon.mint          行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化平原龙现身";_desc1 = "\n\n수정기둥을 터치하면 마화평원용 출현";}
+  [mint] 2000003Vulcan.mint               行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化火神现身";_desc1 = "\n\n수정기둥을 터치하면 마화화신 출현";}
+  [mint] 2000004Crocodile.mint            行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化鳄鱼现身";_desc1 = "\n\n수정기둥을 터치하면 마화악어 출현";}
+  [mint] 2000005Lion.mint                 行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化狮子现身";_desc1 = "\n\n수정기둥을 터치하면 마화사자 출현";}
+  [mint] 2000006Sandworm.mint             行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化沙虫现身";_desc1 = "\n\n수정기둥을 터치하면 마화샌드웜 출현";}
+  [mint] 2000007RedDragon.mint            行 207->207 变更=60 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，魔化红龙现身";_desc1 = "\n\n수정기둥을 터치하면 마화레드드래곤 출현";}
+  [mint] 2002001Math.mint                 行 252->252 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，利刃之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 칼날의 혼 수호자 출현";}
+  [mint] 2002002Runda.mint                行 252->252 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，法器之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 법기의 혼 수호자 출현";}
+  [mint] 2002003Challenge.mint            行 254->254 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，铳炮之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 총포의 혼 수호자 출현";}
+  [mint] 2002004Paru.mint                 行 252->252 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，拳套之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 권투의 혼 수호자 출현";}
+  [mint] 2002005Zombie.mint               行 254->254 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，双枪之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 쌍총의 혼 수호자 출현";}
+  [mint] 2002006Nekojima.mint             行 252->252 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，忍者之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 닌자의 혼 수호자 출현";}
+  [mint] 2002007Fiodhe.mint               行 252->252 变更=96 追加=0 OK
+       -> case(1001){_desc = "\n\n触击水晶柱，链刃之魂的守卫现身";_desc1 = "\n\n수정기둥을 터치하면 체인의 혼 수호자 출현";}
+  [xml] 2000001DesertDragon.xml          行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化沙漠龙" desc="讨伐魔化沙漠龙，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000001" entry_x="365000" entry_y="264000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2000002PlainDragon.xml           行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化平原龙" desc="讨伐魔化平原龙，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000002" entry_x="320000" entry_y="320000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2000003Vulcan.xml                行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化火神" desc="讨伐魔化火神，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000003" entry_x="295000" entry_y="450000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2000004Crocodile.xml             行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化鳄鱼" desc="讨伐魔化鳄鱼，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000004" entry_x="72000" entry_y="113000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2000005Lion.xml                  行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化狮子" desc="讨伐魔化狮子，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000005" entry_x="344000" entry_y="168000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2000006Sandworm.xml              行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化沙虫" desc="讨伐魔化沙虫，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000006" entry_x="282000" entry_y="204000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2000007RedDragon.xml             行 33->33 变更=18 追加=0 OK
+       -> <header name="征伐魔化红龙" desc="讨伐魔化红龙，取得古代印章" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2000007" entry_x="184000" entry_y="188000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002001Math.xml                  行 33->33 变更=18 追加=0 OK
+       -> <header name="利刃之魂" desc="清剿守卫，收集利刃之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002001" entry_x="10200" entry_y="10200" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002002Runda.xml                 行 33->33 变更=18 追加=0 OK
+       -> <header name="法器之魂" desc="清剿守卫，收集法器之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002002" entry_x="10200" entry_y="47200" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002003Challenge.xml             行 33->33 变更=18 追加=0 OK
+       -> <header name="铳炮之魂" desc="清剿守卫，收集铳炮之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002003" entry_x="212700" entry_y="192400" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002004Paru.xml                  行 33->33 变更=18 追加=0 OK
+       -> <header name="拳套之魂" desc="清剿守卫，收集拳套之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002004" entry_x="10200" entry_y="11200" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002005Zombie.xml                行 33->33 变更=18 追加=0 OK
+       -> <header name="双枪之魂" desc="清剿守卫，收集双枪之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002005" entry_x="100800" entry_y="91000" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002006Nekojima.xml              行 33->33 变更=18 追加=0 OK
+       -> <header name="忍者之魂" desc="清剿守卫，收集忍者之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002006" entry_x="6200" entry_y="6600" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [xml] 2002007Fiodhe.xml                行 33->33 变更=18 追加=0 OK
+       -> <header name="链刃之魂" desc="清剿守卫，收集链刃之魂" questtype="shadowmission" processtype="process_completly" activeness="true" expiretime="0" onadd="" sheettype="70501" price="0" memberlevelmin="0" memberlevelmax="0" membercountmin="1" membercountmax="4" level="11" dungeonid="2002007" entry_x="10200" entry_y="29800" dungeoncapacity="100" dungeonfog="false" desc_info="" partyquest="false" useregister="false" boardid="" stonehenge="0" seasonmin="1001" proceed_on_timeout="true" hideui="false" hidequest="true" hidecompleteview="true" hidecompletemsg="true" iconid="26" enableremoterevive="false" />
+  [npc] daiyi2.mint                      行 246->260 变更=32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246 追加=14 OK
+       -> _desc += "七头深渊族首领各据一方:<br/>";
+       -> _desc += "沙漠龙, 平原龙, 火神, 鳄鱼, 狮子, 沙虫, 红龙.<br/>";
+       -> _desc += "每一头都守着一枚古代印章.<br/>";
+       -> _desc += "出发前请确认持有骑士团圣杯, 并备妥 100 星辰矿石.<br/>";
+       -> _desc += "难度越高, 战利品越多.<br/>";
+       -> _desc += "一次讨伐一头, 打完从宝箱取回印章.<br/>";
+       -> _desc += "带回印章, 骑士团会记得你的功劳.<br/>";
+       -> _desc += "<button title='前往' keyword='@battle'/>";
+       -> _desc += "<button title='Close' keyword='@end'/>";
+       -> if (_iskorea > 0)
+       -> {
+       -> _desc = "";
+       -> _desc += "서둘러, 정보가 확인됐어.<br/>";
+       -> _desc += "심연족 우두머리에게는 고대의 인장이 있는데, 기사들이 승급하려면 이것들이 필요하다.<br/>";
+       -> _desc += "어떻게든 해치워야겠어.";
+       -> _desc += "심연족 우두머리 일곱이 각지에 있습니다:<br/>";
+       -> _desc += "사막용, 평원용, 화신, 악어, 사자, 샌드웜, 레드드래곤.<br/>";
+       -> _desc += "각자 고대 인장 하나씩을 지키고 있습니다.<br/>";
+       -> _desc += "출발 전 기사단의 성배를 확인하고 성진광석 100개를 준비하세요.<br/>";
+       -> _desc += "난이도가 높을수록 전리품이 늘어납니다.<br/>";
+       -> _desc += "한 번에 하나씩, 상자에서 인장을 회수하세요.<br/>";
+       -> _desc += "인장을 가져오면 기사단이 기억할 것입니다.<br/>";
+       -> _desc += "<button title='이동' keyword='@battle'/>";
+       -> _desc += "<button title='Close' keyword='@end'/>";
+       -> }
+       -> string _select;
+       -> int _open = 1;
+       -> while(_open > 0)
+       -> {
+       -> player.ShowTalkMessage(me, _desc);
+       -> _select = player.SelectInTalk();
+       -> if (_select == `@end`){break;}
+       -> if (_select == `@battle`){_open = OnBattle(me, player);}
+       -> }
+       -> player.EndTalk(me, "");
+       -> }
+       -> server int OnBattle(character me, character player)
+       -> {
+       -> int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+       -> string _temp1,_temp2,_temp3;
+       -> 
+       -> string _desc = "请确认目标<br/>";
+       -> _desc += "铸造深渊族宝箱钥匙需要消耗100星辰矿石<br/>";
+       -> _desc += "可能获得: 古代印章、骑士圣物的神器、远古银币<br/>";
+       -> _desc += "<listbox page_size = '10' title = '' cancel = '@end'>";
+       -> _desc += "<button title='魔化沙漠龙' keyword='@dun01' />";
+       -> _desc += "<button title='魔化平原龙' keyword='@dun02' />";
+       -> _desc += "<button title='魔化火神' keyword='@dun03' />";
+       -> _desc += "<button title='魔化鳄鱼' keyword='@dun04' />";
+       -> _desc += "<button title='魔化狮子' keyword='@dun05' />";
+       -> _desc += "<button title='魔化沙虫' keyword='@dun06' />";
+       -> _desc += "<button title='魔化红龙' keyword='@dun07' />";
+       -> _desc += "<button title='双柱协守' keyword='@dun08' />";
+       -> _desc += "<button title='失落遗迹' keyword='@dun09' />";
+       -> _desc += "</listbox>";
+       -> if (_iskorea > 0)
+       -> {
+       -> _desc = "타겟 확인<br/>";
+       -> _desc += "심연족 보물상자 주조열쇠 제작시 100개의 성진광석 소모<br/>";
+       -> _desc += "획득 가능: 고대인장, 기사성물의 신기, 고대은화<br/>";
+       -> _desc += "<listbox page_size = '10' title = '' cancel = '@end'>";
+       -> _desc += "<button title='마화사막용' keyword='@dun01' />";
+       -> _desc += "<button title='마화평원용' keyword='@dun02' />";
+       -> _desc += "<button title='마화화신' keyword='@dun03' />";
+       -> _desc += "<button title='마화악어' keyword='@dun04' />";
+       -> _desc += "<button title='마화사자' keyword='@dun05' />";
+       -> _desc += "<button title='마화샌드웜' keyword='@dun06' />";
+       -> _desc += "<button title='마화레드드래곤' keyword='@dun07' />";
+       -> _desc += "<button title='쌍기둥 협수' keyword='@dun08' />";
+       -> _desc += "<button title='유적지' keyword='@dun09' />";
+       -> _desc += "</listbox>";
+       -> }
+       -> 
+       -> player.ShowTalkMessage(me, _desc);
+       -> string _select = player.SelectInTalk();
+       -> string _kindstr = _select.Right(2);
+       -> int _kindid = _kindstr.GetInteger();
+       -> if (_kindid < 1 || _kindid > 100){return 1;}
+       -> _temp1 = "在执行其他影子任务的时候无法继续";if (_iskorea > 0){_temp1 = "다른 그림자 미션을 수행하는 동안 계속할 수 없습니다.";}
+       -> _temp2 = "未持有骑士团圣杯（San Greal）无法继续";if (_iskorea > 0){_temp2 = "기사단의 성배(San Greal) 미보유로 계속할 수 없습니다";}
+       -> int _errortype = checkEnter(player);
+       -> if (_errortype == 1){player.EndTalk(me, _temp1);return 0;}
+       -> if (_errortype == 2){player.EndTalk(me, _temp2);return 0;}
+       -> 
+       -> party _party = player.GetParty();
+       -> object_list _partyList = _party.GetMemberList();
+       -> int _count = _party.GetMemberNo();
+       -> _temp1 = "请让队长来安排";if (_iskorea > 0){_temp1 = "파티장에게 맡기세요.";}
+       -> _temp2 = "最多4人进入";if (_iskorea > 0){_temp2 = "최대 4명 입장";}
+       -> if (_count > 0 && !player.IsPartyLeader()){player.EndTalk(me, _temp1);return 0;}
+       -> if (_count > 4){player.EndTalk(me, _temp2);return 0;}
+       -> 
+       -> int _idx;
+       -> character _role;
+       -> if (_count > 0)
+       -> {
+       -> for (_idx=0; _idx<_count; _idx++)
+       -> {
+       -> _role = (character)_partyList.GetValue(_idx);
+       -> if (!_role.IsValid()){_errortype = 3;break;}
+       -> _errortype = checkEnter(_role);if (_errortype > 0){break;}
+       -> }
+       -> }
+       -> _temp1 = "有队员在执行其他影子任务无法继续";if (_iskorea > 0){_temp1 = "다른 그림자 미션을 수행하는 대원이 있어서 계속할 수 없습니다.";}
+       -> _temp2 = "有队员未持有骑士团圣杯（San Greal）无法继续";if (_iskorea > 0){_temp2 = "기사단의 성배(San Greal)가 없는 대원이 있습니다. 계속할 수 없습니다";}
+       -> _temp3 = "有队员处于错误状态无法继续";if (_iskorea > 0){_temp3 = "파티원이 오류 상태여서 계속할 수 없습니다.";}
+       -> if (_errortype == 1){player.EndTalk(me, _temp1);return 0;}
+       -> if (_errortype == 2){player.EndTalk(me, _temp2);return 0;}
+       -> if (_errortype == 3){player.EndTalk(me, _temp3);return 0;}
+       -> if (_select == "@dun08")
+       -> {
+       -> offLockPlayer(player);
+       -> if (_count > 0)
+       -> {
+       -> for (_idx=0; _idx<_count; _idx++)
+       -> {
+       -> _role = (character)_partyList.GetValue(_idx);
+       -> if (!_role.IsValid()){continue;}
+       -> offLockPlayer(_role);
+       -> }
+       -> }
+       -> if (player.CreateAndEnterDungeon2(1000, 780501)){player.AddShadowMission(780501, true, true);}
+       -> return 0;
+       -> }
+       -> if (_select == "@dun09")
+       -> {
+       -> offLockPlayer(player);
+       -> if (_count > 0)
+       -> {
+       -> for (_idx=0; _idx<_count; _idx++)
+       -> {
+       -> _role = (character)_partyList.GetValue(_idx);
+       -> if (!_role.IsValid()){continue;}
+       -> offLockPlayer(_role);
+       -> }
+       -> }
+       -> if (player.CreateAndEnterDungeon2(1000, 780502)){player.AddShadowMission(780502, true, true);}
+       -> return 0;
+       -> }
+       -> 
+       -> int _max = player.GetItemNoWithClassId(40100001);
+       -> if (_max < 1){player.AddItemBundle("id:40100001", false);_max = 1;}
+       -> int _cur = player.GetItemNoWithClassId(40100002);
+       -> if (_cur < 1){player.AddItemBundle("id:40100002", false);_cur = 1;}
+       -> int _low = _cur - 1;if (_low < 1){_low = 1;}
+       -> 
+       -> string _msg = "最多4人进入<br/>请选择难度<br/>难度越高战利品越多<br/>铸造深渊族宝箱的钥匙需要消耗100星辰矿石";
+       -> _msg += "<button title='当前最高难度 Lv."+ToString(_max)+"' keyword='@go1'/>";
+       -> _msg += "<button title='使用上次难度 Lv."+ToString(_cur)+"' keyword='@go2'/>";
+       -> _msg += "<button title='输入目标难度' keyword='@go3'/>";
+       -> _msg += "<button title='Back' keyword='@back'/>";
+       -> _msg += "<button title='Close' keyword='@end'/>";
+       -> if (_iskorea > 0)
+       -> {
+       -> _msg = "최대 4명이 <br/>입장 난이도 <br/>난이도가 높을수록 전리품이 증가<br/>심연족 보물상자 주조열쇠 제작시 100개의 성진광석 소모";
+       -> _msg += "<button title='현재 최고 난이도 Lv."+ToString(_max)+"' keyword='@go1'/>";
+       -> _msg += "<button title='마지막 난이도 사용 Lv."+ToString(_cur)+"' keyword='@go2'/>";
+       -> _msg += "<button title='목표 난이도 입력' keyword='@go3'/>";
+       -> _msg += "<button title='돌아가기' keyword='@back'/>";
+       -> _msg += "<button title='Close' keyword='@end'/>";
+       -> }
+       -> player.ShowTalkMessage(me, _msg);
+       -> string _selectstr = player.SelectInTalk();
+       -> if(_selectstr == `@end`){return 0;}
+       -> if(_selectstr == `@back`){return 1;}
+       -> int _tar = 0;
+       -> if(_selectstr == `@go1`){_tar = _max;}
+       -> if(_selectstr == `@go2`){_tar = _cur;}
+       -> 
+       -> if(_selectstr == `@go3`)
+       -> {
+       -> _desc = "";
+       -> _desc += "请输入难度(1~9)<br/>";
+       -> _desc += "<inputbox caption='请输入难度(1~9)' max_len='1' allow_cancel='true' />";
+       -> if (_iskorea > 0)
+       -> {
+       -> _desc = "";
+       -> _desc += "난이도를 입력하세요(1~9)<br/>";
+       -> _desc += "<inputbox caption='난이도를 입력하세요(1~9)' max_len='1' allow_cancel='true' />";
+       -> }
+       -> player.ShowTalkMessage(me, _desc);
+       -> string _select2 = player.SelectInTalk();
+       -> string _tarstr = _select2.Mid(7);
+       -> _tar = _tarstr.GetInteger();
+       -> _temp1 = "请输入正确的数字";if (_iskorea > 0){_temp1 = "정확한 숫자를 입력하십시오.";}
+       -> if (_tar < 1 || _tar > 9){player.EndTalk(me, _temp1);return 0;}
+       -> }
+       -> 
+       -> int _rate = 0;
+       -> if (_cur < _tar){_rate = _tar - _cur;player.AddItemBundle("id:40100002 count:"+ToString(_rate), false);}
+       -> if (_cur > _tar){_rate = _cur - _tar;player.RemoveItemCls(40100002, _rate);}
+       -> offLockPlayer(player);
+       -> if (_count > 0)
+       -> {
+       -> for (_idx=0; _idx<_count; _idx++)
+       -> {
+       -> _role = (character)_partyList.GetValue(_idx);
+       -> if (!_role.IsValid()){continue;}
+       -> offLockPlayer(_role);
+       -> 
+       -> _max = _role.GetItemNoWithClassId(40100001);if (_max < 1){_role.AddItemBundle("id:40100001", false);}
+       -> _cur = _role.GetItemNoWithClassId(40100002);if (_cur < 1){_role.AddItemBundle("id:40100002", false);_cur = 1;}
+       -> if (_cur < _tar){_rate = _tar - _cur;_role.AddItemBundle("id:40100002 count:"+ToString(_rate), false);}
+       -> if (_cur > _tar){_rate = _cur - _tar;_role.RemoveItemCls(40100002, _rate);}
+       -> }
+       -> }
+       -> int _missid = 2000000 + _kindid;
+       -> if (player.CreateAndEnterDungeon2(1000, _missid)){player.AddShadowMission(_missid, true, true);}
+       -> 
+       -> return 0;
+       -> }
+       -> server int checkEnter(character player)
+       -> {
+       -> int _desc = 0;
+       ++ int _shadowMission = player.FindShadowMission();
+       ++ if (_shadowMission > 0){return 1;}
+       ++ if (player.GetItemNoWithClassId(30000002) < 1){return 2;}
+       ++ return _desc;
+       ++ }
+       ++ server void offLockPlayer(character player)
+       ++ {
+       ++ player.CancelSkillImmediately();
+       ++ player.RemoveCondition(242); // 安装型乐器演奏
+       ++ player.RemoveCondition(101); // 座塔铳炮
+       ++ player.RemoveCondition(174); // 钓鱼椅子
+       ++ if (player.IsSkillTurnedOn(10004)){ player.SkillTurnOff(10004); }//休息状态
+       ++ if (player.IsRiding()){ player.GetOffVehicle(); }
+       ++ }
+  [npc] kanna4.mint                      行 233->247 变更=33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227 追加=14 OK
+       -> _desc += "七种武艺各有其魂: 利刃, 法器, 铳炮, 拳套, 双枪, 忍者, 链刃.<br/>";
+       -> _desc += "每处都有守卫看守, 清剿干净, 魂自会留下.<br/>";
+       -> _desc += "记得备妥骑士团圣杯, 否则进不去.<br/>";
+       -> _desc += "还要备 100 星辰矿石, 用来铸造宝箱钥匙.<br/>";
+       -> _desc += "难度越高, 战利品越多.<br/>";
+       -> _desc += "七处可以逐个挑战, 不必按顺序.<br/>";
+       -> _desc += "准备好了就选目标吧.<br/>";
+       -> _desc += "<button title='前往' keyword='@battle'/>";
+       -> _desc += "<button title='Close' keyword='@end'/>";
+       -> if (_iskorea > 0)
+       -> {
+       -> _desc = "";
+       -> _desc += "안녕하세요.카나예요.<br/>";
+       -> _desc += "응? 당신도 무기의 혼을 수집하고 싶나요?<br/>";
+       -> _desc += "길 안내해드릴 수 있어요.";
+       -> _desc += "일곱 가지 무예에는 각각 혼이 있습니다: 칼날, 법기, 총포, 권투, 쌍총, 닌자, 체인.<br/>";
+       -> _desc += "곳곳에 수호자가 지키고 있으니 모두 정리하면 혼이 남습니다.<br/>";
+       -> _desc += "기사단의 성배를 준비하지 않으면 들어갈 수 없습니다.<br/>";
+       -> _desc += "보물상자 열쇠 주조에 성진광석 100개도 필요합니다.<br/>";
+       -> _desc += "난이도가 높을수록 전리품이 늘어납니다.<br/>";
+       -> _desc += "일곱 곳은 순서 없이 하나씩 도전할 수 있습니다.<br/>";
+       -> _desc += "준비되면 목표를 선택하세요.<br/>";
+       -> _desc += "<button title='이동' keyword='@battle'/>";
+       -> _desc += "<button title='Close' keyword='@end'/>";
+       -> }
+       -> string _select;
+       -> int _open = 1;
+       -> while(_open > 0)
+       -> {
+       -> player.ShowTalkMessage(me, _desc);
+       -> _select = player.SelectInTalk();
+       -> if (_select == `@end`){break;}
+       -> if (_select == `@battle`){_open = OnBattle(me, player);}
+       -> }
+       -> player.EndTalk(me, "");
+       -> }
+       -> server int OnBattle(character me, character player)
+       -> {
+       -> int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+       -> string _temp1,_temp2,_temp3;
+       -> 
+       -> string _desc = "请确认目标<br/>";
+       -> _desc += "铸造宝箱钥匙需要消耗100星辰矿石<br/>";
+       -> _desc += "可能获得: 武器之魂、骑士圣物的神器、远古银币<br/>";
+       -> _desc += "<listbox page_size = '10' title = '' cancel = '@end'>";
+       -> _desc += "<button title='利刃之魂' keyword='@dun01' />";
+       -> _desc += "<button title='法器之魂' keyword='@dun02' />";
+       -> _desc += "<button title='铳炮之魂' keyword='@dun03' />";
+       -> _desc += "<button title='拳套之魂' keyword='@dun04' />";
+       -> _desc += "<button title='双枪之魂' keyword='@dun05' />";
+       -> _desc += "<button title='忍者之魂' keyword='@dun06' />";
+       -> _desc += "<button title='链刃之魂' keyword='@dun07' />";
+       -> _desc += "</listbox>";
+       -> if (_iskorea > 0)
+       -> {
+       -> _desc = "타겟 확인<br/>";
+       -> _desc += "보물상자 주조열쇠 제작시 100개의 성진광석 소모<br/>";
+       -> _desc += "획득 가능: 무기의 혼, 기사성물의 신기, 고대은화<br/>";
+       -> _desc += "<listbox page_size = '10' title = '' cancel = '@end'>";
+       -> _desc += "<button title='칼날의 혼' keyword='@dun01' />";
+       -> _desc += "<button title='법기의 혼' keyword='@dun02' />";
+       -> _desc += "<button title='총포의 혼' keyword='@dun03' />";
+       -> _desc += "<button title='권투의 혼' keyword='@dun04' />";
+       -> _desc += "<button title='쌍총의 혼' keyword='@dun05' />";
+       -> _desc += "<button title='닌자의 혼' keyword='@dun06' />";
+       -> _desc += "<button title='체인의 혼' keyword='@dun07' />";
+       -> _desc += "</listbox>";
+       -> }
+       -> 
+       -> player.ShowTalkMessage(me, _desc);
+       -> string _select = player.SelectInTalk();
+       -> string _kindstr = _select.Right(2);
+       -> int _kindid = _kindstr.GetInteger();
+       -> if (_kindid < 1 || _kindid > 100){return 1;}
+       -> _temp1 = "在执行其他影子任务的时候无法继续";if (_iskorea > 0){_temp1 = "다른 그림자 미션을 수행하는 동안 계속할 수 없습니다.";}
+       -> _temp2 = "未持有骑士团圣杯（San Greal）无法继续";if (_iskorea > 0){_temp2 = "기사단의 성배(San Greal) 미보유로 계속할 수 없습니다";}
+       -> int _errortype = checkEnter(player);
+       -> if (_errortype == 1){player.EndTalk(me, _temp1);return 0;}
+       -> if (_errortype == 2){player.EndTalk(me, _temp2);return 0;}
+       -> 
+       -> party _party = player.GetParty();
+       -> object_list _partyList = _party.GetMemberList();
+       -> int _count = _party.GetMemberNo();
+       -> _temp1 = "请让队长来安排";if (_iskorea > 0){_temp1 = "파티장에게 맡기세요.";}
+       -> _temp2 = "最多4人进入";if (_iskorea > 0){_temp2 = "최대 4명 입장";}
+       -> if (_count > 0 && !player.IsPartyLeader()){player.EndTalk(me, _temp1);return 0;}
+       -> if (_count > 4){player.EndTalk(me, _temp2);return 0;}
+       -> 
+       -> int _idx;
+       -> character _role;
+       -> if (_count > 0)
+       -> {
+       -> for (_idx=0; _idx<_count; _idx++)
+       -> {
+       -> _role = (character)_partyList.GetValue(_idx);
+       -> if (!_role.IsValid()){_errortype = 3;break;}
+       -> _errortype = checkEnter(_role);if (_errortype > 0){break;}
+       -> }
+       -> }
+       -> _temp1 = "有队员在执行其他影子任务无法继续";if (_iskorea > 0){_temp1 = "다른 그림자 미션을 수행하는 대원이 있어서 계속할 수 없습니다.";}
+       -> _temp2 = "有队员未持有骑士团圣杯（San Greal）无法继续";if (_iskorea > 0){_temp2 = "기사단의 성배(San Greal)가 없는 대원이 있습니다. 계속할 수 없습니다";}
+       -> _temp3 = "有队员处于错误状态无法继续";if (_iskorea > 0){_temp3 = "파티원이 오류 상태여서 계속할 수 없습니다.";}
+       -> if (_errortype == 1){player.EndTalk(me, _temp1);return 0;}
+       -> if (_errortype == 2){player.EndTalk(me, _temp2);return 0;}
+       -> if (_errortype == 3){player.EndTalk(me, _temp3);return 0;}
+       -> 
+       -> int _max = player.GetItemNoWithClassId(40100001);
+       -> if (_max < 1){player.AddItemBundle("id:40100001", false);_max = 1;}
+       -> int _cur = player.GetItemNoWithClassId(40100002);
+       -> if (_cur < 1){player.AddItemBundle("id:40100002", false);_cur = 1;}
+       -> int _low = _cur - 1;if (_low < 1){_low = 1;}
+       -> 
+       -> string _msg = "最多4人进入<br/>请选择难度<br/>难度越高战利品越多<br/>铸造深渊族宝箱的钥匙需要消耗100星辰矿石";
+       -> _msg += "<button title='当前最高难度 Lv."+ToString(_max)+"' keyword='@go1'/>";
+       -> _msg += "<button title='使用上次难度 Lv."+ToString(_cur)+"' keyword='@go2'/>";
+       -> _msg += "<button title='输入目标难度' keyword='@go3'/>";
+       -> _msg += "<button title='Back' keyword='@back'/>";
+       -> _msg += "<button title='Close' keyword='@end'/>";
+       -> if (_iskorea > 0)
+       -> {
+       -> _msg = "최대 4명이 <br/>입장 난이도 <br/>난이도가 높을수록 전리품이 증가함<br/>심연족 보물상자 주조열쇠 제작시 100개의 성진광석 소모";
+       -> _msg += "<button title='현재 최고 난이도 Lv."+ToString(_max)+"' keyword='@go1'/>";
+       -> _msg += "<button title='마지막 난이도 사용 Lv."+ToString(_cur)+"' keyword='@go2'/>";
+       -> _msg += "<button title='목표 난이도 입력' keyword='@go3'/>";
+       -> _msg += "<button title='돌아가기' keyword='@back'/>";
+       -> _msg += "<button title='Close' keyword='@end'/>";
+       -> }
+       -> player.ShowTalkMessage(me, _msg);
+       -> string _selectstr = player.SelectInTalk();
+       -> if(_selectstr == `@end`){return 0;}
+       -> if(_selectstr == `@back`){return 1;}
+       -> int _tar = 0;
+       -> if(_selectstr == `@go1`){_tar = _max;}
+       -> if(_selectstr == `@go2`){_tar = _cur;}
+       -> 
+       -> if(_selectstr == `@go3`)
+       -> {
+       -> _desc = "";
+       -> _desc += "请输入难度(1~9)<br/>";
+       -> _desc += "<inputbox caption='请输入难度(1~9)' max_len='1' allow_cancel='true' />";
+       -> if (_iskorea > 0)
+       -> {
+       -> _desc = "";
+       -> _desc += "난이도를 입력하세요(1~9)<br/>";
+       -> _desc += "<inputbox caption='난이도를 입력하세요(1~9)' max_len='1' allow_cancel='true' />";
+       -> }
+       -> player.ShowTalkMessage(me, _desc);
+       -> string _select2 = player.SelectInTalk();
+       -> string _tarstr = _select2.Mid(7);
+       -> _tar = _tarstr.GetInteger();
+       -> _temp1 = "请输入正确的数字";if (_iskorea > 0){_temp1 = "정확한 숫자를 입력하십시오.";}
+       -> if (_tar < 1 || _tar > 9){player.EndTalk(me, _temp1);return 0;}
+       -> }
+       -> 
+       -> int _rate = 0;
+       -> if (_cur < _tar){_rate = _tar - _cur;player.AddItemBundle("id:40100002 count:"+ToString(_rate), false);}
+       -> if (_cur > _tar){_rate = _cur - _tar;player.RemoveItemCls(40100002, _rate);}
+       -> offLockPlayer(player);
+       -> if (_count > 0)
+       -> {
+       -> for (_idx=0; _idx<_count; _idx++)
+       -> {
+       -> _role = (character)_partyList.GetValue(_idx);
+       -> if (!_role.IsValid()){continue;}
+       -> offLockPlayer(_role);
+       -> 
+       -> _max = _role.GetItemNoWithClassId(40100001);if (_max < 1){_role.AddItemBundle("id:40100001", false);}
+       -> _cur = _role.GetItemNoWithClassId(40100002);if (_cur < 1){_role.AddItemBundle("id:40100002", false);_cur = 1;}
+       -> if (_cur < _tar){_rate = _tar - _cur;_role.AddItemBundle("id:40100002 count:"+ToString(_rate), false);}
+       -> if (_cur > _tar){_rate = _cur - _tar;_role.RemoveItemCls(40100002, _rate);}
+       -> }
+       -> }
+       -> int _missid = 2002000 + _kindid;
+       -> if (player.CreateAndEnterDungeon2(1000, _missid)){player.AddShadowMission(_missid, true, true);}
+       -> 
+       -> return 0;
+       -> }
+       -> server int checkEnter(character player)
+       -> {
+       -> int _desc = 0;
+       -> int _shadowMission = player.FindShadowMission();
+       -> if (_shadowMission > 0){return 1;}
+       -> if (player.GetItemNoWithClassId(30000002) < 1){return 2;}
+       -> return _desc;
+       -> }
+       -> server void offLockPlayer(character player)
+       -> {
+       -> player.CancelSkillImmediately();
+       -> player.RemoveCondition(242); // 安装型乐器演奏
+       -> player.RemoveCondition(101); // 座塔铳炮
+       -> player.RemoveCondition(174); // 钓鱼椅子
+       -> if (player.IsSkillTurnedOn(10004)){ player.SkillTurnOff(10004); }//休息状态
+       -> if (player.IsRiding()){ player.GetOffVehicle(); }
+       -> }
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+       ++ 
+
+=== 3) 关键内容定位 ===
+  2000001DesertDragon.mint         含"触击水晶柱，魔化沙漠龙现身" = True
+  2002007Fiodhe.mint               含"触击水晶柱，链刃之魂的守卫现身" = True
+  daiyi2.mint                      含"七头深渊族首领各据一方" = True
+  kanna4.mint                      含"七种武艺各有其魂" = True
+  全目录残留 "触摸水晶柱召唤深渊族" = 0 个文件
+  全目录残留 "심연족 소환" = 0 个文件
+  全目录残留 "骑士团的圣杯」任务" = 0 个文件
+
+=== 4) XML 解析与 desc 值 ===
+  2000001DesertDragon.xml        name="征伐魔化沙漠龙"  desc="讨伐魔化沙漠龙，取得古代印章"
+  2000002PlainDragon.xml         name="征伐魔化平原龙"  desc="讨伐魔化平原龙，取得古代印章"
+  2000003Vulcan.xml              name="征伐魔化火神"  desc="讨伐魔化火神，取得古代印章"
+  2000004Crocodile.xml           name="征伐魔化鳄鱼"  desc="讨伐魔化鳄鱼，取得古代印章"
+  2000005Lion.xml                name="征伐魔化狮子"  desc="讨伐魔化狮子，取得古代印章"
+  2000006Sandworm.xml            name="征伐魔化沙虫"  desc="讨伐魔化沙虫，取得古代印章"
+  2000007RedDragon.xml           name="征伐魔化红龙"  desc="讨伐魔化红龙，取得古代印章"
+  2002001Math.xml                name="利刃之魂"  desc="清剿守卫，收集利刃之魂"
+  2002002Runda.xml               name="法器之魂"  desc="清剿守卫，收集法器之魂"
+  2002003Challenge.xml           name="铳炮之魂"  desc="清剿守卫，收集铳炮之魂"
+  2002004Paru.xml                name="拳套之魂"  desc="清剿守卫，收集拳套之魂"
+  2002005Zombie.xml              name="双枪之魂"  desc="清剿守卫，收集双枪之魂"
+  2002006Nekojima.xml            name="忍者之魂"  desc="清剿守卫，收集忍者之魂"
+  2002007Fiodhe.xml              name="链刃之魂"  desc="清剿守卫，收集链刃之魂"
+
+=== 汇总：异常计数 = 2 ===

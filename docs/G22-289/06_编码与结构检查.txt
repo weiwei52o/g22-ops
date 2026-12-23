@@ -1,0 +1,61 @@
+==== G22-289 编码与结构检查结果（2026-12-23，E1 静态） ====
+
+=== 1) 编码/换行一致性（原文 vs 新文）===
+  2000001DesertDragon.mint         BOM True/True  CRLF 206/206  字节 13268->13278  PASS
+  2000002PlainDragon.mint          BOM True/True  CRLF 206/206  字节 13248->13258  PASS
+  2000003Vulcan.mint               BOM True/True  CRLF 206/206  字节 13216->13222  PASS
+  2000004Crocodile.mint            BOM True/True  CRLF 206/206  字节 13244->13250  PASS
+  2000005Lion.mint                 BOM True/True  CRLF 206/206  字节 13216->13222  PASS
+  2000006Sandworm.mint             BOM True/True  CRLF 206/206  字节 13240->13248  PASS
+  2000007RedDragon.mint            BOM True/True  CRLF 206/206  字节 13236->13248  PASS
+  2002001Math.mint                 BOM True/True  CRLF 251/251  字节 17436->17458  PASS
+  2002002Runda.mint                BOM True/True  CRLF 251/251  字节 17452->17474  PASS
+  2002003Challenge.mint            BOM True/True  CRLF 253/253  字节 17658->17680  PASS
+  2002004Paru.mint                 BOM True/True  CRLF 251/251  字节 17432->17454  PASS
+  2002005Zombie.mint               BOM True/True  CRLF 253/253  字节 17662->17684  PASS
+  2002006Nekojima.mint             BOM True/True  CRLF 251/251  字节 17466->17488  PASS
+  2002007Fiodhe.mint               BOM True/True  CRLF 251/251  字节 17440->17462  PASS
+  2000001DesertDragon.xml          BOM True/True  CRLF 32/32  字节 3376->3404  PASS
+  2000002PlainDragon.xml           BOM True/True  CRLF 32/32  字节 3376->3404  PASS
+  2000003Vulcan.xml                BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2000004Crocodile.xml             BOM True/True  CRLF 32/32  字节 3372->3398  PASS
+  2000005Lion.xml                  BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2000006Sandworm.xml              BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2000007RedDragon.xml             BOM True/True  CRLF 32/32  字节 3374->3400  PASS
+  2002001Math.xml                  BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  2002002Runda.xml                 BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  2002003Challenge.xml             BOM True/True  CRLF 32/32  字节 3370->3392  PASS
+  2002004Paru.xml                  BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  2002005Zombie.xml                BOM True/True  CRLF 32/32  字节 3368->3390  PASS
+  2002006Nekojima.xml              BOM True/True  CRLF 32/32  字节 3362->3384  PASS
+  2002007Fiodhe.xml                BOM True/True  CRLF 32/32  字节 3366->3388  PASS
+  daiyi2.mint                      BOM True/True  CRLF 245/259  字节 18624->19856  FAIL
+  kanna4.mint                      BOM True/True  CRLF 232/246  字节 16694->17970  FAIL
+
+
+=== 3) 关键内容定位 ===
+  2000001DesertDragon.mint         含"触击水晶柱，魔化沙漠龙现身" = True
+  2002007Fiodhe.mint               含"触击水晶柱，链刃之魂的守卫现身" = True
+  daiyi2.mint                      含"七头深渊族首领各据一方" = True
+  kanna4.mint                      含"七种武艺各有其魂" = True
+  全目录残留 "触摸水晶柱召唤深渊族" = 0 个文件
+  全目录残留 "심연족 소환" = 0 个文件
+  全目录残留 "骑士团的圣杯」任务" = 0 个文件
+
+=== 4) XML 解析与 desc 值 ===
+  2000001DesertDragon.xml        name="征伐魔化沙漠龙"  desc="讨伐魔化沙漠龙，取得古代印章"
+  2000002PlainDragon.xml         name="征伐魔化平原龙"  desc="讨伐魔化平原龙，取得古代印章"
+  2000003Vulcan.xml              name="征伐魔化火神"  desc="讨伐魔化火神，取得古代印章"
+  2000004Crocodile.xml           name="征伐魔化鳄鱼"  desc="讨伐魔化鳄鱼，取得古代印章"
+  2000005Lion.xml                name="征伐魔化狮子"  desc="讨伐魔化狮子，取得古代印章"
+  2000006Sandworm.xml            name="征伐魔化沙虫"  desc="讨伐魔化沙虫，取得古代印章"
+  2000007RedDragon.xml           name="征伐魔化红龙"  desc="讨伐魔化红龙，取得古代印章"
+  2002001Math.xml                name="利刃之魂"  desc="清剿守卫，收集利刃之魂"
+  2002002Runda.xml               name="法器之魂"  desc="清剿守卫，收集法器之魂"
+  2002003Challenge.xml           name="铳炮之魂"  desc="清剿守卫，收集铳炮之魂"
+  2002004Paru.xml                name="拳套之魂"  desc="清剿守卫，收集拳套之魂"
+  2002005Zombie.xml              name="双枪之魂"  desc="清剿守卫，收集双枪之魂"
+  2002006Nekojima.xml            name="忍者之魂"  desc="清剿守卫，收集忍者之魂"
+  2002007Fiodhe.xml              name="链刃之魂"  desc="清剿守卫，收集链刃之魂"
+
+=== 汇总：异常计数 = 2 ===
