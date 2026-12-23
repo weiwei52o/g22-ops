@@ -1,0 +1,15 @@
+编号,名称,族,region,区域配置/出生点,地图,怪物构成,奖励函数,静态就绪,主要风险,风险分类,开放批次,建议
+2000001,沙漠龙,征伐,3001,Iria_SW_main_field/expedition_desertdragon,uladh_main,SN_DesertDragon ×1,ExpeditionReward,是(14项全绿),仅D4/D3通用边界,A低,第1批,本任务唯一实机样本·单BOSS机制最清晰
+2000002,平原龙,征伐,3001,Iria_SW_main_field/expedition_plaindragon,uladh_main,单BOSS(见副本脚本),ExpeditionReward,是,D4边界,A低,第2批,与2000001同构·通过后可直接类比
+2000003,火神,征伐,3100,Iria_SE_main_field/expedition_vulcan,uladh_main,单BOSS(见副本脚本),ExpeditionReward,是,D4边界,A低,第2批,region独立需确认变体加载
+2000004,巨型鳄鱼,征伐,3300,Iria_C_main_field/expedition_crocodile,uladh_main,单BOSS(见副本脚本),ExpeditionReward,是,D4边界,A低,第2批,同构
+2000005,巨型狮子,征伐,3300,Iria_C_main_field/expedition_lion,uladh_main,单BOSS(见副本脚本),ExpeditionReward,是,D4边界,A低,第2批,同构
+2000006,巨型沙虫,征伐,3001,Iria_SW_main_field/expedition_sandworm,uladh_main,单BOSS(见副本脚本),ExpeditionReward,是,D4边界+体型碰撞,B中低,第3批,BOSS生成位置是否卡地形
+2000007,红龙,征伐,3400,Iria_NN_main_field/expedition_reddragon,uladh_main,单BOSS(见副本脚本),ExpeditionReward,是,变体仅14032B配置面薄+阶段转换,B中低,第3批,先确认单人下阶段转换不空转
+2002001,利刃之魂(Math),之魂,902,室内/DungeonSpawnPoint,副本室内,SN_IceSprite×8+SN_GoblinArcher×8+SN_HellCat×2=18,WeaponSoulReward,是,D4边界,A低,第2批,建议作第二样本验证多怪清场出箱
+2002002,Runda,之魂,69,室内/DungeonSpawnPoint,副本室内,26只(见副本脚本),WeaponSoulReward,是,D4边界+硬度,B中低,第3批,HP2000偏硬需装备成型
+2002003,Challenge,之魂,300,室内spawnpoint在taillteann,副本室内,26只(见副本脚本),WeaponSoulReward,是,出生点落位未验证,C中,第4批,单独确认出生点后再放
+2002004,Paru,之魂,920,室内spawnpoint在taillteann,副本室内,18只(见副本脚本),WeaponSoulReward,是,出生点落位未验证,C中,第4批,同上
+2002005,Zombie,之魂,401,室内spawnpoint在tara,副本室内,26只(见副本脚本),WeaponSoulReward,是,出生点落位未验证+硬度,C中,第4批,同上
+2002006,Nekojima,之魂,602,室内spawnpoint在tara,副本室内,26只(见副本脚本),WeaponSoulReward,是,出生点落位未验证,C中,第4批,同上
+2002007,Fiodhe,之魂,909,室内spawnpoint在tara,副本室内,26只(见副本脚本),WeaponSoulReward,是,出生点落位未验证,C中,第4批,同上
