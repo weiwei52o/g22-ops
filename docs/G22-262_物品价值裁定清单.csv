@@ -1,0 +1,311 @@
+﻿tbl,id,itemID,itemLoc,pocketid,class,pos_x,pos_y,bundle,flag,durability,expiration,update_time,sellingprice,data,name_cn,name_raw,category,not_dropable,destroyable,expiring,templateid,pos_cn,cls,why_unusable,why_undropable,keep,plan,cls2,judge
+CharItemHuge,4503599627935496,22518867454118298,0,2,30000002,0,3,0,1,0,0,2026/12/19 19:23:45,0,"MIED:s:<color=1>[骑士]
+
+<color=5>尼克
+<color=3>骑士等级　Lv.1　　　<color=3>赐福等级　Lv.1
+<color=5>特性激活
+<color=5>重击<color=3>对深渊族造成伤害时
+追加<color=5>「审判值 x 180%% x 等级」<color=3>审判伤害
+目标 <color=5>生命值高于90%%时<color=3>造成2倍伤害
+<color=5>主要属性
+<color=3>审判值　　　　+ 458
+最终暴击率　　+ 10.1%%
+暴击伤害　　　+ 15.4%%
+战斗系伤害　　+ 5.0%%
+
+<color=3>空闲
+
+<color=3>空闲
+
+<color=3>空闲
+
+;SCORE:s:30002002T1T1T18|0|0|0|0|0|0|0T331|33|458|0|0|0|101|154|50|0|0|0|0|0|0,0T0T0T0T0,0T0T0T0T0,0T0T0T0T0~;",圣杯,San Greal,/item/usable/script_keep_bundle/not_holyfire/not_given/not_dropable/hotkey_bar/,Y,,,,背包,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemHuge,4503599627935496,22518867454118592,0,102,30002001,0,0,0,1,0,0,2026/12/19 19:23:45,0,"ISBDEX:2:18;ITOTACT:b:false;ITOTOPGEN:b:true;MIED:s:
+
+<color=1>[圣物]
+<color=3>名称　　　　　<color=5>丝塔芙
+<color=3>称号　　　　　<color=5>亚凡骑士
+<color=3>等级　　　　　<color=5>Lv.1
+<color=3>基础守护值　　%C 30
+基础信仰值　　%C 121
+基础审判值　　%C 30
+基础暴击率　　%C 1.0%%
+基础暴击伤害　%C 4.1%%
+基础激活属性　%C 敏捷+ 6
+
+<color=3>特性
+<color=5>爆破箭<color=3>对深渊族造成伤害时
+追加<color=5>「信仰值 x 64%% x 等级」<color=3>审判伤害
+增益状态 <color=5>战斗系<color=3>伤害提高20%%<color=3>
+持续30秒
+
+
+<color=1>[赐福]
+<color=5>★☆☆☆☆☆☆☆☆☆
+<color=3>圣物基础属性增加%C 战斗系伤害 +5.0%%
+圣物激活属性增加%C 敏捷 +12
+
+<color=1>[总属性]
+<color=3>守护值　　　　+ 123
+信仰值　　　　+ 455
+审判值　　　　+ 370
+最终暴击率　　+ 1.0%%
+暴击伤害　　　+ 19.1%%
+战斗系伤害　　+ 5.0%%
+
+<color=1>[神器]  <color=5>「远古红色标枪」Lv.1
+<color=3>信仰值　　　　+ 120
+审判值　　　　+ 120
+守护提升　　　+ 2.8%%
+
+<color=1>[神器]  <color=5>「远古菲里妮丝」Lv.1
+<color=3>信仰值　　　　+ 100
+审判值　　　　+ 70
+守护提升　　　+ 5.9%%
+审判提升　　　+ 6.4%%
+
+<color=1>[神器]  <color=5>「远古真实之杯」Lv.1
+<color=3>信仰值　　　　+ 85
+守护提升　　　+ 6.4%%
+审判提升　　　+ 5.3%%
+暴击伤害　　　+ 15.0%%
+
+<color=1>[神器]  <color=5>「远古金苹果」Lv.1
+<color=3>守护值　　　　+ 77
+审判值　　　　+ 92
+信仰提升　　　+ 7.0%%
+审判提升　　　+ 7.0%%
+;SCORE:s:1|30|121|30|0|0|0|10|41|0|0|0|0|0|0|0|0|0|6|0|0|0|0|0~1|0|0|0|0|0|0|0|0|50|0|0|0|0|0|0|0|0|12|0|0|0|0|0~11|1|0|120|120|28|0|0|0|0|0|0|0|0|0|0|0=23|1|0|100|70|59|0|64|0|0|0|0|0|0|0|0|0=31|1|0|85|0|64|0|53|0|150|0|0|0|0|0|0|0=41|1|77|0|92|0|70|70|0|0|0|0|0|0|0|0|0~123|455|370|0|0|0|10|191|50|0|0|0|0|0|0;",丝塔芙,Alban Knight,/item/usable/script_keep_bundle/totem/totem2001/not_holyfire/not_given/not_dropable/itemknight/,Y,,,,装备扩展页(图腾),D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemHuge,4503599627935496,22518867454118593,0,102,30002003,2,0,0,1,0,0,2026/12/19 19:23:45,0,"ISBINT:2:18;ITOTACT:b:false;ITOTOPGEN:b:true;MIED:s:
+
+<color=1>[圣物]
+<color=3>名称　　　　　<color=5>温妮
+<color=3>称号　　　　　<color=5>亚凡骑士
+<color=3>等级　　　　　<color=5>Lv.1
+<color=3>基础守护值　　%C 30
+基础信仰值　　%C 123
+基础审判值　　%C 30
+基础暴击率　　%C 0.9%%
+基础暴击伤害　%C 4.3%%
+基础激活属性　%C 智力+ 6
+
+<color=3>特性
+<color=5>火箭<color=3>对深渊族造成伤害时
+追加<color=5>「信仰值 x 245%% x 等级」<color=3>审判伤害
+附加「诅咒」状态
+
+
+<color=1>[赐福]
+<color=5>★☆☆☆☆☆☆☆☆☆
+<color=3>圣物基础属性增加%C 魔法系伤害 +5.0%%
+圣物激活属性增加%C 智力 +12
+
+<color=1>[总属性]
+<color=3>守护值　　　　+ 235
+信仰值　　　　+ 497
+审判值　　　　+ 238
+最终暴击率　　+ 10.4%%
+暴击伤害　　　+ 16.8%%
+魔法系伤害　　+ 5.0%%
+
+<color=1>[神器]  <color=5>「远古睡眠之杖」Lv.1
+<color=3>守护值　　　　+ 120
+信仰值　　　　+ 120
+审判提升　　　+ 2.8%%
+
+<color=1>[神器]  <color=5>「远古魔法胸甲」Lv.1
+<color=3>守护值　　　　+ 85
+信仰值　　　　+ 85
+信仰提升　　　+ 4.8%%
+审判提升　　　+ 6.4%%
+
+<color=1>[神器]  <color=5>「远古兀特尼」Lv.1
+<color=3>信仰值　　　　+ 77
+审判值　　　　+ 100
+审判提升　　　+ 5.9%%
+最终暴击率　　+ 4.5%%
+
+<color=1>[神器]  <color=5>「远古烧烤铁签」Lv.1
+<color=3>信仰值　　　　+ 70
+审判值　　　　+ 77
+最终暴击率　　+ 5.0%%
+暴击伤害　　　+ 12.5%%
+;SCORE:s:1|30|123|30|0|0|0|9|43|0|0|0|0|0|0|0|0|6|0|0|0|0|0|0~1|0|0|0|0|0|0|0|0|0|50|0|0|0|0|0|0|12|0|0|0|0|0|0~14|1|120|120|0|0|0|28|0|0|0|0|0|0|0|0|0=21|1|85|85|0|0|48|64|0|0|0|0|0|0|0|0|0=34|1|0|77|100|0|0|59|45|0|0|0|0|0|0|0|0=43|1|0|70|77|0|0|0|50|125|0|0|0|0|0|0|0~235|497|238|0|0|0|104|168|0|50|0|0|0|0|0;",温妮,Alban Knight,/item/usable/script_keep_bundle/totem/totem2003/not_holyfire/not_given/not_dropable/itemknight/,Y,,,,装备扩展页(图腾),D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemHuge,4503599627935496,22518867454118538,0,102,30002002,4,0,0,1,0,0,2026/12/19 19:23:45,0,"ISBSTR:2:18;ITOTACT:b:false;ITOTOPGEN:b:true;MIED:s:
+
+<color=1>[圣物]
+<color=3>名称　　　　　<color=5>尼克
+<color=3>称号　　　　　<color=5>亚凡骑士
+<color=3>等级　　　　　<color=5>Lv.1
+<color=3>基础守护值　　%C 30
+基础信仰值　　%C 30
+基础审判值　　%C 122
+基础暴击率　　%C 1.0%%
+基础暴击伤害　%C 4.2%%
+基础激活属性　%C 力量+ 6
+
+<color=3>特性
+<color=5>重击<color=3>对深渊族造成伤害时
+追加<color=5>「审判值 x 180%% x 等级」<color=3>审判伤害
+目标 <color=5>生命值高于90%%时<color=3>造成2倍伤害
+
+
+<color=1>[赐福]
+<color=5>★☆☆☆☆☆☆☆☆☆
+<color=3>圣物基础属性增加%C 战斗系伤害 +5.0%%
+圣物激活属性增加%C 力量 +12
+
+<color=1>[总属性]
+<color=3>守护值　　　　+ 331
+信仰值　　　　+ 33
+审判值　　　　+ 458
+最终暴击率　　+ 10.1%%
+暴击伤害　　　+ 15.4%%
+战斗系伤害　　+ 5.0%%
+
+<color=1>[神器]  <color=5>「远古黄色标枪」Lv.1
+<color=3>守护值　　　　+ 120
+审判值　　　　+ 120
+守护提升　　　+ 2.8%%
+
+<color=1>[神器]  <color=5>「远古黄金甲」Lv.1
+<color=3>守护值　　　　+ 85
+审判值　　　　+ 100
+守护提升　　　+ 5.9%%
+最终暴击率　　+ 5.0%%
+
+<color=1>[神器]  <color=5>「远古大愤怒」Lv.1
+<color=3>守护值　　　　+ 70
+信仰提升　　　+ 4.8%%
+审判提升　　　+ 6.4%%
+暴击伤害　　　+ 11.2%%
+
+<color=1>[神器]  <color=5>「远古镇波号」Lv.1
+<color=3>审判值　　　　+ 70
+信仰提升　　　+ 5.9%%
+审判提升　　　+ 4.8%%
+最终暴击率　　+ 4.1%%
+;SCORE:s:1|30|30|122|0|0|0|10|42|0|0|0|0|0|0|0|6|0|0|0|0|0|0|0~1|0|0|0|0|0|0|0|0|50|0|0|0|0|0|0|12|0|0|0|0|0|0|0~12|1|120|0|120|28|0|0|0|0|0|0|0|0|0|0|0=22|1|85|0|100|59|0|0|50|0|0|0|0|0|0|0|0=32|1|70|0|0|0|48|64|0|112|0|0|0|0|0|0|0=42|1|0|0|70|0|59|48|41|0|0|0|0|0|0|0|0~331|33|458|0|0|0|101|154|50|0|0|0|0|0|0;",尼克,Alban Knight,/item/usable/script_keep_bundle/totem/totem2002/not_holyfire/not_given/not_dropable/itemknight/,Y,,,,装备扩展页(图腾),D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450556552,0,2,2096,0,8,0,1,0,0,2026/12/4 17:50:49,0,,高档服装包裹,Luxury Cloth Bag(10x14),/usable/pouch/bag/extra_bag/exclusive_bag/not_given/luxury_cloth_bag/no_npcshop_sellfee/premiumvip_bag/destroyable/,,Y,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450556547,0,2,50008,1,0,0,1,0,0,2026/12/4 16:41:17,7,,从娜儿那里得到的面包,Bread,/usable/food/cooking/solid/boiled01/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454118552,0,2,50001002,1,7,0,1,0,0,2026/12/19 19:23:45,0,,骑士圣物包,Big Knight Bag(20x20),/usable/pouch/bag/not_given/unlimited_bag/notTransServer/exclusive_bag/free_bag/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450730984,0,2,2056,2,8,0,1,0,0,2026/12/4 23:27:36,3750,,恶魔猫皮包(7X7),Devcat Bag(15X15),/usable/pouch/bag/personal_shop_available/not_given/notTransServer/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115825,0,2,91057,5,0,0,1,0,0,2026/12/6 19:06:45,0,,战斗经验值药水(30分钟),Combat Experience Potion,/usable/potion/no_hotkey/writelog_use/combat_double_exp/expiring/,,,Y,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718455,0,2,76000,5,2,0,1,0,0,2026/12/13 22:29:40,0,,迪恩的魔法石,Magic Stone of Master Tin,/usable/script/no_hotkey/expiring/destroyable/,,Y,Y,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454475607,0,5,20001201,0,0,0,1,49681,1766905360,2026/12/22 22:10:57,250,,萌新轻甲,Newbie Armor,/equip/destroyable/not_metalware/armor/lightarmor/leather/smith_repairable/custom_idle_motion/expiring/newbie/,,Y,Y,,穿着-身体,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemLarge,4503599627935496,22518867454475609,0,6,20001301,0,0,0,1,49828,1766905360,2026/12/22 22:10:57,250,,萌新护手,Newbie Gauntlet,/equip/destroyable/not_metalware/hand/gauntlet/steel/smith_repairable/expiring/newbie/,,Y,Y,,穿着-手,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemLarge,4503599627935496,22518867454475608,0,7,20001401,0,0,0,1,49751,1766905360,2026/12/22 22:10:57,250,MTWR:1:3;,萌新战靴,Newbie Boots,/equip/destroyable/not_metalware/foot/armorboots/smith_repairable/expiring/newbie/,,Y,Y,,穿着-脚,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemLarge,4503599627935496,22518867454475606,0,8,20001101,0,0,0,1,49841,1766905360,2026/12/22 22:10:57,250,,萌新耳环,Newbie Helmet,/equip/destroyable/not_metalware/head/headgear/slot_changeable_item/specialacc_not_eye/expiring/newbie/,,Y,Y,,穿着-头,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemLarge,4503599627935496,22518867453863449,0,9,19013,0,0,0,5,8625,0,2026/12/22 22:10:57,2000,,夜光长袍,Luminous Muffler Robe,/equip/robe/human_elf_only/,,,,,穿着-长袍,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454091105,0,10,41176,0,0,0,5,13972,0,2026/12/22 21:54:33,1300,,皇家学院运动包,Royal School Sporty Bag,/equip/righthand/weapon/blunt/wood/club03/Club/magicsmith_repairable/fixedcolor_dyeable/weapontype_combat/,,,,,穿着-右手,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115641,0,11,40080,0,0,0,5,7624,0,2026/12/22 22:10:57,1025,IMBSI:b:true;,罗马短剑,Gladius,/equip/righthand/weapon/edged/steel/blade/sword04/Gladius/smith_repairable/twin_sword/weapontype_combat/onehand_sword_weapon_skin/,,,,,穿着-右手,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115640,0,13,40080,0,0,0,5,8460,0,2026/12/22 22:10:57,1025,IMBSI:b:true;,罗马短剑,Gladius,/equip/righthand/weapon/edged/steel/blade/sword04/Gladius/smith_repairable/twin_sword/weapontype_combat/onehand_sword_weapon_skin/,,,,,穿着-右手,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867453863453,0,43,80742,0,0,0,1,16000,0,2026/12/19 0:27:35,0,,皇家学院校服 - 夏季款(女生用),Royal School Uniform,/equip/armor/cloth/custom_idle_motion/,,,,,穿着-衣服,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867453863455,0,45,17432,0,0,0,1,10000,0,2026/12/19 0:27:35,0,,皇家学院蝴蝶鞋(女款),Royal School Ribbon Shoes,/equip/foot/shoes/,,,,,穿着-鞋,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867453863452,0,46,28623,0,0,0,1,13987,0,2026/12/19 0:27:35,2200,,优雅长直发头型假发（附带眼镜）,Noble Long Straight Wig with Glasses,/equip/head/headgear/,,,,,穿着-头饰,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450733432,0,49,66022,0,0,0,1,0,0,2026/12/5 22:38:12,0,,月光传送书,Teleport Book of Eweca and Palala,/item/usable/beginnerwarpbook/not_enchantable/quest_item/destroyable/for_beginner/destroyable/,,Y,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450733596,0,49,73059,2,0,0,1,0,0,2026/12/5 22:38:12,0,,成为石头的女神的故事,The story of goddess turned into a stone,/usable/readable/book/G1/quest_item/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718028,0,49,73059,3,0,0,1,0,0,2026/12/7 23:35:37,0,,成为石头的女神的故事,The story of goddess turned into a stone,/usable/readable/book/G1/quest_item/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454348423,0,49,63009,5,1,0,1,0,0,2026/12/20 13:06:20,100,TARGET:s:portal@Rabbie_Dungeon;,红色女神翅膀,Red Wings of the Goddess,/usable/warp_scroll/party_enable/quest_item/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718115,0,50,1700,0,0,0,1,0,0,2026/12/19 19:23:45,0,IMMDS:8:41124;IMMNAN:s:DOROBABY;IMMT:s:SDFDSF;IMMTC:4:2;,洛奇漫画书,Mabinovel,/usable/mabinovel/book/not_enchantable/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115828,0,50,92425,2,0,3,1,0,0,2026/12/19 19:23:45,0,,移动加速40%药水(10分钟),Ground Speed Up Potion,/usable/potion/no_hotkey/writelog_use/expiring/add_character_condition/destroytime_20min/,,,Y,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718119,0,50,1701,4,0,0,1,0,0,2026/12/19 19:23:45,0,,敦巴伦素材集,Materials of Dunbarton,/mabinovelmaterial/book/not_enchantable/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450760185,0,100,12148,0,0,0,1,0,0,2026/12/5 21:58:50,100,BRC:4:5;,露娜气球(5次),Lorna Balloon,/equip/accessary/not_dyeable/not_enchantable/not_repairable/not_dropable/no_abrasion/balloon_revival_count/destroyable/not_partner_feed/not_bless/not_holyfire/not_one_time_upgrade/writelog_destroy_inven/,Y,Y,,,背包主区,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718144,0,100,80826,0,2,0,1,12000,0,2026/12/7 23:48:30,0,,特殊新手服装 C类型（女式）,Special Newbie Wear for Women (Type C),/equip/armor/cloth/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450785537,0,100,17481,0,5,0,1,9543,0,2026/12/7 23:43:19,0,,特殊新手鞋子 B类型（女式）,Special Newbie Shoes for Women (Type B),/equip/foot/shoes/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115827,0,100,12148,2,0,0,1,0,0,2026/12/6 19:06:45,100,BRC:4:5;,露娜气球(5次),Lorna Balloon,/equip/accessary/not_dyeable/not_enchantable/not_repairable/not_dropable/no_abrasion/balloon_revival_count/destroyable/not_partner_feed/not_bless/not_holyfire/not_one_time_upgrade/writelog_destroy_inven/,Y,Y,,,背包主区,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450785897,0,100,80825,2,2,0,33,11900,0,2026/12/7 23:48:30,0,,特殊新手服装 B类型（女式）,Special Newbie Wear for Women (Type B),/equip/armor/cloth/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718110,0,100,14140,2,5,0,5,7387,0,2026/12/22 11:23:18,0,,冒险家用轻铠甲(女款),Klaus' Grace Plate Armor,/equip/armor/lightarmor/steel/grace/smith_repairable/human_elf_only/smash_enhance/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718133,0,100,40096,4,0,0,1,4777,0,2026/12/7 23:48:30,0,,佩恩给的探测仪,L Rod,/equip/twohand/weapon/blunt/steel/l_rod/smith_repairable/equip_usable/not_repairable/not_ego/weapontype_combat/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718112,0,100,17642,4,5,0,5,5964,0,2026/12/22 11:23:18,0,,冒险家用克鲁斯重靴,Crux Greave,/equip/foot/armorboots/steel/smith_repairable/human_elf_only/smash_enhance/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718113,0,100,46052,5,0,0,1,10000,0,2026/12/7 23:48:30,0,,冒险家用圆盾,Targe Shield,/equip/lefthand/shield/kite/Targe_Shield/smith_repairable/hide_backtool/UpMax2Shield/no_scale/shield_weapon_skin/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718145,0,100,17482,5,2,0,1,10000,0,2026/12/7 23:48:30,0,,特殊新手鞋子 C类型（女式）,Special Newbie Shoes for Women (Type C),/equip/foot/shoes/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718111,0,100,16639,6,6,0,5,6651,0,2026/12/22 11:23:18,0,,冒险家用克劳斯木材手套,Wood Gauntlet,/equip/hand/agelimit_gauntlet/leather/wood/magicsmith_repairable/human_elf_only/smash_enhance/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718135,0,100,40374,7,0,0,1,20000,0,2026/12/7 23:48:30,0,,@练习用短剑,Training Short Sword,/equip/righthand/weapon/edged/steel/blade/sword/Beginers_short_sword/smith_repairable/nodrop_at_knockdown/twin_sword/weapontype_combat/onehand_sword_weapon_skin/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115646,0,100,16004,7,3,0,1,2683,0,2026/12/7 23:48:30,225,IMBSI:b:true;,镶嵌手镯,Studded Bracelet,/equip/hand/glove/bracelet/bracelet02/human_elf_only/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451115645,0,100,18513,7,4,0,5,4819,0,2026/12/22 11:23:18,657,IMBSI:b:true;,铁钉盔,Spike Cap,/equip/head/helmet/steel/plate12/smith_repairable/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718114,0,100,41129,8,0,0,1,12000,0,2026/12/7 23:35:37,0,,冒险家用阔剑,Broad Sword,/equip/righthand/weapon/edged/steel/blade/sword04/Broad_Sword/smith_repairable/twin_sword/weapontype_combat/onehand_sword_weapon_skin/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450558274,0,100,1000,9,0,0,7,0,0,2026/12/5 22:15:49,0,,,Traveler's Guide,/equip/usable/readable/book/manual01/not_enchantable/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867451718134,0,100,1203,9,2,0,1,0,0,2026/12/7 23:42:48,0,,初级探险者指南,Beginner's Guide to Exploration,/equip/usable/readable/book/not_enchantable/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454577234,0,100,40019,9,4,0,1,6000,0,2026/12/21 18:51:03,25,,长棍,Stick,/equip/righthand/weapon/blunt/wood/club02/Stick/smith_repairable/not_dyeable/weapontype_combat/righthand_blunt_weapon_skin/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454090398,0,101,40747,0,0,0,1,20000,0,2026/12/19 19:23:45,1000,QUAL:4:100;,嵌有宝石的人偶操纵杆,Jeweled Marionette Handle,/equip/righthand/weapon/handle/jeweled_handle/smith_repairable/no_scale/handle_weapon_skin/,,,,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867454118540,0,101,69002,4,0,0,1,0,0,2026/12/19 19:23:45,50,LSOW:s:幽幽宝宝;TDLM:4:1;,亚凡骑士团的训练石 [难度-中级],Alban Training Certification Stone,/item/ucd_edit/ucd_edit_difficulty/expiring/,,,Y,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450785347,0,101,40025,9,0,0,1,8182,0,2026/12/6 19:06:45,217,,十字镐,Pickaxe,/equip/twohand/tool/blacksmith/blunt/steel/pickaxe/01/weapon/Pickaxe/smith_repairable/not_ego/collecting_tool/weapontype_combat/,,,,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemLarge,4503599627935496,22518867450556553,0,3000,86038,0,0,0,1,0,0,2026/12/4 16:41:17,0,,装备快速替换工具,Surprising Equipment Pocket,/usable/additionalequipment/not_given/not_dropable/hotkey_additionalequipment/notTransServer/not_dyeable/destroyable/,Y,Y,,,额外装备口袋,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemQuest,4503599627935496,22518867450785434,0,23,70024,0,0,0,1,0,0,2026/12/5 22:38:12,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;RB_CL:4:74;RB_CR:4:14;RB_CT:8:63932105750163;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,45000,任务物品栏,E,模板任务 45000 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 45000）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867450785433,0,23,70024,0,0,0,1,0,0,2026/12/5 22:15:19,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,212052,任务物品栏,F,任务 212052 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867450785470,0,23,70024,0,0,0,1,0,0,2026/12/7 23:42:48,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;RB_CL:4:196;RB_CR:4:14;RB_CT:8:63932283756976;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,45001,任务物品栏,E,模板任务 45001 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 45001）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867450785474,0,23,70079,0,0,0,1,0,0,2026/12/5 22:38:12,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,1083,任务物品栏,E,模板任务 1083 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 1083）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867450785883,0,23,70079,0,0,0,1,0,0,2026/12/5 22:42:05,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,1361,任务物品栏,E,模板任务 1361 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 1361）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867450785881,0,23,70024,0,0,0,1,0,0,2026/12/5 22:42:05,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,209303,任务物品栏,F,任务 209303 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867451115781,0,23,70024,0,0,0,1,0,0,2026/12/22 21:54:33,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,20132,任务物品栏,F,任务 20132 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867451202266,0,23,70024,0,0,0,1,0,0,2026/12/6 23:09:30,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,200141,任务物品栏,F,任务 200141 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867451718136,0,23,70024,0,0,0,1,0,0,2026/12/14 0:08:13,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;RB_3IC0:4:16;RB_3IC1:4:0;RB_3IC2:4:3900;RB_3IF:4:0;RB_3II:4:3900;RB_3IP:4:3;RB_3IS:4:0;RB_4IC0:4:14659239;RB_4IC1:4:0;RB_4IC2:4:3900;RB_4IF:4:0;RB_4II:4:2510038;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,45002,任务物品栏,E,模板任务 45002 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 45002）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867452147260,0,23,70024,0,0,0,1,0,0,2026/12/8 23:47:29,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,209002,任务物品栏,F,任务 209002 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867453312156,0,23,70024,0,0,0,1,0,0,2026/12/13 22:46:32,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,45003,任务物品栏,E,模板任务 45003 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 45003）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867453312173,0,23,70024,0,0,0,1,0,0,2026/12/14 0:26:22,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;RB_CL:4:443;RB_CR:4:14;RB_CT:8:63932804742473;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,45004,任务物品栏,E,模板任务 45004 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 45004）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867453312170,0,23,70024,0,0,0,1,0,0,2026/12/13 22:46:32,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,20157,任务物品栏,F,任务 20157 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867453363234,0,23,70024,0,0,0,1,0,0,2026/12/18 21:48:22,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,45005,任务物品栏,E,模板任务 45005 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 45005）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867453363238,0,23,70024,0,0,0,1,0,0,2026/12/14 0:26:59,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,200142,任务物品栏,F,任务 200142 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454091176,0,23,70024,0,0,0,1,0,0,2026/12/19 0:12:25,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,35220,任务物品栏,E,模板任务 35220 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35220）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454091175,0,23,70079,0,0,0,1,0,0,2026/12/19 0:12:25,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,35105,任务物品栏,E,模板任务 35105 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35105）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454091173,0,23,70079,0,0,0,1,0,0,2026/12/19 0:12:25,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,35103,任务物品栏,E,模板任务 35103 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35103）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454091172,0,23,70079,0,0,0,1,0,0,2026/12/19 0:12:25,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,35102,任务物品栏,E,模板任务 35102 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35102）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454091174,0,23,70079,0,0,0,1,0,0,2026/12/19 0:12:25,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,35104,任务物品栏,E,模板任务 35104 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35104）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454091171,0,23,70079,0,0,0,1,0,0,2026/12/19 0:12:25,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,35101,任务物品栏,E,模板任务 35101 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35101）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454117650,0,23,70024,0,0,0,1,0,0,2026/12/19 11:30:54,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,810105,任务物品栏,F,任务 810105 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454118597,0,23,70079,0,0,0,1,0,0,2026/12/19 19:23:45,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,35212,任务物品栏,E,模板任务 35212 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 35212）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454118591,0,23,70024,0,0,0,1,0,0,2026/12/19 19:23:45,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,811051,任务物品栏,F,任务 811051 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454348645,0,23,70024,0,0,0,1,0,0,2026/12/20 13:06:20,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,213012,任务物品栏,F,任务 213012 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454702371,0,23,70024,0,0,0,1,0,0,2026/12/22 9:29:10,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,30554,任务物品栏,E,任务 30554 已完成（end≠0）但物品未清,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 30554）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454803396,0,23,70079,0,0,0,1,0,0,2026/12/22 21:07:45,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,空瓶中的字条,Message in a Bottle,/usable/readable/scroll/mission_paper/07/human_only/,,,,1104,任务物品栏,E,模板任务 1104 不在 CharacterQuest，任务实例已结束,任务物品栏不提供丢弃,建议清理,删除 CharItemQuest 该实例行（模板 1104）,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemQuest,4503599627935496,22518867454803690,0,23,70024,0,0,0,1,0,0,2026/12/22 21:54:33,0,QMBEXP:f:1.000000;QMBGLD:f:1.000000;,打猎任务,Hunting Quest,/usable/readable/scroll/mission_paper/04/human_only/,,,,200016,任务物品栏,F,任务 200016 进行中，物品正常,任务未完成不允许丢弃,保留,等任务完成由系统清除,E,任务实例已结束/已完成未清，道具为通用任务道具（70024/70079），无兑换与收藏价值，任务定义文件保留即可
+CharItemSmall,4503599627935496,22518867453312154,0,2,51002,0,0,9,1,0,0,2026/12/19 19:23:45,1340,,生命药水 30 点,Life 30 Potion,/usable/potion/hp/hp30/hotkey_bar/usable_miniState/tag_potion/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450731845,0,2,60008,0,1,5,1,0,0,2026/12/21 18:51:03,2,,蜘蛛丝,Cobweb,/material/spinning/cobweb/stack_item/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450705240,0,2,40011020,0,2,51,1,1000,0,2026/12/14 0:24:49,0,,幸运硬币,Coin,/item/shenqi/able_synthesis/event_coin/not_dropable/,Y,,,,背包,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454348383,0,2,63019,0,5,3,1,0,0,2026/12/20 13:06:20,1000,,伊比竞技场硬币,Alby Battle Arena Coin,/item/arena_coin/alby_battle_arena/dungeon_pass/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454501457,0,2,51031,0,6,1,1,0,0,2026/12/21 12:17:12,0,,完全恢复药水,Full Recovery Potion,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/destroytime_20min/,,,Y,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867451013571,0,2,51012,1,1,11,1,0,0,2026/12/14 0:26:22,1340,,体力药水 30 点,Stamina 30 Potion,/usable/potion/stamina/stamina30/hotkey_bar/usable_miniState/tag_potion/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454702368,0,2,51114,1,2,20,1,0,0,2026/12/22 9:29:10,500,,초보자용 마나 30 포션,Mana 30 Potion,/usable/potion/mana/mana30/hotkey_bar/usable_miniState/tag_potion/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450730985,0,2,63016,2,1,5,1,0,0,2026/12/14 0:26:22,0,,圣水,Blessing Water,/usable/blessing/potion/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867459901002,0,2,50100950,2,2,1,1,0,0,2026/12/19 0:12:25,0,,10点券礼箱,Box,/usable/script_keep_bundle/no_hotkey/writelog_use/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867453312172,0,2,2006,2,6,-29160,1,0,0,2026/12/21 18:51:03,4900,,金币,Gold Coin,/money/not_given/temp_money/,,,,,背包,C,钱袋金额 bundle=-29160 为负，违反定义语义，全库仅此 3 行,,建议清理,删除该实例行（或 bundle 归零），需用户确认,D,钱袋金额为负（全库仅此 3 行），实例异常但道具本体正常，可归零修复，不建议删实例
+CharItemSmall,4503599627935496,22518867450556550,0,2,85000,3,0,3,1,0,0,2026/12/4 16:41:17,0,,娜儿灵魂石,Nao's Soulstone,/item/soulstone/notTransServer/nao_coupon/destroytime_20min/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454778424,0,2,63044,3,1,2,1,0,0,2026/12/22 15:13:21,0,,组队复活羽毛,Feather of Phoenix For Party,/usable/resurrection/party/writelog_use/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454702369,0,2,51115,3,4,16,1,0,0,2026/12/22 21:54:33,500,,초보자용 스태미나 30 포션,Stamina 30 Potion,/usable/potion/stamina/stamina30/hotkey_bar/usable_miniState/tag_potion/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454550523,0,2,91078,3,5,1,1,0,0,2026/12/21 14:00:21,0,,频道号角,Horn of Shout,/usable/shout_horn/1ch_shout_horn/writelog_use/expiring/,,,Y,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454702366,0,2,85539,4,0,3,1,0,0,2026/12/22 9:29:10,0,,新手用娜儿的灵魂石,Nao's Soulstone,/item/soulstone/notTransServer/nao_coupon/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454702367,0,2,51113,4,1,30,1,0,0,2026/12/22 9:29:10,500,,초보자용 생명력 30 포션,Life 30 Potion,/usable/potion/hp/hp30/hotkey_bar/usable_miniState/tag_potion/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867453312174,0,2,86262,4,2,0,1,0,0,2026/12/13 22:46:32,0,,转生秘药（未满5000级可用）,Rebirth Potion,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dyeable/not_dropable/,Y,Y,Y,,背包,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454702372,0,2,52097,4,4,5,1,0,1766480984,2026/12/22 9:29:10,0,,心型贴纸,Heart Sticker,/item/usable/expiring/,,,Y,,背包,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemSmall,4503599627935496,22518867450760180,0,2,2006,4,6,-15998,1,0,0,2026/12/22 21:54:33,4900,,金币,Gold Coin,/money/not_given/temp_money/,,,,,背包,C,钱袋金额 bundle=-15998 为负，违反定义语义，全库仅此 3 行,,建议清理,删除该实例行（或 bundle 归零），需用户确认,D,钱袋金额为负（全库仅此 3 行），实例异常但道具本体正常，可归零修复，不建议删实例
+CharItemSmall,4503599627935496,22518867451115776,0,2,2030,4,8,-15536,1,0,0,2026/12/19 22:27:22,4900,,金币,Gold Coin,/money/not_given/temp_money/,,,,,背包,C,钱袋金额 bundle=-15536 为负，违反定义语义，全库仅此 3 行,,建议清理,删除该实例行（或 bundle 归零），需用户确认,D,钱袋金额为负（全库仅此 3 行），实例异常但道具本体正常，可归零修复，不建议删实例
+CharItemSmall,4503599627935496,22518867454117527,0,2,63028,5,1,0,1,0,1766747112,2026/12/19 11:30:54,0,,技能降级果实,Skill Untrain Capsule,/usable/skill_untrain_capsule/expiring/writelog_use/,,,Y,,背包,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemSmall,4503599627935496,22518867450732171,0,2,63000,5,3,6,1,0,0,2026/12/19 19:23:45,1000,,凤凰羽毛,Feather of Phoenix,/usable/resurrection/hotkey_bar/,,,,,背包,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454348382,0,2,63024,5,4,0,1,0,1766839032,2026/12/20 13:06:20,0,,染色药水,Dye Ampul,/usable/dye_ampul/expiring/writelog_use/destroytime_20min/,,,Y,,背包,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemSmall,4503599627935496,22518867450558276,0,3,3900,0,0,0,0,0,0,2026/12/14 19:23:53,0,,인간 여자 얼굴,,,,,,,外观-脸型,F,,,保留,无,D,2026-12-14 已按残缺道具删除过，现同 pocket 再次出现，疑似客户端回写，需研究根因
+CharItemSmall,4503599627935496,22518867450558275,0,4,2510038,0,0,0,0,0,0,2026/12/14 19:23:53,0,,布罗妮发型,,,,,,,外观-发型,F,,,保留,无,D,2026-12-14 已按残缺道具删除过，现同 pocket 再次出现，疑似客户端回写，需研究根因
+CharItemSmall,4503599627935496,22518867454576481,0,49,40100002,4,0,1,1,0,0,2026/12/21 19:43:28,0,,,,/item/quest_item/,,,,,扩展背包页,D,官方 itemdb 本身无名称（官方占位 quest_item）,,保留,无（用途不明，保留）,F,官方占位 quest_item（无名称），用途无法证明，保留原状
+CharItemSmall,4503599627935496,22518867454118359,0,49,40100001,5,0,1,1,0,0,2026/12/19 16:42:59,0,,,,/item/quest_item/,,,,,扩展背包页,D,官方 itemdb 本身无名称（官方占位 quest_item）,,保留,无（用途不明，保留）,F,官方占位 quest_item（无名称），用途无法证明，保留原状
+CharItemSmall,4503599627935496,22518867451718117,0,50,92975,0,2,0,1,0,0,2026/12/19 19:23:45,0,,蕾拉的图书收集包裹交换劵,Bag Coupon,/item/usable/script/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454577233,0,50,66007,0,3,1,1,0,0,2026/12/21 18:51:03,5000,,建筑用石材,Building Stone for Farm,/item/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867451718126,0,50,61502,1,0,11,1,0,0,2026/12/7 23:42:48,50,,佩恩给的图画纸,Drawing Paper,/usable/sketchbook/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867451116212,0,50,51141,1,1,1,1,0,0,2026/12/6 19:36:45,0,,生命药水 100 点 RE,Life 100 Potion RE,/usable/potion/hp/hp100/re/hotkey_bar/usable_miniState/tag_potion/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867451717809,0,50,51031,3,0,1,1,0,0,2026/12/19 19:23:45,0,,完全恢复药水,Full Recovery Potion,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/destroytime_20min/,,,Y,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454577152,0,50,60010031,3,2,1,1,0,0,2026/12/21 18:51:03,0,,50点券礼箱,Box,/usable/script_keep_bundle/no_hotkey/writelog_use/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867451718137,0,50,86262,5,0,0,1,0,0,2026/12/19 19:23:45,0,,转生秘药（未满5000级可用）,Rebirth Potion,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dyeable/not_dropable/,Y,Y,Y,,扩展背包页,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867453838333,0,52,91562,0,0,1,1,0,1768345096,2026/12/14 23:09:13,0,,衣装栏位使用券(30天),Ticket for dual layer(30days),/usable/deco_key/no_hotkey/writelog_use/expiring/destroyable/,,Y,Y,,衣装栏位,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemSmall,4503599627935496,22518867453838332,0,71,91212,0,0,1,1,0,1768335282,2026/12/14 20:20:45,0,,(임시)유효기간,temp,/usable/no_hotkey/writelog_use/expiring/,,,Y,,扩展栏位,C,expiration 字段值早于当前系统时间，按字段语义属已到期,,待确认,优先让玩家游戏内尝试使用/丢弃，确认已失效再定,C,限时道具已过期仍在背包，属官方到期回收未生效，可清实例亦可先修回收逻辑
+CharItemSmall,4503599627935496,22518867450732035,0,72,52072,0,0,0,1,0,0,2026/12/19 0:12:25,50,,福格斯免费修理券,Repair Coupon of Ferghus,/item/coupon/,,,,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867459900001,0,72,50002003,0,1,1,1,0,0,2026/12/19 0:12:25,0,,魔法释放抽离工具,Peel Tool,/item/usable/script/script_keep_bundle/,,,,,扩展背包页,B,Category 需 item50002003.mint，现役脚本缺失（原件在 _bak\revert_20261214）,官方 Category 无 destroyable，无法销毁,建议清理,删除该实例行（1 行）；或回填 item50002003.mint 使其恢复为 GM 面板道具,C,GM 面板道具，item50002003.mint 现役缺失（原件在 _bak\revert_20261214），权限门禁亦被注释；属可修复且值得修复
+CharItemSmall,4503599627935496,22518867453363235,0,72,86262,2,0,0,1,0,0,2026/12/14 0:26:59,0,,转生秘药（未满5000级可用）,Rebirth Potion,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dyeable/not_dropable/,Y,Y,Y,,扩展背包页,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867453312157,0,72,86262,3,0,0,1,0,0,2026/12/14 23:09:13,0,,转生秘药（未满5000级可用）,Rebirth Potion,/usable/rebirth_reset/script/expiring/destroyable/writelog_use/not_dyeable/not_dropable/,Y,Y,Y,,扩展背包页,D,,Category 含 not_dropable（官方设计）,保留,无（官方设计）,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867453863537,0,72,85080,4,0,2,1,0,0,2026/12/14 23:12:22,0,,食人魔的高级担保书(可以交易),Warranty,/usable/potion/no_hotkey/expiring/writelog_use/not_feed/commerce_warranty/use_confirm/script/,,,Y,,扩展背包页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867451089517,0,81,66001,0,0,2,1,0,0,2026/12/6 19:06:45,500,,农场石,Farm Stone,/item/farm_stone/,,,,,农场,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867454577232,0,100,62004,0,7,1,1,0,0,2026/12/21 18:51:03,500,,魔法粉,Magic Powder,/equip/righthand/tool/enchant/powder/powder05/not_enchantable/,,,,,背包主区,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867459902006,0,101,50002010,2,0,0,1,0,0,2026/12/19 19:23:45,0,,萤火虫活动,Tool,/item/usable/script/script_keep_bundle/destroyable/,,Y,,,背包第二页,B,"脚本内 player.GetItemList(50002011)，角色无 50002011 → 使用即 ShowMessageView(""Error"")",,建议清理,删除该实例行（1 行）,C,萤火虫活动商店，脚本完好（含 22 行扩充兑换），缺数据载体 50002011 才失效；修复需用户定活动与能量值
+CharItemSmall,4503599627935496,22518867450785387,0,101,93230,11,0,0,1,0,0,2026/12/6 19:06:45,0,,食物包裹,Packaged Food,/usable/script/no_hotkey/expiring/writelog_use/,,,Y,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450760179,0,101,85031,11,1,3,1,0,0,2026/12/6 19:06:45,0,,组队复活羽毛,Feather of Phoenix For Party,/usable/resurrection/party/writelog_use/notTransServer/hotkey_bar/,,,,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450785393,0,101,66023,11,2,1,1,0,0,2026/12/6 19:06:45,0,,迪尔科内尔归还石,Return Stone of Tir Chonaill,/usable/warp_scroll/for_beginner/recycle/destroyable/show_confirm/,,Y,,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450760149,0,101,50899,12,1,5,1,0,0,2026/12/6 19:06:45,6,,新手用浆果,Arat Berry,/usable/food/expiring/scan/,,,Y,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
+CharItemSmall,4503599627935496,22518867450733556,0,101,63398,13,0,1,1,0,0,2026/12/5 21:58:50,0,,复原之祭坛,Altar of Restoration,/usable/writelog_use/repair_prop/destroyable/,,Y,,,背包第二页,F,,,保留,无,A,官方 itemdb 正常、机制可用，实例无异常，保留
