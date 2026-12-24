@@ -1,0 +1,2 @@
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 现役改前哈希不符（已被改动或已打过补丁）：D:\G22_CENTER\07_Deploy\G22-357D\_simE_071117\T3\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint -> F30CA61D0039A6B0602913F6AECA57BEC31A7A4BDC6CCDA9B4CC5BECFCC5B4C6

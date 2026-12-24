@@ -1,0 +1,2 @@
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 现役文件无法读取（被独占/权限/磁盘异常）：D:\G22_CENTER\07_Deploy\G22-357D\_simE_071117\T4\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint -> The process cannot access the file 'D:\G22_CENTER\07_Deploy\G22-357D\_simE_071117\T4\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint' because it is being used by another process.

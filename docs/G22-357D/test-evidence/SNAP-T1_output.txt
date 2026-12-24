@@ -1,0 +1,2 @@
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 缺 staged 文件：D:\G22_CENTER\07_Deploy\G22-357D\_simE_071117\T1\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint

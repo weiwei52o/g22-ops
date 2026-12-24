@@ -1,0 +1,2 @@
+apply: FAIL 登记表范围校验不通过（零写入）
+  - 登记表非法行 [ch1] [Zhengzong\duanzaoshi.mint]：rel 超出本次范围「Zhengzong\duanzaoshi.mint」

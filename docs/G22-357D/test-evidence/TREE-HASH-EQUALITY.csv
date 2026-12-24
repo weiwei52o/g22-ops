@@ -1,0 +1,7 @@
+"case","kind","arg","exit","tree_equal","changed"
+"T1","zero-write","-Env both","1","True","0"
+"T2","zero-write","-Env both","1","True","0"
+"T3","zero-write","-Env ch1","1","True","0"
+"T10","zero-write","-Env both","4","True","0"
+"T4","zero-write","-Env ch1 (第2目标前置独占锁)","1","True","0"
+"T11","deploy+rollback","-Env both → -Env both","0/0","True","0"

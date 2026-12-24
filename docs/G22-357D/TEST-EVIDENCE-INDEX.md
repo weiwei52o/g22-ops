@@ -1,6 +1,6 @@
-# G22-357D 测试证据索引
+# G22-357D 测试证据索引（43 份）
 
-所有证据由 `07_Deploy\G22-357D\sim.ps1` 在沙箱内自动生成（`-BaseDir`/`-Root`/`-Source` 全指向 `_sim_*/`），真实生产目录只被 DryRun 只读访问。
+所有证据由 `07_Deploy\G22-357D\sim.ps1`（T1–T11）与 `simE.ps1`（全树哈希快照）在沙箱内自动生成（`-BaseDir`/`-Root`/`-Source` 全指向 `_sim_*/`），真实生产目录只被 DryRun 只读访问。两份脚本已归档为 `scripts/sim.ps1.txt`、`scripts/simE.ps1.txt`。
 
 | 文件 | 用例 | 期望 | 实测退出码 |
 |---|---|---|---|
@@ -26,6 +26,11 @@
 | `T10_scope_violation.txt` | 登记表越界行 | 范围校验拒绝、零写入 | 4 |
 | `T11a_apply_normal_both.txt` | 沙箱正常部署 both | 6/6 OK + 备份 6 文件 | 0 |
 | `T11_normal_both.txt` | 沙箱正常回滚 both | 6/6 PASS，before-ok 6/6 | 0 |
+| `TREE-HASH-EQUALITY.csv` | 5 个零写入用例 + T11 的全树哈希一致性 | `tree_equal=True`、`changed=0` | — |
+| `T11_FILE-TRACE.csv` | 六目标哈希轨迹 | before → after → before | — |
+| `SNAP-<case>_before.txt` / `_after.txt` / `_output.txt` | T1/T2/T3/T4/T10 全树快照与运行输出 | 两快照逐行相同 | — |
+| `SNAP-T11_0_before.txt` / `SNAP-T11_1_after_apply.txt` / `SNAP-T11_2_after_rollback.txt` | T11 三阶段全树快照 | 0 与 2 逐行相同 | — |
+| `SNAP-T11_output.txt` | T11 完整运行输出 | apply exit=0 → rollback exit=0 | 0 / 0 |
 
 ## 判读要点
 

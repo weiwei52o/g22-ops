@@ -1,0 +1,198 @@
+# G22-357D 故障模拟（沙箱，绝不触碰 01_Server\Production）
+$ErrorActionPreference = 'Stop'
+$pack = 'D:\G22_CENTER\07_Deploy\G22-357'
+$prod = 'D:\G22_CENTER\01_Server\Production'
+$sim  = 'D:\G22_CENTER\07_Deploy\G22-357D\_sim_' + (Get-Date -Format 'HHmmss')
+$ev   = 'D:\G22_CENTER\06_Documentation\G22-357D\test-evidence'
+New-Item -ItemType Directory -Path $ev -Force | Out-Null
+
+$rel = @('Zhengzong\castlenpc\tailormgr.mint','Zhengzong\itemnpc\effecttool.mint','Zhengzong\xinshou.mint')
+$envmap = @{ch1='GameServer64_ch1';house='GameServer64_house'}
+
+function New-Sandbox([string]$name) {
+  $s = Join-Path $sim $name
+  if (Test-Path $s) { Remove-Item $s -Recurse -Force }
+  $root   = Join-Path $s 'root'
+  $prodB  = Join-Path $s 'prod'
+  New-Item -ItemType Directory -Path $root,$prodB -Force | Out-Null
+  Copy-Item "$pack\staged_sha256.csv" $root
+  foreach ($e in 'ch1','house') {
+    foreach ($r in $rel) {
+      $live = Join-Path $prodB ($envmap[$e] + '\data\script\' + $r)
+      New-Item -ItemType Directory -Path (Split-Path $live) -Force | Out-Null
+      Copy-Item -LiteralPath (Join-Path $prod ($envmap[$e] + '\data\script\' + $r)) $live -Force
+      $st = Join-Path $root ('staged\' + $e + '\' + $r)
+      New-Item -ItemType Directory -Path (Split-Path $st) -Force | Out-Null
+      Copy-Item -LiteralPath (Join-Path $pack ('staged\' + $e + '\' + $r)) $st -Force
+    }
+  }
+  $s
+}
+function Snap([string]$p) {
+  Get-ChildItem $p -Recurse -File | Sort-Object FullName |
+    ForEach-Object { "{0}|{1}" -f $_.FullName.Replace($p,'.'),(Get-FileHash $_.FullName -Algorithm SHA256).Hash }
+}
+function Run([string]$tag,[string]$file,[string[]]$arg,[string]$log) {
+  $o = & pwsh -NoProfile -File $file @arg 2>&1
+  $c = $LASTEXITCODE
+  $txt = @("### $tag","arg: $($arg -join ' ')","exit=$c","") + ($o | ForEach-Object { $_.ToString() })
+  $txt | Set-Content $log -Encoding UTF8
+  "--- $tag  exit=$c"
+  ($o | Select-Object -First 12 | ForEach-Object { '    ' + $_.ToString() })
+  $c
+}
+
+$apply = "$pack\apply.ps1"; $rb = "$pack\rollback.ps1"
+
+# ---------- T1 staged 缺失 ----------
+$s = New-Sandbox 'T1'
+$before = Snap "$s\prod"
+Remove-Item -LiteralPath "$s\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint" -Force
+$c = Run 'T1 staged 缺失' $apply @('-Env','both','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T1_staged_missing.txt"
+$after = Snap "$s\prod"
+"生产零写入判定：$([bool]($before -join "`n" -eq $after -join "`n"))" | Add-Content "$ev\T1_staged_missing.txt" -Encoding UTF8
+"备份目录是否创建：$([bool](Test-Path "$s\root\apply_backup_*"))" | Add-Content "$ev\T1_staged_missing.txt" -Encoding UTF8
+
+# ---------- T2 staged 哈希不符 ----------
+$s = New-Sandbox 'T2'
+$before = Snap "$s\prod"
+Add-Content -LiteralPath "$s\root\staged\house\Zhengzong\xinshou.mint" -Value '`n# tamper' -Encoding UTF8
+$c = Run 'T2 staged 哈希不符' $apply @('-Env','both','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T2_staged_hash_mismatch.txt"
+$after = Snap "$s\prod"
+"生产零写入判定：$([bool]($before -join "`n" -eq $after -join "`n"))" | Add-Content "$ev\T2_staged_hash_mismatch.txt" -Encoding UTF8
+
+# ---------- T3 现役哈希不符（第三种状态） ----------
+$s = New-Sandbox 'T3'
+$before = Snap "$s\prod"
+Add-Content -LiteralPath "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint" -Value '`n# live drift' -Encoding UTF8
+$drift = Snap "$s\prod"
+$c = Run 'T3 现役哈希不符' $apply @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T3_live_hash_mismatch.txt"
+$after = Snap "$s\prod"
+"生产零写入判定（含漂移文件本身未被改）：$([bool]($drift -join "`n" -eq $after -join "`n"))" | Add-Content "$ev\T3_live_hash_mismatch.txt" -Encoding UTF8
+
+# ---------- T4 部分写入失败（锁住第 2 个目标） ----------
+$s = New-Sandbox 'T4'
+$lockPath = "$s\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint"
+$fs = [IO.File]::Open($lockPath,'Open','ReadWrite','None')
+try {
+  $c = Run 'T4 部分写入失败（第2个目标被独占锁）' $apply @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T4_partial_write_lock.txt"
+} finally { $fs.Dispose() }
+$logTxt = Get-Content "$ev\T4_partial_write_lock.txt" -Raw
+"已写入清单出现：$([bool]($logTxt -match '已写入并校验通过'))" | Add-Content "$ev\T4_partial_write_lock.txt" -Encoding UTF8
+"未写入清单出现：$([bool]($logTxt -match '未写入'))" | Add-Content "$ev\T4_partial_write_lock.txt" -Encoding UTF8
+"结论标记：$(([regex]::Match($logTxt,'apply: (FAIL|PASS|PARTIAL)[^\r\n]*')).Value)" | Add-Content "$ev\T4_partial_write_lock.txt" -Encoding UTF8
+
+# ---------- T5 写入后哈希不符（故障注入副本，不改交付脚本） ----------
+$s = New-Sandbox 'T5'
+$inj = "$s\apply.inject.ps1"
+$src = Get-Content "$pack\apply.ps1" -Raw
+# 注入点：复制完成后、复算哈希之前，把目标文件内容改坏，模拟"写入后哈希不符"
+$needle = '$ah = Get-Sha256 $p.live'
+$idx = $src.IndexOf($needle)
+if ($idx -lt 0) { throw '注入点未找到，跳过 T5' }
+$injSrc = $src.Insert($idx, "Add-Content -LiteralPath `$p.live -Value 'TAMPER'`r`n")
+$injSrc | Set-Content $inj -Encoding UTF8
+"注入 diff（仅测试副本）：在 `$ah = Get-Sha256 `$p.live 之前插入 Add-Content -LiteralPath `$p.live -Value 'TAMPER'（模拟写入后哈希不符）" | Set-Content "$ev\T5_inject_diff.txt" -Encoding UTF8
+$c = Run 'T5 写入后哈希不符（注入副本）' $inj @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T5_postwrite_hash_mismatch.txt"
+Add-Content "$ev\T5_postwrite_hash_mismatch.txt" -Encoding UTF8 -Value @('', "注入副本哈希：$((Get-FileHash $inj -Algorithm SHA256).Hash)", "交付脚本 apply.ps1 哈希（未改）：$((Get-FileHash $apply -Algorithm SHA256).Hash)")
+
+# ---------- T6 rollback 单服：ch1 已部署、house 未部署、备份只含 ch1 ----------
+$s = New-Sandbox 'T6'
+$bk = "$s\backup_ch1_only"
+New-Item -ItemType Directory -Path $bk -Force | Out-Null
+foreach ($r in $rel) {
+  $live = "$s\prod\GameServer64_ch1\data\script\$r"
+  $orig = "$prod\GameServer64_ch1\data\script\$r"
+  Copy-Item -LiteralPath $orig -Destination (Join-Path $bk ('ch1__' + ($r -replace '\\','_'))) -Force
+  Copy-Item -LiteralPath "$s\root\staged\ch1\$r" -Destination $live -Force   # 先把 ch1 变成"已部署"
+}
+$c = Run 'T6a rollback -Env ch1（house 未部署、备份无 house）' $rb @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod",'-Source',$bk) "$ev\T6_rollback_env_ch1.txt"
+$chk = foreach ($r in $rel) {
+  $live = "$s\prod\GameServer64_ch1\data\script\$r"
+  $csvRow = (Import-Csv "$pack\staged_sha256.csv" | Where-Object { $_.env -eq 'ch1' -and $_.rel -eq $r })
+  "{0} 当前={1} 期望改前={2} 一致={3}" -f $r,(Get-FileHash $live -Algorithm SHA256).Hash,$csvRow.before_sha,((Get-FileHash $live -Algorithm SHA256).Hash -eq $csvRow.before_sha)
+}
+$chk | Add-Content "$ev\T6_rollback_env_ch1.txt" -Encoding UTF8
+$c = Run 'T6b rollback -Env both（house 为改前，应 SKIP 不失败）' $rb @('-Env','both','-Root',"$s\root",'-BaseDir',"$s\prod",'-Source',$bk) "$ev\T6_rollback_env_both.txt"
+
+# ---------- T7 第三种哈希拒绝 ----------
+$s = New-Sandbox 'T7'
+foreach ($r in $rel) {
+  $live = "$s\prod\GameServer64_ch1\data\script\$r"
+  Copy-Item -LiteralPath "$s\root\staged\ch1\$r" -Destination $live -Force
+}
+$bk = "$s\backup_ch1"
+New-Item -ItemType Directory -Path $bk -Force | Out-Null
+foreach ($r in $rel) { Copy-Item -LiteralPath "$prod\GameServer64_ch1\data\script\$r" -Destination (Join-Path $bk ('ch1__' + ($r -replace '\\','_'))) -Force }
+$target = "$s\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint"
+Add-Content -LiteralPath $target -Value '`n# third state' -Encoding UTF8
+$thirdHash = (Get-FileHash $target -Algorithm SHA256).Hash
+$c = Run 'T7 第三种哈希拒绝覆盖' $rb @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod",'-Source',$bk) "$ev\T7_third_state_refused.txt"
+"第三种状态文件回滚后哈希未变：$([bool]((Get-FileHash $target -Algorithm SHA256).Hash -eq $thirdHash))  hash=$thirdHash" | Add-Content "$ev\T7_third_state_refused.txt" -Encoding UTF8
+
+# ---------- T8 备份哈希不符拒绝 ----------
+$s = New-Sandbox 'T8'
+foreach ($r in $rel) { Copy-Item -LiteralPath "$s\root\staged\ch1\$r" -Destination "$s\prod\GameServer64_ch1\data\script\$r" -Force }
+$bk = "$s\backup_bad"
+New-Item -ItemType Directory -Path $bk -Force | Out-Null
+foreach ($r in $rel) {
+  Copy-Item -LiteralPath "$prod\GameServer64_ch1\data\script\$r" -Destination (Join-Path $bk ('ch1__' + ($r -replace '\\','_'))) -Force
+}
+$badBk = Join-Path $bk 'ch1__Zhengzong_xinshou.mint'
+Add-Content -LiteralPath $badBk -Value '`n# bad backup' -Encoding UTF8
+$liveX = "$s\prod\GameServer64_ch1\data\script\Zhengzong\xinshou.mint"
+$h0 = (Get-FileHash $liveX -Algorithm SHA256).Hash
+$c = Run 'T8 备份完整性不符拒绝' $rb @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod",'-Source',$bk) "$ev\T8_bad_backup.txt"
+"该文件未被可疑备份覆盖：$([bool]((Get-FileHash $liveX -Algorithm SHA256).Hash -eq $h0))" | Add-Content "$ev\T8_bad_backup.txt" -Encoding UTF8
+
+# ---------- T9 单服部署后缺备份 → PARTIAL ----------
+$s = New-Sandbox 'T9'
+foreach ($r in $rel) { Copy-Item -LiteralPath "$s\root\staged\ch1\$r" -Destination "$s\prod\GameServer64_ch1\data\script\$r" -Force }
+$emptyDir = "$s\empty_backup"
+New-Item -ItemType Directory -Path $emptyDir -Force | Out-Null
+$c = Run 'T9 单服已部署但缺备份 → PARTIAL/exit1' $rb @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod",'-Source',$emptyDir) "$ev\T9_missing_backup.txt"
+
+# ---------- T4b 部分写入失败（前置校验通过后、写入阶段锁住第 2 个目标） ----------
+$s = New-Sandbox 'T4b'
+$inj2 = "$s\apply.lock.ps1"
+$src2 = Get-Content "$pack\apply.ps1" -Raw
+$anchor = 'for ($i = 0; $i -lt $plan.Count; $i++) {'
+$ix = $src2.IndexOf($anchor)
+if ($ix -lt 0) { throw '注入点2未找到' }
+$lockCode = "[IO.File]::Open(`$plan[1].live,'Open','ReadWrite','None') > `$null`r`n"
+$src2.Insert($ix, $lockCode) | Set-Content $inj2 -Encoding UTF8
+"注入 diff（仅测试副本）：在前置校验通过后、写入循环前插入 `[IO.File]::Open($plan[1].live,'Open','ReadWrite','None')`，使第 2 个目标写入阶段崩溃" | Set-Content "$ev\T4b_inject_diff.txt" -Encoding UTF8
+$c = Run 'T4b 部分写入失败（写入阶段第2个目标被独占锁）' $inj2 @('-Env','ch1','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T4b_partial_write_lock.txt"
+$lt = Get-Content "$ev\T4b_partial_write_lock.txt" -Raw
+"已写入并校验通过清单出现：$([bool]($lt -match '已写入并校验通过'))" | Add-Content "$ev\T4b_partial_write_lock.txt" -Encoding UTF8
+"未写入清单出现：$([bool]($lt -match '未写入'))" | Add-Content "$ev\T4b_partial_write_lock.txt" -Encoding UTF8
+$h1 = (Get-FileHash "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint" -Algorithm SHA256).Hash
+$csvA = (Import-Csv "$pack\staged_sha256.csv" | Where-Object { $_.env -eq 'ch1' -and $_.rel -eq 'Zhengzong\castlenpc\tailormgr.mint' })
+"第1个目标已写入（=改后哈希）：$([bool]($h1 -eq $csvA.after_sha))" | Add-Content "$ev\T4b_partial_write_lock.txt" -Encoding UTF8
+"第3个目标未被写入（=改前哈希）：$([bool]((Get-FileHash "$s\prod\GameServer64_ch1\data\script\Zhengzong\xinshou.mint" -Algorithm SHA256).Hash -eq (Import-Csv "$pack\staged_sha256.csv" | Where-Object { $_.env -eq 'ch1' -and $_.rel -eq 'Zhengzong\xinshou.mint' }).before_sha))" | Add-Content "$ev\T4b_partial_write_lock.txt" -Encoding UTF8
+
+# ---------- T10 登记表越界（多一行非本次范围） ----------
+$s = New-Sandbox 'T10'
+Add-Content -LiteralPath "$s\root\staged_sha256.csv" -Value 'D_duanzaoshi,ch1,Zhengzong\duanzaoshi.mint,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,100,100' -Encoding UTF8
+$before = Snap "$s\prod"
+$c = Run 'T10 登记表越界行 → exit4 零写入' $apply @('-Env','both','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T10_scope_violation.txt"
+"生产零写入判定：$([bool]($before -join "`n" -eq (Snap "$s\prod") -join "`n"))" | Add-Content "$ev\T10_scope_violation.txt" -Encoding UTF8
+
+# ---------- T11 正常路径：sandbox 内 both 部署 + both 回滚 ----------
+$s = New-Sandbox 'T11'
+$c = Run 'T11a apply -Env both 正常部署（沙箱）' $apply @('-Env','both','-Root',"$s\root",'-BaseDir',"$s\prod") "$ev\T11a_apply_normal_both.txt"
+$csv = Import-Csv "$pack\staged_sha256.csv"
+foreach ($r in $csv) {
+  $live = "$s\prod\$($envmap[$r.env])\data\script\$($r.rel)"
+  "after-ok {0,-6} {1,-40} {2}" -f $r.env,$r.rel,((Get-FileHash $live -Algorithm SHA256).Hash -eq $r.after_sha) | Add-Content "$ev\T11_normal_both.txt" -Encoding UTF8
+}
+$bkDir = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+"备份目录：$bkDir（文件数 $(@(Get-ChildItem $bkDir -File).Count)）" | Add-Content "$ev\T11_normal_both.txt" -Encoding UTF8
+$c = Run 'T11b rollback -Env both 正常回滚（沙箱）' $rb @('-Env','both','-Root',"$s\root",'-BaseDir',"$s\prod",'-Source',$bkDir) "$ev\T11_normal_both.txt"
+foreach ($r in $csv) {
+  $live = "$s\prod\$($envmap[$r.env])\data\script\$($r.rel)"
+  "before-ok {0,-6} {1,-40} {2}" -f $r.env,$r.rel,((Get-FileHash $live -Algorithm SHA256).Hash -eq $r.before_sha) | Add-Content "$ev\T11_normal_both.txt" -Encoding UTF8
+}
+
+"全部模拟执行完毕"
+

@@ -1,0 +1,106 @@
+# G22-357E 追加取证：零写入类用例的全树哈希快照 + T11 部署/回滚哈希轨迹
+# 只在沙箱内跑，绝不触碰 01_Server\Production
+$ErrorActionPreference = 'Stop'
+$pack = 'D:\G22_CENTER\07_Deploy\G22-357'
+$prod = 'D:\G22_CENTER\01_Server\Production'
+$stamp = Get-Date -Format 'HHmmss'
+$sim  = "D:\G22_CENTER\07_Deploy\G22-357D\_simE_$stamp"
+$ev   = 'D:\G22_CENTER\06_Documentation\G22-357D\test-evidence'
+New-Item -ItemType Directory -Path $ev -Force | Out-Null
+
+$rel = @('Zhengzong\castlenpc\tailormgr.mint','Zhengzong\itemnpc\effecttool.mint','Zhengzong\xinshou.mint')
+$envmap = @{ch1='GameServer64_ch1';house='GameServer64_house'}
+
+function New-Sandbox([string]$name) {
+  $s = Join-Path $sim $name
+  $root  = Join-Path $s 'root'
+  $prodB = Join-Path $s 'prod'
+  New-Item -ItemType Directory -Path $root,$prodB -Force | Out-Null
+  Copy-Item "$pack\staged_sha256.csv" $root
+  foreach ($e in 'ch1','house') { foreach ($r in $rel) {
+    $live = Join-Path $prodB ($envmap[$e] + '\data\script\' + $r)
+    New-Item -ItemType Directory -Path (Split-Path $live) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $prod ($envmap[$e] + '\data\script\' + $r)) $live -Force
+    $st = Join-Path $root ('staged\' + $e + '\' + $r)
+    New-Item -ItemType Directory -Path (Split-Path $st) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $pack ('staged\' + $e + '\' + $r)) $st -Force
+  } }
+  $s
+}
+function Snap([string]$p) {
+  Get-ChildItem $p -Recurse -File | Sort-Object FullName |
+    ForEach-Object { "{0}|{1}" -f $_.FullName.Replace($p,''),(Get-FileHash $_.FullName -Algorithm SHA256).Hash }
+}
+function Compare-Snap($a,$b) {
+  $diff = Compare-Object $a $b
+  if ($null -eq $diff) { return @{ equal=$true; changed=0 } } else { return @{ equal=$false; changed=@($diff).Count } }
+}
+$rows = @()
+
+# --- 零写入类：T1 / T2 / T3 / T4 / T10 ---
+$cases = @(
+  @{ id='T1';  arg=@('-Env','both');    break={ param($s) Remove-Item -LiteralPath "$s\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint" -Force } },
+  @{ id='T2';  arg=@('-Env','both');    break={ param($s) Add-Content -LiteralPath "$s\root\staged\house\Zhengzong\xinshou.mint" -Value '`n# tamper' -Encoding UTF8 } },
+  @{ id='T3';  arg=@('-Env','ch1');     break={ param($s) Add-Content -LiteralPath "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint" -Value '`n# drift' -Encoding UTF8 } },
+  @{ id='T10'; arg=@('-Env','both');    break={ param($s) Add-Content -LiteralPath "$s\root\staged_sha256.csv" -Value 'D_duanzaoshi,ch1,Zhengzong\duanzaoshi.mint,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,100,100' -Encoding UTF8 } }
+)
+foreach ($c in $cases) {
+  $s = New-Sandbox $c.id
+  & $c.break $s
+  $b = Snap "$s\prod"
+  $o = & pwsh -NoProfile -File "$pack\apply.ps1" @($c.arg + @('-Root',"$s\root",'-BaseDir',"$s\prod")) 2>&1
+  $code = $LASTEXITCODE
+  $a = Snap "$s\prod"
+  $cmp = Compare-Snap $b $a
+  $b | Set-Content "$ev\SNAP-$($c.id)_before.txt" -Encoding UTF8
+  $a | Set-Content "$ev\SNAP-$($c.id)_after.txt" -Encoding UTF8
+  ($o | ForEach-Object { $_.ToString() }) | Set-Content "$ev\SNAP-$($c.id)_output.txt" -Encoding UTF8
+  $rows += [pscustomobject]@{ case=$c.id; kind='zero-write'; arg=($c.arg -join ' '); exit=$code; tree_equal=$cmp.equal; changed=$cmp.changed }
+}
+# T4：前置阶段独占锁（锁在第 2 个目标上，跑完立即释放）
+$s = New-Sandbox 'T4'
+$lockPath = "$s\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint"
+$b = Snap "$s\prod"
+$fs = [IO.File]::Open($lockPath,'Open','ReadWrite','None')
+try {
+  $o = & pwsh -NoProfile -File "$pack\apply.ps1" -Env ch1 -Root "$s\root" -BaseDir "$s\prod" 2>&1
+  $code = $LASTEXITCODE
+} finally { $fs.Dispose() }
+$a = Snap "$s\prod"
+$cmp = Compare-Snap $b $a
+$b | Set-Content "$ev\SNAP-T4_before.txt" -Encoding UTF8
+$a | Set-Content "$ev\SNAP-T4_after.txt" -Encoding UTF8
+($o | ForEach-Object { $_.ToString() }) | Set-Content "$ev\SNAP-T4_output.txt" -Encoding UTF8
+$rows += [pscustomobject]@{ case='T4'; kind='zero-write'; arg='-Env ch1 (第2目标前置独占锁)'; exit=$code; tree_equal=$cmp.equal; changed=$cmp.changed }
+
+# --- T11：正常部署 → 正常回滚，记录三个快照与逐文件轨迹 ---
+$s = New-Sandbox 'T11'
+$s0 = Snap "$s\prod"
+$o1 = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" 2>&1
+$c1 = $LASTEXITCODE
+$s1 = Snap "$s\prod"
+$bkDir = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+$o2 = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -Source $bkDir 2>&1
+$c2 = $LASTEXITCODE
+$s2 = Snap "$s\prod"
+$s0 | Set-Content "$ev\SNAP-T11_0_before.txt" -Encoding UTF8
+$s1 | Set-Content "$ev\SNAP-T11_1_after_apply.txt" -Encoding UTF8
+$s2 | Set-Content "$ev\SNAP-T11_2_after_rollback.txt" -Encoding UTF8
+(@('### T11 轨迹','### step1: apply -Env both','') + ($o1 | ForEach-Object { $_.ToString() }) + @('',"apply exit=$c1",'### step2: rollback -Env both','') + ($o2 | ForEach-Object { $_.ToString() }) + @('',"rollback exit=$c2")) |
+  Set-Content "$ev\SNAP-T11_output.txt" -Encoding UTF8
+$csv = Import-Csv "$pack\staged_sha256.csv"
+$trace = foreach ($r in $csv) {
+  $name = "\$($envmap[$r.env])\data\script\" + $r.rel
+  $g = { param($snap) (($snap | Where-Object { $_ -like "*$name|*" }) -split '\|')[-1] }
+  [pscustomobject]@{
+    env=$r.env; rel=$r.rel
+    t0_before=$(if((& $g $s0) -eq $r.before_sha){'before'}else{'OTHER'})
+    t1_after_apply=$(if((& $g $s1) -eq $r.after_sha){'after'}else{'OTHER'})
+    t2_after_rollback=$(if((& $g $s2) -eq $r.before_sha){'before'}else{'OTHER'})
+  }
+}
+$rows += [pscustomobject]@{ case='T11'; kind='deploy+rollback'; arg='-Env both → -Env both'; exit="$c1/$c2"; tree_equal=((Compare-Snap $s0 $s2).equal); changed=(Compare-Snap $s0 $s2).changed }
+$rows | Export-Csv "$ev\TREE-HASH-EQUALITY.csv" -NoTypeInformation -Encoding UTF8
+$trace | Export-Csv "$ev\T11_FILE-TRACE.csv" -NoTypeInformation -Encoding UTF8
+$rows | Format-Table -AutoSize | Out-String
+"沙箱根：$sim"
