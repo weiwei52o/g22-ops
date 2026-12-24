@@ -1,0 +1,14 @@
+### T6a rollback -Env ch1（house 未部署、备份无 house）
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\prod -Source D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\backup_ch1_only
+exit=0
+
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\backup_ch1_only
+环境范围：ch1（本次 3 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\xinshou.mint 已恢复改前哈希
+rollback: PASS（本次范围内全部回到改前状态）
+Zhengzong\castlenpc\tailormgr.mint 当前=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F 期望改前=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F 一致=True
+Zhengzong\itemnpc\effecttool.mint 当前=0B19F77CF467F0F001EF974C5E281229AF51DDACD2117C4F5ADED97A1FF75084 期望改前=0B19F77CF467F0F001EF974C5E281229AF51DDACD2117C4F5ADED97A1FF75084 一致=True
+Zhengzong\xinshou.mint 当前=1827BA03A72252479C1FBE5F054EC833430B6139E9AECBE6B48BBED0711EAF37 期望改前=1827BA03A72252479C1FBE5F054EC833430B6139E9AECBE6B48BBED0711EAF37 一致=True

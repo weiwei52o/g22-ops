@@ -1,0 +1,7 @@
+### T3 现役哈希不符
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T3\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T3\prod
+exit=1
+
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 现役改前哈希不符（已被改动或已打过补丁）：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T3\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint -> CCC8869A09ED5063EC6506A04EC8C27D58403C57F0AC0782372EF40A562F11EB
+生产零写入判定（含漂移文件本身未被改）：True

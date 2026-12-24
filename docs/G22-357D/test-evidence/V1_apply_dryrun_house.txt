@@ -1,0 +1,9 @@
+### apply -Env house -DryRun （最终版 311A0978…）
+exit=0
+
+apply 前置校验 PASS：3 个目标（-Env house）
+  计划 house  Zhengzong\castlenpc\tailormgr.mint
+  计划 house  Zhengzong\itemnpc\effecttool.mint
+  计划 house  Zhengzong\xinshou.mint
+
+DryRun：仅校验与列计划，未写入任何文件、未创建备份目录。

@@ -1,0 +1,9 @@
+### T4 部分写入失败（第2个目标被独占锁）
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4\prod
+exit=1
+
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 现役文件无法读取（被独占/权限/磁盘异常）：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint -> The process cannot access the file 'D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint' because it is being used by another process.
+已写入清单出现：False
+未写入清单出现：False
+结论标记：apply: FAIL 前置校验不通过，生产零写入（共 1 项）

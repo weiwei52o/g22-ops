@@ -1,0 +1,13 @@
+### T7 第三种哈希拒绝覆盖
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T7\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T7\prod -Source D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T7\backup_ch1
+exit=1
+
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T7\backup_ch1
+环境范围：ch1（本次 3 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\xinshou.mint 已恢复改前哈希
+REFUSED  ch1 Zhengzong\itemnpc\effecttool.mint 第三种状态，拒绝覆盖：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T7\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint 当前 D2D44790FB7A7AF2E5C964AAAEE23F1B3A6DFDC53CBE4BE97A4A7D3AA7D45CFD（人工调查来源后再处置）
+
+rollback: FAIL（存在拒绝项，需人工调查；未覆盖任何第三种状态文件）
+第三种状态文件回滚后哈希未变：True  hash=D2D44790FB7A7AF2E5C964AAAEE23F1B3A6DFDC53CBE4BE97A4A7D3AA7D45CFD

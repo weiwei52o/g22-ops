@@ -1,0 +1,1 @@
+注入 diff（仅测试副本）：在前置校验通过后、写入循环前插入 [IO.File]::Open([1].live,'Open','ReadWrite','None')，使第 2 个目标写入阶段崩溃

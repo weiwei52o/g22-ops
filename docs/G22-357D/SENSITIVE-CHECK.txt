@@ -1,0 +1,6 @@
+G22-357D 敏感信息检查
+检查时间：2026-12-25
+范围：06_Documentation\G22-357D\ 全树（29 个文件，含报告、diff、脚本副本、测试证据）
+关键词：password / passwd / pwd= / secret / token / apikey / api_key / PRIVATE KEY / wenwen@ / 内网 IP 直连 http://x.x.x.x
+结果：无命中。
+说明：脚本内路径均为本机盘符路径（D:\G22_CENTER\...），不含凭据、令牌、账号口令；测试证据中的路径为沙箱 _sim_* 目录。

@@ -1,0 +1,20 @@
+### T11b rollback -Env both 正常回滚（沙箱）
+arg: -Env both -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\prod -Source D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\root\apply_backup_20261225_064838
+exit=0
+
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\root\apply_backup_20261225_064838
+环境范围：both（本次 6 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     house Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+PASS     house Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\xinshou.mint 已恢复改前哈希
+PASS     house Zhengzong\xinshou.mint 已恢复改前哈希
+rollback: PASS（本次范围内全部回到改前状态）
+before-ok ch1    Zhengzong\castlenpc\tailormgr.mint       True
+before-ok house  Zhengzong\castlenpc\tailormgr.mint       True
+before-ok ch1    Zhengzong\itemnpc\effecttool.mint        True
+before-ok house  Zhengzong\itemnpc\effecttool.mint        True
+before-ok ch1    Zhengzong\xinshou.mint                   True
+before-ok house  Zhengzong\xinshou.mint                   True

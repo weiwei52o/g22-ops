@@ -1,0 +1,14 @@
+### T6b rollback -Env both（house 为改前，应 SKIP 不失败）
+arg: -Env both -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\prod -Source D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\backup_ch1_only
+exit=0
+
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T6\backup_ch1_only
+环境范围：both（本次 6 个目标）
+
+SKIP     ch1 Zhengzong\castlenpc\tailormgr.mint 已是改前状态，无需回滚
+SKIP     house Zhengzong\castlenpc\tailormgr.mint 已是改前状态，无需回滚
+SKIP     ch1 Zhengzong\itemnpc\effecttool.mint 已是改前状态，无需回滚
+SKIP     house Zhengzong\itemnpc\effecttool.mint 已是改前状态，无需回滚
+SKIP     ch1 Zhengzong\xinshou.mint 已是改前状态，无需回滚
+SKIP     house Zhengzong\xinshou.mint 已是改前状态，无需回滚
+rollback: PASS（本次范围内全部回到改前状态）

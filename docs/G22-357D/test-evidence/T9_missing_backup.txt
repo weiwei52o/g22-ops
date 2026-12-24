@@ -1,0 +1,12 @@
+### T9 单服已部署但缺备份 → PARTIAL/exit1
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\prod -Source D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\empty_backup
+exit=1
+
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\empty_backup
+环境范围：ch1（本次 3 个目标）
+
+NOBACKUP ch1 Zhengzong\castlenpc\tailormgr.mint 来源缺备份：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\empty_backup\ch1__Zhengzong_castlenpc_tailormgr.mint（该服本次可能未部署）
+NOBACKUP ch1 Zhengzong\itemnpc\effecttool.mint 来源缺备份：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\empty_backup\ch1__Zhengzong_itemnpc_effecttool.mint（该服本次可能未部署）
+NOBACKUP ch1 Zhengzong\xinshou.mint 来源缺备份：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T9\empty_backup\ch1__Zhengzong_xinshou.mint（该服本次可能未部署）
+
+rollback: PARTIAL（上述文件有改后哈希但来源缺备份，未回滚；其余已处理）

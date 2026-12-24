@@ -1,0 +1,22 @@
+### T11a apply -Env both 正常部署（沙箱）
+arg: -Env both -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\prod
+exit=0
+
+apply 前置校验 PASS：6 个目标（-Env both）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 house  Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 house  Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+  计划 house  Zhengzong\xinshou.mint
+ch1    Zhengzong\castlenpc\tailormgr.mint             OK 16462B
+house  Zhengzong\castlenpc\tailormgr.mint             OK 16462B
+ch1    Zhengzong\itemnpc\effecttool.mint              OK 44859B
+house  Zhengzong\itemnpc\effecttool.mint              OK 44859B
+ch1    Zhengzong\xinshou.mint                         OK 151697B
+house  Zhengzong\xinshou.mint                         OK 151697B
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\root\apply_backup_20261225_064838
+apply 日志：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T11\root\apply_log_20261225_064838.csv
+apply: PASS（文件已落盘；功能验收需游戏内实测，不等于功能验收成功）
+提示：按运维规范重启对应服务进程后生效；本脚本不启停服务。

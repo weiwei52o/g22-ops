@@ -1,0 +1,1 @@
+注入 diff（仅测试副本）：在 $ah = Get-Sha256 $p.live 之前插入 Add-Content -LiteralPath $p.live -Value 'TAMPER'（模拟写入后哈希不符）

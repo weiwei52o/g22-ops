@@ -1,0 +1,27 @@
+### T4b 部分写入失败（写入阶段第2个目标被独占锁）
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\prod
+exit=2
+
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+ch1    Zhengzong\castlenpc\tailormgr.mint             OK 16462B
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\root\apply_backup_20261225_064837
+apply 日志：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\root\apply_log_20261225_064837.csv
+
+apply: FAIL —— 备份失败：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint -> D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\root\apply_backup_20261225_064837\ch1__Zhengzong_itemnpc_effecttool.mint；The process cannot access the file 'D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T4b\prod\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint' because it is being used by another process.
+  已写入并校验通过：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint
+  已写入但校验失败（必须回滚）：
+    （无）
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：核对上面失败原因后重跑；已写入部分如不需要可用 rollback.ps1 回滚。
+已写入并校验通过清单出现：True
+未写入清单出现：True
+第1个目标已写入（=改后哈希）：True
+第3个目标未被写入（=改前哈希）：True

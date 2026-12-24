@@ -1,0 +1,13 @@
+### T8 备份完整性不符拒绝
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T8\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T8\prod -Source D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T8\backup_bad
+exit=1
+
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T8\backup_bad
+环境范围：ch1（本次 3 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+REFUSED  ch1 Zhengzong\xinshou.mint 备份完整性不符（备份哈希≠改前哈希）：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T8\backup_bad\ch1__Zhengzong_xinshou.mint -> FB2E019B3B993836A55496BB1591FE21EBE5DABFCBF4E6C59D982E501D1D9D9A
+
+rollback: FAIL（存在拒绝项，需人工调查；未覆盖任何第三种状态文件）
+该文件未被可疑备份覆盖：True

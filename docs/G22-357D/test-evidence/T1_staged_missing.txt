@@ -1,0 +1,8 @@
+### T1 staged 缺失
+arg: -Env both -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T1\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T1\prod
+exit=1
+
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 缺 staged 文件：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T1\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint
+生产零写入判定：True
+备份目录是否创建：False

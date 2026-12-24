@@ -1,0 +1,7 @@
+### T10 登记表越界行 → exit4 零写入
+arg: -Env both -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T10\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T10\prod
+exit=4
+
+apply: FAIL 登记表范围校验不通过（零写入）
+  - 登记表非法行 [ch1] [Zhengzong\duanzaoshi.mint]：rel 超出本次范围「Zhengzong\duanzaoshi.mint」
+生产零写入判定：True

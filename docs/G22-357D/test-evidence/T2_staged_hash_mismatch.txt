@@ -1,0 +1,7 @@
+### T2 staged 哈希不符
+arg: -Env both -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T2\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T2\prod
+exit=1
+
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - staged 哈希不符（staged 包被改动或登记表过期）：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T2\root\staged\house\Zhengzong\xinshou.mint -> C23F69E3B0687F1FDFB572056821AC19F259D5669BCA3B77973B4349A1073CC3
+生产零写入判定：True

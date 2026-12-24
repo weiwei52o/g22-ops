@@ -1,0 +1,26 @@
+### T5 写入后哈希不符（注入副本）
+arg: -Env ch1 -Root D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T5\root -BaseDir D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T5\prod
+exit=3
+
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+ch1    Zhengzong\castlenpc\tailormgr.mint             FAIL 16470B
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T5\root\apply_backup_20261225_064835
+apply 日志：D:\G22_CENTER\07_Deploy\G22-357D\_sim_064833\T5\root\apply_log_20261225_064835.csv
+
+apply: FAIL —— 写入后哈希不符，立即停止后续写入：Zhengzong\castlenpc\tailormgr.mint [ch1]
+  已写入并校验通过：
+    （无）
+  已写入但校验失败（必须回滚）：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint（现 412EF7BE547D86AF9097A7DDE4A4C73E7FCA74B008E04AFD1B7F9B87B25A823D ≠ 期望 2F83F52322231B3CC21A8BA83BCFDC68A7494820C6C7CCE839D4D570087DE729）
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：用 rollback.ps1 回滚已写入文件（只接受「当前哈希=改后哈希」），再人工调查磁盘/杀软/写盘异常。
+
+注入副本哈希：AE0ED73DED62B60E15F437120B6DC882D844F9482A021B75A2D9F3234018EDED
+交付脚本 apply.ps1 哈希（未改）：311A09780FF5C04C5A62D655E295129FB713BA321BBA756AA4C085BE93E11961
