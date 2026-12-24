@@ -1,0 +1,50 @@
+{
+  "CH1/NpcInfo.xml": {
+    "before_sha": "44ddca4255752f5efe91d677b9c7bf53e0479a87c0644f617ffd99976e743a7c",
+    "after_sha": "15a6d393524cc98d44565456a545d6c3f6265ebb614670412afd2bfc88ae3a0c",
+    "before_size": 1078206,
+    "after_size": 1078254
+  },
+  "CH1/NPC.xml": {
+    "before_sha": "e82ac48e6aabbe23ae356732bc9ac26853f46b251d992c3de680dc61b7e08fb5",
+    "after_sha": "69a7c2192e8e2d9048eea969401f096eec01b983a7ccabe1303cfa30250e47f9",
+    "before_size": 4307364,
+    "after_size": 4306674
+  },
+  "HOUSE/NpcInfo.xml": {
+    "before_sha": "44ddca4255752f5efe91d677b9c7bf53e0479a87c0644f617ffd99976e743a7c",
+    "after_sha": "15a6d393524cc98d44565456a545d6c3f6265ebb614670412afd2bfc88ae3a0c",
+    "before_size": 1078206,
+    "after_size": 1078254
+  },
+  "HOUSE/NPC.xml": {
+    "before_sha": "d514b51809d96623c5796effee3210e6fdfc444451e7159239ddd66e1d203720",
+    "after_sha": "e3d51e279b89393eacbf76bcb12a1e3a8a89f98536d0c2d89e323e57f6972162",
+    "before_size": 4307360,
+    "after_size": 4306670
+  },
+  "client/pack_blob": {
+    "off": 101514088,
+    "cs": 21033,
+    "before_sha": "c856c20d8b904ceaf736e8edb309820610e626cb6cd0412186dcd197bd39a538",
+    "after_sha": "e5b5e36c489a0a2fa317c8528c683206d87e4963ef504fdad9dc1ab9f7c5eeec"
+  },
+  "client/npcinfo.china.txt": {
+    "before_sha": "06e8efec6dbeb44ed3c28737f31929d1b67b15d82299f9160b3ea498c73de3d0",
+    "after_sha": "c9acbff1f304dc0bba4e5319f1f0c0b7682e22ce1a20f2d247d2e5ec9d746d59",
+    "before_size": 71648,
+    "after_size": 71648
+  },
+  "client/table_change": {
+    "key": "469",
+    "old": "村民",
+    "new": "莱恩",
+    "dict_line": "469\t村民 -> 469\t莱恩"
+  },
+  "client/pack_block": {
+    "index": 96,
+    "start": 100663296,
+    "size": 1048576,
+    "md5_new": "e7dbb4cda1f44b5538581d09ae64478c"
+  }
+}

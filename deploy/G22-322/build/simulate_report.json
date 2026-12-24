@@ -1,0 +1,25 @@
+{
+  "pack_size_before": 433536262,
+  "pack_size_after": 433536262,
+  "pack_size_unchanged": true,
+  "entry_meta": [
+    101514088,
+    21033,
+    71648,
+    1
+  ],
+  "decoded_len": 71648,
+  "decoded_equals_staged": true,
+  "decoded_has_lai_en": true,
+  "decoded_has_cunmin_at_469": false,
+  "diff_first_offset": 102514409,
+  "diff_last_offset": 102535440,
+  "diff_within_patched_range": true,
+  "changed_1mb_blocks": [
+    97
+  ],
+  "new_pack_sha256": "3737e6b78f1eddd6046f38ef9c49131105a45e950dfe058be29729fda206d1a8",
+  "manifest_line_len_unchanged": true,
+  "manifest_old_line": "package/470_SQ.pack|433536262|AB1D0213D755947540556F4DD1B4A5CA9A2BA96814ACB2ADF053BB28964198ED|C",
+  "manifest_new_line": "package/470_SQ.pack|433536262|3737e6b78f1eddd6046f38ef9c49131105a45e950dfe058be29729fda206d1a8|C"
+}
