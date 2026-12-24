@@ -5,6 +5,7 @@
 - 复核对象：`07_Deploy\G22-357\staged\{ch1|house}\Zhengzong\{castlenpc\tailormgr.mint, itemnpc\effecttool.mint, xinshou.mint}`（3 文件 × 2 服 = 6 份，双服同哈希）
 - 本轮性质：**只读复核 + 材料归档 + 普通 Git 提交**。未执行 `apply.ps1`，未改生产、未改 staged、未启停服务、未改库。
 - 总判定：**无 BLOCK；A/B/C 三项均 PASS，附 5 条 WARNING 与 1 条脚本 WARNING（见风险清单）。**
+- **在线复核直达索引：[REVIEW-INDEX.md](REVIEW-INDEX.md)**（12 类关键材料逐项 GitHub 直达链接，配 `code\` 三份改前改后完整代码摘录）。
 - 静态 PASS ≠ 实机 PASS：四条游戏内路径（材料不足 / 满背包置换 / 多本旧手册 / 圣杯补发失败）均未实机验证。
 
 ## 文件索引
@@ -24,6 +25,10 @@
 | `STATIC-CHECK.txt` | 本轮现场执行 `verify.ps1` 的完整输出（哈希、锚点、括号、编码、生产未改动） |
 | `SENSITIVE-CHECK.txt` | 六类敏感模式扫描记录（IP / 保护账号 / 凭据 / 连接串 / 邮箱 / 内网地址） |
 | `SYNC.md` | Gitea 提交号、GitHub 同步提交号、HEAD 一致性证据 |
+| `REVIEW-INDEX.md` | G22-357C 新增：全部复核材料的 GitHub 在线直达链接（逐项） |
+| `code\A_tailormgr_code.md` | `OnExchange` 改前 L284-357 / 改后 L284-357 完整函数体（只读摘录） |
+| `code\B_effecttool_code.md` | `OnTalk` + `UpdateTool` 改前改后完整函数体与调用点（只读摘录） |
+| `code\C_xinshou_code.md` | `xinshou` `OnTalk` 改前 L25-178 / 改后 L25-185 完整函数体（只读摘录） |
 
 ## 复核入口建议（按顺序看）
 
