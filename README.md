@@ -2,46 +2,60 @@
 
 G22（幽幽洛奇 / 新商城端）**运维脚本、发布链路、服务端网页代码与现役配置快照**的统一版本管理仓库。
 
-- 本仓库是 **D:\g22 的受控镜像副本**，不是生产目录。生产目录（`D:\g22`）**永不执行 `git init`**。
-- 仓库只收"文本与脚本"，不收二进制资源、数据库、运行数据、备份与大型 pack。
-- 首次基线：`[G22-249] Initial baseline`（2026-12-23）。
+- 本仓库是**受控副本**，不是生产目录；生产目录（`D:\G22_CENTER\01_Server\Production`）**永不执行 `git init`**。
+- 只收"文本与脚本"：不收二进制资源、数据库、运行数据、备份与大型 pack。
+- 首次基线：`[G22-249] Initial baseline`（2026-12-23）。当前基线：见 `git log -1`。
 
 ## 目录结构
 
-| 目录 | 来源 | 内容 |
+| 目录 | 生产来源 | 内容 |
 | --- | --- | --- |
-| `root/` | `D:\g22\*` | 顶层启动/停止脚本、说明文档（`启动G22服务端.ps1`、`停止G22服务端.ps1`、`AGENTS.md` 等） |
-| `server_root/` | `D:\g22\_newshop\server\*` | 编号启动 bat（`00_一键启动全部.bat` … `10_频道进度监视.bat`）、`_start_all.ps1`、`_bind_affinity.ps1`、SQL 代理脚本、开服说明 |
-| `wwwroot/web/` | `...\server\wwwroot\web\**` | IIS 站点源码：`aspx` / `aspx.cs` / `ashx` / `App_Code\*.cs` / 站点 `web.config`（含口令的站点配置见 `docs/EXCLUDED.md`） |
-| `launcher/` | `...\server\_master\Launcher\` | 现役更新清单 `files.txt` / `files.txt.sig` / `removed.txt` / `version.txt` / `cleanup.txt` / `server.txt` / `web.config` |
-| `tools/` | `D:\g22\_tools\*.ps1|*.py` + `launcher_signing\` | 运维与逆向脚本全集；启动器签名工具链（私钥 `priv.xml` 不在库内） |
-| `config/` | `NpcClient_ch1` / `GameServer64_ch1` | 主频道现役配置实况副本：`gameserver_ch1\ServerInfo.ini`、`gameserver_ch1\__ServerInfo.ini`、`npcclient_ch1\oasis_config.ini`。`NPCClient.xml` / `NPCAccount.xml` 因含 `sa` 口令字面量未入库（见 `docs/EXCLUDED.md` 第四节） |
-| `templates/` | 脱敏副本 | `dl.ashx`、根 `web.config` 的 `<REDACTED>` 版本，仅供读懂结构与 diff，**不可部署** |
-| `docs/` | — | `MANIFEST.csv`（逐文件来源/字节/SHA256）、`EXCLUDED.md`（排除清单与原因） |
+| `root/` | `D:\G22_CENTER\`* | 顶层启停脚本、`AGENTS.md`（项目级硬规则，权威） |
+| `server_root/` | `Production\`* | 20 个编号启动 bat、`_start_all.ps1`、`_bind_affinity.ps1`、`说明_手动开服顺序.txt`；已退役脚本在 `_deprecated/` |
+| `wwwroot/web/` | `Production\wwwroot\web\**` | IIS 站点源码（`aspx` / `aspx.cs` / `ashx` / `App_Code\*.cs` / 站点 `web.config`；含口令的配置见 `docs/EXCLUDED.md`） |
+| `launcher/` | `Production\_master\Launcher\` | 现役更新清单 `files.txt` / `files.txt.sig` / `removed.txt` / `version.txt` / `cleanup.txt` / `server.txt` |
+| `tools/` | `D:\G22_CENTER\05_Tools\` | 运维与逆向脚本全集（`Scripts\_tools`、`Utilities\RE_Tools`）+ 启动器签名工具链（私钥 `priv.xml` 不入库） |
+| `config/` | `GameServer64_ch1` / `NpcClient_ch1` | 现役配置实况副本：`ServerInfo.ini`、`__ServerInfo.ini`、`oasis_config.ini`（`NPCClient.xml` / `NPCAccount.xml` 含 `sa` 字面量，未入库） |
+| `deploy/` | `D:\G22_CENTER\07_Deploy\` | 各任务补丁包与 `apply/verify/rollback` 脚本 |
+| `docs/` | `D:\G22_CENTER\06_Documentation\` | 任务报告（`docs/<任务号>/`）+ `MANIFEST.csv`、`EXCLUDED.md`、`CREDENTIALS.md`、魔改台账 |
+| `templates/` | 脱敏副本 | `dl.ashx`、根 `web.config` 的 `<REDACTED>` 版本，仅供读懂结构，**不可部署** |
 
 ## 铁律
 
-1. **生产目录零修改**：本仓库所有内容都是 `Copy-Item` 出来的副本，改动永远先在仓库里做，再按发布流程落地到 `D:\g22`。
-2. **编码不转换**：`.gitattributes` 已设 `* -text`，Git 不碰换行与编码。原始文件里存在 CP949/EUC-KR（韩文注释）、UTF-16LE（部分配置）、GBK（中文化文本），**禁止批量转码**。
-3. **机密不入库**：数据库连接串（`sa` 口令）、`machineKey`、私钥 `priv.xml`、站点口令一律排除，明细见 `docs/EXCLUDED.md`。
-4. **大文件不入库**：单文件 > 5MB 禁止直接提交；> 2MB 需在提交说明里写理由。二进制资源（`*.pack`、`*.dll`、`*.exe`、`*.mdf`）一律排除。
-5. **提交信息带任务号**：`[G22-249] Initial baseline`、`[G22-250] …`。任务号对应 `D:\G22_PROJECT_MEMORY` 台账条目（CHG/BUG/TEST）。
-6. **发布锚点仍是签名**：`launcher/files.txt.sig` 才是客户端更新的唯一权威锚点，本仓库只保存其历史，不替代签名流程（签名仍用 `tools/launcher_signing/签名更新清单.ps1`，私钥不在库内）。
+1. **生产目录零修改**：仓库内容都是 `Copy-Item` 出来的副本；改动先在仓库做，再按发布流程落地到生产。
+2. **编码不转换**：`.gitattributes` 已设 `* -text`。原始文件存在 CP949/EUC-KR（韩文注释）、UTF-16LE（部分配置）、GBK（中文化文本），**禁止批量转码**。
+3. **机密不入库**：数据库连接串、`machineKey`、私钥 `priv.xml`、站点口令、DPAPI 密文一律排除，机制见 `docs/CREDENTIALS.md`，明细见 `docs/EXCLUDED.md`、`SECURITY.md`。
+4. **大文件不入库**：单文件 > 5 MB 禁止提交，> 2 MB 需在提交说明写理由。
+5. **提交信息带任务号**：`[G22-xxx]`，对应 `D:\G22_CENTER\03_Project_Memory` 台账条目（CHG/BUG/TEST/REV）。
+6. **发布锚点仍是签名**：`launcher/files.txt.sig` 是客户端更新的唯一权威锚点；本仓库只保存历史，不替代签名流程。
+7. **不 force push、不重写历史、不擅自 `git rm --cached`**。
 
-## 远程
+## 远程与认证
 
 ```
-http://192.168.1.2:3000/wenwen/g22-ops.git   （飞牛 fnOS 上的 Gitea 28.5.0，内网）
+http://192.168.1.2:3000/wenwen/g22-ops.git   （飞牛 fnOS 上的 Gitea，内网）
 ```
 
-认证走 Windows 凭据管理器（GCM generic provider），**Token 与口令不进仓库、不进日志**。
+- 认证走 Windows 凭据管理器（GCM），**Token 与口令不进仓库、不进日志**。
+- 仓库当前为 **public**（见 `SECURITY.md` 第 3 节：这是刻意的，用于匿名只读协作），push 仍需认证。
 
 ## 与台账的关系
 
-- 台账（`D:\G22_PROJECT_MEMORY`）= 为什么改、改了什么、怎么验证。
+- 台账（`D:\G22_CENTER\03_Project_Memory`）= 为什么改、改了什么、怎么验证（唯一事实源）。
 - 本仓库 = 改成什么样（可 diff、可回滚的代码版本）。
-- 两边的连接点：提交信息里的 `[G22-xxx]`，以及台账条目里的 `Git: <short-hash>`。
+- 连接点：提交信息里的 `[G22-xxx]`，以及台账条目里的 `Git: <short-hash>`。
+
+## 怎么用这个仓库
+
+| 我想知道 | 看哪里 |
+| --- | --- |
+| 现在是什么状态 | `PROJECT_STATUS.md` |
+| 还有什么没做 | `TASKS.md` |
+| 以前都干了什么 | `CHANGELOG.md` + `git log` |
+| 要往哪走 | `ROADMAP.md` |
+| 能公开什么、不能公开什么 | `SECURITY.md` |
+| 改代码的规矩 | `CONTRIBUTING.md`、`root/AGENTS.md` |
 
 ## 回滚
 
-删除整个 `D:\G22_REPO` 即完全回退到"无版本管理"状态，**不影响生产环境任何一个字节**——因为生产文件从未被 Git 接管。
+删除整个 `D:\G22_CENTER\04_Repository\g22-ops` 即回到"无版本管理"状态，**不影响生产环境任何一个字节**——生产文件从未被 Git 接管。恢复来源：`D:\G22_CENTER\08_Original_Backups\G22-330_repo_server_root_before\g22-ops_all_20261224.bundle`（改前整仓 bundle）。

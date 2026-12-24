@@ -66,5 +66,42 @@ UserNofify-Log.txt
 **/secrets/
 **/secrets/**
 _secrets/
+**/_secrets/
 **/g22.secrets.json
 *.secrets.json
+
+# ==== G22-336 补漏 ====
+# 调试输出目录（mint 引擎会在 <工作目录>\debug\ 下写 *.mint_message.log；
+# MessageDefinition.log 本代 DLL 只删不写，但目录规则仍要挡住）
+debug/
+**/debug/
+*.mint_message.log
+*MessageDefinition.log
+
+# 崩溃转储与崩溃报告（体积大且可能含进程内存中的明文口令）
+*.dmp
+**/Dump/
+**/Dump/**
+CrashReportLog.txt
+baseinfo.json
+
+# 分卷备份
+*.7z.001
+*.part1.rar
+*.part01.rar
+*.zip.001
+*.tar.gz.*
+*.bundle
+
+# Office/PDF 交付物（体积大、无 diff 价值；需要时单独批准入库）
+*.docx
+*.xlsx
+*.pptx
+*.pdf
+
+# 客户端联接与凭据缓存
+*.rdp
+*.ovpn
+.gitea-token
+*git-credentials*
+
