@@ -22,14 +22,16 @@ D:\g22\_secrets\g22.secrets.json      # Windows DPAPI（CurrentUser）密文，�
 - ACL：已 `icacls /inheritance:r`，仅 Administrators / SYSTEM / 本机用户
 - `.gitignore` 已封：`_secrets/`、`**/_secrets/`、`**/secrets/`、`*.secrets.json`、`priv.xml`、`*.pfx/*.pem/*.key`、`_netrc`、`.git-credentials`
 
-## 3. 仓库可见性为何是 public（自 2026-12-24）
+## 3. 仓库可见性与对外只读路径
 
-G22-335 曾建议把仓库改为 Private；**G22-336（用户决定）改为保持 Public**，目的是让外部审查方（ChatGPT 等）能匿名**只读**仓库协助审查。
+**实况（2026-12-24 23:40 实测）**：Gitea `wenwen/g22-ops` 当前 `private=true`，匿名访问仓库页与 `/api/v1/repos/...` 均 **404**；GitHub `weiwei52o/g22-ops` 为 `private=false`，匿名可读。因此现在"外部只读审查"的入口是 **GitHub 镜像**，不是 Gitea。
 
-对应的安全前提（缺一不可）：
+G22-335 曾建议把仓库改为 Private，**G22-336（用户决定）当时保持 Public** 以便外部审查；之后 Gitea 侧被置为 Private（G22-342 发现，非本轮操作、未改动）。是否改回 public 属用户的可见性决策，本轮只记录不改。
 
-1. 仓库内**无任何真实凭据、无玩家数据**（2026-12-24 全量 `git grep` 复核，结论见 G22-338 报告）；
-2. 匿名权限只到 **pull**：`/api/v1/.../collaborators` 匿名返回 **401**，push 需认证；
+无论 public 还是 private，以下安全前提都成立（缺一不可）：
+
+1. 仓库内**无任何真实凭据、无玩家数据**（G22-342 复核：1,801 个文本文件、1,989 个受控文件全量 SHA256 清单；关键词命中 55 个文件，逐条确认为 `Get-G22Secret -Name <键名>` 取值写法或占位符，**无一条明文口令/Token**；Git 历史中无 `priv.xml`/`*.pfx`/`*.pem`/`.env` 等凭据文件被提交过）；
+2. 匿名权限最多只到 **pull**：`/api/v1/.../collaborators` 匿名返回 **401**，push 需认证；GitHub 侧为只读镜像（Push Mirror 单向同步，GitHub 本身不接受本地上推）；
 3. **禁止匿名注册**：账号只由管理员创建（不开放自助注册）；
 4. 管理入口（`/admin`、Docker API、fnOS 管理界面）**不对公网暴露**；
 5. 一旦发现任何凭据误入库：**先轮换该凭据**，再清理（清理不等于撤销泄露）。
@@ -70,3 +72,5 @@ git diff --cached --stat | Sort-Object
 
 - 历史与现有文档中多次出现"保护账号 `1111` / `123123`"字样（作为"禁止使用"的说明）。它**不是凭据对**，但字面上形似账号口令；如需彻底消除，需批量改写历史文档（**会破坏文本保真**，待批准）。
 - `deploy/G22-289/apply.log`、`deploy/G22-289/verify.log` 是已入库的日志文件，与 `*.log` 规则冲突（历史遗留，未做 `git rm --cached`）。
+- `tools/_dec_ini.py`、`_dec_ini2.py` 内有 `b"Your32ByteFixedKeyHere123456"`：这是**占位密钥示例**（原名写死的示例串，非生产密钥），已记录在案；如判定为误导风险，可改为从 `Get-G22Secret` 取值（需单独立项）。
+- G22-342 另复核：`.gitignore` 已覆盖 `*.log`、`debug/`、`*.dmp`、`secrets`、`priv.xml`、凭据缓存等类别；工作区中仅 `deploy/G22-315`、`G22-317`、`G22-322` 的 `apply/precheck` 日志与 `build/*.bin` 被规则挡住（未入库，符合预期）。

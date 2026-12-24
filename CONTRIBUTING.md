@@ -72,7 +72,11 @@
 - 多人或多 AI 同时改同一文件：才开分支 + PR，PR 里必须列"改了哪些文件、每个文件为什么、怎么验证"。
 - PR 合并前必须有一次 `check`/`selfcheck` PASS 记录。
 
-## 7. 谁可以推
+## 7. 谁可以推（含镜像规则）
 
 - 只有持有 Gitea `wenwen` 账户凭据的操作者可以 push（凭据在 Windows 凭据管理器）。
 - **匿名/外部审查方（如 ChatGPT）只读**：不给账号、不给 Token、不给 SSH 私钥，只给仓库 URL 与 API/raw 读法（见 `docs/G22-336_公网匿名只读访问调查.md`）。
+- **GitHub 是只读镜像，永不当源**：`https://github.com/weiwei52o/g22-ops` 由 Gitea Push Mirror 单向同步（`sync_on_commit=true`、10 分钟间隔）。因此：
+  1. 不用 `git remote add github` 本地直推，不在 GitHub 网页编辑/合并/建分支；
+  2. 同步失败时先读 Gitea 镜像记录的 `last_error` 原文（403 多为 PAT 权限/仓库授权问题），**不要**删库重建或强制覆盖；
+  3. 镜像 HEAD 与主仓不一致时以**主仓**为准，先查主仓是否领先（未推送提交不会出现在镜像里）。
