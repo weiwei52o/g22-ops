@@ -52,3 +52,7 @@
 
 - `PaymentConfirm.aspx.cs` 第 42 行的 `password=123456` 只是**脱敏显示用的过期字面量**，不参与连接；本轮已改为正则遮蔽，不再出现该字符串。
 - 历史文档类（`架设.txt` 等）中的示例口令属文档内容，按"用户不吹毛求疵"口径保留。
+
+## H. G22-316 审计大件（体积超限，按 §51.4 不入库）
+
+- `06_Documentation\G22-316\_work\ops.csv`：20.4 MB（133,700 行道具/货币操作抽取）。入库版本已改存生成脚本 `_work\scan_ops.ps1`，可原样重跑复现；同目录 `rule_hits2/3.csv`、`removeitem_singlearg.csv`、`deepcheck\*.csv` 已入库。

@@ -1,0 +1,17 @@
+编号,级别,判定,类别,文件,位置,触发条件,影响,证据等级,修复建议
+V-01,P1,真实,道具与货币,GameServer64_ch1\data\script\Zhengzong\questnpc.mint,OnReward 268-271,背包或装备栏无空位导致 AddItemEx 返回空,委托券 40101001 已被清空但金币/标记物/印章未到账,当天收益全损且券不可恢复,E1,逐件 AddItemEx 判 IsNull 成功后再 RemoveItemCls；或预检背包空位≥3；RemoveItemCls 带数量
+V-02,P1,真实,道具与货币,Zhengzong\itemnpc\invitation.mint,OnTalk 71-74,背包满导致 50002015 创建失败,凭证 50002014 已删、邀请函未生成；或对空对象 SetExtraDesc 抛异常,E1,先 AddItemEx 判空成功再删凭证；_item 判空后再 SetExtraDesc
+V-03,P1,真实,道具与货币,Zhengzong\itemnpc\effecttool.mint,AddTotem 388-447,背包满导致 30000012 重建失败,图腾被清空且 40+ 次属性写入落空；强化数据只存在于本次调用,E1,先建判空写完属性+同步成功后再扣 1 个
+V-04,P1,潜在,道具与货币,Zhengzong\duanzaoshi.mint,ForgeAccFable 1143-1171,1143 创建失败,若引擎忽略空对象则底装被销毁+4 组材料被扣且无成品；若抛异常则操作中断,E1+INFERRED,1143 后立即判空提示并 return
+V-05,P1,潜在,道具与货币,Zhengzong\totemnpc\goblet.mint,OnTalk 22-31,同时持有≥2 个 30000001,RemoveItemCls 单参数清空全部只换 1 件升级品,E1,改 RemoveItemCls(30000001;1)
+V-06,P1,潜在,道具与货币,Zhengzong\itemnpc\relicnpc.mint,OnTracing 115-121,背包满导致奖励创建失败,容器被 DestroyItem 销毁、银币未到账（同文件 OnAgain/OnRelic 有判空，本函数没有）,E1,补 IsNull 判定后再 DestroyItem
+V-07,P2,真实,道具与货币,Zhengzong\itemnpc\peelmetal.mint,onPeelMatal 119-138,目标装备已有鉴定/载体 20001101 创建失败,已有鉴定被静默覆盖无二次确认；空目标转移可能异常；材料最后扣,E1,覆盖前二次确认+载体判空+材料前置扣除
+V-08,P2,真实,道具与货币,Zhengzong\blackmarket.mint,UnsealMetal 976-978,临时载体 40101011 创建失败,TransferMetalware 目标为空，鉴定可能中间态丢失,E1,判空并失败回滚
+V-09,P2,真实,副本与结算,Zhengzong\totemnpc\goblet.mint 等 4 个同名文件,CH1 vs HOUSE 逐行 diff,同一功能在两频道服执行,HOUSE 圣杯缺 _dungeon.IsNull 保护；twinpillar 坐标与 monsterNick 不同 → 行为不一致,E1,以 CH1 为准统一 HOUSE 四文件
+V-10,P2,真实,副本与结算,FieldQuest\g21_boss_ndg_Level4_seq_1.mint 等 5 个原创 Raid,OnRewardEvent 172-207,结算时在场即可,honor<1000 与零贡献角色同样拿保底（id:2000 x30000 + 印章 x6），可多开小号刷；注释 5w 与实际不一致,E1,加 honor 或贡献门槛；核对 id:2000 面值
+V-11,P2,真实,NPC与交互入口,GameServer64_house\data\script,korea\npc\variable\event - 副本\ 等,维护或链接指向复制件时,HOUSE 多 537 文件（534 副本目录+3 item52391 副本），易漏改造成 V-09 漂移,E1,确认无链接引用后归档清出运行目录（需授权）
+V-12,P2,真实,角色数据安全,全库 2854 行 RemoveItemCls 单参数,Zhengzong 206 / dungeon2 289 / Korea 1631 / Event 625 等,任意使用处,V-01/V-05 已实例化损失，其余未逐条判定,E1,新增代码统一带数量；206 处 Zhengzong 逐条确认（独立任务）
+V-13,P3,误报,NPC与交互入口,Zhengzong\itemnpc\gmpanel.mint,40 行门禁,无,API 语义为"尚未持有"，门禁正确；且 item5000001 指向 disabled_panel.mint 空桩、gmpanel 全库 0 引用,E1,无需修改
+V-14,P3,真实,任务与活动奖励,Zhengzong\xinshou.mint,OnSkipG9 1897-1975,发奖中途中断,已写 g9_complete 但奖励漏发，不可重领,E1,改先发后标记
+V-15,P3,残留,静态基线,GameServer64_ch1\data\script,deepcheck 20261224_135941,无,悬空 115/28、BOM 944、结构 79、P0=0，与 G22-315 收尾一致零新增,E1,不修
+V-16,P3,残留,任务与活动奖励,多文件（usa/japan/taiwan/korea 分支）,98 处年份/地区闸门,无,不可达历史残留（复用 G22-311/312）,E1,不修
