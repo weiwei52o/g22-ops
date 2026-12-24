@@ -1,0 +1,17 @@
+编号,对象,路径,字节,SHA256或说明,五分类,本任务动作,状态
+1,G22客户端_20261203.part1.zip,D:\天翼云盘\G22_ARCHIVE\20261203\G22客户端_20261203.part1.zip,3388998189,925D058F42259E34F6F4CDD0DFE51F7A…（清单一致）,历史归档,外置副本（本地原件已删）,已外置-4/4 MATCH
+2,G22客户端_20261203.part2.zip,D:\天翼云盘\G22_ARCHIVE\20261203\G22客户端_20261203.part2.zip,427015858,03F0F0DEF29FCCFDDA14A373C8D37D49…（清单一致）,历史归档,外置副本（本地原件已删）,已外置-4/4 MATCH
+3,G22客户端_20261203.part3.zip,D:\天翼云盘\G22_ARCHIVE\20261203\G22客户端_20261203.part3.zip,3673438676,C2CBF88F12AA140E053F20DD88DE10DA…（清单一致）,历史归档,外置副本（本地原件已删）,已外置-4/4 MATCH
+4,G22客户端_20261203.part4.zip,D:\天翼云盘\G22_ARCHIVE\20261203\G22客户端_20261203.part4.zip,3383443136,963F6648B676B3E5421CC3CC0CC1C657…（清单一致）,历史归档,外置副本（本地原件已删）,已外置-4/4 MATCH
+5,SHA256SUMS.txt,D:\天翼云盘\G22_ARCHIVE\20261203\SHA256SUMS.txt,523,与源目录字节相同,历史归档,外置副本,已外置
+6,安装说明.txt,D:\天翼云盘\G22_ARCHIVE\20261203\安装说明.txt,848,与源目录字节相同,历史归档,外置副本,已外置
+7,原发行快照目录（已删）,D:\G22_CENTER\07_Archives\BuildArtifacts\_dist\20261203,10872897230,删除实测释放 10872909824 B,历史归档,删除本地原件（外置校验通过后）,已删除
+8,GameServer(x64).exe.22112.dmp,D:\G22_CENTER\07_Archives\BuildArtifacts\_dump\GameServer(x64).exe.22112.dmp,2934694478,头部0xC000000D@0x7FF801D22464；内存含GetRespawnList×4,临时产物(崩溃转储),只读取证-未删,待用户批准删除
+9,GameServer(x64).exe.33108.dmp,D:\G22_CENTER\07_Archives\BuildArtifacts\_dump\GameServer(x64).exe.33108.dmp,2925743472,头部同上；内存含youyou.mint×5,临时产物(崩溃转储),只读取证-未删,待用户批准删除
+10,崩溃现场baseinfo.json,D:\G22_CENTER\01_Server\Production\GameServer64_ch1\Dump\baseinfo.json,1780,c0000005/PLAY_TIME=40/Shenqi/频道1/MEM 2.8GB,历史归档,只读引用,保留
+11,崩溃现场CrashReportLog.txt,D:\G22_CENTER\01_Server\Production\GameServer64_ch1\Dump\CrashReportLog.txt,2098,上报 cr-asia.nexon.co.kr 失败 Result[4026531841],历史归档,只读引用,保留
+12,崩溃现场mini dump,D:\G22_CENTER\01_Server\Production\GameServer64_ch1\Dump\mabi_cngame.dmp,99414,CrashReporter 留下的 mini dump,历史归档,只读引用,保留
+13,pack日志残留（已删）,D:\G22_CENTER\07_Archives\BuildArtifacts\_dist\pack_20261203.log,718,0字节内容日志,临时产物,清理,已删除
+14,同步探测件（已删）,D:\天翼云盘\G22_ARCHIVE_PROBE\probe_sums.txt,611,同步链路探测,临时产物,清理,已删除
+15,本任务报告与证据包,D:\G22_CENTER\06_Documentation\G22-282\,约30000,REPORT+DMP-EVIDENCE+C-CLIENT-MASTER+CSV,历史归档,新建,已生成
+16,客户端母本说明（更新）,D:\G22_ORIGINAL_ARCHIVE\Client\CLIENT-MASTER-STATUS.md,,追加§5渠道调查；发行快照行改为已外置,原版母本(说明件),更新,已更新
