@@ -9,7 +9,7 @@ G22-266 T2 / P3：负 bundle 只读快照工具（可重复执行）
 
 行为：
   1) 只读 SELECT，扫描 CharItemSmall / CharItemLarge 中 bundle<0 的全部记录
-  2) 输出固定字段 CSV 到 D:\G22_DIAG\audit\negbundle_<Tag>_<yyyyMMdd_HHmmss>.txt
+  2) 输出固定字段 CSV 到 D:\G22_CENTER\05_Tools\G22_DIAG\audit\negbundle_<Tag>_<yyyyMMdd_HHmmss>.txt
   3) 若存在上一份同 Tag 或任意同目录快照，自动与最近一份做差异比对（新增/消失/数值变化/未变化）
   4) 绝不执行 INSERT/UPDATE/DELETE，绝不修改任何数据
 
@@ -22,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$OutDir = 'D:\G22_DIAG\audit'
+$OutDir = 'D:\G22_CENTER\05_Tools\G22_DIAG\audit'
 if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir -Force | Out-Null }
 
 $SqlFile = Join-Path $env:TEMP 'g266_negbundle_scan.sql'

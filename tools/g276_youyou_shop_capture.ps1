@@ -9,13 +9,13 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
-$root = 'D:\g22\_newshop\server'
+$root = 'D:\G22_CENTER\01_Server\Production'
 $ch1  = Join-Path $root 'GameServer64_ch1'
 $npc  = Join-Path $root 'NpcClient_ch1'
 $mint = Join-Path $ch1 'data\script\Zhengzong\enternpc\youyou.mint'
 $cache= Join-Path $ch1 'cache\script_cache\mint@cache.xml'
 $today= (Get-Date).ToString('yyyyMMdd')
-$out  = Join-Path 'D:\G22_PROJECT_MEMORY\技术知识库\服务端业务链路\G22-276_证据' ((Get-Date).ToString('yyyyMMdd_HHmmss') + '_' + $Tag)
+$out  = Join-Path 'D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-276_证据' ((Get-Date).ToString('yyyyMMdd_HHmmss') + '_' + $Tag)
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 
 $lines = New-Object System.Collections.Generic.List[string]
