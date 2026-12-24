@@ -1,0 +1,122 @@
+// ============================================================
+// G22-305 首次接待合并 —— 代码草案（未应用，仅评审）
+// 目标文件：D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\xinshou.mint
+//           以及 GameServer64_house 同名文件（两份必须字节一致）
+// 编码：UTF-8 + BOM（EF BB BF）必须保留；换行 CRLF
+// 基准：149,764 B / SHA256 680839f9c8a11cdbbe894dba603cc974b79ffa9e9da1c6e4289f9d232ec3ec8f
+// 改动范围：仅 OnPulse 三句 + OnTalk 首段（原 L37-91）+ 收尾一句（原 L116）
+// 不改：OnWeapon/OnFight/OnMainTask/OnAddSkills/OnSkip* 等全部后续函数；不改 200804/200805 XML
+// ============================================================
+
+
+// ---------- P1：OnPulse 自称统一为「莱恩」（替换原 L19-21） ----------
+	string _str = "莱恩：新来的旅行者，先到村里四处看看吧|"+
+				  "莱恩：村里的委托板上有适合新手的活计|"+
+				  "莱恩：需要帮忙的话，随时来找我";
+
+
+// ---------- P2：OnTalk 状态机（替换原 L37-91，含原 L40-60 / L61-91 全部逻辑） ----------
+	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+	string _temp1,_temp2;
+
+	// S3：200804 已完成 → 完成后的对话（先判，避免重接/重发）
+	if (player.IsQuestCompleted(200804))
+	{
+		string _done = "";
+		_done += "<username/>, 训练场那边听说你过关了<br/>";
+		_done += "圣杯收好，往后的路它还用得上<br/>";
+		_done += "要再学点本事，去敦巴伦找卡沃尔，他懂圣杯的门道";
+		if (_iskorea > 0)
+		{
+			_done = "";
+			_done += "<username/>, 훈련장 이야기는 들었네<br/>";
+			_done += "성배는 잘 챙겨두게<br/>";
+			_done += "던바튼의 카울을 찾아가면 성배를 더 다룰 수 있네";
+		}
+		player.EndTalk(me, _done);
+		return;
+	}
+
+	// S0：首次接待 —— 欢迎+介绍、解释传送石、发书、接任务、训练说明，一次说完
+	if (!player.HaveKeyword(`tutorial_knight_1`))
+	{
+		string _desc = "";
+		_desc += "<username/>, 可算把你盼来了<br/>";
+		_desc += "骑士团给新来的旅行者留了一处训练场，规矩是先在那儿把刀握稳，再谈别的<br/>";
+		_desc += "这枚传送石就是进训练场的凭据，收好，别弄丢了<br/>";
+		_desc += "用法不难：翻开物品栏点它，一个人就能进去，里头有教官等着<br/>";
+		_desc += "进去先跟教官说句话，他会教你怎么出手，也会告诉你圣杯是什么<br/>";
+		_desc += "练完出来，圣杯的事我再跟你细说";
+		if (_iskorea > 0)
+		{
+			_desc = "";
+			_desc += "<username/>, 드디어 왔나?<br/>";
+			_desc += "성배와 관련된 중요한 일입니다.<br/>";
+			_desc += "기사단이 이 전송석을 자네에게 전해달라고 부탁했네.<br/>";
+			_desc += "이따가 어디 가서 쓰세요.";
+		}
+		if (!player.HaveQuestTemplate(200804) && !player.IsQuestCompleted(200804)){player.AddGameQuest(200804, 0);}
+		if (player.GetItemNoWithClassId(50000002) < 1){player.AddItemEx("id:50000002", true);}
+		player.AddKeyword(`tutorial_knight_1`);
+		player.EndTalk(me, _desc);
+		return;
+	}
+
+	// 圣杯数量去重（原 L61-68，原样保留）
+	if (player.GetItemNoWithClassId(30000002) > 1)
+	{
+		player.RemoveItemCls(30000002, 1);
+	}
+	if (player.GetItemNoWithClassId(30000002) > 0)
+	{
+		if (player.GetItemNoWithClassId(30000001) > 0){player.RemoveItemCls(30000001);}
+	}
+
+	// S2：圣杯丢失补发（原 L69-80，原样保留；并入「无 30000002 且 已训练」条件）
+	if (player.GetItemNoWithClassId(30000002) < 1 && player.HaveKeyword(`tutorial_knight_2`))
+	{
+		item _item = player.AddItemEx("id:30000002", true);
+		string _data = "0T0T0T0T0,0T0T0T0T0,0T0T0T0T0,0T0T0T0T0~";
+		_item.SetString("SCORE", _data);
+		player.InventorySynchItem(_item);
+		_temp1 = "你的圣杯怎么不见了, 这是备用的请拿好";if (_iskorea > 0){_temp1 = "성배가 왜 없어졌어? 이건 준비물이니까 잘 챙겨";}
+		player.EndTalk(me, _temp1);
+		return;
+	}
+
+	// S1：已接待、未训练 → 后续引导（书丢了补一本；任务在册则不重接）
+	if (!player.HaveKeyword(`tutorial_knight_2`))
+	{
+		if (!player.HaveQuestTemplate(200804) && !player.IsQuestCompleted(200804)){player.AddGameQuest(200804, 0);}
+		if (player.GetItemNoWithClassId(50000002) < 1){player.AddItemEx("id:50000002", true);}
+		_temp1 = "训练场在等你呢，翻开物品栏点传送石就能进去，一个人也行<br/>进去先找教官说话，他会带你练";
+		if (_iskorea > 0){_temp1 = "훈련장이 자네를 기다리고 있네. 가방의 전송석을 눌러 들어가게<br/>들어가서 교관에게 먼저 말을 걸게";}
+		player.EndTalk(me, _temp1);
+		return;
+	}
+
+	// 200805 补发（原 L87-91，原样保留；等级门槛 999 是否合理见报告 PENDING-3）
+	if (player.HaveKeyword(`tutorial_knight_2`))
+	{
+		int _total = player.GetCumLevel() + player.GetLevel();
+		if (_total > 999){if (!player.HaveQuestTemplate(200805) && !player.IsQuestCompleted(200805)){player.AddGameQuest(200805, 0);}}
+	}
+
+	// 以下原样：服务菜单构造 + _g22welfare 开关
+	string _selectbutton;
+	string _msg = "";
+	...（原 L93-113 不动）...
+
+
+// ---------- P3：收尾文案（替换原 L116） ----------
+	if (_g22welfare != 1){player.EndTalk(me, "训练场那边还等着你，用完传送石再回来找我。");return;}
+
+
+// ============================================================
+// 自检要点（应用前逐条过）
+// 1. 反引号 ` 原样保留（mint 字符串/关键字语法），不得被编辑器替换为引号
+// 2. 保存为 UTF-8 + BOM；不得改成无 BOM（comDamage.mint 教训：编译失败）
+// 3. 中文标点保持全角；<br/> 不得写成 <br>
+// 4. 删除的只有原 L85 那句无条件 AddGameQuest（其职责已并入 S0/S1 的守卫内）
+// 5. 应用后 ch1 与 house 两份逐字节一致（Compare-Object / SHA256 双比）
+// ============================================================
