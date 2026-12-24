@@ -11,7 +11,7 @@
 设计要点：
   * 绝不改变 470_SQ.pack 体积：只覆盖 [OFF, OFF+CS) 这 21033 字节，禁止包尾追加。
   * 松散副本 71,648 字节等长改写。
-  * files.txt 只做等长十六进制替换（md5 32 / sha256 64），签名由 sign.ps1 另行重签。
+  * files.txt 每条哈希均为 sha256(64 位)，pack 行以 |C 结尾；签名由 sign.ps1 另行重签。
 """
 import hashlib, json, os, shutil, sys, zlib
 
@@ -179,7 +179,7 @@ def cmd_apply():
     open(CHUNKS, "wb").write(text.encode("utf-8"))
     print("[chunks] 重算完成，覆盖 %d 字节，%d 块" % (total, text.count("\n")))
 
-    # 4) 清单等长替换（md5 / sha256）
+    # 4) 清单替换（本清单全表 sha256-64，pack 行带 |C）
     pack_hash = sha(read_blob(PACK_SERVER))
     with open(PACK_SERVER, "rb") as f:
         hs = hashlib.sha256()
@@ -189,14 +189,14 @@ def cmd_apply():
                 break
             hs.update(b)
         pack_full = hs.hexdigest()
-    loose_md5 = md5(new_table)
+    loose_sha = sha(new_table)   # 本清单全表使用 sha256(64)，不得用 md5
     for m in MANIFESTS:
         t = read_text(m)
         pl, ll = pack_entry_line(t), loose_entry_line(t)
         parts = pl.split("|")
         new_pl = "|".join([parts[0], str(os.path.getsize(PACK_SERVER)), pack_full] + parts[3:])
         lparts = ll.split("|")
-        new_ll = "|".join([lparts[0], str(len(new_table)), loose_md5] + lparts[3:])
+        new_ll = "|".join([lparts[0], str(len(new_table)), loose_sha] + lparts[3:])
         t2 = t.replace(pl, new_pl).replace(ll, new_ll)
         write_text(m, t2)
         print("[files.txt] %s 已更新 pack/npcinfo 两行" % m)
@@ -204,7 +204,7 @@ def cmd_apply():
     # 5) verify_cache
     vc = read_text(VERIFY_CACHE)
     for needle, size, h in (("package/470_SQ.pack|", os.path.getsize(PACK_SERVER), pack_full),
-                            ("data/local/xml/npcinfo.china.txt|", len(new_table), loose_md5)):
+                            ("data/local/xml/npcinfo.china.txt|", len(new_table), loose_sha)):
         ln = find_line(vc, needle)
         parts = ln.split("|")
         newln = "|".join([parts[0], str(size), parts[2], h] + parts[4:])
@@ -242,9 +242,9 @@ def cmd_verify():
     good = pl.split("|")[2].lower() == hs.hexdigest()
     ok &= good
     print("[files.txt] pack 哈希与实物一致: %s" % ("OK" if good else "FAIL"))
-    good = ll.split("|")[2].lower() == md5(table)
+    good = ll.split("|")[2].lower() == sha(table)
     ok &= good
-    print("[files.txt] npcinfo md5 与实物一致: %s" % ("OK" if good else "FAIL"))
+    print("[files.txt] npcinfo sha256 与实物一致: %s" % ("OK" if good else "FAIL"))
     text, total = rebuild_chunks(PACK_SERVER)
     cur = open(CHUNKS, "rb").read().decode("utf-8")
     good = cur == text
