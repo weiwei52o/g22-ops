@@ -46,13 +46,13 @@ G22-342 全量核对（1,989 个受控文件，逐文件 SHA256）：
 ## 远程、镜像与认证
 
 ```
-主仓（唯一可写）  http://192.168.1.2:3000/wenwen/g22-ops.git       飞牛 fnOS 上的 Gitea，内网
-公开镜像（只读）  https://github.com/weiwei52o/g22-ops             由 Gitea Push Mirror 单向同步
+主仓（唯一可写）  http://<内网地址>:3000/wenwen/g22-ops.git   飞牛 fnOS 上的 Gitea，内网，private
+公开镜像（只读）  https://github.com/weiwei52o/g22-ops         由 Gitea Push Mirror 单向同步，public
 ```
 
 - 认证走 Windows 凭据管理器（GCM），**Token 与口令不进仓库、不进日志**。
 - **可见性实况（2026-12-24 23:40 实测）**：Gitea 仓库当前 `private=true`，匿名访问仓库页与 API 均返回 **404**；对外只读入口实际是 **GitHub 镜像**（`private=false`、匿名可读）。Gitea 是否改回 public 由用户决定，仓库文档不代为设定，详见 `SECURITY.md` 第 3 节。
-- 镜像关系：**Gitea 是唯一主仓**，GitHub 是只读落点。同步方式为 Gitea 侧 Push Mirror（`sync_on_commit=true`，间隔 10 分钟），**禁止**在本地向 GitHub 直接 push，**禁止**对镜像 `--force`。镜像基线：`ba44cac`（107 提交，2026-12-24 23:19 首次同步 PASS，见 `docs/G22-341/`）；23:32:28 一次自动同步因 TLS 中断失败（`GnuTLS recv error (-110)`，网络层，非权限），当时两端 HEAD 一致故无内容缺失。
+- 镜像关系：**Gitea 是唯一主仓**，GitHub 是只读落点。同步方式为 Gitea 侧 Push Mirror（`sync_on_commit=true`，间隔 10 分钟），**禁止**在本地向 GitHub 直接 push，**禁止**对镜像 `--force`。镜像基线：`15a9dc7`（117 提交，2026-12-25 00:02 普通推送后自动同步一致，见 `docs/G22-345/`）；此前 2026-12-24 23:32 一次自动同步曾因 TLS 中断失败（`GnuTLS recv error (-110)`，网络层，非权限），当时两端 HEAD 一致故无内容缺失，后续同步已恢复正常（`last_error` 为空）。
 
 ## 与台账的关系
 

@@ -1,6 +1,6 @@
 # PROJECT_STATUS ｜ G22 当前状态
 
-> 快照时点：**2026-12-24 23:45**（UTC+8）。本文件是"当下的照片"，历史演变看 `CHANGELOG.md` 与台账。
+> 快照时点：**2026-12-25 01:05**（UTC+8）。最后三方核验：G22-345（本地 / Gitea / GitHub 均 `15a9dc7`，各 117 提交）。本文件是"当下的照片"，历史演变看 `CHANGELOG.md` 与台账。
 
 ## 一句话
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | 生产根 | `D:\G22_CENTER\01_Server\Production`（唯一服务端；`D:\g22\_newshop\server` 仅是 Junction 兜底） |
 | 记忆/台账 | `D:\G22_CENTER\03_Project_Memory`（唯一事实源） |
-| 仓库 | `D:\G22_CENTER\04_Repository\g22-ops` ↔ `http://192.168.1.2:3000/wenwen/g22-ops.git`（main，public 只读）；公开镜像 `https://github.com/weiwei52o/g22-ops`（Push Mirror 自动同步） |
+| 仓库 | `D:\G22_CENTER\04_Repository\g22-ops` ↔ `http://<内网地址>:3000/wenwen/g22-ops.git`（main，**private 主仓，唯一可写**）；公开镜像 `https://github.com/weiwei52o/g22-ops`（**public 只读**，由 Gitea Push Mirror 单向自动同步） |
 | 服务器 | QEMU 虚拟机、无独显 → **不跑客户端、不做画面测试**（客户端实测由用户另一台机器承担） |
 | 数据库 | SQL Server，数据文件固定在 `D:\g22\_db`，不移动、不入库 |
 
@@ -48,7 +48,7 @@
 ## 5. 已知风险 / 未决
 
 1. **对外公开的只有 GitHub 镜像；Gitea 主仓已为 private**（2026-12-24 23:40 实测 `private=true`，匿名访问 404；口径见 `README.md` 与 `SECURITY.md` 第 3 节）。因存在公开镜像，"仓库内不得出现凭据"是**硬安全边界**。G22-342 复核：1,801 个文本文件中 55 个命中关键词，全部是 `Get-G22Secret -Name 'SqlSaPassword'` 之类的**键名**或占位符，无任何真实口令/Token；Git 历史中亦无 `priv.xml`/`*.pfx`/`*.pem` 等凭据文件（详见 `docs/G22-342/`）。
-2. **公网访问按域名尚不可用，按 IP 已可用**（2026-12-24 实测，见 `docs/G22-336/G22-336_公网匿名只读访问调查.md`）：`git.343499.xyz` 的 A 记录仍指向旧 IP `117.39.38.125`（全端口不可达），而当前家宽公网 IP 是 `117.39.34.62`；`117.39.34.62` 的 80/443 被 iKuai 管理页占用（证书 `CN=ikuai.work`），Gitea 反代与证书都没配。Gitea 只在 `http://117.39.34.62:3000` 明文暴露，匿名只读（浏览/raw/API/commit/info-refs/clone）全部 200 通过，写操作 401。修好 DNS A 记录即可让外部匿名只读通；要 HTTPS 需另配反代。**注意（2026-12-24 23:40 实测）**：Gitea 已转为 `private=true`，上述匿名只读现在返回 **404**，对外匿名只读实际只剩 GitHub 镜像；若要恢复 Gitea 匿名只读，需用户决定是否改回 public（本轮未改）。
+2. **公网访问按域名尚不可用，按 IP 已可用**（2026-12-24 实测；**具体 IP 与端口形态见 `docs/G22-336/G22-336_公网匿名只读访问调查.md`，本文件不写值**）：`git.343499.xyz` 的 A 记录仍指向**旧公网 IP**（全端口不可达），而当前家宽出口 IP 已由 DDNS 更新到 apex 记录；该出口 IP 的 80/443 被 iKuai 管理页占用（证书 `CN=ikuai.work`），Gitea 反代与证书都没配。Gitea 只在 `http://<公网IP>:3000` 明文暴露，匿名只读（浏览/raw/API/commit/info-refs/clone）当时全部 200、写操作 401。修好 DNS A 记录即可让外部匿名只读通；要 HTTPS 需另配反代。**注意（2026-12-24 23:40 实测）**：Gitea 已转为 `private=true`，上述匿名只读现在返回 **404**，对外匿名只读实际只剩 GitHub 镜像；若要恢复 Gitea 匿名只读，需用户决定是否改回 public（未改）。
 3. 8 个 >1 MB 的 `deploy/**/*.xml` 在库里（4 MB 级整份副本），历史保留、以后不再入库。
 4. 实机验收积压：322B（6 项）、295（9 项）、300、315（远古银币到账）、286（G23 入口）等，均需用户上线配合。
 5. **镜像单向、只能由 Gitea 推**：GitHub 侧出现任何手工提交都会让后续同步失败，因此禁止在 GitHub 直接编辑/合并；若同步再次失败，先看 Gitea 镜像记录的 `last_error` 原文，不要反复重建镜像。
