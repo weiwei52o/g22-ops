@@ -1,0 +1,51 @@
+# G22-357 apply.ps1 —— 落生产（仅在复核批准后执行）
+# 用法：pwsh -NoProfile -File apply.ps1            （ch1 + house 两侧）
+#       pwsh -NoProfile -File apply.ps1 -Env ch1   （仅一侧）
+# 约束：不启停服务；落盘前二次备份并记录 SHA256；改前哈希不符即中止
+param(
+  [ValidateSet('ch1','house','both')][string]$Env = 'both'
+)
+$ErrorActionPreference = 'Stop'
+$base = 'D:\G22_CENTER\01_Server\Production'
+$root = 'D:\G22_CENTER\07_Deploy\G22-357'
+$ts   = Get-Date -Format 'yyyyMMdd_HHmmss'
+$bakDir = Join-Path $root "apply_backup_$ts"
+New-Item -ItemType Directory -Path $bakDir -Force | Out-Null
+
+$rows = Import-Csv "$root\staged_sha256.csv"
+if ($Env -ne 'both') { $rows = $rows | Where-Object { $_.env -eq $Env } }
+
+# 前置：所有目标改前哈希必须等于登记值
+$stop = @()
+foreach ($r in $rows) {
+  $envDir = if ($r.env -eq 'ch1') { 'GameServer64_ch1' } else { 'GameServer64_house' }
+  $live = Join-Path $base ($envDir + '\data\script\' + $r.rel)
+  if (-not (Test-Path $live)) { $stop += "缺现役文件：$live"; continue }
+  $h = (Get-FileHash $live -Algorithm SHA256).Hash
+  if ($h -ne $r.before_sha) { $stop += "改前哈希不符（已被改动或已打过补丁）：$live -> $h" }
+}
+if ($stop.Count -gt 0) { Write-Host "apply 中止："; $stop | ForEach-Object { Write-Host "  - $_" }; exit 1 }
+
+$log = @()
+foreach ($r in $rows) {
+  $envDir = if ($r.env -eq 'ch1') { 'GameServer64_ch1' } else { 'GameServer64_house' }
+  $live = Join-Path $base ($envDir + '\data\script\' + $r.rel)
+  $stg  = Join-Path $root ('staged\' + $r.env + '\' + $r.rel)
+  $bak  = Join-Path $bakDir ($r.env + '__' + ($r.rel -replace '\\','_'))
+  Copy-Item -LiteralPath $live -Destination $bak -Force
+  $bh = (Get-FileHash $bak -Algorithm SHA256).Hash
+  if ($bh -ne $r.before_sha) { Write-Host "备份校验失败，中止：$bak"; exit 1 }
+  Copy-Item -LiteralPath $stg -Destination $live -Force
+  $ah = (Get-FileHash $live -Algorithm SHA256).Hash
+  $al = (Get-Item $live).Length
+  $ok = ($ah -eq $r.after_sha)
+  $log += [pscustomobject]@{ env=$r.env; rel=$r.rel; before=$r.before_sha; after=$ah; bytes=$al; ok=$ok; backup=$bak }
+  "{0,-6} {1,-46} {2} {3}B" -f $r.env, $r.rel, $(if($ok){'OK'}else{'FAIL'}), $al
+}
+$log | Export-Csv (Join-Path $root "apply_log_$ts.csv") -NoTypeInformation -Encoding UTF8
+Write-Host ''
+Write-Host "备份目录：$bakDir"
+if (($log | Where-Object { -not $_.ok }).Count -gt 0) { Write-Host 'apply: FAIL（有文件哈希未达 after_sha，请用 rollback.ps1 回滚）'; exit 1 }
+Write-Host 'apply: PASS（文件已落盘；功能验收需游戏内实测，不等于功能验收成功）'
+Write-Host '提示：按运维规范重启对应服务进程后生效；本脚本不启停服务。'
+exit 0

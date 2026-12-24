@@ -1,0 +1,89 @@
+﻿# G22-357 verify.ps1 —— 只校验，不动生产
+# 用法：pwsh -NoProfile -File verify.ps1
+$ErrorActionPreference = 'Stop'
+$base = 'D:\G22_CENTER\01_Server\Production'
+$root = 'D:\G22_CENTER\07_Deploy\G22-357'
+$fail = @()
+
+$staged = Import-Csv "$root\staged_sha256.csv"
+$orig   = Import-Csv 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-357\originals_sha256.csv'
+
+Write-Host '==== 1. staged 文件哈希与大小 ===='
+foreach ($r in $staged) {
+  $p = Join-Path $root ('staged\' + $r.env + '\' + $r.rel)
+  if (-not (Test-Path $p)) { $fail += "缺 staged：$p"; continue }
+  $h = (Get-FileHash $p -Algorithm SHA256).Hash
+  $len = (Get-Item $p).Length
+  $state = if ($h -eq $r.after_sha) { 'OK' } else { 'HASH-MISMATCH' }
+  if ($state -ne 'OK') { $fail += "staged 哈希不符：$p" }
+  "{0,-6} {1,-46} {2} {3}B {4}" -f $r.env, $r.rel, $h.Substring(0,16), $len, $state
+}
+
+Write-Host ''
+Write-Host '==== 2. 内容锚点（改后必须成立）===='
+$txtT = [IO.File]::ReadAllText((Join-Path $root 'staged\ch1\Zhengzong\castlenpc\tailormgr.mint'), [Text.Encoding]::UTF8)
+$txtE = [IO.File]::ReadAllText((Join-Path $root 'staged\ch1\Zhengzong\itemnpc\effecttool.mint'), [Text.Encoding]::UTF8)
+$txtX = [IO.File]::ReadAllText((Join-Path $root 'staged\ch1\Zhengzong\xinshou.mint'), [Text.Encoding]::UTF8)
+
+function Chk([string]$name, [bool]$cond) {
+  if ($cond) { "PASS  $name" } else { "FAIL  $name"; $script:fail += $name }
+}
+
+Chk 'A1 tailormgr 第二项材料用 _needitemid2 校验' ($txtT.Contains('GetItemNoWithClassId(_needitemid2) < _usecount2'))
+Chk 'A2 tailormgr 仍保留第一项材料校验'          ($txtT.Contains('GetItemNoWithClassId(_needitemid1) < _usecount1'))
+Chk 'A3 tailormgr 扣减两行未被改动'              ($txtT.Contains('RemoveItemCls(_needitemid1, _usecount1)') -and $txtT.Contains('RemoveItemCls(_needitemid2, _usecount2)'))
+
+Chk 'B1 已无「单参清空全部」RemoveItemCls(30000011) 代码行' (-not ($txtE -match '(?m)^\s*player\.RemoveItemCls\(30000011\);'))
+Chk 'B2 UpdateTool 已接收旧实例参数'              ($txtE.Contains('item _olditem)'))
+Chk 'B3 新件判空分支存在'                          ($txtE.Contains('string _tempfail'))
+Chk 'B4 成功后才按实例销毁旧手册'                  ($txtE.Contains('player.DestroyItem(_olditem);'))
+Chk 'B5 调用点已判空并提前返回'                    ($txtE.Contains('_item = UpdateTool(me, player, _data, _iskorea, _item);') -and $txtE.Contains('if (_item.IsNull()){return;}'))
+
+Chk 'C1 圣杯补发已判 IsNull'                       ($txtX.Contains('if (_item.IsNull())') -and $txtX.Contains('备用圣杯没能给你'))
+Chk 'C2 失败分支在写 SCORE 之前 return'            ($txtX.IndexOf('备用圣杯没能给你') -lt $txtX.IndexOf('_item.SetString("SCORE", _data)'))
+Chk 'C3 成功分支仍写 SCORE 并同步'                 ($txtX.Contains('_item.SetString("SCORE", _data);') -and $txtX.Contains('player.InventorySynchItem(_item);'))
+
+Write-Host ''
+Write-Host '==== 3. 括号平衡（改后 vs 改前）===='
+foreach ($r in ($staged | Where-Object { $_.env -eq 'ch1' })) {
+  $p = Join-Path $root ('staged\ch1\' + $r.rel)
+  $s = [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8)
+  $o = [IO.File]::ReadAllText((Join-Path 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-357' ('ch1__' + ($r.rel -replace '\\','_'))), [Text.Encoding]::UTF8)
+  $nb = ([regex]::Matches($s,'\{')).Count; $nc = ([regex]::Matches($s,'\}')).Count
+  $ob = ([regex]::Matches($o,'\{')).Count; $oc = ([regex]::Matches($o,'\}')).Count
+  $ok = ($nb -eq $nc) -and (($nb - $ob) -eq ($nc - $oc))
+  "{0,-46} 改前 {1}/{2} 改后 {3}/{4} {5}" -f $r.rel, $ob, $oc, $nb, $nc, $(if($ok){'PASS'}else{'FAIL'})
+  if (-not $ok) { $fail += "括号不平衡：$($r.rel)" }
+}
+
+Write-Host ''
+Write-Host '==== 4. 编码与行尾 ===='
+foreach ($r in $staged) {
+  $p = Join-Path $root ('staged\' + $r.env + '\' + $r.rel)
+  $b = [IO.File]::ReadAllBytes($p)
+  $bom = ($b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF)
+  $t = [Text.Encoding]::Latin1.GetString($b)
+  $crlf = ([regex]::Matches($t,"`r`n")).Count
+  $lf = ([regex]::Matches($t,"`n")).Count
+  $ok = $bom -and ($crlf -eq $lf)
+  if (-not $ok) { $fail += "编码/行尾不符：$p" }
+  "{0,-6} {1,-46} UTF8BOM={2} CRLF={3} LF={4} {5}" -f $r.env, $r.rel, $bom, $crlf, $lf, $(if($ok){'PASS'}else{'FAIL'})
+}
+
+Write-Host ''
+Write-Host '==== 5. 生产侧状态（本轮不应被改动）===='
+foreach ($o in $orig) {
+  $envDir = if ($o.env -eq 'ch1') { 'GameServer64_ch1' } else { 'GameServer64_house' }
+  $live = Join-Path $base ($envDir + '\data\script\' + $o.rel)
+  $h = (Get-FileHash $live -Algorithm SHA256).Hash
+  if ($h -eq $o.sha256) {
+    "{0,-6} {1,-46} 未部署（=改前哈希，符合本轮要求）" -f $o.env, $o.rel
+  } else {
+    "{0,-6} {1,-46} 已变化 -> 需人工确认来源 {2}" -f $o.env, $o.rel, $h.Substring(0,16)
+    $fail += "生产文件已被改动：$live"
+  }
+}
+
+Write-Host ''
+if ($fail.Count -eq 0) { Write-Host 'verify: PASS（staged 就绪，生产未改动）'; exit 0 }
+Write-Host ("verify: FAIL -> " + ($fail -join ' | ')); exit 1

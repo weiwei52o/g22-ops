@@ -1,0 +1,11 @@
+diff --git "a/D:\\G22_CENTER\\03_Project_Memory\\_backups\\20261225_G22-357\\ch1__Zhengzong_castlenpc_tailormgr.mint" "b/D:\\G22_CENTER\\07_Deploy\\G22-357\\staged\\ch1\\Zhengzong\\castlenpc\\tailormgr.mint"
+index edf91c6..83a3a2c 100644
+--- "a/D:\\G22_CENTER\\03_Project_Memory\\_backups\\20261225_G22-357\\ch1__Zhengzong_castlenpc_tailormgr.mint"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-357\\staged\\ch1\\Zhengzong\\castlenpc\\tailormgr.mint"
+@@ -347,5 +347,5 @@ server void OnExchange(character me, character player, dungeon2 _dungeon, int _l
+ 	_temp1 = "物质不足";if (_iskorea > 0){_temp1 = "물질 부족";}
+ 	if (player.GetItemNoWithClassId(_needitemid1) < _usecount1){player.EndTalk(me, _temp1);return;}
+-	if (player.GetItemNoWithClassId(_needitemid1) < _usecount2){player.EndTalk(me, _temp1);return;}
++	if (player.GetItemNoWithClassId(_needitemid2) < _usecount2){player.EndTalk(me, _temp1);return;}
+ 	
+ 	player.RemoveItemCls(_needitemid1, _usecount1);

@@ -1,0 +1,17 @@
+diff --git "a/D:\\G22_CENTER\\03_Project_Memory\\_backups\\20261225_G22-357\\ch1__Zhengzong_xinshou.mint" "b/D:\\G22_CENTER\\07_Deploy\\G22-357\\staged\\ch1\\Zhengzong\\xinshou.mint"
+index 00f16a2..d643356 100644
+--- "a/D:\\G22_CENTER\\03_Project_Memory\\_backups\\20261225_G22-357\\ch1__Zhengzong_xinshou.mint"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-357\\staged\\ch1\\Zhengzong\\xinshou.mint"
+@@ -91,5 +91,12 @@ server void OnTalk(
+ 	if (player.GetItemNoWithClassId(30000002) < 1 && player.HaveKeyword(`tutorial_knight_2`))
+ 	{
++	// G22-357：先判发放结果，失败不写 SCORE、不同步，避免对空对象写属性
+ 	item _item = player.AddItemEx("id:30000002", true);
++	if (_item.IsNull())
++	{
++	_temp1 = "背包空间不足，备用圣杯没能给你，腾出空位再来找我";if (_iskorea > 0){_temp1 = "가방 공간이 부족해 예비 성배를 드리지 못했습니다. 자리를 비운 뒤 다시 찾아주세요";}
++	player.EndTalk(me, _temp1);
++	return;
++	}
+ 	string _data = "0T0T0T0T0,0T0T0T0T0,0T0T0T0T0,0T0T0T0T0~";
+ 	_item.SetString("SCORE", _data);

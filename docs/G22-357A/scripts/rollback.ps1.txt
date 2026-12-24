@@ -1,0 +1,37 @@
+# G22-357 rollback.ps1 —— 回到改前状态
+# 用法：pwsh -NoProfile -File rollback.ps1
+#       pwsh -NoProfile -File rollback.ps1 -Source 'D:\...\apply_backup_20261225_xxxxxx'
+# 规则：只回滚「当前哈希 == 改后补丁哈希」的文件；第三种哈希一律拒绝并报出，先查明来源
+param(
+  [string]$Source
+)
+$ErrorActionPreference = 'Stop'
+$base = 'D:\G22_CENTER\01_Server\Production'
+$root = 'D:\G22_CENTER\07_Deploy\G22-357'
+$origDir = 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-357'
+
+if (-not $Source) {
+  $Source = Get-ChildItem $root -Directory -Filter 'apply_backup_*' |
+            Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+  if (-not $Source) { $Source = $origDir }
+}
+Write-Host "回滚来源：$Source"
+
+$rows = Import-Csv "$root\staged_sha256.csv"
+$refuse = @(); $done = @()
+foreach ($r in $rows) {
+  $envDir = if ($r.env -eq 'ch1') { 'GameServer64_ch1' } else { 'GameServer64_house' }
+  $live = Join-Path $base ($envDir + '\data\script\' + $r.rel)
+  $src  = Join-Path $Source ($r.env + '__' + ($r.rel -replace '\\','_'))
+  if (-not (Test-Path $src)) { $refuse += "来源缺文件：$src"; continue }
+  $cur = (Get-FileHash $live -Algorithm SHA256).Hash
+  if ($cur -eq $r.before_sha) { "$($r.env) $($r.rel) 已是改前状态，跳过"; continue }
+  if ($cur -ne $r.after_sha) { $refuse += "第三种状态，拒绝回滚：$live 当前 $cur"; continue }
+  Copy-Item -LiteralPath $src -Destination $live -Force
+  $now = (Get-FileHash $live -Algorithm SHA256).Hash
+  if ($now -eq $r.before_sha) { $done += "$($r.env) $($r.rel) 已恢复改前哈希" }
+  else { $refuse += "回滚后哈希不符：$live -> $now" }
+}
+$done | ForEach-Object { "PASS  $_" }
+if ($refuse.Count -gt 0) { $refuse | ForEach-Object { "REFUSED  $_" }; Write-Host 'rollback: FAIL'; exit 1 }
+Write-Host 'rollback: PASS（全部回到改前状态）'

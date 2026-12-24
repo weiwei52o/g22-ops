@@ -1,0 +1,43 @@
+==== 1. staged 文件哈希与大小 ====
+ch1    Zhengzong\castlenpc\tailormgr.mint             2F83F52322231B3C 16462B OK
+house  Zhengzong\castlenpc\tailormgr.mint             2F83F52322231B3C 16462B OK
+ch1    Zhengzong\itemnpc\effecttool.mint              64D11E96A99D1D73 44859B OK
+house  Zhengzong\itemnpc\effecttool.mint              64D11E96A99D1D73 44859B OK
+ch1    Zhengzong\xinshou.mint                         99B823BB318DE1AC 151697B OK
+house  Zhengzong\xinshou.mint                         99B823BB318DE1AC 151697B OK
+
+==== 2. 内容锚点（改后必须成立）====
+PASS  A1 tailormgr 第二项材料用 _needitemid2 校验
+PASS  A2 tailormgr 仍保留第一项材料校验
+PASS  A3 tailormgr 扣减两行未被改动
+PASS  B1 已无「单参清空全部」RemoveItemCls(30000011) 代码行
+PASS  B2 UpdateTool 已接收旧实例参数
+PASS  B3 新件判空分支存在
+PASS  B4 成功后才按实例销毁旧手册
+PASS  B5 调用点已判空并提前返回
+PASS  C1 圣杯补发已判 IsNull
+PASS  C2 失败分支在写 SCORE 之前 return
+PASS  C3 成功分支仍写 SCORE 并同步
+
+==== 3. 括号平衡（改后 vs 改前）====
+Zhengzong\castlenpc\tailormgr.mint             改前 88/88 改后 88/88 PASS
+Zhengzong\itemnpc\effecttool.mint              改前 445/445 改后 451/451 PASS
+Zhengzong\xinshou.mint                         改前 678/678 改后 680/680 PASS
+
+==== 4. 编码与行尾 ====
+ch1    Zhengzong\castlenpc\tailormgr.mint             UTF8BOM=True CRLF=365 LF=365 PASS
+house  Zhengzong\castlenpc\tailormgr.mint             UTF8BOM=True CRLF=365 LF=365 PASS
+ch1    Zhengzong\itemnpc\effecttool.mint              UTF8BOM=True CRLF=1031 LF=1031 PASS
+house  Zhengzong\itemnpc\effecttool.mint              UTF8BOM=True CRLF=1031 LF=1031 PASS
+ch1    Zhengzong\xinshou.mint                         UTF8BOM=True CRLF=3562 LF=3562 PASS
+house  Zhengzong\xinshou.mint                         UTF8BOM=True CRLF=3562 LF=3562 PASS
+
+==== 5. 生产侧状态（本轮不应被改动）====
+ch1    Zhengzong\castlenpc\tailormgr.mint             未部署（=改前哈希，符合本轮要求）
+house  Zhengzong\castlenpc\tailormgr.mint             未部署（=改前哈希，符合本轮要求）
+ch1    Zhengzong\itemnpc\effecttool.mint              未部署（=改前哈希，符合本轮要求）
+house  Zhengzong\itemnpc\effecttool.mint              未部署（=改前哈希，符合本轮要求）
+ch1    Zhengzong\xinshou.mint                         未部署（=改前哈希，符合本轮要求）
+house  Zhengzong\xinshou.mint                         未部署（=改前哈希，符合本轮要求）
+
+verify: PASS（staged 就绪，生产未改动）

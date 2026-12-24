@@ -1,0 +1,53 @@
+diff --git "a/D:\\G22_CENTER\\03_Project_Memory\\_backups\\20261225_G22-357\\ch1__Zhengzong_itemnpc_effecttool.mint" "b/D:\\G22_CENTER\\07_Deploy\\G22-357\\staged\\ch1\\Zhengzong\\itemnpc\\effecttool.mint"
+index e18bc41..2d5216f 100644
+--- "a/D:\\G22_CENTER\\03_Project_Memory\\_backups\\20261225_G22-357\\ch1__Zhengzong_itemnpc_effecttool.mint"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-357\\staged\\ch1\\Zhengzong\\itemnpc\\effecttool.mint"
+@@ -32,5 +32,11 @@ server void OnTalk(character me, character player, item giftItem)
+ 	string _data = _item.GetString("SCORE") + "";
+ 	int _find = _data.Find(",");
+-	if (_find < 0){_item = UpdateTool(me, player, _data, _iskorea);}
++	if (_find < 0)
++	{
++	// G22-357：置换失败（背包满/旧手册异常）时立即结束，不再用空对象走后续菜单
++	_item = UpdateTool(me, player, _data, _iskorea, _item);
++	if (_item.IsNull()){return;}
++	if (!_item.IsValid()){return;}
++	}
+ 	
+ 	string _desc = "";
+@@ -466,7 +472,16 @@ server string GetWordNick(int _index)
+ }
+ //置换手册
+-server item UpdateTool(character me, character player, string _data, int _iskorea)
++server item UpdateTool(character me, character player, string _data, int _iskorea, item _olditem)
+ {
+-	player.RemoveItemCls(30000011);
++	// G22-357：安全置换——先证旧手册有效，再建新手册；新手册建成后才按实例销毁旧手册
++	// 原码：RemoveItemCls(30000011) 单参＝清空该类全部实例（317 已证），多本手册会被一并删光
++	if (!_olditem.IsValid())
++	{
++	string _temperr = "旧手册状态异常，请重新打开物品栏后再试。";
++	if (_iskorea > 0){_temperr = "기존 수첩 상태가 비정상입니다. 가방을 다시 열고 시도해 주세요.";}
++	player.EndTalk(me, _temperr);
++	return _olditem;
++	}
++
+ 
+ 	string _damagedata = "0=:0:";
+@@ -488,8 +503,16 @@ server item UpdateTool(character me, character player, string _data, int _iskore
+ 	
+ 	item _item = player.AddItemEx("id:30000011", false);
++	if (_item.IsNull())
++	{
++	string _tempfail = "背包空间不足，置换未完成，旧手册已保留。";
++	if (_iskorea > 0){_tempfail = "가방 공간이 부족하여 교체하지 못했습니다. 기존 수첩은 그대로 보관됩니다.";}
++	player.EndTalk(me, _tempfail);
++	return _item;
++	}
+ 	string _mied = GetToolMied(_damagedata, _data, _iskorea);
+ 	_item.SetExtraDesc(_mied);
+ 	_item.SetString("SCORE", _usedata);
+ 	player.InventorySynchItem(_item);
++	player.DestroyItem(_olditem);
+ 	return _item;
+ }
