@@ -1,8 +1,8 @@
-﻿# G22 一键启动（无窗口后台，日志写 D:\g22\_logs）
+﻿# G22 一键启动（无窗口后台，日志写 D:\G22_CENTER\01_Server\Production\_logs）
 # 用法：双击 00_一键启动全部.bat，或 powershell -File _start_all.ps1
 $ErrorActionPreference = 'Continue'
-$root = 'D:\g22\_newshop\server'
-$log  = 'D:\g22\_logs'
+$root = 'D:\G22_CENTER\01_Server\Production'
+$log  = 'D:\G22_CENTER\01_Server\Production\_logs'
 New-Item -ItemType Directory -Force -Path $log | Out-Null
 
 function Test-Port([int]$p) {

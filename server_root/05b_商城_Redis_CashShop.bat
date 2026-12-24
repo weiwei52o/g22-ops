@@ -2,7 +2,7 @@
 title G22 - 05b Shop (Redis 8379 + CashShop 7189)
 echo === G22 CashShop Components ===
 
-cd /d D:\g22\_newshop\server\Redis-x64-3.2.100
+cd /d D:\G22_CENTER\01_Server\Production\Redis-x64-3.2.100
 netstat -ano | findstr ":8379" | findstr "LISTENING" >nul
 if not errorlevel 1 ( echo [SKIP] Redis 8379 already listening ) else (
   echo Starting Redis ...
@@ -10,7 +10,7 @@ if not errorlevel 1 ( echo [SKIP] Redis 8379 already listening ) else (
   timeout /t 2 >nul
 )
 
-cd /d D:\g22\_newshop\server\publish
+cd /d D:\G22_CENTER\01_Server\Production\publish
 netstat -ano | findstr ":7189" | findstr "LISTENING" >nul
 if not errorlevel 1 ( echo [SKIP] CashShop 7189 already listening ) else (
   echo Starting CashShop ...

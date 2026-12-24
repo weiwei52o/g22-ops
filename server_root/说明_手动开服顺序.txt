@@ -1,50 +1,70 @@
-G22 服务端 · 手动开服说明（2026-11-28 17:45 更新）
+G22 服务端 · 手动开服顺序说明
+（维护日期：2026-12-24 ｜ 适用环境：G22 正式生产  D:\G22_CENTER\01_Server\Production）
 
 一、服务端在哪
-  运行树：D:\g22\_newshop\server
-  下面每个文件夹就是一个组件，bat 都放在这一层。
+  运行根目录：D:\G22_CENTER\01_Server\Production
+  组件各自一个子目录，所有 bat 都放在这一层。
+  本文件与仓库 server_root\ 下的同名件内容一致；如两者不一致，以生产根目录的这一份为准。
 
-二、按顺序双击（必须按序，后一个依赖前一个）
-  01_数据服_XMLDB.bat        -> 13001，本窗口别关
-  02_消息服_Messenger.bat    -> 8002，本窗口别关
-  03_认证服_Authenticator.bat-> 15001，本窗口别关
-  04_登录服_LoginServer.bat  -> 21000 / 12021，本窗口别关
-  05_协调服_Coordinator.bat  -> 11110 / 11200，本窗口别关
-  05b_商城_Redis_CashShop.bat-> Redis 8379 + 商城 7189，协调服起来后再双击
-  004_拍卖行_Auction.bat     -> 11700（可选，看第三节第 4 条，默认不启）
-  06_主频道_CH1.bat          -> 21020 / 11022，自检 3~8 分钟，别杀
-  07_房屋服_HOUSE.bat        -> 11031 / 11033，自检 3~8 分钟，别杀
-  08_NPC客端_CH1.bat         -> 世界里的 NPC 靠它跑，最后起
+二、一键启动（推荐）
+  双击 00_一键启动全部.bat
+  它会调用 _start_all.ps1，按第三节顺序自动起服务并逐个等端口，最后打印端口总览。
+  正常输出末尾能看到 "========== 启动完成，端口总览 ==========" 和 10 个端口的 LISTEN 状态。
 
-  09_停止全部服务端.bat      -> 全停（不碰 AbioticFactorServer）
-  脚本一键版：D:\g22\启动G22服务端_并行版.ps1（拍卖行默认不起，要起加 -WithAuction）
+三、手动按序双击（必须按序，后一个依赖前一个）
+  1  01_数据服_XMLDB.bat            -> 13001            本窗口别关
+  2  04_登录服_LoginServer.bat      -> 21000            必须在 05 之前起（协调服启动时会连 21000，连不上会自杀）
+  3  02_消息服_Messenger.bat        -> 8002
+  4  03_认证服_Authenticator.bat    -> 15001
+  5  04b_拍卖行_Auction.bat         -> 11700            必须在 05 之前起（协调服会主动连 11700）
+  6  05_协调服_Coordinator.bat      -> 11110
+  7  05b_商城_Redis_CashShop.bat    -> Redis 8379 + 商城 7189（先 Redis 后商城）
+  8  06_主频道_CH1.bat              -> 21020 / 11022    冷启动 8-10 分钟，控制台是块缓冲，初始化完才一次性刷屏
+  9  07_房屋服_HOUSE.bat            -> 11031 / 11033    冷启动 8-10 分钟
+ 10  08_NPC客端_CH1.bat             -> 客端（npc001 / group1）        等 21020 与 11031 都监听后再起
+ 11  08c_NPC客端_CH2.bat            -> 客端（npc002 / group2）
+ 12  08d_NPC客端_CH3.bat            -> 客端（npc003 / group3+4+openerinnland）
+     08b_NPC客端_HOUSE.bat          -> 【默认不要双击】房屋组 group1 的 LoadField=false 不加载野外，
+                                       房客端对房屋频道无贡献，只白占 1.5-1.7 GB 内存；只有改了
+                                       ChannelInfo 的 group1 LoadField=true 并同步打开 _start_all.ps1 的
+                                       ENABLE_HOUSE_NPC 才需要它。
+ 13  99_绑定CPU核心.bat             -> 按端口重新绑核（_start_all.ps1 末尾会自动调一次）
 
-三、几个坑（都是实测踩过的）
-  1. 频道服启动后窗口没输出、内存停在 44MB 或 314MB、吃满 1 个核，都是正常的保护壳自检，
-     快的 3 分钟、慢的 8 分钟，出现 21020 / 11031 才算起来。中途杀 = 白等。
-  2. 杀频道服必须按进程名全清（09 号 bat 已这么写）。只结束外壳窗口会留下子进程占住频道槽位。
-  3. 每个 bat 开头会查端口，已在监听直接 SKIP，不会重复起一堆。
-  4. 拍卖行（004）不稳，实测两种结果：
-     a) 17:35 那次：起来后 11700 正常监听、连上 XMLDB:13001 与协调服、零弹窗；
-     b) 17:42 那次：直接崩，ExitCode -1073741819（0xC0000005 访问冲突），
-        窗口/stdout 里三行是 database connect / connection failed from database server / connect fail
-        ——抓不到数据服就直接 AV 崩。
-     另外碰到带 811 号特性的拍卖物品时，还会无限弹 "unknown feature type : 811"。
-     所以默认不起，想试自己双击 004；崩了不影响主服，只是会在 AuctionServer 目录留 mdmp。
-  5. 房屋 NPC 客端（NpcClient_house）：原包里有，但数据是旧版（NPC.xml 4180024），已按 2026-11-30
-     换成 G22 新版并补齐 Production/Synthesis。登录能成功，但客端一直卡在
-     [Waiting For Server Online. [Shenqi][house]]：house 属 CHANNELGROUP=1（housing 房屋频道），
-     登录服只发布 CHANNELGROUP=0 的玩家频道，客端永远等不到 house 上线（原包同款配置，
-     属包本身限制，不是配错）。08b 默认不起，只会白占 1.3GB；房屋本身（11031 进房子）不受影响。
-  6. 客户端连 rd.343499.xyz（hosts 已指 127.0.0.1），别改内网 IP。
-  7. 商城（05b）：7189 是发货引擎，Redis 8379 是它的缓存，**两个都要活着**商城才会给玩家发货；
-     只起网页没起 05b = 玩家扣了点、东西不到账（2026-11-29 那次事故就是这个）。
-     玩家买卡的网页是 http://rd.343499.xyz:18085/webshop/Login.aspx（IIS，随开机自起，不用管）。
-     商城 exe 当前用的是 G20S2 版（G22 原版有作者 IP 锁，启动即崩，已归档为
-     publish\MabinogiCashShop.exe.g22auth_broken，不要换回去）。
-     09 号停止脚本已包含商城两项，关服一起停。
+四、停止
+  09_停止全部服务端.bat             -> 按端口停掉全部 G22 服务端进程（不影响其它程序）
 
-四、开完自查
-  netstat -ano | findstr "21000 21020 11022 11031 11033 13001 15001 8002 11110 7189 8379"
-  频道服日志：D:\g22\_newshop\server\GameServer64_ch1\Log\Common\Log<日期>.noti
-  （窗口里看不到日志，日志只写文件）
+五、维护/诊断用
+  91_频道诊断_带控制台日志.bat      -> 用 /AFFINITY 18 起一个前台 CH1，把控制台输出重定向到
+                                       _logs\ch1_console.log，用于抓启动期刷屏和崩溃原因
+  93_diag_inner.bat                 -> 91 的内部脚本，不要单独双击
+  清空日志.bat                      -> 清 _logs 下的日志
+  Mabinogi_Server_Port_Rules.bat    -> 写入/查看 Windows 防火墙端口规则
+
+六、端口总览（启动完成时应全部 LISTEN）
+  13001 数据服 XMLDB
+  8002  消息服 Messenger
+  15001 认证服 Authenticator
+  11700 拍卖行 Auction
+  11110 协调服 Coordinator
+  8379  商城 Redis
+  7189  商城 CashShop
+  21000 登录服 LoginServer
+  21020 主频道 CH1
+  11022 主频道 CH1（副）
+  11031 房屋服 HOUSE
+  11033 房屋服 HOUSE（副）
+
+七、已知坑（都是踩过的）
+  1. 登录服必须早于协调服：协调服启动时同步连 21000，连不上直接退出。
+  2. 拍卖行必须早于协调服：协调服启动时主动连 11700。
+  3. 换频道服/杀进程：不要只杀端口，按 09 全停再重起，否则半死进程会占住端口。
+  4. 每个 bat 启动前都先探端口，已在监听就 SKIP，重复双击不会起第二份。
+  5. CH1 冷启动很慢（8-10 分钟），控制台不实时刷新是正常的，不要以为卡死就强杀。
+  6. NPC 客端要等 21020 和 11031 都监听之后再起，早了会连不上登录服。
+  7. 房屋客端（08b）默认不开，原因见第三节第 12 条。
+
+八、变更记录
+  2026-12-24  按 G22-278 路径归一后的现状重写：根目录改为 D:\G22_CENTER\01_Server\Production，
+              拍卖行 bat 名称改为 04b_拍卖行_Auction.bat，补入 05b 商城、91/93 诊断、99 绑核、
+              08b 默认关闭说明；旧版（2026-11-28，指向 D:\g22\_newshop\server）留档在
+              08_Original_Backups\pre_migration_configs\ 不再使用。

@@ -5,9 +5,9 @@
 #                   修正：先等 XMLDB 工作集稳定 20s；已有实例先给 60s 自行监听再决定是否回收；
 #                   监听窗口由 120s 放宽到 300s。
 # 注意：本文件必须保存为 UTF-8 with BOM，否则 Windows PowerShell 5.1 按 GBK 解码会把中文注释后的语句吞掉。
-$root = 'D:\g22\_newshop\server'
+$root = 'D:\G22_CENTER\01_Server\Production'
 $wd   = Join-Path $root 'LoginServer64'
-$log  = 'D:\g22\_logs'
+$log  = 'D:\G22_CENTER\01_Server\Production\_logs'
 New-Item -ItemType Directory -Force -Path $log | Out-Null
 
 if (Get-NetTCPConnection -LocalPort 21000 -State Listen -ErrorAction SilentlyContinue) {
@@ -47,7 +47,7 @@ if (Get-Process LoginServer2 -ErrorAction SilentlyContinue) {
 $argstr = 'setting:"file://data/features.xml=Regular, China" sublocale:ServerGroup09'
 # [CHG-20261210-005] 冷启动僵死定位：-WindowStyle Hidden + 两个 -RedirectStandard* 会让进程卡在 ntdll
 #   syscall 桩（内存10MB / CPU 0s / 21000 不监听 / 日志0字节 / 线程1~2）。改为独立可见控制台、不做重定向后
-#   7 秒即监听 21000（412MB / CPU 6.8s）。控制台内容用附加控制台方式取证，见 D:\RE_Tools\_out\login_console_dump.txt。
+#   7 秒即监听 21000（412MB / CPU 6.8s）。控制台内容用附加控制台方式取证，见 D:\G22_CENTER\05_Tools\Utilities\RE_Tools\_out\login_console_dump.txt。
 $p = Start-Process -FilePath (Join-Path $wd 'LoginServer2.exe') -ArgumentList $argstr -WorkingDirectory $wd -PassThru
 Write-Host ("[启动] 登录服 PID={0}" -f $p.Id)
 
