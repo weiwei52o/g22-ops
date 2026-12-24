@@ -1,0 +1,196 @@
+[
+  {
+    "文件": "Zhengzong\\questnpc.mint",
+    "编码": "UTF16LE",
+    "换行": "CRLF",
+    "改前行": 445,
+    "改后行": 464,
+    "edits": [
+      {
+        "tag": "V-01",
+        "old": [
+          "\tplayer.RemoveItemCls(40101001);",
+          "\tplayer.AddItemEx(\"id:\"+ToString(_moneyid)+\" count:\"+ToString(_moneycount), true);",
+          "\tplayer.AddItemEx(\"id:40101002\", false);",
+          "\tplayer.AddItemEx(\"id:50100102 count:\"+ToString(_stonecount)+\" expire:1200\", true);"
+        ],
+        "new": [
+          "\t_temp2 = \"背包空间不足, 请整理背包后再领取（委托券未扣除）\";if (_iskorea > 0){_temp2 = \"인벤토리 공간이 부족합니다. 정리 후 다시 받아주세요. (의뢰권 미차감)\";}",
+          "\titem _moneyitem = player.AddItemEx(\"id:\"+ToString(_moneyid)+\" count:\"+ToString(_moneycount), true);",
+          "\tif (_moneyitem.IsNull())",
+          "\t{",
+          "\t\tplayer.EndTalk(me, _temp2);",
+          "\t\treturn 0;",
+          "\t}",
+          "\titem _markitem = player.AddItemEx(\"id:40101002\", false);",
+          "\tif (_markitem.IsNull())",
+          "\t{",
+          "\t\tplayer.RemoveItemCls(_moneyid, _moneycount);",
+          "\t\tplayer.EndTalk(me, _temp2);",
+          "\t\treturn 0;",
+          "\t}",
+          "\titem _stoneitem = player.AddItemEx(\"id:50100102 count:\"+ToString(_stonecount)+\" expire:1200\", true);",
+          "\tif (_stoneitem.IsNull())",
+          "\t{",
+          "\t\tplayer.RemoveItemCls(40101002, 1);",
+          "\t\tplayer.RemoveItemCls(_moneyid, _moneycount);",
+          "\t\tplayer.EndTalk(me, _temp2);",
+          "\t\treturn 0;",
+          "\t}",
+          "\tplayer.RemoveItemCls(40101001);"
+        ]
+      }
+    ]
+  },
+  {
+    "文件": "Zhengzong\\itemnpc\\invitation.mint",
+    "编码": "UTF8BOM",
+    "换行": "CRLF",
+    "改前行": 106,
+    "改后行": 118,
+    "edits": [
+      {
+        "tag": "V-02",
+        "old": [
+          "\tint _update = UpdateData(_role, _base);",
+          "\tif (_update < 1){player.EndTalk(me, \"Error\");return;}",
+          "\t",
+          "\tstring _data = \"\";",
+          "\t_data = \"<color=5>活动邀请人:\"+_nick;",
+          "\tif (_iskorea > 0){_data = \"<color=5>행사 초청인:\"+_nick;}",
+          "\t",
+          "\tplayer.RemoveItemCls(50002014);",
+          "\titem _item = player.AddItemEx(\"id:50002015\", true);",
+          "\t_item.SetExtraDesc(_data);",
+          "\tplayer.InventorySynchItem(_item);"
+        ],
+        "new": [
+          "\titem _item = player.AddItemEx(\"id:50002015\", true);",
+          "\tif (_item.IsNull())",
+          "\t{",
+          "\t\t_temp2 = \"背包空间不足, 请整理背包后再参加（萌新凭证未消耗）\";if (_iskorea > 0){_temp2 = \"인벤토리 공간이 부족합니다. 정리 후 다시 참가해주세요. (새 자격 증명 미소모)\";}",
+          "\t\tplayer.EndTalk(me, _temp2);",
+          "\t\treturn;",
+          "\t}",
+          "",
+          "\tint _update = UpdateData(_role, _base);",
+          "\tif (_update < 1)",
+          "\t{",
+          "\t\tplayer.RemoveItemCls(50002015);",
+          "\t\tplayer.EndTalk(me, \"Error\");",
+          "\t\treturn;",
+          "\t}",
+          "",
+          "\tstring _data = \"\";",
+          "\t_data = \"<color=5>活动邀请人:\"+_nick;",
+          "\tif (_iskorea > 0){_data = \"<color=5>행사 초청인:\"+_nick;}",
+          "",
+          "\tplayer.RemoveItemCls(50002014);",
+          "\t_item.SetExtraDesc(_data);",
+          "\tplayer.InventorySynchItem(_item);"
+        ]
+      }
+    ]
+  },
+  {
+    "文件": "Zhengzong\\itemnpc\\effecttool.mint",
+    "编码": "UTF8BOM",
+    "换行": "CRLF",
+    "改前行": 992,
+    "改后行": 1010,
+    "edits": [
+      {
+        "tag": "V-03-call1",
+        "old": [
+          "\t\tif (_select == `@totem`){AddTotem(me, player, _data);_open = 0;}"
+        ],
+        "new": [
+          "\t\tif (_select == `@totem`){if (AddTotem(me, player, _data) < 1){return;}_open = 0;}"
+        ]
+      },
+      {
+        "tag": "V-03-call2",
+        "old": [
+          "\tAddTotem(me, player, _usedata);"
+        ],
+        "new": [
+          "\tif (AddTotem(me, player, _usedata) < 1){return 0;}"
+        ]
+      },
+      {
+        "tag": "V-03-call3",
+        "old": [
+          "\tAddTotem(me, player, _usedata);"
+        ],
+        "new": [
+          "\tif (AddTotem(me, player, _usedata) < 1){return 0;}"
+        ]
+      },
+      {
+        "tag": "V-03-sig",
+        "old": [
+          "server void AddTotem(character me, character player, string _data)"
+        ],
+        "new": [
+          "\tserver int AddTotem(character me, character player, string _data)"
+        ]
+      },
+      {
+        "tag": "V-03-body",
+        "old": [
+          "\tplayer.RemoveItemCls(30000012);",
+          "\titem _item = player.AddItemEx(\"id:30000012\", true);"
+        ],
+        "new": [
+          "\tint _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}",
+          "\tstring _temp1;",
+          "\tobject_list _oldtotemlist = player.GetItemList(30000012);",
+          "\tint _oldtotemsize = _oldtotemlist.GetSize();",
+          "\tint _oldidx;",
+          "\titem _oldtotem;",
+          "\titem _item = player.AddItemEx(\"id:30000012\", true);",
+          "\tif (_item.IsNull())",
+          "\t{",
+          "\t\t_temp1 = \"背包空间不足, 图腾未变更, 原图腾与属性完整保留\";if (_iskorea > 0){_temp1 = \"인벤토리 공간이 부족합니다. 토템은 변경되지 않았습니다.\";}",
+          "\t\tplayer.EndTalk(me, _temp1);",
+          "\t\treturn 0;",
+          "\t}",
+          "\tfor (_oldidx=0; _oldidx<_oldtotemsize; _oldidx++)",
+          "\t{",
+          "\t\t_oldtotem = (item)_oldtotemlist.GetValue(_oldidx);",
+          "\t\tif (!_oldtotem.IsValid()){continue;}",
+          "\t\tplayer.DestroyItem(_oldtotem);",
+          "\t}"
+        ]
+      },
+      {
+        "tag": "V-03-ret",
+        "old": [
+          "\tplayer.InventorySynchItem(_item);"
+        ],
+        "new": [
+          "\tplayer.InventorySynchItem(_item);",
+          "\treturn 1;"
+        ]
+      },
+      {
+        "tag": "V-03-call4",
+        "old": [
+          "\tAddTotem(me, player, _usedata);"
+        ],
+        "new": [
+          "\tif (AddTotem(me, player, _usedata) < 1){return 0;}"
+        ]
+      },
+      {
+        "tag": "V-03-call5",
+        "old": [
+          "\tAddTotem(me, player, _usedata);"
+        ],
+        "new": [
+          "\tif (AddTotem(me, player, _usedata) < 1){return 0;}"
+        ]
+      }
+    ]
+  }
+]
