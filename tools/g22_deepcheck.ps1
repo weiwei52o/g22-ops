@@ -64,7 +64,22 @@ foreach ($f in $mints) {
     }
   }
 }
-Write-Host ("道具发放引用 = {0}，悬空 = {1}" -f $callCount, $dangling.Count)
+$danglingFiles = @($dangling | Group-Object 文件)
+Write-Host ("道具发放引用 = {0}，悬空行 = {1}，悬空唯一文件 = {2}" -f $callCount, $dangling.Count, $danglingFiles.Count)
+
+# 统计口径（G22-312 修正）：悬空数一律以「行」为准，文件数以唯一物理路径为准；
+# 目录标签只做多值标注（同一文件可能同时命中 \Korea\ 与 \Event\），不得再用目录聚合计数。
+$dirTags = 'Korea','Event','Zhengzong','dungeon2','FieldQuest','NPC','Variable','Item','quest','G21','G22'
+$danglingByFile = foreach ($g in ($danglingFiles | Sort-Object Count -Descending)) {
+  $tags = @($dirTags | Where-Object { $g.Name -like ('*\' + $_ + '\*') })
+  [pscustomobject]@{
+    文件       = $g.Name
+    文件名     = Split-Path $g.Name -Leaf
+    目录标签   = ($tags -join '|')
+    悬空行数   = $g.Count
+    唯一道具id = (@($g.Group.道具id | Sort-Object -Unique) -join ',')
+  }
+}
 
 Write-Host "== [4/5] 关键 db XML 解析检查 =="
 $coreXml = @('itemdb.xml','monster.xml','NPC.xml','Race.xml','DungeonDB2.xml','RandomItemSet.xml','PropDB.xml','RegionProperty.xml','RegionGraph.xml')
@@ -98,12 +113,13 @@ $csv = Join-Path $OutDir ("deepcheck_{0}.csv" -f $stamp)
 $findings | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding UTF8
 $badBom | Export-Csv -LiteralPath (Join-Path $OutDir ("badbom_{0}.csv" -f $stamp)) -NoTypeInformation -Encoding UTF8
 $dangling | Export-Csv -LiteralPath (Join-Path $OutDir ("dangling_{0}.csv" -f $stamp)) -NoTypeInformation -Encoding UTF8
+$danglingByFile | Export-Csv -LiteralPath (Join-Path $OutDir ("dangling_by_file_{0}.csv" -f $stamp)) -NoTypeInformation -Encoding UTF8
 $struct | Export-Csv -LiteralPath (Join-Path $OutDir ("struct_{0}.csv" -f $stamp)) -NoTypeInformation -Encoding UTF8
 
 $p0 = ($findings | Where-Object { $_.级别 -eq 'P0' }).Count
 $p1 = ($findings | Where-Object { $_.级别 -eq 'P1' }).Count
 Write-Host ""
-Write-Host ("汇总: mint={0} 道具引用={1} 悬空={2} BOM异常={3} 结构异常={4} → P0={5} P1={6}" -f $mints.Count, $callCount, $dangling.Count, $badBom.Count, $struct.Count, $p0, $p1)
+Write-Host ("汇总: mint={0} 道具引用={1} 悬空行={2} 悬空唯一文件={3} BOM异常={4} 结构异常={5} → P0={6} P1={7}" -f $mints.Count, $callCount, $dangling.Count, $danglingFiles.Count, $badBom.Count, $struct.Count, $p0, $p1)
 Write-Host ("报告: {0}" -f $csv)
 if ($Strict -and $p0 -gt 0) { exit 1 }
 exit 0
