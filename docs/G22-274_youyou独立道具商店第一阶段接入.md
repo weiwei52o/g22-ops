@@ -31,7 +31,7 @@
 - 目标频道：`GameServer64_ch1`
 - Git 基线（改动前）：`dc6c285f5da0392254424871216db5b372311614`（G22-273），HEAD == origin/main，工作区干净
 - 禁止重提五条红线本轮无触碰
-- 未触碰：`NPC.xml`、`NpcInfo.xml`、`NPCScriptLink_KOR.xml`、数据库、客户端资源、玩家数据、保护账号（1111/123123）
+- 未触碰：`NPC.xml`、`NpcInfo.xml`、`NPCScriptLink_KOR.xml`、数据库、客户端资源、玩家数据、保护账号（<受保护账号>/<受保护账号2>）
 
 ### 1.1 绑定关系（只读核实，未修改）
 

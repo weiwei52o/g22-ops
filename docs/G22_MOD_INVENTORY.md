@@ -85,7 +85,7 @@
 | CL-04 | 客户端资源 | 官方被改 | ItemDB.china.txt 被启动器整包重下覆盖 | 官方 8,318,167B | 现役 8,318,114B | BUG-20261223-002，需授权从启动器侧解决 | 否 | G22-258 §5 | G22-258 | `local\xml\ItemDB.china.txt` |
 | CL-05 | 客户端资源 | 证据不足(UNKNOWN) | World 层 25 条客户端领先内容 | 客户端 pack 有 | 服务端 db 对其引用数 0 | C 客户端版本领先，不补 | 否 | G22-256 §三 | G22-256 | `data\world\**` |
 | GM-01 | GM功能 | 官方被禁用 | gmpanel 权限门禁（GetTitle 60000/60001） | 官方/整合包：门禁整段被注释（2023 网关母本即注释态） | 现役 2026-12-13 恢复 L40–44 称号门禁 + 前置 G22GM 白名单 | B 已按安全方案处理 | 是 | G22-262 §1 / G22-264 | G22-262、G22-264 | `Zhengzong\itemnpc\gmpanel.mint` |
-| GM-02 | GM功能 | 私服新增 | item50002003 只读 GM 入口（新建 2,840B） | 不存在 | 新建 Event\Item\item50002003.mint，账号 meta 白名单 1111/G22GM/b/true | B 保留；首次实机结果 NOT CAPTURED（G22-267） | 是 | G22-264 / G22-267 | G22-264、G22-267 | `data\script\Event\Item\item50002003.mint` |
+| GM-02 | GM功能 | 私服新增 | item50002003 只读 GM 入口（新建 2,840B） | 不存在 | 新建 Event\Item\item50002003.mint，账号 meta 白名单 <受保护账号>/G22GM/b/true | B 保留；首次实机结果 NOT CAPTURED（G22-267） | 是 | G22-264 / G22-267 | G22-264、G22-267 | `data\script\Event\Item\item50002003.mint` |
 | GM-03 | GM功能 | 官方被禁用 | 旧 GM 面板 NPC 入口 | item5000001/5001001/5002001 原绑定各面板 | 三项均改指 disabled_panel.mint | C 保持关闭（红线：不恢复整份旧脚本） | 否 | G22-267 §授权核验 | G22-267 | `NPCScriptLink_KOR.xml 3714–3716` |
 | SK-01 | 技能 | 证据不足(UNKNOWN) | 技能层未纳入本轮普查 | — | — | UNKNOWN：本轮不重扫，需另立专项 | 否 | — | — | `—` |
 | MO-01 | 怪物 | 证据不足(UNKNOWN) | 怪物层未纳入本轮普查 | — | — | UNKNOWN：本轮不重扫，需另立专项 | 否 | — | — | `—` |

@@ -8,14 +8,14 @@ $md = @'
 
 ### 一、点券/积分的字段归属（CONFIRMED）
 - `webshop\shop\ProductDetail.aspx.cs` L79–80：`points` 标签写「点券」，`credits` 标签写「积分」；`Recharge.aspx.cs` 也以 `u.points` 当点券余额。
-- 结论：**点券 = `mabinogi.dbo.account.points`，积分 = `account.credits`**（改前 1111：points=41543 / credits=503232）。
+- 结论：**点券 = `mabinogi.dbo.account.points`，积分 = `account.credits`**（改前 <受保护账号>：points=41543 / credits=503232）。
 
 ### 二、新号自动发 20000 点券（CONFIRMED）
 - 注册服务端是编译好的 MVC（`Register\bin\mabiregister.dll`，全盘无源码工程），控制器逻辑改不了 → 用数据库触发器落地。
 - 触发器：`dbo.TR_G22_NewAccount_Points`（`AFTER INSERT`，`points IS NULL OR points = 0` 的新行置 20000）；建表时该表原先无任何触发器。
 - 建/重建脚本：`D:\g22\_tools\账号首注送20000点券_20261203.ps1`（先 DROP 再 CREATE，可重复跑）；**回滚** = `DROP TRIGGER dbo.TR_G22_NewAccount_Points`。
-- 实测：注册 zztest1311 → `points=20000`、`credits=0`；1111 未受影响（仍 41543）。
-- 老账号不补（触发器只作用于新增行）；「送 3 张角色卡 + 1 只踏雪」在注册阶段**已确认不再写入**：新号 `account_character_ref` / `account_pet_ref` 均为 0 行，而 1111 分别 2 / 6 行 → 卡宠不是注册时发的。若登录服还有首登赠送逻辑，需实机登录一次核对（UNKNOWN）。
+- 实测：注册 zztest1311 → `points=20000`、`credits=0`；<受保护账号> 未受影响（仍 41543）。
+- 老账号不补（触发器只作用于新增行）；「送 3 张角色卡 + 1 只踏雪」在注册阶段**已确认不再写入**：新号 `account_character_ref` / `account_pet_ref` 均为 0 行，而 <受保护账号> 分别 2 / 6 行 → 卡宠不是注册时发的。若登录服还有首登赠送逻辑，需实机登录一次核对（UNKNOWN）。
 
 ### 三、注册页 UI 重做（CONFIRMED，改视图即生效，无需重启站点）
 - `Register\Views\Home\Index.cshtml` 整页重写：标题「注册账号」，副标题「注册成功即送 **20000** 点券，可直接在游戏内商城使用」；字段 = 账号 / 密码 / 确认密码 / 邮箱（必填，找回账号用）/ 邀请人（选填）；**删掉**图形验证码、邮箱校验码与 ehong 脚本；保留原字段名 `Id / PassWord / Confirm / email / yqz` 与 `action="~/Home/Register"`；前端校验：账号 `^[A-Za-z0-9_]{2,12}$`、密码 6–20 位含字母+数字、不能等于账号、两次一致、邮箱格式。

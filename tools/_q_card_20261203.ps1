@@ -24,7 +24,7 @@ Write-Output '--- 行数/按 type 分布 ---'
 Q "select type,count(*) cnt,min(status) mins,max(status) maxs from shop_charactercard group by type" | Format-Table -AutoSize | Out-String -Width 200
 Write-Output '--- 最近 8 行样例 ---'
 Q "select top 8 * from shop_charactercard order by id desc" | Format-Table -AutoSize | Out-String -Width 250
-Write-Output '--- 1111 名下卡 ---'
-Q "select * from shop_charactercard where id='1111'" | Format-Table -AutoSize | Out-String -Width 250
+Write-Output '--- <受保护账号> 名下卡 ---'
+Q "select * from shop_charactercard where id='<受保护账号>'" | Format-Table -AutoSize | Out-String -Width 250
 Write-Output '--- 建表语句 ---'
 Q "select definition from sys.sql_modules where object_id=object_id('shop_charactercard')" | Format-List | Out-String -Width 300

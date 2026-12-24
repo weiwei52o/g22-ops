@@ -9,7 +9,7 @@ $mem = 'C:\Users\youyou\AppData\Local\Doubao\User Data\Profile 3\.doubao\agent_m
   -Method 'Index/_Layout/ChangeP 三个 Razor 视图整页重写为深色金调卡片样式（页脚 G22 幽幽服·洛奇私服），去掉验证码与邮箱校验码，字段保留 Id/PassWord/Confirm/email/yqz；发点券不能在编译好的 MVC 控制器里改，改在 dbo.account 加 AFTER INSERT 触发器 TR_G22_NewAccount_Points 把 points 置 20000；Razor 内 @ 需写 @@' `
   -BackupPath 'D:\_backups\20261203_register_ui' `
   -Rollback '用 D:\_backups\20261203_register_ui 四个原件覆盖回 Register\Views\；DROP TRIGGER dbo.TR_G22_NewAccount_Points' `
-  -Test 'GET /Register 200 含 20000/立即注册；POST /Register/Home/Register 建号成功；新号 account.points=20000、credits=0；1111 points 仍 41543；测试号 zztest* 全部删除' `
+  -Test 'GET /Register 200 含 20000/立即注册；POST /Register/Home/Register 建号成功；新号 account.points=20000、credits=0；<受保护账号> points 仍 41543；测试号 zztest* 全部删除' `
   -Result '线上已生效' -Status '成功' `
   -Evidence 'http://rd.343499.xyz:18085/Register 200；库内 zztest1311 points=20000；account_character_ref/account_pet_ref 新号 0 行（注册不再发卡宠）'
 

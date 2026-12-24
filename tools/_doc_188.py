@@ -9,7 +9,7 @@ entry = """
 
 **正解（已验证）**：`classid` 改成**种族号**且 `petrace` 里存在该种族 → `IsPetRace` 命中 → 走 `BuyPetCard` 写 `mabi_shop.dbo.shop_petcard`（type=`104_4002_<raceid>`, status=0）→ 游戏端 `ReadPetCard` 读取 → **角色选择界面卡册直接出现** → 玩家点选创建 → `PetCard_Begin/Commit` 写 game_petid、status 0→1→2。
 
-**实测证据**：账号 1111 买女仆卡（730201）后，在角色选择界面成功创建女仆，全链路通。此前"`shop_petcard` 无消费方"的判断是错的——消费方是一整套存储过程（ReadPetCard / PetCard_Begin_UsingTransaction / PetCard_Commit_UsingTransaction / CreatePetCard / Gift_AcceptPetCard 等），只是 DLL 里不出现表名。
+**实测证据**：账号 <受保护账号> 买女仆卡（730201）后，在角色选择界面成功创建女仆，全链路通。此前"`shop_petcard` 无消费方"的判断是错的——消费方是一整套存储过程（ReadPetCard / PetCard_Begin_UsingTransaction / PetCard_Commit_UsingTransaction / CreatePetCard / Gift_AcceptPetCard 等），只是 DLL 里不出现表名。
 
 **已改 10 个商品（全部 state=1 在售）**：
 | salecode | 名称 | 原 classid(物品) | 现 classid(种族) |
@@ -27,7 +27,7 @@ entry = """
 
 **petrace 新增 4 条**：730207 拉格琳伙伴、730208 威廉伙伴、730209 雷姆伙伴、730210 拉姆伙伴（原表只有 730201/730204/730205/730206）。
 
-**退单**：订单 93441（1111，女仆 24900）已退，points 1194→26094，credits 543743→518892（反向冲回消费积分，避免白送积分）。订单 93440（柠檬，女仆 24900）此前已退并补卡 897991。
+**退单**：订单 93441（<受保护账号>，女仆 24900）已退，points 1194→26094，credits 543743→518892（反向冲回消费积分，避免白送积分）。订单 93440（柠檬，女仆 24900）此前已退并补卡 897991。
 
 **关键时间窗**：`IsPetRace` 有 **5 分钟静态缓存**。改完 product/petrace 后必须等 5 分钟再测试，否则仍走旧通道。
 
