@@ -1,0 +1,19 @@
+编号,类别,对象,证据,状态,影响,依赖,修法,风险,优先级,分类
+GAP-01,1 入口引用在-脚本缺失,BasicEventList.xml 事件脚本 28 条,"去注释后仍缺失 28 条（2017–2022 过期活动：2018_halloween_event、g22_balloon_ontime、2019_bingo_event 等）",未修,当前无任何 Event 组件启用（580 个 Event 节点仅 6 个 component 节点），实际影响 0,"原件全树无；需按活动重写",暂缓；若复办活动按需原创补,低,暂缓
+GAP-02,1 入口引用在-脚本缺失,PropDB.xml 13 条,"715500_CromBas、730343_MaterialGachaponDungeon、780630_G25_EP2_Queening、2022_halloween_event、commerce_party_event、ConcertHallProp、g23_MNN_Portal、gbd_prop_event、arcana_prop_event、tory_prop_event、DeactiveQuestboard、mercenary_prop_event、2018_HalloweenEvent_CommonNpc",未修,"对应场景道具不会触发脚本，场景内表现为『道具无反应』",需逐个场景取证,按需原创补齐或从 PropDB 移除引用,中,可重建
+GAP-03,1 入口引用在-脚本缺失,ChapterInfoDesc.xml → data/script/event/g23_event.mint,1 条,未修,G23 章节入口不可用,与既有 TODO（G23 入口）同源,已有专项追索结论，按原计划,低,暂缓
+GAP-04,1 入口引用在-脚本缺失,DungeonDB.xml → G2_37_Bangor_Bari_gfMainStream2012Part1,1 条,官方停用,官方本就不启用的内容,无,保持停用，不重建,无,误报
+GAP-05,2 任务有开始无后续/奖励,GameQuest 774 + Quest 270 个任务文件（约 1042 任务）,"脚本引用 0 缺失；奖励道具引用 6676 条 0 悬空",无缺口,无,无,无需处理,无,误报
+GAP-06,2 任务链断裂判断,任务 next/前置链,静态 XML 无统一链字段，无法静态判定,暂缓,未知,需运行时或逐任务人工抽查,按任务族抽样做链完整性抽查,低,暂缓
+GAP-07,3 副本缺 BOSS/奖励,全量 dungeon 的 <boss script>,"boss 脚本缺失 0 条（DungeonDB2/DungeonDB/Dungeon_ruin 全扫）",无缺口,无,无,无需处理,无,误报
+GAP-08,3 副本无 chestid,399 条有 boss 但无 chestid,"同族 Dunbarton_Rabbie_Dungeon 亦无 chestid，其 Succubus.mint 用 NewChest 正常工作",非缺陷,宝箱由脚本运行时创建,无,无需处理,无,误报
+GAP-09,3 三 BOSS 房重建,MaizPlain_Arneng/Voight/Dunbarton_Rabbie_Andras,静态完成、双服一致（见 BOSS 房重建报告）,静态完成/实机 PENDING,进本刷怪击杀宝箱奖励均未验,需批准启服,批准后按验收清单执行,中,待验收
+GAP-10,4 NPC 定义无交互,NPC.xml 3969 个 NPC 节点,全部无 script 属性（交互走独立表 NPCScriptLink_KOR.xml，1458 引用 0 缺失）,误报口径,无,无,若要判真实覆盖率需 link 表与客户端可见性交叉,低,误报
+GAP-11,5 宠物/坐骑只有定义无行为,"PetPartnerCharacter/PetPartnerTieup/FoodGrowPetInfo 等",行为在二进制与 DB，静态 XML 不能判,暂缓,未知,需运行时召唤/骑乘/喂养验证,按品类抽验,中,暂缓
+GAP-12,6 DB 字段无业务逻辑,DB 表字段,静态不可判,暂缓,未知,需反汇编/运行时,抽样字段做引用追踪,中,暂缓
+GAP-13,7 服务端有-客户端缺资源,"客户端 data/local/xml/ItemDB.china.txt（72076 条，最大键 84624，键为文本 id 空间：2000= 一句描述）",不能当道具 id 比对，口径无效,误报口径,无,需用客户端 pack 条目（G22-256 已有条目基线）,沿用 pack 条目清单做差集,中,暂缓
+GAP-14,8 活动链,BasicEventList 580 个 Event,当前仅 6 个 component 节点启用，28 条缺失脚本无启用绑定,影响 0,无,同 GAP-01,同 GAP-01,低,误报
+GAP-15,8 商城链,mabi_shop 库,"表为 shop_gift/shop_petcard/shop_charactercard/shop_vippack/Shop_premiumpack/Shop_EventBuyList/Shop_MemorialBuyList 等权益与购买记录，无商品目录",口径不适用,无,商品目录在 g22_shop/webshop 或脚本层,需另立专项,中,暂缓
+GAP-16,9 悬空道具 ID,脚本 id: 引用,"全量 128 组/169 引用；剔除测试与事件脚本后 69 条；逐条看多为占位/开发残留（Arzhela 654321、devcat 207/20111、item96959 19807）",未修,"若落到玩家路径则发放失败，当前多为不可达脚本",需逐条判定是否可达,按可达性排序后补道具定义或改引用,中,可重建
+GAP-17,9 入口可达但奖励领不到,"Zhengzong\itemnpc\gmpanel.mint 700524/700525/700228；Zhengzong\shangdian.mint 800614；Korea NPC commerce_goblin 94227/94263/94264；item_script_npc 46112",itemdb 无这些 id,未修,"GM 面板/商店条目可能发不出东西",需确认这些 id 是否确有道具定义来源,补 itemdb 定义或修正引用,中,可重建
+GAP-18,9 已实现但入口不可达,三个新 BOSS 房入口,详见 GAP-09,—,—,—,—,—,待验收
