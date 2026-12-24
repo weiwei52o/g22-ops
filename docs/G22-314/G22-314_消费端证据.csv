@@ -1,0 +1,8 @@
+﻿"文件","行号","用途","代码"
+"relicnpc.mint","236","遗物NPC兑换：需要 40011019x1300 + 40000042x600（Lv3 减半）","int _needitemid2 = 40000042;"
+"duanzaoshi.mint","163","锻造石/宝珠：需要 20 个远古银币；二段 15 个","int _needitemid = 40000042;"
+"duanzaoshi.mint","849","锻造石/宝珠：需要 20 个远古银币；二段 15 个","int _needitem3 = 40000042;"
+"riki_upgrade.mint","95","装备升阶：need_id2 = 40000042（注释「远古银币」）","need_id2 = 40000042, //远古银币"
+"blackmarket.mint","96","黑市商店：50 个远古银币 售价 coupon 2","npcshop.AddItemEx(tabname, `id:40000042 count:50 couponid:40040026 coupon:2 stock:20`);//"
+"comReward.mint","62","副本宝箱直接发放 _coinmoneyscore 个","_chest.AddItem(""id:40000042 count:""+ToString(_coinmoneyscore));//远古银币"
+"item50100016.mint","22","初级远古银币支援箱：开箱给 10 个","player.AddItemEx(""id:40000042 count:10"", true);"
