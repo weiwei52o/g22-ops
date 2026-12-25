@@ -2,9 +2,9 @@ G22-368 · 三方 HEAD 对照与镜像同步证据（定稿）
 生成时间: 2026-12-25 17:16:35
 
 [1] 三方 HEAD
-  本地  D:\G22_CENTER\04_Repository\g22-ops main = 9bc5b1bc0b89bdf311d5762116b181fef57ef024  (提交 G22-368 docs，16 文件)
-  Gitea wenwen/g22-ops main                    = 9bc5b1bc0b89bdf311d5762116b181fef57ef024  (ls-remote 实测一致)
-  GitHub weiwei52o/g22-ops main                = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7  (落后 2 个提交：efcbd2e、9bc5b1b)
+  本地  D:\G22_CENTER\04_Repository\g22-ops main = 944106e3c1c8c8c5cb14f65fe0f30f67e21e7b75  (9bc5b1b 提交 docs 16 文件 + 944106e 补记本文件)
+  Gitea wenwen/g22-ops main                    = 944106e3c1c8c8c5cb14f65fe0f30f67e21e7b75  (ls-remote 实测一致)
+  GitHub weiwei52o/g22-ops main                = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7  (落后 3 个提交：efcbd2e、9bc5b1b、944106e)
 
 [2] push mirror 配置与状态
   remote_address = https://github.com/weiwei52o/g22-ops.git
@@ -19,7 +19,7 @@ G22-368 · 三方 HEAD 对照与镜像同步证据（定稿）
   17:16:14  POST /push_mirrors-sync -> 422（提交 9bc5b1b 之后）
 
 [4] 判定
-  GitHub 公共只读镜像：BLOCKED，未同步到 efcbd2e / 9bc5b1b。
+  GitHub 公共只读镜像：BLOCKED，未同步到 efcbd2e / 9bc5b1b / 944106e。
   根因：Gitea 出站地址策略过滤（remote address is not allowed），指向 NAS 侧 github.com 解析结果；
         NAS 的 /etc/hosts、DNS、app.ini[migrations/security] 本轮无凭据不可读 → UNKNOWN（详见 REPORT.md §6）。
   本次仅普通提交与普通 push，未 force、未改写历史；Gitea Private / GitHub Public 只读镜像分工未变。
