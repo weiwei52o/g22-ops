@@ -1,0 +1,46 @@
+G22-371 EVIDENCE 08 —— apply.ps1 前置条件独立复算 + 部署包哈希记录比对（只读，不运行 apply）
+采集时间: 2026-12-25 18:40:08
+
+  现有口令目录: (两个候选均不存在 → apply 将创建首选 D:\g22\_newshop\server\server_gmsecret)
+  PASS  三件齐全 dl.aspx                                   
+  PASS  生产==BEFORE dl.aspx                             436BA03578155A45
+  PASS  payload!=生产 dl.aspx                            BC0AB7194BA2C62B
+  PASS  三件齐全 dlzip.aspx                                
+  PASS  生产==BEFORE dlzip.aspx                          26E3E1C277009239
+  PASS  payload!=生产 dlzip.aspx                         B7823763D4952D3D
+  PASS  三件齐全 default.aspx                              
+  PASS  生产==BEFORE default.aspx                        4596909EB402C5FC
+  PASS  payload!=生产 default.aspx                       FDD05A653E7F8B15
+  PASS  三件齐全 RechargeAdmin.aspx.cs                     
+  PASS  生产==BEFORE RechargeAdmin.aspx.cs               70962046AC9BFA93
+  PASS  payload!=生产 RechargeAdmin.aspx.cs              F28C5673E8967122
+  PASS  payload gm.pass 24B                            24B
+  PASS  payload 白名单含 127.0.0.1,::1,192.168.1.*         
+  PASS  白名单不含 10.* 段                                   
+  PASS  口令目录不在 wwwroot 内                               两候选均在 web 根之外
+  PASS  gm 目录无独立 web.config（继承站点根应用）                   
+
+PASS=17 FAIL=0
+
+---- 与 370 HASHES.txt 记录逐项比对（格式: SHA256 / 字节数 / 相对路径）----
+  解析到哈希条目: 27
+  MATCH     payload\gm\dl.aspx  BC0AB7194BA2C62B 31314 B
+  MATCH     payload\gm\dlzip.aspx  B7823763D4952D3D 8701 B
+  MATCH     payload\gm\default.aspx  FDD05A653E7F8B15 171555 B
+  MATCH     payload\gm\RechargeAdmin.aspx.cs  F28C5673E8967122 25746 B
+  MATCH     payload\secrets\gm.allow.txt  E54FFEC851D8F623 243 B
+  MATCH     payload\secrets\gm.pass  C754FC9ADA2DDE4A 24 B
+  MATCH     apply.ps1  B1D9EDA59DCF6DB6 7410 B
+  MATCH     verify.ps1  AC0FE18902C664E0 4814 B
+  MATCH     rollback.ps1  F44E90201E901A03 2719 B
+  MATCH     rollback.ps1  F44E90201E901A03 2719 B
+  MATCH     assert_static.ps1  5EAE7205696C025E 5209 B
+  MATCH     build_payload.ps1  F4486D63AA9C0464 19271 B
+  MATCH     compile_check.ps1  7EA416FA9CA825EA 4968 B
+  MATCH     rollback\gm\dl.aspx.BEFORE  436BA03578155A45 25950 B
+  MATCH     rollback\gm\dlzip.aspx.BEFORE  26E3E1C277009239 6041 B
+  MATCH     rollback\gm\default.aspx.BEFORE  4596909EB402C5FC 166978 B
+  MATCH     rollback\gm\RechargeAdmin.aspx.cs.BEFORE  70962046AC9BFA93 21191 B
+
+  匹配 17 项 / 漂移 0 项 / 记录缺失 0 项
+  说明：rollback\gm\*.BEFORE 与 payload\secrets 在 370 定稿 HASHES 中是否登记，以本表为准；NO-RECORD 不等于漂移。

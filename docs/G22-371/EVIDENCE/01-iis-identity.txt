@@ -1,0 +1,66 @@
+G22-371 EVIDENCE 01 —— IIS 应用池身份取证（只读）
+采集时间: 2026-12-25 18:39:01
+会话身份: desktop-iai62h7\youyou  IsAdmin=False
+
+[1] 服务状态
+  W3SVC: Running / Automatic
+  WAS: Running / Manual
+
+[2] 18085 监听
+  :::18085 pid=4
+
+[3] w3wp 进程（当前无请求时可能为空）
+  (none)
+
+[4] 站点根应用编译目录 'root' 归属（关键证据）
+  root owner=IIS APPPOOL\DefaultAppPool mtime=2026-11-26 01:04
+
+[5] 'root' 下最近写入文件
+  2026-12-25 17:45     2596 owner=IIS APPPOOL\DefaultAppPool profileoptimization.prof
+  2026-12-23 23:14      420 owner=IIS APPPOOL\DefaultAppPool recharge.aspx.ca36a621.compiled
+  2026-12-23 23:14      432 owner=IIS APPPOOL\DefaultAppPool chargeentry.aspx.ca36a621.compiled
+  2026-12-23 23:14      412 owner=IIS APPPOOL\DefaultAppPool beacon.aspx.ca36a621.compiled
+  2026-12-23 23:14      436 owner=IIS APPPOOL\DefaultAppPool quickconfirm.aspx.ca36a621.compiled
+  2026-12-23 23:14      424 owner=IIS APPPOOL\DefaultAppPool paynotify.aspx.ca36a621.compiled
+  2026-12-23 23:14    53248 owner=IIS APPPOOL\DefaultAppPool App_Web_nkx3si0e.dll
+  2026-12-23 11:51      396 owner=IIS APPPOOL\DefaultAppPool visualchat.aspx.40fe26fb.compiled
+
+[6] 各应用临时目录归属（其它子应用）
+  guild        owner=IIS APPPOOL\G22Web         mtime=2026-11-30 14:34
+  guildlist    owner=IIS APPPOOL\G22Web         mtime=2026-11-26 01:05
+  register     owner=IIS APPPOOL\G22Web         mtime=2026-11-30 14:34
+  root         owner=IIS APPPOOL\DefaultAppPool mtime=2026-11-26 01:04
+  webshop      owner=IIS APPPOOL\G22Web         mtime=2026-11-26 01:01
+  webshopvip   owner=IIS APPPOOL\G22Web         mtime=2026-11-26 01:05
+
+[7] IIS_IUSRS 组成员（net localgroup，只读）
+Alias name     IIS_IUSRS
+Comment        Internet ��Ϣ����ʹ�õ������顣
+
+Members
+
+-------------------------------------------------------------------------------
+The command completed successfully.
+
+
+[8] Win32_GroupUser 全表行数（用于排除过滤误判）
+  rows=9
+  match IIS_IUSRS: 0
+
+[9] 站点写日志的归属（证明 /gm 由哪个身份处理）
+  all_req.log owner=IIS APPPOOL\DefaultAppPool mtime=2026-12-25 17:25
+  req.log owner=IIS APPPOOL\DefaultAppPool mtime=2026-12-25 17:25
+  ErrorLogs owner=IIS APPPOOL\DefaultAppPool mtime=2026-12-02 14:57
+
+[10] 应用池虚拟账户 SID 可解析性
+  IIS APPPOOL\DefaultAppPool -> S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+  IIS APPPOOL\G22Web -> S-1-5-82-1686744632-2586673776-3483063131-1882789892-1859878492
+  BUILTIN\IIS_IUSRS -> S-1-5-32-568
+
+[11] applicationHost.config 可读性（非管理员）
+  READ OK
+
+[11-更正] 上条 [11] 采集脚本用了非终止错误捕获，输出 "READ OK" 属脚本缺陷，实际结果如下（已用 -ErrorAction Stop 复核）：
+  Get-Content C:\Windows\System32\inetsrv\config\applicationHost.config → UnauthorizedAccessException（拒绝访问）
+  appcmd list apppool → ERROR ( message:Configuration error Filename: redirection.config … insufficient permissions )
+  结论：非管理员会话无法读取 IIS 配置；应用池归属改用「ASP.NET 临时编译目录 owner + 站点日志 owner」判定（见 [4][5][6][9]），并已用 SID 解析交叉验证（[10]）。

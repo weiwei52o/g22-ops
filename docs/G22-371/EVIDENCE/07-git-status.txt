@@ -1,0 +1,21 @@
+G22-371 EVIDENCE 07 —— Git 三方状态与仓库内 370 副本一致性
+采集时间: 2026-12-25 18:39:47
+
+[1] 本地 HEAD: 27dcecc5cb5063f816aec31a001eb23b4eaab9ab
+[2] 本地 status --short:
+   
+
+[3] 最近 5 次提交:
+   27dcecc G22-370: HASHES 定稿，排除自指文档
+   901470d G22-370: GIT_STATUS 定稿（说明提交链与最终 HEAD 口径）
+   a6c6f49 G22-370: 补 HASHES 与三方 GIT_STATUS（本地=Gitea 6818f4c，GitHub 27e2331 BLOCKED）
+   6818f4c G22-370: GM凭据外置v2候选包（CSRF双提交/移除?k=/ACL方案），生产零写入待复核
+   a8a70d5 G22-369: GIT_STATUS 补三方 HEAD（本地=Gitea=a4ad016，GitHub 27e2331 BLOCKED，422 原文）
+
+[4] 仓库内 docs/G22-370 与 07_Deploy\G22-370 逐文件哈希对照（只比 17 个已入库文件）
+   仓库内文件数: 16
+   差异数: 0
+
+[5] 与 370 HASHES.txt 记录比对（payload/scripts/rollback）
+   HASHES.txt 行数: 31
+   # G22-370 交付物 SHA256 清单（定稿 2026-12-25 18:06:30） / # 说明1：payload\secrets\gm.pass 登记哈希，不复制、不外传、不入 Git；rollback\ 含旧口令页面，同样不入 Git。 / # 说明2：本文件与 GIT_STATUS.txt 相互自指，故不登记自身，避免再提交-再哈希的死循环。

@@ -1,0 +1,56 @@
+G22-371 EVIDENCE 02 —— 当前生产 ACL / 目录结构（只读）
+采集时间: 2026-12-25 18:39:15
+
+---- icacls D:\G22_CENTER\01_Server\Production\wwwroot\web ----
+D:\G22_CENTER\01_Server\Production\wwwroot\web BUILTIN\Administrators:(I)(F)
+                                               BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                               NT AUTHORITY\SYSTEM:(I)(F)
+                                               NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                               NT AUTHORITY\Authenticated Users:(I)(M)
+                                               NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                               BUILTIN\Users:(I)(RX)
+                                               BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+
+---- icacls D:\G22_CENTER\01_Server\Production\wwwroot\web\gm ----
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm BUILTIN\Administrators:(I)(F)
+                                                  BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                                  NT AUTHORITY\SYSTEM:(I)(F)
+                                                  NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                  NT AUTHORITY\Authenticated Users:(I)(M)
+                                                  NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                                  BUILTIN\Users:(I)(RX)
+                                                  BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+
+---- icacls D:\G22_CENTER\01_Server\Production\wwwroot\web\secrets ----
+D:\G22_CENTER\01_Server\Production\wwwroot\web\secrets BUILTIN\Administrators:(I)(F)
+                                                       BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                                       NT AUTHORITY\SYSTEM:(I)(F)
+                                                       NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                       NT AUTHORITY\Authenticated Users:(I)(M)
+                                                       NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                                       BUILTIN\Users:(I)(RX)
+                                                       BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+
+---- icacls D:\G22_CENTER\01_Server\Production\wwwroot\web\secrets\appsettings.config ----
+D:\G22_CENTER\01_Server\Production\wwwroot\web\secrets\appsettings.config BUILTIN\Administrators:(I)(F)
+                                                                          NT AUTHORITY\SYSTEM:(I)(F)
+                                                                          NT AUTHORITY\Authenticated Users:(I)(M)
+                                                                          BUILTIN\Users:(I)(RX)
+
+Successfully processed 1 files; Failed processing 0 files
+
+---- 口令目录候选是否存在 ----
+  D:\g22\_newshop\server\server_gmsecret exists=False
+  D:\g22_newshop\server\server_gmsecret exists=False
+  D:\g22\_newshop\server\_gmsecret exists=False
+  D:\g22\_newshop\server exists=True
+
+---- 现有审计日志是否有先例（web 根内） ----
+  req.log 8406B owner=IIS APPPOOL\DefaultAppPool
+  all_req.log 15297B owner=IIS APPPOOL\DefaultAppPool

@@ -1,0 +1,30 @@
+G22-371 EVIDENCE 05 —— 候选页关键守卫代码（原文摘录，不含口令）
+采集时间: 2026-12-25 18:39:41
+
+---- default.aspx :: allow\.Length == 0|GMPASS\.Length > 0|File\.AppendAllText|IpAllowed\(\) ----
+  L61: static bool IpAllowed()
+  L64: if (allow.Length == 0) return true;   // 未配置=不限制（保持旧行为，避免误锁自己）
+  L91: System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"),
+  L212: if (!IpAllowed()) { GmAuthLog("deny-ip", "default"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
+  L239: if (GMPASS.Length > 0 && Same(F("pw"), GMPASS))
+
+---- dl.aspx :: allow\.Length == 0|GMPASS\.Length > 0|File\.AppendAllText ----
+  L49: if (allow.Length == 0) return true;   // 未配置=不限制（保持旧行为，避免误锁自己）
+  L76: System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"),
+  L241: File.AppendAllText(PushLogFile(), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + act + " | " + detail + "\r\n", Encoding.UTF8);
+  L309: if (GMPASS.Length > 0 && Same(Request.Form["pw"], GMPASS))
+
+---- dlzip.aspx :: allow\.Length == 0|GMPASS\.Length > 0|File\.AppendAllText ----
+  L31: if (allow.Length == 0) return true;   // 未配置=不限制（保持旧行为，避免误锁自己）
+  L58: System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"),
+  L75: return GMPASS.Length > 0 && c != null && c.Value == Token();
+
+---- RechargeAdmin.aspx.cs :: AdminPw\.Length == 0|allow\.Length == 0|File\.AppendAllText ----
+  L31: if (AdminPw.Length == 0) { Response.StatusCode = 503; Response.Write("admin password not configured"); return; }
+  L75: if (allow.Length == 0) return true;
+  L93: System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"),
+
+---- 结论（供 REPORT 引用） ----
+  1) 口令为空 → 三页 GMPASS.Length > 0 不成立即判失败；RechargeAdmin 直接 503 → 口令读取失败为 fail-closed。
+  2) 白名单 gm.allow.txt 为空/不可读 → IpAllowed() 返回 true（fail-open），IP 限制静默失效。
+  3) 审计日志写 GmDir()\_gm_auth.log，异常被 catch 吞掉 → 目录只读时审计静默丢失。

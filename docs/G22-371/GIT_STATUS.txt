@@ -1,0 +1,20 @@
+G22-371 三方 HEAD 与提交状态
+采集时间: 2026-12-25 18:41:19
+
+[1] 本地仓库 HEAD（本轮提交前）: 27dcecc5cb5063f816aec31a001eb23b4eaab9ab
+[2] 本地 status --short（本轮文档写入前）: (clean)
+[3] 最近 3 次提交:
+    27dcecc G22-370: HASHES 定稿，排除自指文档
+    901470d G22-370: GIT_STATUS 定稿（说明提交链与最终 HEAD 口径）
+    a6c6f49 G22-370: 补 HASHES 与三方 GIT_STATUS（本地=Gitea 6818f4c，GitHub 27e2331 BLOCKED）
+
+[4] 本轮提交内容: docs/G22-371/（REPORT / DEPLOY_READINESS / ROLLBACK_PLAN / VERIFY_PLAN / SHA256SUMS / GIT_STATUS + EVIDENCE 8 份）
+[5] 本轮提交方式: 普通 git push（不加 --force，不改写历史，不改 370 包）
+
+---- 提交前状态（2026-12-25 18:39 实测）----
+  本地  : 27dcecc5cb5063f816aec31a001eb23b4eaab9ab
+  Gitea : 27dcecc5cb5063f816aec31a001eb23b4eaab9ab（ls-remote refs/heads/main 实测一致）
+  GitHub: 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（BLOCKED，Gitea push_mirror: remote address is not allowed: migration/cloning from github.com is not allowed）
+
+---- 提交后补记 ----
+  （提交完成后由第二次提交写入最终 SHA）
