@@ -1,0 +1,12 @@
+G22-382 dlzip 受控探测  时间=2026-12-25 22:00:40
+探测前 state.tsv = 0 B；日志行数 = 31
+  A 无 Cookie -> 403
+  B 错误 Cookie (g22dl=deadbeef) -> 403
+  C 再取无 Cookie（确认仍拒绝） -> 403
+
+探测后 state.tsv = 0 B（回环豁免，应仍为 0）
+探测后 日志行数 = 34
+末尾 3 行：
+  2026-12-25 22:00:40 | dlzip | no-cookie | ip=<LOOPBACK>
+  2026-12-25 22:00:40 | dlzip | bad-cookie | ip=<LOOPBACK>
+  2026-12-25 22:00:40 | dlzip | no-cookie | ip=<LOOPBACK>

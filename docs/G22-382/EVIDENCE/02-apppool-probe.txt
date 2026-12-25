@@ -1,0 +1,30 @@
+G22-382 应用池只读探针  时间=2026-12-25 21:17:40
+IsAdmin=True
+
+---- site /text:applicationDefaults.applicationPool ----
+[]
+
+---- app "mabinogi-web/" /text:applicationPool ----
+[DefaultAppPool]
+
+---- site /text:*applicationPool* ----
+[ERROR ( message:未知属性“*applicationPool*”。替换为 -? 以获取帮助。 )]
+
+---- 站点根应用池（applicationHost.config 直读）----
+name="mabinogi-web" id="2" serverAutoStart="true">
+                <application path="/" applicationPool="DefaultAppPool">
+                    <virtualDirectory path="/" physicalPath="<WEB-ROOT-PARENT>\web" />
+                </application>
+                <application path="/guild" applicationPool="G22Web">
+                    <virtualDirectory path="/" physicalPath="<JUNCTION-SERVER>\wwwroot\we
+
+---- 密钥目录 ACL ----
+<JUNCTION-SERVER>\server_gmsecret BUILTIN\IIS_IUSRS:(OI)(CI)(R)
+                                       IIS APPPOOL\DefaultAppPool:(OI)(CI)(R)
+                                       BUILTIN\Administrators:(OI)(CI)(F)
+                                       NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+已成功处理 1 个文件; 处理 0 个文件时失败
+
+---- _gmfail 是否已存在 ----
+exists=False
