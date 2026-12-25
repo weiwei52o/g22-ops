@@ -1,0 +1,58 @@
+# G22-376 生产文件哈希对照（轮换前后）
+
+- 采集时间：变更前 2026-12-25 20:09:34；变更后 2026-12-25 20:12:48
+- 采集方式：管理员会话 `Get-FileHash -Algorithm SHA256`（原始输出见 `EVIDENCE\01-auth-diagnose.log`、`EVIDENCE\04-gmchain-verify.log`）
+- 口径：本次改动的两个密钥文件**只公开短哈希前缀**（8 位）与字节数，完整哈希仅留在本地证据日志，不入库
+
+## 一、本次改动的文件
+
+| 文件 | 变更前大小 | 变更前 SHA256 | 变更后大小 | 变更后 SHA256 | mtime（后） |
+| --- | --- | --- | --- | --- | --- |
+| `server_gmsecret\gm.pass` | 24 B | `C754FC9A`（前 8 位） | 8 B | `1BC10EEC`（前 8 位） | 2026-12-25 20:10:50 |
+| `server_gmsecret\gm.allow.txt` | 243 B | `E54FFEC8`（前 8 位） | 314 B | `3C619BFC`（前 8 位） | 2026-12-25 20:11:52 |
+
+> 完整哈希（仅供本地核对，勿外传）：
+> - `gm.allow.txt` 前：`E54FFEC851D8F623887269D579FF1853BAB87E51952BA3B2A245C5C7B2766711`
+> - `gm.allow.txt` 后：`3C619BFC74DF7E033BB67CB6D928851B664A977BCBF2284940BF0AF5A88EBDC4`
+
+## 二、未改动文件（变更后实测哈希，与既有登记一致）
+
+| 文件 | 大小 | SHA256 | mtime | 与 G22-374 上线值 |
+| --- | --- | --- | --- | --- |
+| `web\gm\default.aspx` | 173,461 B | `FACE111BE38E8404D4BB3774B87FC6F5D9E9421FE7625391384785B8050B8BA4` | 2026-12-25 19:22:00 | 一致 |
+| `web\gm\dl.aspx` | 33,226 B | `4F7A2D3D53D84F5B83660782294CCE43E8B4E50D08B51AA84C567BDB098DF076` | 2026-12-25 19:22:00 | 一致 |
+| `web\gm\dlzip.aspx` | 10,369 B | `589DB609AEC79D4D835FE8ECB785D2A3D222267ABF3B75AD01FC62C9960FF2D2` | 2026-12-25 19:22:00 | 一致 |
+| `web\gm\RechargeAdmin.aspx` | 1,775 B | `54EBC6C27A7897DC3ACD53F80F5C5657533E4D68AC78A57299C3227F9980A992` | 2026-12-02 19:54:06 | 一致（未动） |
+| `web\gm\RechargeAdmin.aspx.cs` | 26,812 B | `B87EC5781DDC04117E358C1B9EFB04A09506E36D9ABE9FA4011CD138DDDBC097` | 2026-12-25 18:56:29 | 一致 |
+| `web\web.config` | 6,439 B | `A357AA8D3CCF0D648304D49758A12279558AF26BE2DE09EDE0BAB828B77561EA` | 2026-12-23 01:13:34 | 一致 |
+| `web\secrets\appsettings.config` | 285 B | `ED4700D5723AB4E64E262B5451C2F2FE7F4C7275CD74D1574A49D12516BD76B7` | 2026-12-23 01:18:33 | 一致 |
+
+## 三、五个 `.bak_*`（原位未动，未删/未移/未改名）
+
+| 文件 | 大小 | SHA256 前 8 |
+| --- | --- | --- |
+| `web\gm\default.aspx.bak_pushlink_20261204` | 144,294 B | `7F06A75B` |
+| `web\gm\dl.aspx.bak_fp_1204` | 9,736 B | `EF4BB301` |
+| `web\gm\dl.aspx.bak_pushtoggle_20261204` | 10,640 B | `9C7579DE` |
+| `web\gm\dlzip.aspx.bak_fp_1204` | 6,001 B | `97FF8384` |
+| `web\gm\push.aspx.bak_moved_20261204` | 5,708 B | `BF8E9EC8` |
+
+## 四、ACL 对照（`gm.pass`，变更前后逐条相等）
+
+```
+NT AUTHORITY\SYSTEM            FullControl  Allow  inherit=True
+BUILTIN\Administrators         FullControl  Allow  inherit=True
+BUILTIN\IIS_IUSRS              Read, Synchronize  Allow  inherit=True
+IIS APPPOOL\DefaultAppPool     Read, Synchronize  Allow  inherit=True
+```
+
+`gm.allow.txt` 同样四条、同样继承（G22-375 前后一致）。
+
+## 五、服务与运行时段对照
+
+| 项 | 变更前 20:09 | 变更后 20:12 |
+| --- | --- | --- |
+| W3SVC | Running | Running |
+| WAS | Running | Running |
+| w3wp 进程数 | 1 | 1 |
+| 是否回收应用池 | 否 | 否 |
