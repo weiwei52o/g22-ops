@@ -1,0 +1,26 @@
+G22-369 IIS 访问日志调查（只读） 2026-12-25 17:24:43 
+尝试 1: C:\inetpub\logs\LogFiles  → 拒绝访问（需管理员）: Access to the path 'C:\inetpub\logs\LogFiles' is denied.
+尝试 2: 提升权限重试  → 仍拒绝（当前会话非管理员，且不申请改 ACL）
+尝试 3: D:\G22_CENTER 下 W3C 日志(u_ex*.log) → 0 个文件
+尝试 4: C:\Windows\System32\LogFiles\Firewall\pfirewall.log → 不存在（防火墙日志未开启）
+尝试 5: C:\Windows\System32\LogFiles\HTTPERR → 存在目录，但仅管理员可读
+
+结论：IIS 访问日志内容本次 UNKNOWN（无法读取），不得据此宣称「无异常访问」。
+替代证据（应用侧留痕）：
+  - dbo.gm_ops_log：最后一次写操作 2026-12-05 22:57:18（详见 03）
+  - _push_log.txt 最近 10 行：
+      2026-12-04 17:57:36 | publish-paused | 内网=1.5.5 对外仍=1.5.5
+      2026-12-04 17:58:39 | publish-paused | 内网=1.5.6 对外仍=1.5.5
+      2026-12-04 18:11:39 | publish-paused | 内网=1.5.7 对外仍=1.5.5
+      2026-12-04 18:17:32 | resume | 对外=1.5.7 补传文件=0
+      2026-12-04 18:18:03 | pause | 对外=1.5.7 内网=1.5.7
+      2026-12-04 18:19:12 | resume | 对外=1.5.7 补传文件=0
+      2026-12-04 18:27:31 | pause | 对外=1.5.7 内网=1.5.7
+      2026-12-04 18:43:08 | resume | 对外=1.5.7 补传文件=0
+      2026-12-04 18:48:06 | pause | 对外=1.5.7 内网=1.5.7
+      2026-12-04 23:15:20 | resume | 对外=1.5.15 补传文件=0
+    mtime=2026-12-04 23:15:20
+  - _push_state.txt: resume|2026-12-04 23:15|1.5.15|开启推送
+  - _push_lock.txt: 不存在
+
+建议（需授权，不在本轮执行）：以管理员读取 C:\inetpub\logs\LogFiles\W3SVC*/ 近 30 天日志，grep '/gm/' 统计来源 IP 与 POST 次数，才能对「是否已被爆破/登录过」下结论。

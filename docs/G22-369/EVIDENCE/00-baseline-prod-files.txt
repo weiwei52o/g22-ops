@@ -1,0 +1,27 @@
+G22-369 基线（只读取证） 2026-12-25 17:24:23 
+gm\dl.aspx                            25950 B  2026-12-23 01:17:17  436BA03578155A454C2A026AE1E72125042F6648F8D65B72F0CD3C45E802448B
+gm\dlzip.aspx                          6041 B  2026-12-23 01:17:17  26E3E1C277009239885D55486B348A8B507647460144A0D46EE9804B0667012B
+gm\default.aspx                      166978 B  2026-12-23 01:17:17  4596909EB402C5FC0105F3643AFA67D5DF499D60B3CD985FAC4505010FBA8E55
+gm\RechargeAdmin.aspx                  1775 B  2026-12-02 19:54:06  54EBC6C27A7897DC3ACD53F80F5C5657533E4D68AC78A57299C3227F9980A992
+gm\RechargeAdmin.aspx.cs              21191 B  2026-12-23 01:17:17  70962046AC9BFA931C1CBC8272DC17155337F3DF76F2233E0581E34978016E3B
+web.config                             6439 B  2026-12-23 01:13:34  A357AA8D3CCF0D648304D49758A12279558AF26BE2DE09EDE0BAB828B77561EA
+secrets\appsettings.config              285 B  2026-12-23 01:18:33  ED4700D5723AB4E64E262B5451C2F2FE7F4C7275CD74D1574A49D12516BD76B7
+secrets\connections.config             1009 B  2026-12-23 01:18:33  796AED3F1EB28976832017BAAEE0A220FA969FA4D2DEA9C047BC9C7E431008ED
+
+—— 仓库副本 vs 生产（同名文件） ——
+gm\dl.aspx               生产=436BA03578155A45  仓库=436BA03578155A45  一致=True
+gm\dlzip.aspx            生产=26E3E1C277009239  仓库=26E3E1C277009239  一致=True
+gm\default.aspx          生产=4596909EB402C5FC  仓库=4596909EB402C5FC  一致=True
+
+—— git 跟踪状态 ——
+web.config  : wwwroot/web/web.config
+gm\dl.aspx  : wwwroot/web/gm/dl.aspx
+gm\dlzip.aspx: wwwroot/web/gm/dlzip.aspx
+gm\default.aspx: wwwroot/web/gm/default.aspx
+gm\RechargeAdmin.aspx.cs: wwwroot/web/gm/RechargeAdmin.aspx.cs
+secrets\* 跟踪条目数: 0
+
+—— HEAD ——
+本地: f704a9ada54c467b42b7652caaa4d2b96ca6b4ab
+域名: origin	http://192.168.1.2:3000/wenwen/g22-ops.git (fetch)
+origin	http://192.168.1.2:3000/wenwen/g22-ops.git (push)

@@ -1,0 +1,18 @@
+G22-369 18085 监听与 HTTP 探活（只读） 2026-12-25 17:24:43 
+—— TCP 18085 监听 ——
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::               18085             4
+
+—— 本机 HTTP 探活（未登录态） ——
+/gm/dl.aspx                  HTTP 200  长度=2839
+/gm/dlzip.aspx               异常/状态 403  Response status code does not indicate success: 403 (Forbidden).
+/gm/default.aspx             HTTP 200  长度=6104
+/gm/RechargeAdmin.aspx       HTTP 200  长度=1849
+
+—— 页面自述的公网地址（内证：/gm 面向公网） ——
+  行 339 命中 rd.343499.xyz:18085（内容见 05）
+
+—— 公网端口映射（本机无法判定） ——
+  applicationHost.config 读取被拒（需管理员）；路由器/NAT 映射与云安全组均不在本机可查范围 → 公网可达性：UNKNOWN
+  侧证：dlzip.aspx 生成的 server.txt 把 base_url 写成 http://rd.343499.xyz:18085/dl.ashx/<code>，即玩家侧必须能从公网打通 18085 → 18085 至少对玩家公开可达。

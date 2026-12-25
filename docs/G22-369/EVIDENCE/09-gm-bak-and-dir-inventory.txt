@@ -1,0 +1,27 @@
+G22-369 gm 目录历史备份文件（.bak_*）口令复核
+
+背景：/gm 下还有 4 个 .bak_* 历史备份文件，首轮扫描只覆盖 *.aspx/*.cs，未覆盖这些文件名。本节补扫。
+
+default.aspx.bak_pushlink_20261204         144294 B  旧口令命中=1  const常量=1  mtime=2026-12-04 09:18:48
+dl.aspx.bak_fp_1204                          9736 B  旧口令命中=1  const常量=1  mtime=2026-12-04 09:19:14
+dl.aspx.bak_pushtoggle_20261204             10640 B  旧口令命中=1  const常量=1  mtime=2026-12-04 11:44:02
+dlzip.aspx.bak_fp_1204                       6001 B  旧口令命中=1  const常量=1  mtime=2026-12-04 09:09:03
+push.aspx.bak_moved_20261204                 5708 B  旧口令命中=1  const常量=0  mtime=2026-12-04 15:29:20
+
+—— 这些 .bak_* 是否被 Git 跟踪 ——
+（无：.bak_* 未入 Git）
+
+—— 生产 gm 目录完整清单 ——
+  default.aspx                               166978 B  2026-12-23 01:17:17
+  default.aspx.bak_pushlink_20261204         144294 B  2026-12-04 09:18:48
+  dl.aspx                                     25950 B  2026-12-23 01:17:17
+  dl.aspx.bak_fp_1204                          9736 B  2026-12-04 09:19:14
+  dl.aspx.bak_pushtoggle_20261204             10640 B  2026-12-04 11:44:02
+  dlzip.aspx                                   6041 B  2026-12-23 01:17:17
+  dlzip.aspx.bak_fp_1204                       6001 B  2026-12-04 09:09:03
+  push.aspx.bak_moved_20261204                 5708 B  2026-12-04 15:29:20
+  RechargeAdmin.aspx                           1775 B  2026-12-02 19:54:06
+  RechargeAdmin.aspx.cs                       21191 B  2026-12-23 01:17:17
+
+结论：见上方命中数。命中>0 的 .bak_* 同属泄露面（若 IIS 能直接取到就是第二个后门），
+      建议随本轮整改一起移出 web 目录（移入 07_Deploy\G22-369\quarantine\），但移动属生产写操作，需单独授权。

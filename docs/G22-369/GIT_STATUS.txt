@@ -1,0 +1,10 @@
+G22-369 三方 HEAD 对照（生成 2026-12-25 17:26:22）
+
+本地仓库 D:\G22_CENTER\04_Repository\g22-ops  HEAD = f704a9ada54c467b42b7652caaa4d2b96ca6b4ab
+远程 origin = http://192.168.1.2:3000/wenwen/g22-ops.git
+Gitea main = f704a9ada54c467b42b7652caaa4d2b96ca6b4ab	refs/heads/main
+
+GitHub 公共只读镜像 weiwei52o/g22-ops：仍停留在 2026-12-25 04:47:47Z 推送的旧提交（368 遗留 BLOCKED，原因 remote address is not allowed: migration/cloning from 'github.com' is not allowed）
+本轮不尝试修复 NAS 镜像配置（需单独授权），故 GitHub 侧 HEAD 必然落后于本地/Gitea。
+
+说明：本文件在提交前生成，故不含本轮提交自身的 SHA；提交后由 handoff 记录最终 SHA。

@@ -1,0 +1,21 @@
+G22-369 GitHub 公共镜像暴露面（api.github.com 只读） 2026-12-25 17:24:25 
+wwwroot/web/gm/dl.aspx
+  size=25950  sha(blob)=c06b55d41fde5ae942385aed8e9e47a7e0c75841  下载地址存活=True
+  拉取字节=25950  含旧口令字面量=True
+
+wwwroot/web/gm/dlzip.aspx
+  size=6041  sha(blob)=21f2ef4f3e1c25a01eff3a07f4ed91335cd9667b  下载地址存活=True
+  拉取字节=6041  含旧口令字面量=True
+
+wwwroot/web/gm/default.aspx
+  size=166978  sha(blob)=91d4233cb94c468c5c3c45e6f8f0ead44ec65f46  下载地址存活=True
+  拉取字节=166978  含旧口令字面量=True
+
+—— 该路径在 GitHub 上的提交历史（近 30 条） ——
+提交数(近30上限)=1
+  fd9b60fe  12/22/2026 17:19:57  [G22-250] 凭据外置：站点 Web.config/站点代码/_tools 脚本去明文
+
+—— 镜像仓可见性 ——
+private=False  visibility=public  default_branch=main  pushed_at=2026/12/25 4:47:47
+
+结论：三个 gm 页面在公共镜像中可匿名读取，dl.aspx 内容与生产逐字节相同（含明文口令常量）→ 口令属已公开凭据，必须轮换。

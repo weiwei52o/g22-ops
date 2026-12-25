@@ -1,0 +1,347 @@
+G22-369 BEFORE→AFTER 统一 DIFF（口令值已打码为 ***OLD***）
+说明：本 diff 由 git diff --no-index 生成，行号以各自文件为准。
+
+########## dl.aspx ##########
+warning: in the working copy of 'dl.aspx.before', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dl.aspx.after', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dl.aspx.before" "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dl.aspx.after"
+index 6f0a088..eb60886 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dl.aspx.before"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dl.aspx.after"
+@@ -7,7 +7,8 @@
+ <%@ Import Namespace="System.IO" %>
+ <%@ Import Namespace="System.Web" %>
+ <script runat="server">
+-    const string GMPASS = "***OLD***";
++    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件（改文件即生效，不必回收应用池）
++    static string GMPASS { get { return GmSecret("gm.pass"); } }
+     static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["DlToken"];
+     static readonly string CS = System.Configuration.ConfigurationManager.ConnectionStrings["MabiDB"].ConnectionString;
+     const string COOKIE = "g22dl";
+@@ -29,7 +30,48 @@
+         HttpCookie c = Request.Cookies[COOKIE];
+         return c != null && c.Value == Token();
+     }
+-    string NewCode()
++    // ===== 20261225 G22-369：/gm 安全加固（口令外置 + IP 白名单 + 认证留痕）=====
++    const string GMSEC = @"D:\g22\_newshop\server\_gmsecret";
++    static string GmSecret(string file)
++    {
++        try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GMSEC, file), Encoding.UTF8).Trim(); }
++        catch (Exception) { return ""; }
++    }
++    static bool IpAllowed()
++    {
++        string allow = GmSecret("gm.allow.txt");
++        if (allow.Length == 0) return true;   // 未配置=不限制（保持旧行为，避免误锁自己）
++        string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
++        if (ip == "::1") ip = "127.0.0.1";
++        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
++        foreach (string s in allow.Split(','))
++        {
++            string t = s.Trim();
++            if (t.Length == 0) continue;
++            if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
++            else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
++        }
++        return false;
++    }
++    static bool Same(string a, string b)
++    {
++        if (a == null) a = "";
++        if (b == null) b = "";
++        if (a.Length != b.Length) return false;
++        int diff = 0;
++        for (int i = 0; i < a.Length; i++) diff |= (a[i] ^ b[i]);
++        return diff == 0;
++    }
++    static void GmAuthLog(string result, string tag)
++    {
++        try
++        {
++            string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress);
++            System.IO.File.AppendAllText(System.IO.Path.Combine(GMSEC, "_gm_auth.log"),
++                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + tag + " | " + result + " | ip=" + ip + "\r\n", Encoding.UTF8);
++        }
++        catch (Exception) { }
++    }    string NewCode()
+     {
+         byte[] b = new byte[6];
+         using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider()) rng.GetBytes(b);
+@@ -209,17 +251,28 @@
+     }
+ </script>
+ <% 
++    if (!IpAllowed())
++    {
++        GmAuthLog("deny-ip", "dl");
++        Response.StatusCode = 404;
++        Response.Write("Not Found");
++        Response.End();
++        return;
++    }
+     if (Request.Form["pw"] != null)
+     {
+-        if (Request.Form["pw"] == GMPASS)
++        if (GMPASS.Length > 0 && Same(Request.Form["pw"], GMPASS))
+         {
+             HttpCookie ck = new HttpCookie(COOKIE, Token());
+             ck.Expires = DateTime.Now.AddDays(7);
+             ck.Path = "/gm";
++            ck.HttpOnly = true;
+             Response.Cookies.Add(ck);
++            GmAuthLog("login-ok", "dl");
+             Response.Redirect("/gm/dl.aspx");
+             return;
+         }
++        GmAuthLog("login-fail", "dl");
+     }
+     string msg = Request["m"] ?? "";
+     string a = Request["a"] ?? "";
+
+########## dlzip.aspx ##########
+warning: in the working copy of 'dlzip.aspx.before', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dlzip.aspx.after', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dlzip.aspx.before" "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dlzip.aspx.after"
+index df63d6e..d1e613d 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dlzip.aspx.before"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\dlzip.aspx.after"
+@@ -6,12 +6,54 @@
+ <%@ Import Namespace="System.Text" %>
+ <%@ Import Namespace="System.Web" %>
+ <script runat="server">
+-    const string GMPASS = "***OLD***";
++    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件（改文件即生效，不必回收应用池）
++    static string GMPASS { get { return GmSecret("gm.pass"); } }
+     static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["DlToken"];
+     const string EXE = @"D:\g22\_newshop\server\_master\updates\root\G22Launcher.exe";
+     const string COOKIE = "g22dl";
+ 
+-    string Token()
++    // ===== 20261225 G22-369：/gm 安全加固（口令外置 + IP 白名单 + 认证留痕）=====
++    const string GMSEC = @"D:\g22\_newshop\server\_gmsecret";
++    static string GmSecret(string file)
++    {
++        try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GMSEC, file), Encoding.UTF8).Trim(); }
++        catch (Exception) { return ""; }
++    }
++    static bool IpAllowed()
++    {
++        string allow = GmSecret("gm.allow.txt");
++        if (allow.Length == 0) return true;   // 未配置=不限制（保持旧行为，避免误锁自己）
++        string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
++        if (ip == "::1") ip = "127.0.0.1";
++        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
++        foreach (string s in allow.Split(','))
++        {
++            string t = s.Trim();
++            if (t.Length == 0) continue;
++            if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
++            else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
++        }
++        return false;
++    }
++    static bool Same(string a, string b)
++    {
++        if (a == null) a = "";
++        if (b == null) b = "";
++        if (a.Length != b.Length) return false;
++        int diff = 0;
++        for (int i = 0; i < a.Length; i++) diff |= (a[i] ^ b[i]);
++        return diff == 0;
++    }
++    static void GmAuthLog(string result, string tag)
++    {
++        try
++        {
++            string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress);
++            System.IO.File.AppendAllText(System.IO.Path.Combine(GMSEC, "_gm_auth.log"),
++                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + tag + " | " + result + " | ip=" + ip + "\r\n", Encoding.UTF8);
++        }
++        catch (Exception) { }
++    }    string Token()
+     {
+         using (SHA256 sha = SHA256.Create())
+         {
+@@ -24,7 +66,7 @@
+     bool Authed()
+     {
+         HttpCookie c = Request.Cookies[COOKIE];
+-        return c != null && c.Value == Token();
++        return GMPASS.Length > 0 && c != null && c.Value == Token();
+     }
+ 
+     static uint[] crcTable;
+@@ -93,7 +135,8 @@
+     }
+ </script>
+ <%
+-    if (!Authed()) { Response.StatusCode = 403; Response.Write("no auth"); return; }
++    if (!IpAllowed()) { GmAuthLog("deny-ip", "dlzip"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
++    if (!Authed()) { GmAuthLog("no-cookie", "dlzip"); Response.StatusCode = 403; Response.Write("no auth"); return; }
+     string code = (Request["c"] ?? "").Trim();
+     if (code.Length < 8 || code.Length > 32) { Response.StatusCode = 400; Response.Write("bad code"); return; }
+     bool ok = false;
+
+########## default.aspx ##########
+warning: in the working copy of 'default.aspx.before', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'default.aspx.after', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\default.aspx.before" "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\default.aspx.after"
+index 4b1c2c2..34a4f3e 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\default.aspx.before"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\default.aspx.after"
+@@ -15,7 +15,8 @@
+ <script runat="server">
+ 
+     // ===== 可改配置 =====
+-    const string GMPASS = "***OLD***";                // 登录密码
++    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件（改文件即生效，不必回收应用池）
++    static string GMPASS { get { return GmSecret("gm.pass"); } }
+     static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["GmSignSalt"];   // 签名盐（改这里所有旧 Cookie 失效）
+     const string COOKIE = "gm_auth";
+ 
+@@ -44,7 +45,48 @@
+     string ShopConnString() { return ConnString().Replace("database=mabinogi", "database=mabi_shop"); }
+     string GuildConnString() { return ConnString().Replace("database=mabinogi", "database=mabi_guild"); }
+ 
+-    string Token()
++    // ===== 20261225 G22-369：/gm 安全加固（口令外置 + IP 白名单 + 认证留痕）=====
++    const string GMSEC = @"D:\g22\_newshop\server\_gmsecret";
++    static string GmSecret(string file)
++    {
++        try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GMSEC, file), Encoding.UTF8).Trim(); }
++        catch (Exception) { return ""; }
++    }
++    static bool IpAllowed()
++    {
++        string allow = GmSecret("gm.allow.txt");
++        if (allow.Length == 0) return true;   // 未配置=不限制（保持旧行为，避免误锁自己）
++        string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
++        if (ip == "::1") ip = "127.0.0.1";
++        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
++        foreach (string s in allow.Split(','))
++        {
++            string t = s.Trim();
++            if (t.Length == 0) continue;
++            if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
++            else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
++        }
++        return false;
++    }
++    static bool Same(string a, string b)
++    {
++        if (a == null) a = "";
++        if (b == null) b = "";
++        if (a.Length != b.Length) return false;
++        int diff = 0;
++        for (int i = 0; i < a.Length; i++) diff |= (a[i] ^ b[i]);
++        return diff == 0;
++    }
++    static void GmAuthLog(string result, string tag)
++    {
++        try
++        {
++            string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress);
++            System.IO.File.AppendAllText(System.IO.Path.Combine(GMSEC, "_gm_auth.log"),
++                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + tag + " | " + result + " | ip=" + ip + "\r\n", Encoding.UTF8);
++        }
++        catch (Exception) { }
++    }    string Token()
+     {
+         SHA256 sha = SHA256.Create();
+         byte[] h = sha.ComputeHash(Encoding.UTF8.GetBytes(SECRET + "|" + GMPASS));
+@@ -161,6 +203,7 @@
+         Response.ContentEncoding = Encoding.UTF8;
+         Response.Charset = "utf-8";
+         Response.Cache.SetCacheability(HttpCacheability.NoCache);
++        if (!IpAllowed()) { GmAuthLog("deny-ip", "default"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
+ 
+         string op = F("op");
+ 
+@@ -180,7 +223,7 @@
+                 }
+             }
+             if (locked) { Response.Write(LoginHtml("密码连错太多次，已锁定到 " + lockMsg + "，稍后再试")); return; }
+-            if (F("pw") == GMPASS)
++            if (GMPASS.Length > 0 && Same(F("pw"), GMPASS))
+             {
+                 lock (LOGIN_LOCK) { LOGIN_FAIL.Remove(ip); }
+                 HttpCookie c = new HttpCookie(COOKIE, Token());
+@@ -336,7 +379,7 @@
+         catch (Exception ex) { sb.Append("<div class='msg bad'>页面出错：" + E(ex.Message) + "</div>"); }
+         finally { if (conn != null) { try { conn.Close(); } catch (Exception) { } } }
+ 
+-        sb.Append("<div class='hint' style='margin-top:14px'>http://rd.343499.xyz:18085/gm/default.aspx ｜ 登录密码见源码 GMPASS ｜ 改金币/发物品/删角色前先让角色下线</div>");
++        sb.Append("<div class='hint' style='margin-top:14px'>http://rd.343499.xyz:18085/gm/default.aspx ｜ 登录口令见服务器 _gmsecret\\gm.pass ｜ 改金币/发物品/删角色前先让角色下线</div>");
+         sb.Append("</div></body></html>");
+         Response.Write(sb.ToString());
+     }
+
+########## RechargeAdmin.aspx.cs ##########
+warning: in the working copy of 'RechargeAdmin.aspx.cs.before', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'RechargeAdmin.aspx.cs.after', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\RechargeAdmin.aspx.cs.before" "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\RechargeAdmin.aspx.cs.after"
+index d54ff8d..e77dba6 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\RechargeAdmin.aspx.cs.before"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-369\\_compile_tmp\\mask\\RechargeAdmin.aspx.cs.after"
+@@ -9,7 +9,8 @@ using System.Collections.Generic;
+ 
+ public partial class RechargeAdmin : System.Web.UI.Page
+ {
+-    private const string AdminPw = "***OLD***";
++    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件
++    private static string AdminPw { get { return GmSecret("gm.pass"); } }
+     public string MsgHtml = "";
+     public string BodyHtml = "";
+ 
+@@ -24,6 +25,9 @@ public partial class RechargeAdmin : System.Web.UI.Page
+     {
+         string act = (Request["act"] ?? "").Trim();
+ 
++        if (!GmIpAllowed()) { GmAuthLog("deny-ip"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
++        if (AdminPw.Length == 0) { Response.StatusCode = 503; Response.Write("admin password not configured"); return; }
++
+         // 本机一键进入：http://127.0.0.1:18085/gm/RechargeAdmin.aspx?k=口令 （仅本机请求生效，外网仍需输口令）
+         if (!Logged && Request.IsLocal && (Request["k"] ?? "") == AdminPw) { Session["RC_ADMIN"] = "1"; }
+ 
+@@ -52,6 +56,39 @@ public partial class RechargeAdmin : System.Web.UI.Page
+         Render();
+     }
+ 
++    // ===== 20261225 G22-369：/gm 安全加固（口令外置 + IP 白名单 + 认证留痕）=====
++    private const string GmSecDir = @"D:\g22\_newshop\server\_gmsecret";
++    private static string GmSecret(string file)
++    {
++        try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GmSecDir, file), System.Text.Encoding.UTF8).Trim(); }
++        catch (Exception) { return ""; }
++    }
++    private static bool GmIpAllowed()
++    {
++        string allow = GmSecret("gm.allow.txt");
++        if (allow.Length == 0) return true;
++        string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
++        if (ip == "::1") ip = "127.0.0.1";
++        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
++        foreach (string s in allow.Split(','))
++        {
++            string t = s.Trim();
++            if (t.Length == 0) continue;
++            if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
++            else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
++        }
++        return false;
++    }
++    private static void GmAuthLog(string tag)
++    {
++        try
++        {
++            string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress);
++            System.IO.File.AppendAllText(System.IO.Path.Combine(GmSecDir, "_gm_auth.log"),
++                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + tag + " | ip=" + ip + "\r\n", System.Text.Encoding.UTF8);
++        }
++        catch (Exception) { }
++    }
+     private void Msg(string kind, string text) { MsgHtml = "<div class='msg " + kind + "'>" + HttpUtility.HtmlEncode(text) + "</div>"; }
+ 
+     private void GoSelf(string m)
+

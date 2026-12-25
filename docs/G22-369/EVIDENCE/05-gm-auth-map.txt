@@ -1,0 +1,65 @@
+G22-369 /gm 认证链与调用依赖（只读，行号）；口令值一律打码
+
+===== gm\dl.aspx =====
+   10: const string GMPASS = "***OLD***";
+   11: static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["DlToken"];
+   12: static readonly string CS = System.Configuration.ConfigurationManager.ConnectionStrings["MabiDB"].ConnectionString;
+   13: const string COOKIE = "g22dl";
+   14: const string MROOT = @"D:\g22\_newshop\server\_master";
+   26: string Token() { return Hash(SECRET + "|" + GMPASS); }
+   27: bool Authed()
+   29: HttpCookie c = Request.Cookies[COOKIE];
+   30: return c != null && c.Value == Token();
+   66: string ManDir(string name) { return Path.Combine(MROOT, name); }
+  101: string PushStateFile() { return Path.Combine(MROOT, "_push_state.txt"); }
+  138: string PushLockFile() { return Path.Combine(MROOT, "_push_lock.txt"); }
+  149: string PushLogFile() { return Path.Combine(MROOT, "_push_log.txt"); }
+  197: string src = Path.Combine(MROOT, @"updates_dev", rel);
+  198: if (!File.Exists(src)) src = Path.Combine(MROOT, "updates", rel);
+  200: string dst = Path.Combine(MROOT, "updates", rel);
+  214: if (Request.Form["pw"] == GMPASS)
+  216: HttpCookie ck = new HttpCookie(COOKIE, Token());
+  219: Response.Cookies.Add(ck);
+  227: if (Authed())
+  395: <% if (!Authed()) { %>
+
+===== gm\dlzip.aspx =====
+    9: const string GMPASS = "***OLD***";
+   10: static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["DlToken"];
+   11: const string EXE = @"D:\g22\_newshop\server\_master\updates\root\G22Launcher.exe";
+   12: const string COOKIE = "g22dl";
+   14: string Token()
+   18: byte[] h = sha.ComputeHash(Encoding.UTF8.GetBytes(SECRET + "|" + GMPASS));
+   24: bool Authed()
+   26: HttpCookie c = Request.Cookies[COOKIE];
+   27: return c != null && c.Value == Token();
+   96: if (!Authed()) { Response.StatusCode = 403; Response.Write("no auth"); return; }
+  101: using (System.Data.SqlClient.SqlConnection c = new System.Data.SqlClient.SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["MabiDB"] …
+  126: byte[] exe = File.ReadAllBytes(EXE);
+
+===== gm\default.aspx =====
+   18: const string GMPASS = "***OLD***";                // 登录密码
+   19: static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["GmSignSalt"];   // 签名盐（改这里所有旧 Cookie 失效）
+   20: const string COOKIE = "gm_auth";
+   43: string ConnString() { return WebConfigurationManager.ConnectionStrings["MabiDB"].ConnectionString; }
+   47: string Token()
+   50: byte[] h = sha.ComputeHash(Encoding.UTF8.GetBytes(SECRET + "|" + GMPASS));
+   55: bool Authed()
+   57: HttpCookie c = Request.Cookies[COOKIE];
+   58: return c != null && c.Value == Token();
+  183: if (F("pw") == GMPASS)
+  186: HttpCookie c = new HttpCookie(COOKIE, Token());
+  188: Response.Cookies.Add(c);
+  204: HttpCookie c = new HttpCookie(COOKIE, ""); c.Expires = DateTime.Now.AddDays(-1); c.Path = "/gm";
+  205: Response.Cookies.Add(c);
+  208: if (!Authed()) { Response.Write(LoginHtml("")); return; }
+  339: sb.Append("<div class='hint' style='margin-top:14px'>http://rd.343499.xyz:18085/gm/default.aspx ｜ 登录密码见源码 GMPASS ｜ 改金币/发物品/删角色前先让角色下线</div>");
+
+===== gm\RechargeAdmin.aspx.cs =====
+   12: private const string AdminPw = "***OLD***";
+   16: private static readonly string ConnStr = System.Configuration.ConfigurationManager.ConnectionStrings["MabiWebShop"].ConnectionString;
+   20: get { return Session["RC_ADMIN"] != null && (string)Session["RC_ADMIN"] == "1"; }
+   28: if (!Logged && Request.IsLocal && (Request["k"] ?? "") == AdminPw) { Session["RC_ADMIN"] = "1"; }
+   32: if ((Request.Form["pw"] ?? "") == AdminPw)
+   34: Session["RC_ADMIN"] = "1";
+

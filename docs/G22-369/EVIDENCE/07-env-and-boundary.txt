@@ -1,0 +1,13 @@
+G22-369 执行环境与边界快照 2026-12-25 17:24:46 
+PSVersion: 7.6.4
+当前用户: youyou  管理员: False
+
+—— ipSecurity 模块 ——
+  C:\Windows\System32\inetsrv\iprestr.dll 存在: False
+  C:\Windows\System32\inetsrv\rewrite.dll 存在: False
+  → 未装 IP and Domain Restrictions 模块，web.config 写 <ipSecurity> 会 500.19；因此本轮 /gm 访问限制改用页面内白名单（不改 IIS 配置）。
+
+—— 本轮是否触碰生产 ——
+  生产页面写入: 0（apply.ps1 仅 DRY-RUN）
+  _gmsecret 目录: 未创建
+  IIS 配置变更: 0   应用池回收: 0   服务启停: 0   数据库写: 0
