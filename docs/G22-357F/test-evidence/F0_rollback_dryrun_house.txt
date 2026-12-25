@@ -1,0 +1,10 @@
+### rollback -DryRun -Env house
+exit=0
+生效路径：BaseDir=D:\G22_CENTER\01_Server\Production；Root=D:\G22_CENTER\07_Deploy\G22-357；默认生产路径
+回滚来源：D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-357
+环境范围：house（本次 3 个目标）
+
+SKIP     house Zhengzong\castlenpc\tailormgr.mint 已是改前状态，无需回滚
+SKIP     house Zhengzong\itemnpc\effecttool.mint 已是改前状态，无需回滚
+SKIP     house Zhengzong\xinshou.mint 已是改前状态，无需回滚
+rollback: DryRun PASS（未改动任何文件）

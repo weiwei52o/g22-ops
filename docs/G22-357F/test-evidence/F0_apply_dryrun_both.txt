@@ -1,0 +1,12 @@
+### apply -DryRun -Env both
+exit=0
+生效路径：BaseDir=D:\G22_CENTER\01_Server\Production；Root=D:\G22_CENTER\07_Deploy\G22-357；Env=both；默认生产路径
+apply 前置校验 PASS：6 个目标（-Env both）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 house  Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 house  Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+  计划 house  Zhengzong\xinshou.mint
+
+DryRun：仅校验与列计划，未写入任何文件、未创建备份目录。

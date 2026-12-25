@@ -1,0 +1,8 @@
+### F7 现役被独占锁（读不到）
+exit=1
+
+锁释放后现役哈希=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F7\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F7\root；Env=ch1；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 现役文件无法读取（被独占/权限/磁盘异常）：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F7\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint -> The process cannot access the file 'D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F7\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint' because it is being used by another process.
+锁释放后现役哈希=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F

@@ -1,0 +1,23 @@
+### RB1 单服回滚边界（both 部署 → 仅回滚 ch1）
+exit=0
+六目标状态符合预期=True
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB1\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB1\root；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB1\root\apply_backup_20261225_082616
+环境范围：ch1（本次 3 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\xinshou.mint 已恢复改前哈希
+rollback: PASS（本次范围内全部回到改前状态）
+六目标状态符合预期=True
+
+env   rel                                expect actual
+---   ---                                ------ ------
+ch1   Zhengzong\castlenpc\tailormgr.mint before before
+house Zhengzong\castlenpc\tailormgr.mint after  after
+ch1   Zhengzong\itemnpc\effecttool.mint  before before
+house Zhengzong\itemnpc\effecttool.mint  after  after
+ch1   Zhengzong\xinshou.mint             before before
+house Zhengzong\xinshou.mint             after  after
+
+

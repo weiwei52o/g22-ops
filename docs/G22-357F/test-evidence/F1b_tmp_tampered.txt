@@ -1,0 +1,25 @@
+### F1b 临时文件复制后被篡改
+exit=5
+
+现役哈希=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F
+残留临时件数=0
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1b\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1b\root；Env=ch1；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1b\root\apply_backup_20261225_082456
+
+apply: FAIL —— 临时件在替换前被改动，已中止、生产未替换：Zhengzong\castlenpc\tailormgr.mint [ch1]
+  已写入并校验通过：
+    （无）
+  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint 临时件在替换前被改动：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1b\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint.g22tmp-20261225_082456-0 -> 1542E41EB2B48A1B0221CEF462DAA01E1565E964F4B749C4BE7520A63A4017E8（期望 2F83F52322231B3CC21A8BA83BCFDC68A7494820C6C7CCE839D4D570087DE729）；现役经复核仍为改前哈希 90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F，未被替换，临时件已删
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：先确认「状态不明」文件的真实内容（重算哈希、与 staged/备份对照），再决定用 rollback.ps1 还是人工恢复；不要直接重跑 apply.ps1。
+现役哈希=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F
+残留临时件数=0

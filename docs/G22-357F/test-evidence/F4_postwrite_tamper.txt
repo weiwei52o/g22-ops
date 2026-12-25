@@ -1,0 +1,26 @@
+### F4 写后校验前目标被改成第三种
+exit=3
+
+归入状态不明=True  误列未写入=False
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F4\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F4\root；Env=ch1；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+ch1    Zhengzong\castlenpc\tailormgr.mint             UNKNOWN 16481B
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F4\root\apply_backup_20261225_082507
+apply 日志：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F4\root\apply_log_20261225_082507.csv
+
+apply: FAIL —— 换入后哈希不符，立即停止后续写入：Zhengzong\castlenpc\tailormgr.mint [ch1]
+  已写入并校验通过：
+    （无）
+  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint 替换后哈希不符：现 349F061C67FC6CD5ACA53C684723E4D9DFF866FC3459EE96D880CB4F8FC0D59E ≠ 期望 2F83F52322231B3CC21A8BA83BCFDC68A7494820C6C7CCE839D4D570087DE729
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：文件已是第三种状态，须人工核对来源；「已写入」的文件如不需要可用 rollback.ps1 回滚（只接受「当前哈希=改后哈希」）。
+归入状态不明=True
+误列未写入=False

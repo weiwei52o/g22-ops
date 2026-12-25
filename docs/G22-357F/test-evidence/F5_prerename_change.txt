@@ -1,0 +1,25 @@
+### F5 替换前一刻现役变第三种
+exit=3
+
+现役哈希=9C7E328818207D9AED0FDC83E20C9FC6D455F2CFBAC6CC67ABABD550B114F422（应仍是第三方版本）
+命中拒绝覆盖=True
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F5\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F5\root；Env=ch1；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F5\root\apply_backup_20261225_082511
+
+apply: FAIL —— 替换前现役发生变化，拒绝覆盖：Zhengzong\castlenpc\tailormgr.mint [ch1]
+  已写入并校验通过：
+    （无）
+  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint 替换前一刻现役已不是改前哈希：现 9C7E328818207D9AED0FDC83E20C9FC6D455F2CFBAC6CC67ABABD550B114F422（期望 90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F）——未覆盖，人工调查；临时件保留在 D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F5\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint.g22tmp-20261225_082511-0
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：文件已是第三种状态，须人工核对来源；「已写入」的文件如不需要可用 rollback.ps1 回滚（只接受「当前哈希=改后哈希」）。
+现役哈希=9C7E328818207D9AED0FDC83E20C9FC6D455F2CFBAC6CC67ABABD550B114F422
+命中拒绝覆盖=True

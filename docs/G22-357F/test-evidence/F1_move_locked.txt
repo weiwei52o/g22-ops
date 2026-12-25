@@ -1,0 +1,28 @@
+### F1 rename 瞬间目标被独占锁
+exit=5
+
+锁释放后现役哈希=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F（应=改前哈希，未被替换）
+归入状态不明=True  误列未写入=False
+残留临时件数=1
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1\root；Env=ch1；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1\root\apply_backup_20261225_082430
+
+apply: FAIL —— 替换（rename）失败，已停止后续写入：Zhengzong\castlenpc\tailormgr.mint [ch1]；当文件已存在时，无法创建该文件。
+  已写入并校验通过：
+    （无）
+  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint 替换失败且现役不可读：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint（当文件已存在时，无法创建该文件。）；临时件保留在 D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F1\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint.g22tmp-20261225_082430-0
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：先确认「状态不明」文件的真实内容（重算哈希、与 staged/备份对照），再决定用 rollback.ps1 还是人工恢复；不要直接重跑 apply.ps1。
+锁释放后现役哈希=90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F
+归入状态不明=True
+误列未写入=False
+残留临时件数=1

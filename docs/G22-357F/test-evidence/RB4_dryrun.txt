@@ -1,0 +1,15 @@
+### RB4 rollback DryRun 零改动
+exit=0
+全树不变=True
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB4\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB4\root；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB4\root\apply_backup_20261225_082618
+环境范围：both（本次 6 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint [DryRun] 可回滚（当前=改后哈希，备份完整）
+PASS     house Zhengzong\castlenpc\tailormgr.mint [DryRun] 可回滚（当前=改后哈希，备份完整）
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint [DryRun] 可回滚（当前=改后哈希，备份完整）
+PASS     house Zhengzong\itemnpc\effecttool.mint [DryRun] 可回滚（当前=改后哈希，备份完整）
+PASS     ch1 Zhengzong\xinshou.mint [DryRun] 可回滚（当前=改后哈希，备份完整）
+PASS     house Zhengzong\xinshou.mint [DryRun] 可回滚（当前=改后哈希，备份完整）
+rollback: DryRun PASS（未改动任何文件）
+全树不变=True

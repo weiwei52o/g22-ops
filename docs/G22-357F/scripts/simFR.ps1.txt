@@ -1,0 +1,83 @@
+# G22-357F rollback 专项模拟（沙箱）：单服边界 / 第三种哈希拒绝 / 缺备份 / DryRun
+$ErrorActionPreference = 'Stop'
+$pack = 'D:\G22_CENTER\07_Deploy\G22-357'
+$prod = 'D:\G22_CENTER\01_Server\Production'
+$simBase = (Get-ChildItem 'D:\G22_CENTER\07_Deploy\G22-357F' -Directory -Filter '_simF_*' | Sort-Object Name -Descending | Select-Object -First 1).FullName
+$sim = Join-Path $simBase 'RB'
+$ev  = 'D:\G22_CENTER\06_Documentation\G22-357F\test-evidence'
+New-Item -ItemType Directory -Force -Path $sim, $ev | Out-Null
+$rel = @('Zhengzong\castlenpc\tailormgr.mint','Zhengzong\itemnpc\effecttool.mint','Zhengzong\xinshou.mint')
+$envmap = @{ch1='GameServer64_ch1';house='GameServer64_house'}
+$csv = Import-Csv "$pack\staged_sha256.csv"
+
+function New-Sandbox([string]$name) {
+  $s = Join-Path $sim $name; $root = Join-Path $s 'root'; $prodB = Join-Path $s 'prod'
+  New-Item -ItemType Directory -Path $root,$prodB -Force | Out-Null
+  Copy-Item "$pack\staged_sha256.csv" $root
+  foreach ($e in 'ch1','house') { foreach ($r in $rel) {
+    $live = Join-Path $prodB ($envmap[$e] + '\data\script\' + $r)
+    New-Item -ItemType Directory -Path (Split-Path $live) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $prod ($envmap[$e] + '\data\script\' + $r)) $live -Force
+    $st = Join-Path $root ('staged\' + $e + '\' + $r)
+    New-Item -ItemType Directory -Path (Split-Path $st) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $pack ('staged\' + $e + '\' + $r)) $st -Force
+  } }
+  $s
+}
+function GetH([string]$p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash }
+function Save([string]$f,[string[]]$head,[object[]]$out) { (@($head)+($out|ForEach-Object{$_.ToString()})) | Set-Content $f -Encoding UTF8 }
+$rows = @()
+
+# RB1 单服回滚边界：both 部署后只回滚 ch1，house 必须保持改后哈希
+$s = New-Sandbox 'RB1'
+$null = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1
+$bk = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Select-Object -Last 1 -ExpandProperty FullName
+$o = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -Source $bk -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+$chk = foreach ($r in $csv) {
+  $h = GetH (Join-Path "$s\prod" ($envmap[$r.env] + '\data\script\' + $r.rel))
+  [pscustomobject]@{ env=$r.env; rel=$r.rel; expect=$(if($r.env -eq 'ch1'){'before'}else{'after'})
+    actual=$(if($h -eq $r.before_sha){'before'}elseif($h -eq $r.after_sha){'after'}else{'OTHER'}) }
+}
+$ok1 = @($chk | Where-Object { $_.expect -ne $_.actual }).Count -eq 0
+Save "$ev\RB1_single_env.txt" @('### RB1 单服回滚边界（both 部署 → 仅回滚 ch1）',"exit=$c","六目标状态符合预期=$ok1") (@($o)+@("六目标状态符合预期=$ok1"))
+$chk | Format-Table -AutoSize | Out-String | Add-Content "$ev\RB1_single_env.txt" -Encoding UTF8
+$rows += [pscustomobject]@{case='RB1';desc='单服回滚不误伤另一服';exit=$c;ok=$ok1}
+
+# RB2 第三种哈希必须拒绝（保留现场）
+$s = New-Sandbox 'RB2'
+$null = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1
+$bk = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Select-Object -Last 1 -ExpandProperty FullName
+$t = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+Add-Content -LiteralPath $t -Value 'third-party' -Encoding UTF8
+$h3 = GetH $t
+$o = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -Source $bk -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+$keep = (GetH $t) -eq $h3
+Save "$ev\RB2_third_hash.txt" @('### RB2 第三种哈希拒绝覆盖',"exit=$c","第三次哈希现场保留=$keep") (@($o)+@("第三次哈希现场保留=$keep"))
+$rows += [pscustomobject]@{case='RB2';desc='第三种哈希拒绝';exit=$c;ok=$keep}
+
+# RB3 缺备份：NOBACKUP 且不动文件
+$s = New-Sandbox 'RB3'
+$null = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1
+$bk = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Select-Object -Last 1 -ExpandProperty FullName
+Remove-Item -LiteralPath (Join-Path $bk 'ch1__Zhengzong_xinshou.mint') -Force
+$t = "$s\prod\GameServer64_ch1\data\script\Zhengzong\xinshou.mint"
+$hA = GetH $t
+$o = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -Source $bk -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+$stillAfter = (GetH $t) -eq $hA
+$noBackupHit = [bool](($o | Out-String) -match 'NOBACKUP')
+Save "$ev\RB3_missing_backup.txt" @('### RB3 缺备份 → PARTIAL 不动文件',"exit=$c","缺备份项出现=$noBackupHit","该文件仍为改后哈希=$stillAfter") (@($o)+@("缺备份项出现=$noBackupHit","该文件仍为改后哈希=$stillAfter"))
+$rows += [pscustomobject]@{case='RB3';desc='缺备份不动文件';exit=$c;ok=$stillAfter}
+
+# RB4 rollback DryRun 不改动
+$s = New-Sandbox 'RB4'
+$null = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1
+$bk = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Select-Object -Last 1 -ExpandProperty FullName
+$before = Get-ChildItem "$s\prod" -Recurse -File | ForEach-Object { "$($_.FullName)|$(GetH $_.FullName)" }
+$o = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -Source $bk -DryRun -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+$after = Get-ChildItem "$s\prod" -Recurse -File | ForEach-Object { "$($_.FullName)|$(GetH $_.FullName)" }
+$same = $null -eq (Compare-Object $before $after)
+Save "$ev\RB4_dryrun.txt" @('### RB4 rollback DryRun 零改动',"exit=$c","全树不变=$same") (@($o)+@("全树不变=$same"))
+$rows += [pscustomobject]@{case='RB4';desc='DryRun 零改动';exit=$c;ok=$same}
+
+$rows | Export-Csv "$ev\RB-SUMMARY.csv" -NoTypeInformation -Encoding UTF8
+$rows | Format-Table -AutoSize | Out-String

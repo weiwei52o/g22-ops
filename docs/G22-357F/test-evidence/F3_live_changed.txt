@@ -1,0 +1,23 @@
+### F3 现役预校验后被修改（第三方内容）
+exit=3
+
+现役哈希=23F02C6CBCCE0D6152FC5B8EB370DB75365D708B1365BC52F60A392F8AF657F5（应等于测试写入的第三方版本，未被覆盖）
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F3\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F3\root；Env=ch1；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply 前置校验 PASS：3 个目标（-Env ch1）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F3\root\apply_backup_20261225_082504
+
+apply: FAIL —— 现役在预校验后变成第三种状态，拒绝覆盖：Zhengzong\castlenpc\tailormgr.mint [ch1]
+  已写入并校验通过：
+    （无）
+  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint 现役在预校验后被改动：现 23F02C6CBCCE0D6152FC5B8EB370DB75365D708B1365BC52F60A392F8AF657F5（期望 90EA7F39D9AD6ED2816087DFFDC99CAE213EFD9C09BC9219C1905E1C1A38327F）——未覆盖，人工调查来源
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+
+  处理：文件已是第三种状态，须人工核对来源；「已写入」的文件如不需要可用 rollback.ps1 回滚（只接受「当前哈希=改后哈希」）。
+现役哈希=23F02C6CBCCE0D6152FC5B8EB370DB75365D708B1365BC52F60A392F8AF657F5

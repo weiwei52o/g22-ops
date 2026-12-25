@@ -12,7 +12,8 @@
 
 | 任务 | 目录 | 内容 |
 |---|---|---|
-| **G22-357E** | 本文件 + `G22-357D/REVIEW-INDEX.md` | 补齐 357D 独立复核材料：16 项故障模拟、六种 DryRun、全树哈希证据、参数安全分析 |
+| **G22-357F** | [`G22-357F/`](G22-357F/README.md) | 部署脚本**写入失败保护补强**：写失败后重读目标哈希、第三种哈希列「状态不明」、替换前再校验临时件、`-AllowCustomPath` 生产路径保护 |
+| **G22-357E** | 本文件 + [`G22-357D/REVIEW-INDEX.md`](G22-357D/REVIEW-INDEX.md) | 补齐 357D 独立复核材料：16 项故障模拟、六种 DryRun、全树哈希证据、参数安全分析 |
 | **G22-357D** | [`G22-357D/`](G22-357D/README.md) | 部署/回滚脚本安全补强（apply 写前 staged 校验、rollback 单服边界） |
 | **G22-357A** | [`G22-357A/`](G22-357A/README.md) | 357 三项 `.mint` 修复的部署前专项复核与在线复核索引 |
 | G22-345 | `G22-345/` | 公开镜像与安全验收 |
@@ -25,9 +26,12 @@
 - `G22-357A/` = **部署前专项复核**：对象是 357 三项 `.mint` 修复包 + 最初那两份 2,773B / 1,909B 的 `apply.ps1`、`rollback.ps1`。里面有三项 `.mint` 的改前/改后代码（`code/`）、三份 unified diff（`diff/`）、`STATIC-CHECK.txt`、`staged_sha256.csv`、`APPLY-SCOPE.csv`、`FAILURE-PATHS`。
 - `G22-357D/` = **357A 的脚本补强版本**：只重写 `apply.ps1`（→11,020B）与 `rollback.ps1`（→6,555B），修掉 D1（不校验 staged）与 D2（无 `-Env`、单服回滚被另一服拖成 FAIL）。三项 `.mint` 一个字节没动。
 - 因此复核 357D 时，脚本看 `G22-357D/`，`.mint` 改动看 `G22-357A/code/` 与 `G22-357A/diff/`；两份目录的 `staged_sha256.csv` 是同一套六行登记。
+- `G22-357F/` = **357D 的脚本再补强版**：只改 `apply.ps1`（→19,767B）与 `rollback.ps1`（路径保护，→7,878B），解决「写失败后状态误判」与「预校验→复制/备份之间被改」两个新风险；仍未部署，三项 .mint 依旧零改动。
+- 当前待复核脚本以 `G22-357F/` 为准（`deploy/G22-357/` 同步为 357F 版）；357D / 357A 材料原样保留供对照。
 
 ## 复核入口
 
+- 357F 全材料直达链接：[`G22-357F/REVIEW-INDEX.md`](G22-357F/REVIEW-INDEX.md)
 - 357D 全材料直达链接：[`G22-357D/REVIEW-INDEX.md`](G22-357D/REVIEW-INDEX.md)
 - 357A 全材料直达链接：[`G22-357A/REVIEW-INDEX.md`](G22-357A/REVIEW-INDEX.md)
 

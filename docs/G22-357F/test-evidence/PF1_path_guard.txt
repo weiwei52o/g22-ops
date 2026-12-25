@@ -1,0 +1,16 @@
+### PF1 路径保护（未带 -AllowCustomPath）
+apply exit=4  rollback exit=4
+
+apply: FAIL 目标路径不是默认生产路径，已拒绝执行（零写入）
+  - BaseDir = D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\PF1\prod
+  - 默认值   = D:\G22_CENTER\01_Server\Production
+  - Root     = D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\PF1\root
+  - 默认值   = D:\G22_CENTER\07_Deploy\G22-357
+  说明：改路径只用于沙箱测试，必须显式带 -AllowCustomPath 才允许；生产部署请用默认值、不要带该开关。
+---
+rollback: FAIL 目标路径不是默认生产路径，已拒绝执行（未改动任何文件）
+  - BaseDir = D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\PF1\prod
+  - 默认值   = D:\G22_CENTER\01_Server\Production
+  - Root     = D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\PF1\root
+  - 默认值   = D:\G22_CENTER\07_Deploy\G22-357
+  说明：改路径只用于沙箱测试，必须显式带 -AllowCustomPath 才允许。

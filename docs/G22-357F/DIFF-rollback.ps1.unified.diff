@@ -1,0 +1,49 @@
+# G22-357F / rollback.ps1 相对 G22-357D 版完整 unified diff（-U3）
+# 基线：D:\G22_CENTER\03_Project_Memory\_backups\20261225_080957\rollback.ps1
+# 现行：D:\G22_CENTER\07_Deploy\G22-357\rollback.ps1
+# 统计：+22/-1
+
+diff --git a/rollback.ps1 b/rollback.ps1
+index 130e671..a25ae05 100644
+--- a/rollback.ps1	(G22-357D 基线)
++++ b/rollback.ps1	(G22-357F 补强)
+@@ -11,6 +11,7 @@
+ #   · 只有「当前哈希 = 登记改后哈希」才允许回滚；已是改前哈希的跳过并计为已就位；
+ #   · 第三种哈希拒绝覆盖，保留人工调查；不删除、不改名任何文件；
+ #   · 回滚后逐文件验证改前哈希，失败即计为失败并保现场。
++# G22-357F 补强：生产路径保护——-BaseDir / -Root 非默认值时需显式 -AllowCustomPath（沙箱测试用）。
+ # 退出码：0=全部就位/已回滚；1=存在拒绝项（需人工调查）；4=参数/登记表不合法
+ param(
+   [ValidateSet('ch1','house','both')][string]$Env = 'both',
+@@ -18,10 +19,30 @@ param(
+   [string]$BaseDir = 'D:\G22_CENTER\01_Server\Production',
+   [string]$Root    = $PSScriptRoot,
+   [string]$OrigDir = 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-357',
+-  [switch]$DryRun
++  [switch]$DryRun,
++  [switch]$AllowCustomPath
+ )
+ $ErrorActionPreference = 'Stop'
+ 
++# G22-357F：生产路径保护（-BaseDir / -Root 非默认值时必须显式 -AllowCustomPath，沙箱测试用）
++$DefaultBase = 'D:\G22_CENTER\01_Server\Production'
++function Normalize-Dir([string]$p) {
++  try { [IO.Path]::GetFullPath($p).TrimEnd('\').ToLowerInvariant() } catch { $p.TrimEnd('\').ToLowerInvariant() }
++}
++$baseIsDefault = (Normalize-Dir $BaseDir) -eq (Normalize-Dir $DefaultBase)
++$rootIsDefault = (Normalize-Dir $Root) -eq (Normalize-Dir $PSScriptRoot)
++if ((-not $baseIsDefault -or -not $rootIsDefault) -and -not $AllowCustomPath) {
++  Write-Host 'rollback: FAIL 目标路径不是默认生产路径，已拒绝执行（未改动任何文件）'
++  Write-Host "  - BaseDir = $BaseDir"
++  Write-Host "  - 默认值   = $DefaultBase"
++  Write-Host "  - Root     = $Root"
++  Write-Host "  - 默认值   = $PSScriptRoot"
++  Write-Host '  说明：改路径只用于沙箱测试，必须显式带 -AllowCustomPath 才允许。'
++  exit 4
++}
++$pathNote = if ($baseIsDefault -and $rootIsDefault) { '默认生产路径' } else { '自定义路径（-AllowCustomPath 已确认，沙箱/测试）' }
++Write-Host "生效路径：BaseDir=$BaseDir；Root=$Root；$pathNote"
++
+ function Get-Sha256([string]$p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash }
+ 
+ $allowRel = @(

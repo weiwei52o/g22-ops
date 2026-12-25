@@ -6,21 +6,34 @@
 #   · 写前对「本次全部目标」做前置校验（现役存在/改前哈希/字节、staged 存在/staged 哈希/字节），
 #     任一不符整体中止，生产零写入；
 #   · 登记表范围校验：环境∈{ch1,house}、相对路径∈本次六文件范围、tag 匹配、行数=侧数×3、无重复无多余；
-#   · 写入后逐文件核验改后哈希；任一不符立即停止后续写入，明确列出「已写入 / 校验失败 / 未写入」；
-#   · 写入后哈希失败不是 WARNING，而是失败并给退出码，必须用 rollback.ps1 处置。
+#   · 写入后逐文件核验改后哈希；任一不符立即停止后续写入，明确列出「已写入 / 校验失败 / 未写入」。
+# G22-357F 补强（写入失败保护）：
+#   · 写入改三段式：同目录临时文件 → 校验临时文件哈希 → 原子替换（Move-Item 同卷 rename），
+#     写窗口只剩一次 rename，避免「复制一半」把生产写成半截文件；
+#   · 每个目标在真正动手前重读现役哈希、重读 staged 哈希，捕捉「预校验与复制之间被改动」；
+#   · 复制/替换异常后立即重读目标文件哈希，按 before / after / 其它 三分类，
+#     不得未经核验就把目标算作「未写入」；
+#   · 目标一旦是第三种哈希，一律列「状态不明（必须人工调查）」，脚本不重试、不覆盖、不删现场；
+#   · 生产路径保护：-BaseDir / -Root 不是默认值时，必须显式带 -AllowCustomPath（沙箱测试用）。
 # 约束：不启停服务；落盘前二次备份并校验备份哈希；不删除目录、不清理、不改库。
-# 退出码：0=PASS；1=前置校验失败（零写入）；2=写入阶段异常（备份/复制失败）；
-#         3=写入后哈希不符（立即停止，需回滚）；4=参数/登记表范围不合法（零写入）
+# 退出码：0=PASS；1=前置校验失败（零写入）；2=写入阶段安全中止（目标已确认未写入）；
+#         3=状态不明·可读的第三种哈希（须回滚+人工调查）；4=参数/登记表范围不合法（零写入）；
+#         5=状态不明·本次无法确认目标内容（读不到/竞态/临时文件异常），禁止自动重试。
 param(
   [ValidateSet('ch1','house','both')][string]$Env = 'both',
   [string]$BaseDir = 'D:\G22_CENTER\01_Server\Production',
   [string]$Root    = $PSScriptRoot,
-  [switch]$DryRun
+  [switch]$DryRun,
+  [switch]$AllowCustomPath
 )
 $ErrorActionPreference = 'Stop'
 
 function Get-Sha256([string]$p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash }
+function Try-Sha256([string]$p) { try { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash } catch { $null } }
 function Test-IsSha256([string]$h) { [bool]($h -match '^[0-9A-Fa-f]{64}$') }
+function Normalize-Dir([string]$p) {
+  try { [IO.Path]::GetFullPath($p).TrimEnd('\').ToLowerInvariant() } catch { $p.TrimEnd('\').ToLowerInvariant() }
+}
 
 # 本次允许的六文件范围（3 脚本 × 2 服）；改范围必须同时改这里与 staged_sha256.csv
 $allowRel = @(
@@ -34,6 +47,22 @@ $allowTagByRel = @{
   'Zhengzong\xinshou.mint'             = 'C_xinshou'
 }
 $envDirMap = @{ 'ch1' = 'GameServer64_ch1'; 'house' = 'GameServer64_house' }
+
+# ---------- 0. 生产路径保护（357F） ----------
+$DefaultBase = 'D:\G22_CENTER\01_Server\Production'
+$baseIsDefault = (Normalize-Dir $BaseDir) -eq (Normalize-Dir $DefaultBase)
+$rootIsDefault = (Normalize-Dir $Root) -eq (Normalize-Dir $PSScriptRoot)
+if ((-not $baseIsDefault -or -not $rootIsDefault) -and -not $AllowCustomPath) {
+  Write-Host 'apply: FAIL 目标路径不是默认生产路径，已拒绝执行（零写入）'
+  Write-Host "  - BaseDir = $BaseDir"
+  Write-Host "  - 默认值   = $DefaultBase"
+  Write-Host "  - Root     = $Root"
+  Write-Host "  - 默认值   = $PSScriptRoot"
+  Write-Host '  说明：改路径只用于沙箱测试，必须显式带 -AllowCustomPath 才允许；生产部署请用默认值、不要带该开关。'
+  exit 4
+}
+$pathNote = if ($baseIsDefault -and $rootIsDefault) { '默认生产路径' } else { '自定义路径（-AllowCustomPath 已确认，沙箱/测试）' }
+Write-Host "生效路径：BaseDir=$BaseDir；Root=$Root；Env=$Env；$pathNote"
 
 if (-not (Test-Path -LiteralPath $Root)) { Write-Host "apply: FAIL 部署根不存在 $Root"; exit 4 }
 $csvPath = Join-Path $Root 'staged_sha256.csv'
@@ -61,7 +90,6 @@ foreach ($r in $rows) {
 }
 if ($scope.Count -gt 0) { Write-Host 'apply: FAIL 登记表范围校验不通过（零写入）'; $scope | ForEach-Object { Write-Host "  - $_" }; exit 4 }
 
-$sideCount = if ($Env -eq 'both') { 2 } else { 1 }
 $expectTotal = 6
 if ($rows.Count -gt $expectTotal) {
   Write-Host "apply: FAIL 登记表行数 $($rows.Count) 超过六文件范围上限 $expectTotal，零写入"
@@ -143,69 +171,196 @@ if ($DryRun) {
   exit 0
 }
 
-# ---------- 3. 备份 + 写入 + 改后逐文件校验 ----------
+# ---------- 3. 备份 + 三段式写入 + 改后逐文件校验 ----------
 $ts = Get-Date -Format 'yyyyMMdd_HHmmss'
 $bakDir = Join-Path $Root "apply_backup_$ts"
 New-Item -ItemType Directory -Path $bakDir -Force | Out-Null
 
 $log = @()
 $written = @()
-$failed  = @()
+$unknown = @()
 $notWritten = @()
 $exitCode = 0
 $abortMsg = ''
 $restList = { param($from) if ($from -lt $plan.Count) { @($plan[$from..($plan.Count-1)] | ForEach-Object { "$($_.env) $($_.rel)" }) } else { @() } }
 
+# @HOOK-A
 for ($i = 0; $i -lt $plan.Count; $i++) {
   $p = $plan[$i]
   $bak = Join-Path $bakDir $p.bakName
+  $label = "$($p.env) $($p.rel)"
 
-  # 3a 备份 + 备份完整性校验
+  # 3a 动手前重读现役（捕捉「预校验 → 备份」之间被改动）
+  $cur = Try-Sha256 $p.live
+  if ($null -eq $cur) {
+    $unknown += "$label 现役文件无法读取：$($p.live)（本次未写入，须人工确认）"
+    $abortMsg = "现役文件不可读，停止后续写入：$($p.rel) [$($p.env)]"
+    $exitCode = 5
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+  if ($cur -ne $p.before) {
+    $unknown += "$label 现役在预校验后被改动：现 $cur（期望 $($p.before)）——未覆盖，人工调查来源"
+    $abortMsg = "现役在预校验后变成第三种状态，拒绝覆盖：$($p.rel) [$($p.env)]"
+    $exitCode = 3
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+
+  # 3b 备份 + 备份完整性校验 + 备份期间现役是否被改动
   try {
     Copy-Item -LiteralPath $p.live -Destination $bak -Force
-    $bh = Get-Sha256 $bak
   } catch {
-    $abortMsg = "备份失败：$($p.live) -> $bak；$($_.Exception.Message)"
-    $exitCode = 2
-    $notWritten += "$($p.env) $($p.rel)"
+    $unknown += "$label 备份失败：$($p.live) -> $bak；$($_.Exception.Message)"
+    $abortMsg = "备份失败，停止后续写入：$($p.rel) [$($p.env)]"
+    $exitCode = 5
     $notWritten += (& $restList ($i + 1))
     break
   }
-  if ($bh -ne $p.before) {
-    $abortMsg = "备份校验失败（备份哈希≠改前哈希）：$bak -> $bh"
-    $exitCode = 2
-    $notWritten += "$($p.env) $($p.rel)"
+  $bh = Try-Sha256 $bak
+  if ($null -eq $bh -or $bh -ne $p.before) {
+    $unknown += "$label 备份完整性不符：$bak -> $(if($null -eq $bh){'(读取失败)'}else{$bh})（期望 $($p.before)）"
+    $abortMsg = "备份校验失败（备份哈希≠改前哈希），停止后续写入：$($p.rel) [$($p.env)]"
+    $exitCode = 3
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+  $lb2 = Try-Sha256 $p.live
+  if ($null -eq $lb2 -or $lb2 -ne $bh) {
+    $unknown += "$label 备份期间现役被改动：现 $(if($null -eq $lb2){'(读取失败)'}else{$lb2}) ≠ 备份 $bh——未覆盖，人工调查"
+    $abortMsg = "备份期间现役发生变化，拒绝写入：$($p.rel) [$($p.env)]"
+    $exitCode = 3
     $notWritten += (& $restList ($i + 1))
     break
   }
 
-  # 3b 写入
-  try {
-    Copy-Item -LiteralPath $p.staged -Destination $p.live -Force
-  } catch {
-    $abortMsg = "写入失败：$($p.staged) -> $($p.live)；$($_.Exception.Message)"
+  # 3c 复制前重读 staged（捕捉「预校验 → 复制」之间被改动）
+  $sh = Try-Sha256 $p.staged
+  if ($null -eq $sh) {
+    $abortMsg = "staged 文件不可读，停止后续写入：$($p.rel) [$($p.env)]"
     $exitCode = 2
-    $notWritten += "$($p.env) $($p.rel)"
+    $notWritten += $label
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+  if ($sh -ne $p.after) {
+    $abortMsg = "staged 在预校验后被改动（现 $sh ≠ 期望 $($p.after)），已中止、未复制：$($p.rel) [$($p.env)]"
+    $exitCode = 2
+    $notWritten += $label
     $notWritten += (& $restList ($i + 1))
     break
   }
 
-  # 3c 改后校验（失败不是 WARNING）
+  # 3d 复制到同目录临时文件并校验（此时生产目标一个字节都还没动）
+  $tmp = "$($p.live).g22tmp-$ts-$i"
   try {
-    $ah = Get-Sha256 $p.live
-    $al = (Get-Item -LiteralPath $p.live).Length
-    $ok = ($ah -eq $p.after)
+    Copy-Item -LiteralPath $p.staged -Destination $tmp -Force
   } catch {
-    $ah = "(读取失败)"; $al = -1; $ok = $false
+    Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+    $h = Try-Sha256 $p.live
+    if ($null -eq $h) {
+      $unknown += "$label 临时文件复制失败且现役不可读：$($p.live)（$($_.Exception.Message)）"
+      $exitCode = 5
+    } elseif ($h -eq $p.before) {
+      $notWritten += $label
+      $exitCode = 2
+    } elseif ($h -eq $p.after) {
+      $written += $label
+      $exitCode = 3
+    } else {
+      $unknown += "$label 临时文件复制失败且现役为第三种状态：现 $h"
+      $exitCode = 5
+    }
+    $abortMsg = "临时文件复制失败：$($p.rel) [$($p.env)]；$($_.Exception.Message)"
+    $notWritten += (& $restList ($i + 1))
+    break
   }
-  $log += [pscustomobject]@{ env=$p.env; rel=$p.rel; before=$p.before; after=$ah; bytes=$al; ok=$ok; backup=$bak }
-  "{0,-6} {1,-46} {2} {3}B" -f $p.env, $p.rel, $(if($ok){'OK'}else{'FAIL'}), $al
+  $th = Try-Sha256 $tmp
+  # @HOOK-B0
+  if ($null -eq $th -or $th -ne $p.after) {
+    $leftTmp = $tmp
+    $unknown += "$label 临时文件校验失败：$tmp -> $(if($null -eq $th){'(读取失败)'}else{$th})；现役未被替换（临时件已删）"
+    Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+    $abortMsg = "临时文件哈希不符，已中止、生产未替换：$($p.rel) [$($p.env)]"
+    $exitCode = 5
+    $notWritten += $label
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+
+  # @HOOK-B
+  # 3e 替换前最后一次确认现役仍是改前哈希（把「检查 → rename」窗口压到一条语句）
+  $lb3 = Try-Sha256 $p.live
+  if ($null -eq $lb3 -or $lb3 -ne $p.before) {
+    $unknown += "$label 替换前一刻现役已不是改前哈希：现 $(if($null -eq $lb3){'(读取失败)'}else{$lb3})（期望 $($p.before)）——未覆盖，人工调查；临时件保留在 $tmp"
+    $abortMsg = "替换前现役发生变化，拒绝覆盖：$($p.rel) [$($p.env)]"
+    $exitCode = 3
+    $notWritten += $label
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+  # 3e-2 替换前最后一次校验临时件（压缩「临时件校验 → rename」之间被改动的窗口）
+  $th2 = Try-Sha256 $tmp
+  if ($null -eq $th2 -or $th2 -ne $p.after) {
+    $lv = Try-Sha256 $p.live
+    Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+    if ($null -ne $lv -and $lv -eq $p.before) {
+      $unknown += "$label 临时件在替换前被改动：$tmp -> $(if($null -eq $th2){'(读取失败)'}else{$th2})（期望 $($p.after)）；现役经复核仍为改前哈希 $lv，未被替换，临时件已删"
+      $notWritten += $label
+    } else {
+      $unknown += "$label 临时件在替换前被改动，且现役复核为第三种状态：现 $(if($null -eq $lv){'(读取失败)'}else{$lv})（期望改前 $($p.before)）；临时件已删，人工调查"
+    }
+    $abortMsg = "临时件在替换前被改动，已中止、生产未替换：$($p.rel) [$($p.env)]"
+    $exitCode = 5
+    $notWritten += (& $restList ($i + 1))
+    break
+  }
+
+  # @HOOK-B1
+  # 3f 原子替换（同卷 rename，写窗口只剩这一步）
+  $moved = $true
+  try {
+    Move-Item -LiteralPath $tmp -Destination $p.live -Force
+  } catch {
+    $moved = $false
+    $moveErr = $_.Exception.Message
+    $abortMsg = "替换（rename）失败，已停止后续写入：$($p.rel) [$($p.env)]；$moveErr"
+    $h = Try-Sha256 $p.live
+    if ($null -eq $h) {
+      $unknown += "$label 替换失败且现役不可读：$($p.live)（$moveErr）；临时件保留在 $tmp"
+      $exitCode = 5
+      $notWritten += (& $restList ($i + 1))
+    } elseif ($h -eq $p.after) {
+      $written += $label
+      $abortMsg = "替换报错但现役已是改后哈希（视为已写入，需人工确认）：$($p.rel) [$($p.env)]"
+      $exitCode = 3
+      $notWritten += (& $restList ($i + 1))
+    } elseif ($h -eq $p.before) {
+      $notWritten += $label
+      $abortMsg = "替换失败，现役仍为改前哈希（复核确认未替换）：$($p.rel) [$($p.env)]；$moveErr；临时件保留在 $tmp"
+      $exitCode = 2
+      $notWritten += (& $restList ($i + 1))
+    } else {
+      $unknown += "$label 替换失败且现役为第三种状态：现 $h（$moveErr）；临时件保留在 $tmp"
+      $exitCode = 5
+      $notWritten += (& $restList ($i + 1))
+    }
+    break
+  }
+
+  # @HOOK-C
+  # 3f 替换后逐文件核验（失败不是 WARNING）
+  $ah = Try-Sha256 $p.live
+  $al = try { (Get-Item -LiteralPath $p.live).Length } catch { -1 }
+  $ok = ($null -ne $ah -and $ah -eq $p.after)
+  $log += [pscustomobject]@{ env=$p.env; rel=$p.rel; before=$p.before; after=$(if($null -eq $ah){'(读取失败)'}else{$ah}); bytes=$al; ok=$ok; backup=$bak }
+  "{0,-6} {1,-46} {2} {3}B" -f $p.env, $p.rel, $(if($ok){'OK'}else{'UNKNOWN'}), $al
 
   if ($ok) {
-    $written += "$($p.env) $($p.rel)"
+    $written += $label
   } else {
-    $failed += "$($p.env) $($p.rel)（现 $ah ≠ 期望 $($p.after)）"
-    $abortMsg = "写入后哈希不符，立即停止后续写入：$($p.rel) [$($p.env)]"
+    $unknown += "$label 替换后哈希不符：现 $(if($null -eq $ah){'(读取失败)'}else{$ah}) ≠ 期望 $($p.after)"
+    $abortMsg = "换入后哈希不符，立即停止后续写入：$($p.rel) [$($p.env)]"
     $exitCode = 3
     $notWritten += (& $restList ($i + 1))
     break
@@ -224,15 +379,20 @@ if ($exitCode -ne 0) {
   Write-Host "apply: FAIL —— $abortMsg"
   Write-Host '  已写入并校验通过：'
   if ($written.Count -eq 0) { Write-Host '    （无）' } else { $written | ForEach-Object { Write-Host "    - $_" } }
-  Write-Host '  已写入但校验失败（必须回滚）：'
-  if ($failed.Count -eq 0) { Write-Host '    （无）' } else { $failed | ForEach-Object { Write-Host "    - $_" } }
+  Write-Host '  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：'
+  if ($unknown.Count -eq 0) { Write-Host '    （无）' } else { $unknown | ForEach-Object { Write-Host "    - $_" } }
   Write-Host '  未写入：'
-  if ($notWritten.Count -eq 0) { Write-Host '    （无）' } else { $notWritten | ForEach-Object { Write-Host "    - $_" } }
+  # 已进「状态不明」的目标不得再出现在「未写入」里（状态未核实的不能声称未写入）
+  $unkLabels = @($unknown | ForEach-Object { ((($_ -split '\s+')[0..1]) -join ' ') })
+  $notWrittenShown = @($notWritten | Where-Object { $unkLabels -notcontains $_ })
+  if ($notWrittenShown.Count -eq 0) { Write-Host '    （无）' } else { $notWrittenShown | ForEach-Object { Write-Host "    - $_" } }
   Write-Host ''
-  if ($exitCode -eq 3) {
-    Write-Host '  处理：用 rollback.ps1 回滚已写入文件（只接受「当前哈希=改后哈希」），再人工调查磁盘/杀软/写盘异常。'
+  if ($exitCode -eq 5) {
+    Write-Host '  处理：先确认「状态不明」文件的真实内容（重算哈希、与 staged/备份对照），再决定用 rollback.ps1 还是人工恢复；不要直接重跑 apply.ps1。'
+  } elseif ($exitCode -eq 3) {
+    Write-Host '  处理：文件已是第三种状态，须人工核对来源；「已写入」的文件如不需要可用 rollback.ps1 回滚（只接受「当前哈希=改后哈希」）。'
   } else {
-    Write-Host '  处理：核对上面失败原因后重跑；已写入部分如不需要可用 rollback.ps1 回滚。'
+    Write-Host '  处理：目标已确认未写入，核对上面原因后可重跑；备份目录与本脚本日志可用于复核。'
   }
   exit $exitCode
 }

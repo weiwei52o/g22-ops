@@ -1,0 +1,15 @@
+### RB3 缺备份 → PARTIAL 不动文件
+exit=1
+缺备份项出现=True
+该文件仍为改后哈希=True
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB3\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB3\root；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB3\root\apply_backup_20261225_082618
+环境范围：ch1（本次 3 个目标）
+
+PASS     ch1 Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+NOBACKUP ch1 Zhengzong\xinshou.mint 来源缺备份：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB3\root\apply_backup_20261225_082618\ch1__Zhengzong_xinshou.mint（该服本次可能未部署）
+
+rollback: PARTIAL（上述文件有改后哈希但来源缺备份，未回滚；其余已处理）
+缺备份项出现=True
+该文件仍为改后哈希=True

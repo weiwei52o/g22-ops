@@ -1,0 +1,32 @@
+### F2 staged 预校验后被修改
+exit=2
+
+本次已落地文件数=2
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F2\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F2\root；Env=both；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply 前置校验 PASS：6 个目标（-Env both）
+  计划 ch1    Zhengzong\castlenpc\tailormgr.mint
+  计划 house  Zhengzong\castlenpc\tailormgr.mint
+  计划 ch1    Zhengzong\itemnpc\effecttool.mint
+  计划 house  Zhengzong\itemnpc\effecttool.mint
+  计划 ch1    Zhengzong\xinshou.mint
+  计划 house  Zhengzong\xinshou.mint
+ch1    Zhengzong\castlenpc\tailormgr.mint             OK 16462B
+house  Zhengzong\castlenpc\tailormgr.mint             OK 16462B
+
+备份目录：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F2\root\apply_backup_20261225_082500
+apply 日志：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\F2\root\apply_log_20261225_082500.csv
+
+apply: FAIL —— staged 在预校验后被改动（现 40B4DE4827587BF6389A4F53D0B0CE3850EBFFA3405C9499A99CF4B7AF1B8139 ≠ 期望 64D11E96A99D1D73322F60CF5691FD4DF5800FC8D0E107FA8D89F898022F256F），已中止、未复制：Zhengzong\itemnpc\effecttool.mint [ch1]
+  已写入并校验通过：
+    - ch1 Zhengzong\castlenpc\tailormgr.mint
+    - house Zhengzong\castlenpc\tailormgr.mint
+  状态不明（必须人工调查，禁止自动重试、禁止直接覆盖）：
+    （无）
+  未写入：
+    - ch1 Zhengzong\itemnpc\effecttool.mint
+    - house Zhengzong\itemnpc\effecttool.mint
+    - ch1 Zhengzong\xinshou.mint
+    - house Zhengzong\xinshou.mint
+
+  处理：目标已确认未写入，核对上面原因后可重跑；备份目录与本脚本日志可用于复核。
+本次已落地文件数=2

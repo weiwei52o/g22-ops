@@ -1,0 +1,6 @@
+### R1 staged 缺失（357D 回归）
+exit=1
+
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\R1\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\R1\root；Env=both；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+apply: FAIL 前置校验不通过，生产零写入（共 1 项）
+  - 缺 staged 文件：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\R1\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint

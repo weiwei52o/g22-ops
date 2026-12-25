@@ -1,0 +1,16 @@
+### RB2 第三种哈希拒绝覆盖
+exit=1
+第三次哈希现场保留=True
+生效路径：BaseDir=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB2\prod；Root=D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB2\root；自定义路径（-AllowCustomPath 已确认，沙箱/测试）
+回滚来源：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB2\root\apply_backup_20261225_082617
+环境范围：both（本次 6 个目标）
+
+PASS     house Zhengzong\castlenpc\tailormgr.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+PASS     house Zhengzong\itemnpc\effecttool.mint 已恢复改前哈希
+PASS     ch1 Zhengzong\xinshou.mint 已恢复改前哈希
+PASS     house Zhengzong\xinshou.mint 已恢复改前哈希
+REFUSED  ch1 Zhengzong\castlenpc\tailormgr.mint 第三种状态，拒绝覆盖：D:\G22_CENTER\07_Deploy\G22-357F\_simF_082429\RB\RB2\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint 当前 2B4D62F99760EEA2BCBBFD9696FEF06DD3CE7D9CDB153785A3FD9CAAA75C0D13（人工调查来源后再处置）
+
+rollback: FAIL（存在拒绝项，需人工调查；未覆盖任何第三种状态文件）
+第三次哈希现场保留=True

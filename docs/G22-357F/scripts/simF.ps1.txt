@@ -1,0 +1,229 @@
+# G22-357F 故障模拟（全部在沙箱；绝不触碰 01_Server\Production 的写操作）
+# 用例：PF1 路径保护 / F1 替换期失败 / F1b 临时件被篡改 / F2 staged 预校验后被改
+#       F3 现役预校验后被改 / F4 写后校验读到第三种 / F5 替换前一刻变第三种 / F6 正常路径闭环
+#       R1 staged 缺失 / R2 登记表越界（357D 回归）
+$ErrorActionPreference = 'Stop'
+$pack = 'D:\G22_CENTER\07_Deploy\G22-357'
+$prod = 'D:\G22_CENTER\01_Server\Production'
+$stamp = Get-Date -Format 'HHmmss'
+$sim = "D:\G22_CENTER\07_Deploy\G22-357F\_simF_$stamp"
+$ev  = 'D:\G22_CENTER\06_Documentation\G22-357F\test-evidence'
+New-Item -ItemType Directory -Force -Path $sim, "$sim\tools", $ev | Out-Null
+
+$rel = @('Zhengzong\castlenpc\tailormgr.mint','Zhengzong\itemnpc\effecttool.mint','Zhengzong\xinshou.mint')
+$envmap = @{ch1='GameServer64_ch1';house='GameServer64_house'}
+
+function New-Sandbox([string]$name) {
+  $s = Join-Path $sim $name
+  $root  = Join-Path $s 'root'
+  $prodB = Join-Path $s 'prod'
+  New-Item -ItemType Directory -Path $root,$prodB -Force | Out-Null
+  Copy-Item "$pack\staged_sha256.csv" $root
+  foreach ($e in 'ch1','house') { foreach ($r in $rel) {
+    $live = Join-Path $prodB ($envmap[$e] + '\data\script\' + $r)
+    New-Item -ItemType Directory -Path (Split-Path $live) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $prod ($envmap[$e] + '\data\script\' + $r)) $live -Force
+    $st = Join-Path $root ('staged\' + $e + '\' + $r)
+    New-Item -ItemType Directory -Path (Split-Path $st) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $pack ('staged\' + $e + '\' + $r)) $st -Force
+  } }
+  $s
+}
+function Snap([string]$p) {
+  Get-ChildItem $p -Recurse -File | Sort-Object FullName |
+    ForEach-Object { "{0}|{1}" -f $_.FullName.Replace($p,''),(Get-FileHash $_.FullName -Algorithm SHA256).Hash }
+}
+function Cmp($a,$b) { $d = Compare-Object $a $b; if ($null -eq $d) { @{equal=$true;changed=0} } else { @{equal=$false;changed=@($d).Count} } }
+function Make-Inject([string]$hook,[int]$sec,[string]$name) {
+  $raw = Get-Content "$pack\apply.ps1" -Raw
+  $raw = $raw.Replace("# @HOOK-$hook", "# @HOOK-$hook (测试注入：Start-Sleep $sec s)`nStart-Sleep -Seconds $sec")
+  $dst = Join-Path $sim "tools\$name"
+  [IO.File]::WriteAllText($dst, $raw, (New-Object System.Text.UTF8Encoding($false)))
+  $dst
+}
+function Save([string]$file,[string[]]$head,[object[]]$out) {
+  (@($head) + ($out | ForEach-Object { $_.ToString() })) | Set-Content $file -Encoding UTF8
+}
+$rows = @()
+
+# ---------- PF1 生产路径保护：不帶 -AllowCustomPath 指沙箱即拒绝 ----------
+$s = New-Sandbox 'PF1'
+$b = Snap "$s\prod"
+$o1 = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" 2>&1; $c1 = $LASTEXITCODE
+$o2 = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" 2>&1; $c2 = $LASTEXITCODE
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\PF1_path_guard.txt" @('### PF1 路径保护（未带 -AllowCustomPath）',"apply exit=$c1  rollback exit=$c2",'') (@($o1)+@('---')+@($o2))
+$b | Set-Content "$ev\SNAP-PF1_before.txt" -Encoding UTF8
+$a | Set-Content "$ev\SNAP-PF1_after.txt" -Encoding UTF8
+$rows += [pscustomobject]@{case='PF1';desc='路径保护';exit="$c1/$c2";tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F1 替换(rename)瞬间目标被独占锁：Move 失败且当场读不到 → 必须列「状态不明」 ----------
+$s = New-Sandbox 'F1'
+$inj = Make-Inject 'B1' 6 'applyF1.ps1'
+$liveT = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+$b = Snap "$s\prod"
+$flag = "$s\locked.flag"
+$job = Start-Job -ScriptBlock {
+  param($p,$f,$dir)
+  for($k=0;$k -lt 200;$k++){
+    if(@(Get-ChildItem $dir -File -Filter '*.g22tmp-*').Count -gt 0){ break }
+    Start-Sleep -Milliseconds 50
+  }
+  Start-Sleep -Milliseconds 300
+  $fs=[IO.File]::Open($p,'Open','ReadWrite','None')   # 在 B1 窗口内抢占，使随后的 rename 失败
+  Set-Content -LiteralPath $f -Value 'locked'
+  Start-Sleep -Seconds 10
+  $fs.Dispose()
+} -ArgumentList $liveT,$flag,"$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc"
+$o = & pwsh -NoProfile -File $inj -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$hAfter = (Get-FileHash $liveT -Algorithm SHA256).Hash
+$txt1 = ($o | Out-String)
+$inUnknown = [bool]($txt1 -match '状态不明[\s\S]*castlenpc\\tailormgr')
+$inNotWritten = [bool]$false
+if($txt1 -match '未写入：([\s\S]*)$'){ $inNotWritten = [bool]($matches[1] -match 'castlenpc\\tailormgr') }
+$a = Snap "$s\prod"; $m = Cmp $b $a
+$tmpLeft = @(Get-ChildItem "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc" -File -Filter '*.g22tmp-*').Count
+Save "$ev\F1_move_locked.txt" @('### F1 rename 瞬间目标被独占锁',"exit=$c",'',"锁释放后现役哈希=$hAfter（应=改前哈希，未被替换）","归入状态不明=$inUnknown  误列未写入=$inNotWritten","残留临时件数=$tmpLeft") (@($o)+@("锁释放后现役哈希=$hAfter","归入状态不明=$inUnknown","误列未写入=$inNotWritten","残留临时件数=$tmpLeft"))
+$rows += [pscustomobject]@{case='F1';desc='rename 被锁→状态不明';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+# ---------- F7 现役被独占锁：连读都读不到 → 必须列状态不明 ----------
+$s = New-Sandbox 'F7'
+$liveT = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+$b = Snap "$s\prod"
+$flag = "$s\locked.flag"
+$job = Start-Job -ScriptBlock {
+  param($p,$f)
+  $fs=[IO.File]::Open($p,'Open','ReadWrite','None')
+  Set-Content -LiteralPath $f -Value 'locked'
+  Start-Sleep -Seconds 15
+  $fs.Dispose()
+} -ArgumentList $liveT,$flag
+for($k=0;$k -lt 100 -and -not (Test-Path $flag);$k++){ Start-Sleep -Milliseconds 100 }
+$o = & pwsh -NoProfile -File "$pack\apply.ps1" -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$hAfter = (Get-FileHash $liveT -Algorithm SHA256).Hash
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\F7_live_unreadable.txt" @('### F7 现役被独占锁（读不到）',"exit=$c",'',"锁释放后现役哈希=$hAfter") (@($o)+@("锁释放后现役哈希=$hAfter"))
+$rows += [pscustomobject]@{case='F7';desc='现役不可读→前置中止零写入';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F1b 临时文件在复制后被篡改：生产必须未被替换 ----------
+$s = New-Sandbox 'F1b'
+$inj = Make-Inject 'B0' 3 'applyF1b.ps1'
+$liveT = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+$b = Snap "$s\prod"
+$job = Start-Job -ScriptBlock {
+  param($dir)
+  Start-Sleep -Milliseconds 1500
+  $t = Get-ChildItem $dir -File -Filter '*.g22tmp-*' | Select-Object -First 1
+  if ($t) { Add-Content -LiteralPath $t.FullName -Value 'tampered' -Encoding UTF8 }
+} -ArgumentList "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc"
+$o = & pwsh -NoProfile -File $inj -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$hAfter = (Get-FileHash $liveT -Algorithm SHA256).Hash
+$leftTmp = @(Get-ChildItem "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc" -File -Filter '*.g22tmp-*').Count
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\F1b_tmp_tampered.txt" @('### F1b 临时文件复制后被篡改',"exit=$c",'',"现役哈希=$hAfter","残留临时件数=$leftTmp") (@($o)+@("现役哈希=$hAfter","残留临时件数=$leftTmp"))
+$rows += [pscustomobject]@{case='F1b';desc='临时件被篡改→生产未替换';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F2 staged 预校验后被改：中止且不误报 ----------
+$s = New-Sandbox 'F2'
+$inj = Make-Inject 'A' 3 'applyF2.ps1'
+$stT = "$s\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint"
+$b = Snap "$s\prod"
+$job = Start-Job -ScriptBlock { param($p) Start-Sleep -Milliseconds 1500; Add-Content -LiteralPath $p -Value 'tampered' -Encoding UTF8 } -ArgumentList $stT
+$o = & pwsh -NoProfile -File $inj -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$a = Snap "$s\prod"; $m = Cmp $b $a
+$wrote = ($o | Select-String 'OK ' ).Count
+Save "$ev\F2_staged_changed.txt" @('### F2 staged 预校验后被修改',"exit=$c",'',"本次已落地文件数=$wrote") (@($o)+@("本次已落地文件数=$wrote"))
+$rows += [pscustomobject]@{case='F2';desc='staged 被改→中止未复制';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F3 现役预校验后被改：不覆盖第三方内容 ----------
+$s = New-Sandbox 'F3'
+$inj = Make-Inject 'A' 3 'applyF3.ps1'
+$liveT = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+$b = Snap "$s\prod"
+$job = Start-Job -ScriptBlock { param($p) Start-Sleep -Milliseconds 1500; Add-Content -LiteralPath $p -Value 'third-party-change' -Encoding UTF8 } -ArgumentList $liveT
+$o = & pwsh -NoProfile -File $inj -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$hAfter = (Get-FileHash $liveT -Algorithm SHA256).Hash
+$expectThird = (Get-FileHash $liveT -Algorithm SHA256).Hash
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\F3_live_changed.txt" @('### F3 现役预校验后被修改（第三方内容）',"exit=$c",'',"现役哈希=$hAfter（应等于测试写入的第三方版本，未被覆盖）") (@($o)+@("现役哈希=$hAfter"))
+$rows += [pscustomobject]@{case='F3';desc='现役被改→拒绝覆盖';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F4 写后校验读到第三种：不得列为「未写入」 ----------
+$s = New-Sandbox 'F4'
+$inj = Make-Inject 'C' 3 'applyF4.ps1'
+$liveT = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+$b = Snap "$s\prod"
+$job = Start-Job -ScriptBlock { param($p) Start-Sleep -Milliseconds 1600; Add-Content -LiteralPath $p -Value 'post-write-tamper' -Encoding UTF8 } -ArgumentList $liveT
+$o = & pwsh -NoProfile -File $inj -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$txt = ($o | Out-String)
+$inUnknown = [bool]($txt -match '状态不明[\s\S]*tailormgr')
+$inNotWritten = [bool]($txt -match '未写入：[\s\S]*tailormgr')
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\F4_postwrite_tamper.txt" @('### F4 写后校验前目标被改成第三种',"exit=$c",'',"归入状态不明=$inUnknown  误列未写入=$inNotWritten") (@($o)+@("归入状态不明=$inUnknown","误列未写入=$inNotWritten"))
+$rows += [pscustomobject]@{case='F4';desc='写后被改→状态不明不误报';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F5 替换前一刻现役变第三种：不得覆盖 ----------
+$s = New-Sandbox 'F5'
+$inj = Make-Inject 'B' 3 'applyF5.ps1'
+$liveT = "$s\prod\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint"
+$b = Snap "$s\prod"
+$job = Start-Job -ScriptBlock { param($p) Start-Sleep -Milliseconds 1600; Add-Content -LiteralPath $p -Value 'pre-rename-change' -Encoding UTF8 } -ArgumentList $liveT
+$o = & pwsh -NoProfile -File $inj -Env ch1 -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+Wait-Job $job | Out-Null; Receive-Job $job > $null; Remove-Job $job
+$hAfter = (Get-FileHash $liveT -Algorithm SHA256).Hash
+$txt = ($o | Out-String)
+$notOverwritten = -not ($txt -match '替换前现役发生变化，拒绝覆盖' -eq $false)
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\F5_prerename_change.txt" @('### F5 替换前一刻现役变第三种',"exit=$c",'',"现役哈希=$hAfter（应仍是第三方版本）","命中拒绝覆盖=$notOverwritten") (@($o)+@("现役哈希=$hAfter","命中拒绝覆盖=$notOverwritten"))
+$rows += [pscustomobject]@{case='F5';desc='替换前变化→拒绝覆盖';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+# ---------- F6 正常路径：both 部署 → both 回滚（沙箱） ----------
+$s = New-Sandbox 'F6'
+$s0 = Snap "$s\prod"
+$o1 = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c1 = $LASTEXITCODE
+$s1 = Snap "$s\prod"
+$bk = Get-ChildItem "$s\root" -Directory -Filter 'apply_backup_*' | Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+$o2 = & pwsh -NoProfile -File "$pack\rollback.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -Source $bk -AllowCustomPath 2>&1; $c2 = $LASTEXITCODE
+$s2 = Snap "$s\prod"
+$m12 = Cmp $s0 $s2
+$csv = Import-Csv "$pack\staged_sha256.csv"
+$trace = foreach ($r in $csv) {
+  $name = "\$($envmap[$r.env])\data\script\" + $r.rel
+  $g = { param($snap) (($snap | Where-Object { $_ -like "*$name|*" }) -split '\|')[-1] }
+  [pscustomobject]@{ env=$r.env; rel=$r.rel
+    t0=$(if((& $g $s0) -eq $r.before_sha){'before'}else{'OTHER'})
+    t1=$(if((& $g $s1) -eq $r.after_sha){'after'}else{'OTHER'})
+    t2=$(if((& $g $s2) -eq $r.before_sha){'before'}else{'OTHER'}) }
+}
+$s0 | Set-Content "$ev\SNAP-F6_0_before.txt" -Encoding UTF8
+$s1 | Set-Content "$ev\SNAP-F6_1_after_apply.txt" -Encoding UTF8
+$s2 | Set-Content "$ev\SNAP-F6_2_after_rollback.txt" -Encoding UTF8
+$trace | Export-Csv "$ev\F6_FILE-TRACE.csv" -NoTypeInformation -Encoding UTF8
+Save "$ev\F6_normal_both.txt" @('### F6 正常路径 both 部署→回滚',"apply exit=$c1  rollback exit=$c2",'',"全树回到初始=$($m12.equal) changed=$($m12.changed)") (@($o1)+@('--- rollback ---')+@($o2)+@("全树回到初始=$($m12.equal) changed=$($m12.changed)"))
+$rows += [pscustomobject]@{case='F6';desc='正常部署+回滚闭环';exit="$c1/$c2";tree_equal=$m12.equal;changed=$m12.changed}
+
+# ---------- R1/R2 357D 回归：staged 缺失 / 登记表越界 ----------
+$s = New-Sandbox 'R1'
+Remove-Item -LiteralPath "$s\root\staged\ch1\Zhengzong\itemnpc\effecttool.mint" -Force
+$b = Snap "$s\prod"
+$o = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\R1_staged_missing.txt" @('### R1 staged 缺失（357D 回归）',"exit=$c",'') $o
+$rows += [pscustomobject]@{case='R1';desc='staged 缺失';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+$s = New-Sandbox 'R2'
+Add-Content -LiteralPath "$s\root\staged_sha256.csv" -Value 'D_duanzaoshi,ch1,Zhengzong\duanzaoshi.mint,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,100,100' -Encoding UTF8
+$b = Snap "$s\prod"
+$o = & pwsh -NoProfile -File "$pack\apply.ps1" -Env both -Root "$s\root" -BaseDir "$s\prod" -AllowCustomPath 2>&1; $c = $LASTEXITCODE
+$a = Snap "$s\prod"; $m = Cmp $b $a
+Save "$ev\R2_scope_violation.txt" @('### R2 登记表越界（357D 回归）',"exit=$c",'') $o
+$rows += [pscustomobject]@{case='R2';desc='登记表越界';exit=$c;tree_equal=$m.equal;changed=$m.changed}
+
+$rows | Export-Csv "$ev\F-TREE-HASH-EQUALITY.csv" -NoTypeInformation -Encoding UTF8
+$rows | Format-Table -AutoSize | Out-String
+"沙箱：$sim"
