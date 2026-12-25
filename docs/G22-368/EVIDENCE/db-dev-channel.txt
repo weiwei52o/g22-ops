@@ -1,0 +1,62 @@
+===== DB 与会话身份 =====
+SQL: SELECT DB_NAME() AS db, SUSER_SNAME() AS login_name, SERVERPROPERTY('ServerName') AS server_name, @@VERSION AS ver
+db | login_name | server_name | ver
+mabinogi | sa | DESKTOP-IAI62H7\SQLEXPRESS | Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) 
+	Oct 21 2025 12:05:57 
+	Copyright (C) 2025 Microsoft Corporation
+	Express Edition (64-bit) on Windows 10 Pro 10.0 <X64> (Build 19045: ) (Hypervisor)
+
+（行数: 1）
+
+===== g22_dl 表结构 =====
+SQL: SELECT c.column_id, c.name, t.name AS type_name, c.max_length, c.is_nullable FROM sys.columns c JOIN sys.types t ON t.user_type_id=c.user_type_id WHERE c.object_id=OBJECT_ID('dbo.g22_dl') ORDER BY c.column_id
+column_id | name | type_name | max_length | is_nullable
+1 | code | varchar | 32 | False
+2 | name | nvarchar | 128 | True
+3 | enabled | bit | 1 | False
+4 | bind_ip | bit | 1 | False
+5 | ip | varchar | 64 | True
+6 | bytes | bigint | 8 | False
+7 | hits | int | 4 | False
+8 | last_time | datetime | 8 | True
+9 | created | datetime | 8 | False
+10 | last_ip | varchar | 64 | True
+11 | pending | bit | 1 | False
+12 | fp | nvarchar | 128 | True
+13 | fp_time | datetime | 8 | True
+14 | dev_channel | bit | 1 | False
+（行数: 14）
+
+===== 总量与 dev_channel 分布 =====
+SQL: SELECT COUNT(*) AS total, SUM(CASE WHEN enabled=1 THEN 1 ELSE 0 END) AS enabled_cnt, SUM(CASE WHEN dev_channel=1 THEN 1 ELSE 0 END) AS dev_cnt, SUM(CASE WHEN dev_channel IS NULL THEN 1 ELSE 0 END) AS dev_null_cnt FROM dbo.g22_dl
+total | enabled_cnt | dev_cnt | dev_null_cnt
+5 | 5 | 1 | 0
+（行数: 1）
+
+===== dev_channel=1 的授权码明细（ip/fp 打码） =====
+SQL: SELECT code, enabled, bind_ip, CASE WHEN ip IS NULL OR ip='' THEN NULL ELSE 'HAS_IP' END AS ip_state, CASE WHEN fp IS NULL OR fp='' THEN NULL ELSE 'HAS_FP' END AS fp_state, fp_time, dev_channel FROM dbo.g22_dl WHERE dev_channel=1 ORDER BY code
+code | enabled | bind_ip | ip_state | fp_state | fp_time | dev_channel
+c4f87d61822c | True | False | NULL | HAS_FP | 12/04/2026 18:47:43 | True
+（行数: 1）
+
+===== 已产生实际使用痕迹的行数（全表） =====
+SQL: SELECT COUNT(*) AS with_fp, SUM(CASE WHEN dev_channel=1 THEN 1 ELSE 0 END) AS dev_with_fp FROM dbo.g22_dl WHERE fp IS NOT NULL AND fp<>''
+with_fp | dev_with_fp
+5 | 1
+（行数: 1）
+
+===== 本库中与 g22 相关的表 =====
+SQL: SELECT s.name+'.'+t.name AS tbl, p.rows FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id JOIN sys.partitions p ON p.object_id=t.object_id AND p.index_id IN (0,1) WHERE t.name LIKE '%g22%' ORDER BY t.name
+tbl | rows
+dbo.character_skill_bak_20261222_g22_237 | 136
+dbo.character_skill_bak_20261222_g22_239 | 136
+dbo.g22_dl | 5
+（行数: 3）
+
+===== 近期是否有 dev 通道下载记录表（若存在） =====
+SQL: SELECT COUNT(*) AS tbl_cnt FROM sys.tables WHERE name LIKE '%dl%log%' OR name LIKE '%download%'
+tbl_cnt
+0
+（行数: 1）
+
+===== END（本次会话仅执行 SELECT / SET ISOLATION，未执行任何写语句）=====

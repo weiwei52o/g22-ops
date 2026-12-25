@@ -1,0 +1,279 @@
+聚焦扫描文件数: 68008
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:206: CopyTrio(ManDir("Launcher_dev"), ManDir("Launcher_pub"));
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:291: CopyTrio(ManDir("Launcher_pub"), ManDir("Launcher"));
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:310: CopyTrio(ManDir("Launcher_dev"), ManDir("Launcher_pub"));
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:325: CopyTrio(ManDir("Launcher_dev"), ManDir("Launcher_pub"));
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:327: PushLog("sync", "快照=" + VerOf(ManDir("Launcher_pub")) + " 对外仍=" + VerOf(ManDir("Launcher")));
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:418: string vPub = VerOf(ManDir("Launcher_pub"));
+D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx:428: <div class="pushrow"><span class="pushkey">最后发布快照</span><b><%= E(vPub) %></b> · 清单 <%= ShaOf(ManDir("Launcher_pub")) %></div>
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:955: - 签名真身：`D:\g22\_tools\launcher_signing\签名更新清单.ps1`，私钥 `priv.xml`、公钥 `launcher_pubkey.b64`；canonical = `G20S2-MANIFEST\n<version.txt>\n<sha256>`；`-Write` 会双锁自验（私钥对 + 启动器公钥）后才落 `.sig`。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:1388: - 验签口径（必须逐字符一致）：`canonical = "G20S2-MANIFEST\n" + version.txt.Trim() + "\n" + sha256hex(files.txt 原始字节)`，RSA PKCS#1 v1.5 / SHA-256，sig 为 256 字节 Base64；私钥 `_tools\launcher_signing\priv.xml`，公钥 `launcher_pubkey.b64`。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:3232: 2. 新增动作 `a=publish`（发版唯一入口）：暂停时只把 `Launcher_dev` 三件套登记到 `Launcher_pub`，**不碰 Launcher**；未暂停才走 `PublishPublic()`——按 files.txt 逐行比 sha，只把变了的文件从 `updates_dev`（优先）或 `updates` 补进 `updates`，再换三件套；
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:3298: - **顺手修的真 Bug**：`push_pause` 原来**无条件** `CopyTrio(Launcher_pub → Launcher)`。现在的流程是「暂停中发版把 dev 写进 Launcher_pub」，所以快照（1.5.7）比对外（1.5.5）新——**此时再点一次「暂停推送」，会把 1.5.7 直接变成对外版本**，等于误发。已加 `if (PushPaused()) { msg = "现在已经是内网测试模式（已锁住），没有改动。"; }`，重复点变成空操作。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:3810: - `Launcher_dev`、`Launcher_pub` 清单哈希与 `Launcher` 相同，已同步 version.txt + files.txt.sig
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:6644: **关键坑（本次真因）**：`_master\Launcher_dev\files.txt`、`_master\Launcher_pub\files.txt`、`_master\Launcher\files.boot.txt` 三份清单里 G22Launcher 行写的是 `4448768|e9dea737…`，而该 4,448,768 版本的文件在 `updates_dev/Launcher_dev/Launcher_pub` 目录里**根本不存在**；dl.ashx 的 `IsLauncherBinary()` 又强制对 `updates/G22Launcher.exe` 走非 dev 映射，永远发 `updates/` 下这份（4,490,000）。清单与实体不符 → 客户端每次都判"需更新"，反复重下 4.5MB 启动器并尝试自替换。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:6646: **修复**：把 `Launcher`、`Launcher_dev`、`Launcher_pub` 三份 files.txt（各两行：`G22Launcher.exe` 与 `root/G22Launcher.exe`）及 `files.boot.txt`（一行）统一改成 `4490000|ae9d8da2…`，四份清单全部用 `签名更新清单.ps1 -Version 1.5.67 -Write` 重签（各 344 B sig）。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:6913: | 分发三通道 | `_master\Launcher`、`Launcher_dev`、`Launcher_pub` 三份 files.txt 均 177,661 B，470 行 `433533707|da7bf082…|C` 一致；`_master\updates\package\470_SQ.pack` 433,533,707 B @20:06 ✓ |
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7076: - 三通道 `version.txt` 统一写 `1.5.69`（6 字节，ASCII 无 BOM 无换行）：`_master\Launcher`、`Launcher_dev`、`Launcher_pub`。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7080: - Launcher_pub\files.txt（sha 06e32ff5…）sig 344 B
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7127: 修复：三通道 Launcher / Launcher_dev / Launcher_pub 的 version.txt 统一 1.5.69（6字节 ASCII），用 签名更新清单.ps1 -Version 1.5.69 -Write 重签 files.txt 与 files.boot.txt。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7130: Launcher_dev / Launcher_pub 的 files.txt：
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7151: - 三个通道（Launcher/Launcher_dev/Launcher_pub）的 files.txt 必须逐字节同源；任何一边单独改 pack 都会造成"下完校验失败-重试"死循环。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7565: - `version.txt` 1.5.69 → **1.5.70**；`签名更新清单.ps1 -Manifest … -Version 1.5.70 -Write` 重签；三通道（Launcher/Launcher_dev/Launcher_pub）一致，files.txt 177,661 B / SHA 60B15C63EC5E，sig 344 B（self-verify + launcher-pubkey 均 True）。
+D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md:7855: - `_master\Launcher_pub` 为历史残留，dl.ashx 不引用，可忽略。
+D:\G22_CENTER\04_Repository\g22-memory\knowledge\客户端\附件\G22-171\G22-171_阶段一二_启动前检查与启动器同步静态核实.md:63: | pub version.txt | 1.5.70 | `_master\Launcher_pub\version.txt` |
+D:\G22_CENTER\04_Repository\g22-memory\knowledge\客户端\附件\G22-172\G22-172_公网异机启动器授权与客户端同步核实.md:172: | pub version.txt | 1.5.70 | `_master\Launcher_pub\version.txt` |
+D:\G22_CENTER\04_Repository\g22-memory\knowledge\客户端\附件\G22-207\G22-207_启动器退出诊断功能构建报告.md:193: | 公钥配对 | 源码内嵌 `MANIFEST_PUBKEY_B64` == 签名公钥文件 `launcher_pubkey.b64` ✓ |
+D:\G22_CENTER\04_Repository\g22-memory\knowledge\洛奇pack等长原地补丁与本地化名称表.md:65: 签名私钥实测位置：`D:\G22_CENTER\03_Project_Memory\_archive_g20s2\_secrets\launcher_signing_v1\priv.xml`（1682 B）。**验证办法**：用它重签一次现有 `files.txt`（不写盘），若输出 `launcher-pubkey : True` 且复现现役 `.sig`，说明与 G22 启动器公钥（`04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64`）匹配。
+D:\G22_CENTER\04_Repository\g22-memory\memory\_registry\hashes.json:764: "D:\\G22_CENTER\\01_Server\\Production\\_master\\Launcher_pub\\files.txt": {
+D:\G22_CENTER\04_Repository\g22-memory\memory\_registry\hashes.json:3320: "D:\\G22_CENTER\\01_Server\\Production\\_master\\Launcher_pub\\files.txt.sig": {
+D:\G22_CENTER\04_Repository\g22-memory\memory\_registry\hashes.json:4346: "D:\\G22_CENTER\\01_Server\\Production\\_master\\Launcher_pub\\version.txt": {
+D:\G22_CENTER\04_Repository\g22-memory\memory\02_历史工作总账.md:655: | CHG-20261204-043 | 20261204 | change | 发1.5.16：触发旧版启动器自更新到1.2.83 | D:\g22\_newshop\server\_master\Launcher\version.txt;D:\g22\_newshop\server\_master\Launcher\files.txt.sig;D:\g22\_newshop\server\_master\Launcher_dev\version.txt;D:\g22\_newshop\server\_master\Launcher_pub\version.txt | 已推送1.5.16 | `03_修改变更记录.md` |
+D:\G22_CENTER\04_Repository\g22-memory\memory\02_历史工作总账.md:720: | CHG-20261206-002 | 20261206 | change | 技能修炼表走启动器通道下发 1.5.49 | 'D:\g22\_newshop\server\_master\Launcher\files.txt','D:\g22\_newshop\server\_master\Launcher_dev\files.txt','D:\g22\_newshop\server\_master\Launcher_pub\files.txt' | 通过 | `03_修改变更记录.md` |
+D:\G22_CENTER\04_Repository\g22-memory\memory\02_历史工作总账.md:742: | CHG-20261206-025 | 20261206 | change | 启动器下发的技能修炼表与 pack 对齐（3604060→3602560） | 'D:\g22\_newshop\server\_master\updates\data\local\xml\SkillLevelDescription.china.txt','D:\g22\_newshop\server\_master\Launcher\files.txt','D:\g22\_newshop\server\_master\Launcher_dev\files.txt','D:\g22\_newshop\server\_master\Launcher_pub\files.txt' | PASS | `03_修改变更记录.md` |
+D:\G22_CENTER\04_Repository\g22-memory\memory\02_历史工作总账.md:745: | CHG-20261206-027 | 20261206 | change | 启动器 exe 换图标并推送到三通道+boot 清单（等长 4490000） | 'D:\g22\_newshop\server\_master\updates\G22Launcher.exe','D:\g22\_newshop\server\_master\updates\root\G22Launcher.exe','D:\g22\_newshop\server\wwwroot\web\G22Launcher.exe','D:\g22\_newshop\server\_master\Launcher\files.txt','D:\g22\_newshop\server\_master\Launcher_dev\files.txt','D:\g22\_newshop\server\_master\Launcher_pub\files.txt','D:\g22\_newshop\server\_master\Launcher\files.boot.txt','D:\MabinogiPotato\G22Launcher.exe' | PENDING_USER_TEST | `03_修改变更记录.md` |
+D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md:7213: - 推送开关：新增 `wwwroot\web\gm\push.aspx`（密码同 GM），三份快照目录 `_master\Launcher`（对外）/`Launcher_pub`（最后发布）/`Launcher_dev`（待推）。暂停=把 pub 三件盖回 Launcher；开启=把 dev 三件盖到 Launcher 并刷新 pub。实测 pause/resume 均 200，网关版本随之切换。
+D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md:7778: - 修改文件及位置：D:\g22\_newshop\server\_master\Launcher\version.txt;D:\g22\_newshop\server\_master\Launcher\files.txt.sig;D:\g22\_newshop\server\_master\Launcher_dev\version.txt;D:\g22\_newshop\server\_master\Launcher_pub\version.txt
+D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md:8569: - 修改文件及位置：'D:\g22\_newshop\server\_master\Launcher\files.txt','D:\g22\_newshop\server\_master\Launcher_dev\files.txt','D:\g22\_newshop\server\_master\Launcher_pub\files.txt'
+D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md:9029: - 修改文件及位置：'D:\g22\_newshop\server\_master\updates\data\local\xml\SkillLevelDescription.china.txt','D:\g22\_newshop\server\_master\Launcher\files.txt','D:\g22\_newshop\server\_master\Launcher_dev\files.txt','D:\g22\_newshop\server\_master\Launcher_pub\files.txt'
+D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md:9065: - 修改文件及位置：'D:\g22\_newshop\server\_master\updates\G22Launcher.exe','D:\g22\_newshop\server\_master\updates\root\G22Launcher.exe','D:\g22\_newshop\server\wwwroot\web\G22Launcher.exe','D:\g22\_newshop\server\_master\Launcher\files.txt','D:\g22\_newshop\server\_master\Launcher_dev\files.txt','D:\g22\_newshop\server\_master\Launcher_pub\files.txt','D:\g22\_newshop\server\_master\Launcher\files.boot.txt','D:\MabinogiPotato\G22Launcher.exe'
+D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md:12560: - 测试方法与结果：E1：两份清单行与实际文件 size/sha 逐项相等；两份 sig 用 launcher_pubkey 独立验签 True；verify_cache 行与新文件一致；E4 待用户重启客户端确认显示名 / 完成，静态验证全部通过，实机待用户客户端确认
+D:\G22_CENTER\04_Repository\g22-memory\memory\04_Bug及修复记录.md:1719: - 根因：① dl.aspx 动作处理完直接渲染，页面本身是 POST 结果，浏览器刷新即重发 POST；② push_pause 无条件 CopyTrio(Launcher_pub→Launcher)，暂停中发版会让快照领先对外，再点暂停就等于把内网版本推给玩家。
+D:\G22_CENTER\04_Repository\g22-memory\memory\08_测试验收记录.md:5971: - 测试方法：静态：①两处 ItemDB 与备份逐行比对（98339 行/差 4 行/BOM 与换行计数不变）②两份清单该行 size|sha 与磁盘实测一致 ③用 launcher_pubkey 独立验签两份 files.txt.sig 均 True ④verify_cache 同名行 size/mtime/sha 与新文件一致 ⑤updates 与客户端 data 各仅 1 份 ItemDB，无遗漏副本。运行侧：计划任务 G22_内存采样 由 Ready 置为 Disabled，导出 before/after XML
+D:\G22_CENTER\04_Repository\g22-ops\deploy\G22-322\sign.ps1:4: #       （已实测：用它可复现现役 files.txt.sig，且与 launcher_pubkey.b64 双锁通过）
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-322\知识_洛奇pack等长原地补丁与本地化名称表.md:65: 签名私钥实测位置：`D:\G22_CENTER\03_Project_Memory\_archive_g20s2\_secrets\launcher_signing_v1\priv.xml`（1682 B）。**验证办法**：用它重签一次现有 `files.txt`（不写盘），若输出 `launcher-pubkey : True` 且复现现役 `.sig`，说明与 G22 启动器公钥（`04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64`）匹配。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\evidence\SANDBOX-TRANSCRIPT.20261225_090238.txt:58: pubkey    : D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\scripts\apply.ps1.txt:40: $PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\scripts\rollback.ps1.txt:33: $PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\scripts\verify358.ps1.txt:27: $PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-359\G22-359-REPORT.md:121: | 2K 残留引用（非服务面） | `_master\Launcher_dev\files.txt`、`Launcher_pub\files.txt`、`files_corrupt_final.txt`、`om_1016.txt`、`removed.txt`（授权行）、`wwwroot\web\Launcher_bak_20261204_232022\files.txt` —— 均为历史/备份/授权记录，不影响出站面，本轮未动 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-360\REPORT.md:101: - 双锁自验（私钥派生公钥 + 启动器内嵌公钥 `launcher_pubkey.b64`）**均通过**。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-363\REPORT.md:19: | `Launcher_dev\files.txt` / `Launcher_pub\files.txt` 同行 | 同样登记 3,602,560 / `B26CFEC4…`（三通道一致，无分叉） |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-363\REPORT.md:51: | **① 推荐：按实体改清单** | `files.txt` 该行 `3602560|B26CFEC4…` → `3602558|662EB0DB…`；重签生成 `files.txt.sig`；更新 `version.txt`。三通道（`Launcher` / `Launcher_dev` / `Launcher_pub`）同改或明确只改现役 `Launcher` | 保留 12-15 三条语法修复；清单与实体自洽；不需动 chunks；仅 1 行 + 签名 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-363\REPORT.md:158: 5. `Launcher_dev\files.txt` / `Launcher_pub\files.txt` 与现役 `Launcher\files.txt` 的差异未做逐条收敛（本任务只需证明三通道在 R3-a 这一行相同）。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\scripts\verify.ps1:7: [string]$PubKey = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\REPORT.md:53: - 启动器公钥：`tools\launcher_signing\launcher_pubkey.b64`（556 B）。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\REPORT.md:97: | `Launcher_pub`（最后发布快照） | 177,661 / 1641 | 1.5.70 | `06e8efec…`（旧） | `3602560\|B26C…` | 2026-12-07 23:17 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\REPORT.md:100: 判定：`Launcher_dev` / `Launcher_pub` 是**落后快照**，与主通道差异远不止这两项（行数、版本、其他条目都不同）。把它们直接同步会把 1.5.99 与 1.5.97/1.5.70 的历史差异一并推给 dev 账号与 pub 快照，属独立议题，**本任务不改、需另行授权**。详见 `CHANNEL-DIFF.csv`。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\REPORT.md:147: - **未发布**：无 `version.txt` 变更、未重签正式目录、未改 `Launcher_dev` / `Launcher_pub`。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\audit.ps1:12: $pub = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\audit.ps1:212: foreach ($ch in 'Launcher', 'Launcher_dev', 'Launcher_pub') {
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\AUDIT.txt:69: Launcher_pub: 177661B 1641行 BOM=none ver=1.5.70 mtime=2026-12-07 23:17:22
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md:4: - 复核性质：**只读独立复核**。不执行 `apply.ps1 -Commit`，不改生产分发文件，不启停服务器，不动 `Launcher_dev` / `Launcher_pub`。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md:95: **6.3 `Launcher_dev` / `Launcher_pub` 历史差异（本轮不动）**
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md:101: | `Launcher_pub`（最后发布快照） | 177,661 | 1,641 | 1.5.70 | `06e8efec…` | `3602560\|B26C…` | 2026-12-07 23:17 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md:145: | R-04 | `Launcher_dev` / `Launcher_pub` 仍旧（`06e8efec` 村民版 + 旧 SkillLevel 行） | dev 账号持续拉到旧实体；dev 通道会重现 416/重复下载 | §6.3 | 另立任务单独造包并授权 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md:197: - 未修改 `Launcher_dev` / `Launcher_pub`（§6.3 数值即现场快照）。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md:263: **14.6 边界**：本轮只改 G22-365 审计材料（`audit.ps1` / `AUDIT.txt` / `REPORT.md` / 本表）。未改 G22-364 发布包任何文件（三件哈希仍与 14.4 一致）、未执行 apply/rollback Commit、未写生产、未启停服务、未连库、未动 `Launcher_dev`/`Launcher_pub`、未 force push。结论仍为**待复核、生产零写入**。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:25: [Launcher_pub]  D:\G22_CENTER\01_Server\Production\_master\Launcher_pub
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:38: Launcher_pub  version.txt=[1.5.70]  raw=6B trailingEOL=False  manifest entries=1638 commentLines=3
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:45: [Launcher_pub ] sigBytes=256 verify=True canonSha=60b15c63ec5e2a687a2e301d3794381cab10bbd0f9ca85f96fa8f5b09410c651
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:46: [PASS] Launcher_pub 通道签名与自身清单/版本号自洽
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:51: Launcher_pub  条目数=1638  首行=7z.dll|640512|bb3d272d1b8f67724f77deab8b0fce886bc7bafd74ae2d53c462cd6c6fb61517
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:64: [Launcher vs Launcher_pub] Launcher独有=45  Launcher_pub独有=44  条目差=1
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:72: +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:73: +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:74: +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:75: +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:76: +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:77: +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:78: ... 共 44 行仅存在于 Launcher_pub
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:79: [Launcher_dev vs Launcher_pub] Launcher_dev独有=41  Launcher_pub独有=39  条目差=2
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:87: +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:88: +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:89: +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:90: +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:91: +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:92: +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:93: ... 共 39 行仅存在于 Launcher_pub
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:106: [Launcher_pub ] 实体根=updates  条目=1638 缺失=2 体积不符=31 哈希不符=7 哈希件数=1160 大件仅比体积=445
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:194: [Launcher_pub] cleanup.txt : MISSING
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt:195: [Launcher_pub] removed.txt : MISSING
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\audit367.ps1:8: [string]$PubKey = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64',
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\audit367.ps1:39: $channels = 'Launcher', 'Launcher_dev', 'Launcher_pub'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\audit367.ps1:96: $pairs = @(@('Launcher', 'Launcher_dev'), @('Launcher', 'Launcher_pub'), @('Launcher_dev', 'Launcher_pub'))
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\audit367.ps1:127: $entRoot = @{ 'Launcher' = 'updates'; 'Launcher_dev' = 'updates_dev'; 'Launcher_pub' = 'updates' }
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\gen_tables.ps1:11: $channels = 'Launcher', 'Launcher_dev', 'Launcher_pub'
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\gen_tables.ps1:52: $vP = if ($map['Launcher_pub'].ContainsKey($k)) { $map['Launcher_pub'][$k] } else { '-' }
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\gen_tables.ps1:63: $diffRows.Add([pscustomobject]@{ rel = $k; Launcher = $vL; Launcher_dev = $vD; Launcher_pub = $vP; diff_kind = $kind })
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:15: | B | 三通道（Launcher / Launcher_dev / Launcher_pub）只读盘点 | **完成**：Launcher=唯一有效通道；dev=实质失效；pub=不可达历史快照 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:28: - 只读对象：`D:\G22_CENTER\01_Server\Production\_master\{Launcher,Launcher_dev,Launcher_pub,updates,updates_dev}`、`wwwroot\web\dl.ashx`、`D:\G22_CENTER\07_Deploy\G22-364\*`。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:103: | **Launcher_pub** | 177,661 B `60B15C63…C651` 12-07 23:17:22 | 1,638 | `1.5.70`（6 B） | **缺失**（`.sig` 也缺） | **缺失** | 缺失 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:112: 用启动器公钥 `tools/launcher_signing/launcher_pubkey.b64`，canonical = `G20S2-MANIFEST\n<该通道 version.Trim()>\n<sha256hex(该通道 files.txt)>`：
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:118: | Launcher_pub | 256 | **True** | `60b15c63…c651` |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:139: | 相对路径 | Launcher | Launcher_dev | Launcher_pub |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:155: | Launcher_pub | `updates` | 1,638 | 2 | 31 | 7 | pub 是 12-07 快照，与现役实体已大面积漂移 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:189: | `Launcher_pub` | **完全不可达** | 代码无 `Launcher_pub` 分支 |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:199: | Launcher_pub | 75 | 72 | 3.4 MB |
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:217: **Launcher_pub**：不可达且已漂移（31 体积 / 7 哈希 / 2 缺失），建议**整目录归档改名**（`Launcher_pub.archive_20261207`）或至少标注"历史快照，禁止作为发布源"。它不参与任何分发链路，动它风险最低，但仍需单独授权。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:405: 3. `Launcher_pub` 归档、`Launcher_dev` 退役 —— 需单独授权，本轮只出方案。
+D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md:411: 3. `Launcher_pub` 当初的用途与是否曾被任何工具读取 —— 代码里无分支，历史意图无证。
+D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\签名更新清单.ps1:30: if ($LauncherPubKey -eq '') { $LauncherPubKey = Join-Path $PSScriptRoot 'launcher_pubkey.b64' }
+D:\G22_CENTER\04_Repository\g22-ops\tools\_bump_manifest.py:10: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_devscan.py:2: for p in [r"D:\g22\_newshop\server\_master\Launcher_dev\G22Launcher.exe", r"D:\g22\_newshop\server\_master\Launcher_pub\G22Launcher.exe"]:
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_158.py:42: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_158.py:68: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_158b.py:11: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_158b.py:37: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_159.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_160.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_161.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_162.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_163.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_164.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_165.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_166.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_release_167.py:59: for ch in ('Launcher', 'Launcher_dev', 'Launcher_pub'):
+D:\G22_CENTER\04_Repository\g22-ops\tools\_updlist2.py:6: r"D:\g22\_newshop\server\_master\Launcher_pub\files.txt",
+D:\G22_CENTER\04_Repository\g22-ops\tools\_updsize.py:3: r"D:\g22\_newshop\server\_master\Launcher_pub\files.txt",
+D:\G22_CENTER\04_Repository\g22-ops\tools\_write_ledger9.py:68: (r'D:\g22\_newshop\server\_master\Launcher_pub\files.txt', '82CAEBD10E40EBB32A91DA461F619F8D23FB87E7AACEFAD2C1860760391350D0', 179302, '2026-12-06 15:47:36'),
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:206: CopyTrio(ManDir("Launcher_dev"), ManDir("Launcher_pub"));
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:291: CopyTrio(ManDir("Launcher_pub"), ManDir("Launcher"));
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:310: CopyTrio(ManDir("Launcher_dev"), ManDir("Launcher_pub"));
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:325: CopyTrio(ManDir("Launcher_dev"), ManDir("Launcher_pub"));
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:327: PushLog("sync", "快照=" + VerOf(ManDir("Launcher_pub")) + " 对外仍=" + VerOf(ManDir("Launcher")));
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:418: string vPub = VerOf(ManDir("Launcher_pub"));
+D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx:428: <div class="pushrow"><span class="pushkey">最后发布快照</span><b><%= E(vPub) %></b> · 清单 <%= ShaOf(ManDir("Launcher_pub")) %></div>
+D:\G22_CENTER\07_Deploy\G22-322\sign.ps1:4: #       （已实测：用它可复现现役 files.txt.sig，且与 launcher_pubkey.b64 双锁通过）
+D:\G22_CENTER\07_Deploy\G22-358\_sandbox\SANDBOX-TRANSCRIPT.20261225_090238.txt:58: pubkey    : D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64
+D:\G22_CENTER\07_Deploy\G22-358\apply.ps1:40: $PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\07_Deploy\G22-358\rollback.ps1:33: $PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\07_Deploy\G22-358\verify358.ps1:27: $PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\07_Deploy\G22-360\_work\verify_offline.py:4: PUB = r"D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64"
+D:\G22_CENTER\07_Deploy\G22-361\_work\verify_361.py:5: PUB = r"D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64"
+D:\G22_CENTER\07_Deploy\G22-361\_work\verify_offline.py:4: PUB = r"D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64"
+D:\G22_CENTER\07_Deploy\G22-364\verify.ps1:7: [string]$PubKey = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\07_Deploy\G22-365\audit.ps1:12: $pub = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+D:\G22_CENTER\07_Deploy\G22-365\audit.ps1:212: foreach ($ch in 'Launcher', 'Launcher_dev', 'Launcher_pub') {
+D:\G22_CENTER\07_Deploy\G22-365\AUDIT.txt:69: Launcher_pub: 177661B 1641行 BOM=none ver=1.5.70 mtime=2026-12-07 23:17:22
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:25: [Launcher_pub]  D:\G22_CENTER\01_Server\Production\_master\Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:38: Launcher_pub  version.txt=[1.5.70]  raw=6B trailingEOL=False  manifest entries=1638 commentLines=3
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:45: [Launcher_pub ] sigBytes=256 verify=True canonSha=60b15c63ec5e2a687a2e301d3794381cab10bbd0f9ca85f96fa8f5b09410c651
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:46: [PASS] Launcher_pub 通道签名与自身清单/版本号自洽
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:51: Launcher_pub  条目数=1638  首行=7z.dll|640512|bb3d272d1b8f67724f77deab8b0fce886bc7bafd74ae2d53c462cd6c6fb61517
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:64: [Launcher vs Launcher_pub] Launcher独有=45  Launcher_pub独有=44  条目差=1
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:72: +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:73: +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:74: +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:75: +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:76: +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:77: +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:78: ... 共 44 行仅存在于 Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:79: [Launcher_dev vs Launcher_pub] Launcher_dev独有=41  Launcher_pub独有=39  条目差=2
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:87: +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:88: +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:89: +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:90: +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:91: +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:92: +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:93: ... 共 39 行仅存在于 Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:106: [Launcher_pub ] 实体根=updates  条目=1638 缺失=2 体积不符=31 哈希不符=7 哈希件数=1160 大件仅比体积=445
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:194: [Launcher_pub] cleanup.txt : MISSING
+D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt:195: [Launcher_pub] removed.txt : MISSING
+D:\G22_CENTER\07_Deploy\G22-367\audit367.ps1:8: [string]$PubKey = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64',
+D:\G22_CENTER\07_Deploy\G22-367\audit367.ps1:39: $channels = 'Launcher', 'Launcher_dev', 'Launcher_pub'
+D:\G22_CENTER\07_Deploy\G22-367\audit367.ps1:96: $pairs = @(@('Launcher', 'Launcher_dev'), @('Launcher', 'Launcher_pub'), @('Launcher_dev', 'Launcher_pub'))
+D:\G22_CENTER\07_Deploy\G22-367\audit367.ps1:127: $entRoot = @{ 'Launcher' = 'updates'; 'Launcher_dev' = 'updates_dev'; 'Launcher_pub' = 'updates' }
+D:\G22_CENTER\07_Deploy\G22-367\gen_tables.ps1:11: $channels = 'Launcher', 'Launcher_dev', 'Launcher_pub'
+D:\G22_CENTER\07_Deploy\G22-367\gen_tables.ps1:52: $vP = if ($map['Launcher_pub'].ContainsKey($k)) { $map['Launcher_pub'][$k] } else { '-' }
+D:\G22_CENTER\07_Deploy\G22-367\gen_tables.ps1:63: $diffRows.Add([pscustomobject]@{ rel = $k; Launcher = $vL; Launcher_dev = $vD; Launcher_pub = $vP; diff_kind = $kind })
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:25: [Launcher_pub]  D:\G22_CENTER\01_Server\Production\_master\Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:38: Launcher_pub  version.txt=[1.5.70]  raw=6B trailingEOL=False  manifest entries=1638 commentLines=3
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:45: [Launcher_pub ] sigBytes=256 verify=True canonSha=60b15c63ec5e2a687a2e301d3794381cab10bbd0f9ca85f96fa8f5b09410c651
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:46: [PASS] Launcher_pub 通道签名与自身清单/版本号自洽
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:51: Launcher_pub  条目数=1638  首行=7z.dll|640512|bb3d272d1b8f67724f77deab8b0fce886bc7bafd74ae2d53c462cd6c6fb61517
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:64: [Launcher vs Launcher_pub] Launcher独有=45  Launcher_pub独有=44  条目差=1
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:72: +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:73: +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:74: +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:75: +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:76: +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:77: +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:78: ... 共 44 行仅存在于 Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:79: [Launcher_dev vs Launcher_pub] Launcher_dev独有=41  Launcher_pub独有=39  条目差=2
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:87: +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:88: +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:89: +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:90: +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:91: +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:92: +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:93: ... 共 39 行仅存在于 Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:106: [Launcher_pub ] 实体根=updates  条目=1638 缺失=2 体积不符=31 哈希不符=7 哈希件数=1160 大件仅比体积=445
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:194: [Launcher_pub] cleanup.txt : MISSING
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt:195: [Launcher_pub] removed.txt : MISSING
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\launcher_pub-inventory.txt:2: 路径: D:\G22_CENTER\01_Server\Production\_master\Launcher_pub
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\launcher_pub-inventory.txt:10: 已写: EVIDENCE\launcher_pub-SHA256.csv（75 行）
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\launcher_pub-inventory.txt:95: Launcher_pub   version=1.5.70   files.txt=60B15C63EC5E2A68 177661B
+D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\launcher_pub-inventory.txt:97: ===== 6 Launcher_pub 的签名与自洽 =====
+D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1:1: # G22-368 · Launcher_pub 只读盘点（计数 / 字节 / SHA256 / 引用）
+D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1:3: $pub = 'D:\G22_CENTER\01_Server\Production\_master\Launcher_pub'
+D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1:25: $rows | Export-Csv -LiteralPath (Join-Path $out 'launcher_pub-SHA256.csv') -NoTypeInformation -Encoding utf8
+D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1:26: "已写: EVIDENCE\launcher_pub-SHA256.csv（" + $rows.Count + " 行）"
+D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1:40: foreach ($d in 'Launcher', 'Launcher_dev', 'Launcher_pub') {
+D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1:51: "===== 6 Launcher_pub 的签名与自洽 ====="
+命中总数: 212
+涉及文件:
+   24  D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\364-preflight-reexec-367audit.txt
+   24  D:\G22_CENTER\07_Deploy\G22-367\AUDIT.txt
+   24  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\AUDIT.txt
+   15  D:\G22_CENTER\04_Repository\g22-memory\docs\G20魔改知识档案.md
+   12  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\REPORT.md
+    7  D:\G22_CENTER\01_Server\Production\wwwroot\web\gm\dl.aspx
+    7  D:\G22_CENTER\04_Repository\g22-ops\wwwroot\web\gm\dl.aspx
+    6  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\REPORT.md
+    6  D:\G22_CENTER\07_Deploy\G22-368\q_pub_inventory.ps1
+    6  D:\G22_CENTER\04_Repository\g22-memory\memory\03_修改变更记录.md
+    4  D:\G22_CENTER\04_Repository\g22-memory\memory\02_历史工作总账.md
+    4  D:\G22_CENTER\07_Deploy\G22-367\audit367.ps1
+    4  D:\G22_CENTER\07_Deploy\G22-368\EVIDENCE\launcher_pub-inventory.txt
+    4  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\audit367.ps1
+    4  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\REPORT.md
+    3  D:\G22_CENTER\07_Deploy\G22-367\gen_tables.ps1
+    3  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-367\gen_tables.ps1
+    3  D:\G22_CENTER\04_Repository\g22-memory\memory\_registry\hashes.json
+    3  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-363\REPORT.md
+    2  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_158b.py
+    2  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\audit.ps1
+    2  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_158.py
+    2  D:\G22_CENTER\07_Deploy\G22-365\audit.ps1
+    1  D:\G22_CENTER\07_Deploy\G22-361\_work\verify_361.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_updsize.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_write_ledger9.py
+    1  D:\G22_CENTER\04_Repository\g22-memory\knowledge\客户端\附件\G22-171\G22-171_阶段一二_启动前检查与启动器同步静态核实.md
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\签名更新清单.ps1
+    1  D:\G22_CENTER\04_Repository\g22-memory\knowledge\客户端\附件\G22-207\G22-207_启动器退出诊断功能构建报告.md
+    1  D:\G22_CENTER\07_Deploy\G22-322\sign.ps1
+    1  D:\G22_CENTER\04_Repository\g22-memory\knowledge\客户端\附件\G22-172\G22-172_公网异机启动器授权与客户端同步核实.md
+    1  D:\G22_CENTER\07_Deploy\G22-365\AUDIT.txt
+    1  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\SANDBOX-TRANSCRIPT.20261225_090238.txt
+    1  D:\G22_CENTER\07_Deploy\G22-358\apply.ps1
+    1  D:\G22_CENTER\07_Deploy\G22-358\rollback.ps1
+    1  D:\G22_CENTER\07_Deploy\G22-364\verify.ps1
+    1  D:\G22_CENTER\07_Deploy\G22-361\_work\verify_offline.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_updlist2.py
+    1  D:\G22_CENTER\07_Deploy\G22-358\verify358.ps1
+    1  D:\G22_CENTER\07_Deploy\G22-360\_work\verify_offline.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_167.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_162.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_165.py
+    1  D:\G22_CENTER\04_Repository\g22-memory\memory\08_测试验收记录.md
+    1  D:\G22_CENTER\04_Repository\g22-ops\deploy\G22-322\sign.ps1
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-322\知识_洛奇pack等长原地补丁与本地化名称表.md
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\evidence\SANDBOX-TRANSCRIPT.20261225_090238.txt
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\scripts\apply.ps1.txt
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\scripts\rollback.ps1.txt
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-358\scripts\verify358.ps1.txt
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-359\G22-359-REPORT.md
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-360\REPORT.md
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-364\scripts\verify.ps1
+    1  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-365\AUDIT.txt
+    1  D:\G22_CENTER\04_Repository\g22-memory\knowledge\洛奇pack等长原地补丁与本地化名称表.md
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_bump_manifest.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_devscan.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_159.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_160.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_161.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_163.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_164.py
+    1  D:\G22_CENTER\04_Repository\g22-ops\tools\_release_166.py
+    1  D:\G22_CENTER\04_Repository\g22-memory\memory\04_Bug及修复记录.md

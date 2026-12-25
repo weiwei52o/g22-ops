@@ -1,0 +1,29 @@
+===== 全表 5 条授权码的活跃度（code 打码） =====
+SQL: SELECT LEFT(code,4)+'****'+RIGHT(code,2) AS code_masked, CASE WHEN enabled=1 THEN 'Y' ELSE 'N' END AS en, hits, bytes, last_time, last_ip_state = CASE WHEN last_ip IS NULL OR last_ip='' THEN NULL ELSE 'HAS_IP' END, created, dev_channel FROM dbo.g22_dl ORDER BY dev_channel DESC, last_time DESC
+code_masked | en | hits | bytes | last_time | last_ip_state | created | dev_channel
+c4f8****2c | Y | 604 | 12270377105 | 12/23/2026 21:26:24 | HAS_IP | 12/04/2026 18:47:39 | True
+5e22****b1 | Y | 1227 | 20886598727 | 12/24/2026 19:39:52 | HAS_IP | 12/04/2026 19:48:49 | False
+e90c****4f | Y | 358 | 5765300956 | 12/21/2026 07:49:07 | HAS_IP | 12/04/2026 21:32:52 | False
+7f73****32 | Y | 52 | 24555533 | 12/06/2026 18:35:28 | HAS_IP | 12/05/2026 21:08:51 | False
+9ea0****07 | Y | 35 | 15726981 | 12/05/2026 19:25:00 | HAS_IP | 12/04/2026 23:38:50 | False
+（行数: 5）
+
+===== dev 码的完整活跃字段（唯一 dev_channel=1） =====
+SQL: SELECT LEFT(code,4)+'****'+RIGHT(code,2) AS code_masked, name, hits, bytes, CONVERT(varchar(19),last_time,120) AS last_time, CASE WHEN last_ip IS NULL OR last_ip='' THEN NULL ELSE 'HAS_IP' END AS last_ip_state, CONVERT(varchar(19),fp_time,120) AS fp_time, CONVERT(varchar(19),created,120) AS created, CASE WHEN pending=1 THEN 'Y' ELSE 'N' END AS pending FROM dbo.g22_dl WHERE dev_channel=1
+code_masked | name | hits | bytes | last_time | last_ip_state | fp_time | created | pending
+c4f8****2c | 服主本机-新 | 604 | 12270377105 | 2026-12-23 21:26:24 | HAS_IP | 2026-12-04 18:47:43 | 2026-12-04 18:47:39 | N
+（行数: 1）
+
+===== 全表最近一次活动 =====
+SQL: SELECT MAX(last_time) AS max_last_time, MAX(fp_time) AS max_fp_time, MIN(created) AS first_created FROM dbo.g22_dl
+max_last_time | max_fp_time | first_created
+12/24/2026 19:39:52 | 12/05/2026 21:09:03 | 12/04/2026 18:47:39
+（行数: 1）
+
+===== 今日(2026-12-25)是否有任何授权码被下载调用 =====
+SQL: SELECT COUNT(*) AS hits_today FROM dbo.g22_dl WHERE last_time >= '2026-12-25'
+hits_today
+0
+（行数: 1）
+
+===== END（仅 SELECT）=====

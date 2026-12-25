@@ -1,0 +1,16 @@
+G22-368 · GitHub 公共镜像是否暴露 GM 口令（只读回读，值已打码）  2026-12-25 17:13:27
+
+GitHub main HEAD = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7
+commit date = 12/25/2026 04:47:43
+
+contents/wwwroot/web/gm/dl.aspx -> name=dl.aspx size=25950 blob_sha=c06b55d41fde5ae942385aed8e9e47a7e0c75841
+解码后字符数 = 23244
+GMPASS 常量存在 = True
+GMPASS 值 = W******2  (长度 8，不落明文)
+Cookie 令牌逻辑(DlToken) 存在 = True
+本地仓库副本 sha256 = 436BA03578155A454C2A026AE1E72125042F6648F8D65B72F0CD3C45E802448B
+生产现役   sha256 = 436BA03578155A454C2A026AE1E72125042F6648F8D65B72F0CD3C45E802448B
+三者同尺寸/同内容 → 公开镜像里的 GM 页与生产逐字节一致。
+
+结论：GM 控制台源码（含明文口令常量）处于 GitHub 公共只读镜像可匿名读取范围。
+处置：改口令即可让历史泄露失效，无需重写 Git 历史（详见 DECISION.md §D-4）。

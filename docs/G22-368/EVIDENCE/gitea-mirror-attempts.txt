@@ -1,0 +1,12 @@
+G22-368 · Gitea push mirror 同步尝试记录  2026-12-25 17:10:44
+
+镜像配置: remote_name=remote_mirror_aL5UO68cXV  remote_address=https://github.com/weiwei52o/g22-ops.git  interval=10m0s
+同步前: last_update=12/25/2026 16:53:32  last_error=performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+
+[17:10:44] 第 1 次 POST push_mirrors-sync -> 失败: Response status code does not indicate success: 422 (Unprocessable Entity).
+       状态: last_update=12/25/2026 17:10:46  last_error=performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+[17:11:22] 第 2 次 POST push_mirrors-sync -> 失败: Response status code does not indicate success: 422 (Unprocessable Entity).
+       状态: last_update=12/25/2026 17:11:24  last_error=performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+
+Gitea 版本: 28.5.0
+settings/repository: {"mirrors_disabled":false,"http_git_disabled":false,"migrations_disabled":false,"stars_disabled":false,"time_tracking_disabled":false,"lfs_disabled":false}
