@@ -81,3 +81,16 @@ Copy-Item -LiteralPath '<DEPLOY-ROOT>\G22-381R\backup\apply_379.ps1.ORIG_1D07663
 | `backup\apply_379.ps1.ORIG_1D07663F` | 回灌前原件字节备份 |
 | `SHA256SUMS.txt` | 本轮稳定交付件哈希 |
 | `CHECK_SELFCHECK.txt` / `GIT_STATUS.txt` | 双检记录与 Git 三面状态 |
+
+## 七、收尾实测（提交/推送/镜像）
+
+| 项 | 值 |
+| --- | --- |
+| 首个提交 | 34cd92d [G22-381] 379 应用池断言回灌（site→app 取值）+ 38 项清单重算 + 回灌后复验 FAIL=0 |
+| 本次收尾 HEAD | 8b9f966 [G22-381] 双检记录回填（收尾复跑 PASS） |
+| 推送 | 5285e80..8b9f966  main -> main，普通 push，无 force |
+| 本地 / Gitea main | 8b9f9666（前 8 位；完整值仅本地保留）（一致），工作区 clean |
+| GitHub 只读镜像 | https://github.com/weiwei52o/g22-ops.git 已同步到 8b9f966；push_mirror 最近 last_update 2026-12-25 22:15:09、last_error 为空 → **本轮镜像恢复成功**（G22-382 记录的 emote address is not allowed 已被用户侧处理，助手未改任何出站策略） |
+| 双检 | check PASS、selfcheck PASS（详见 CHECK_SELFCHECK.txt） |
+| 台账 | CHG-20261225-051、FIX-20261225-003、TEST-20261225-044、TODO-20261225-040；已 handoff |
+| 交付目录占用 | 13 文件 / 约 396 KB |
