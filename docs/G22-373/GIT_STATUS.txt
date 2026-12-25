@@ -1,0 +1,42 @@
+G22-373 Git 三方状态  （生成 2026-12-25 19:2x，本地实机）
+================================================================
+[一] 本次提交
+  仓库：D:\G22_CENTER\04_Repository\g22-ops（Gitea 私有主仓 wenwen/g22-ops）
+  分支：main
+  提交：613b673  G22-373 GM v2 受控部署与隔离执行：v2上线/ACL生效/审计可写/.bak隔离副本；
+                  发现default.aspx 500与白名单注释解析两缺陷，v3修复包已备待授权
+  父提交：74e28f7（G22-372 定稿）
+  内容：docs/G22-373/ 共 31 个文件（REPORT/DEPLOY_READINESS/ROLLBACK_PLAN/VERIFY_PLAN + 7 脚本
+        + EVIDENCE 11 份 + fix_v3/payload/gm 3 件）
+  说明：本 GIT_STATUS.txt 于随后一次提交入库（自引用无法在同一提交里写死自身 HEAD），
+        入库后 main 的 HEAD 会前进一格，以 Gitea 页面显示为准。
+
+[二] 本地 = Gitea（核验方式：git rev-parse HEAD 与 git ls-remote）
+  local = 613b6734e30c7956e4e40edffd4df74741963f8a
+  gitea = 613b6734e30c7956e4e40edffd4df74741963f8a   refs/heads/main
+  推送方式：普通 push（HEAD:main），未使用 --force，未重写历史、未删分支/标签。
+
+[三] GitHub 公开镜像：BLOCKED（未同步）
+  远端：https://github.com/weiwei52o/g22-ops.git
+  Gitea push_mirrors 记录：
+    remote_name = remote_mirror_aL5UO68cXV
+    last_update = 2026-12-25T19:23:50+08:00
+    last_error  = performPush(code) failed: remote address is not allowed:
+                  migration/cloning from 'github.com' is not allowed.
+  GitHub 侧实际 HEAD（api.github.com 只读核对）：
+    sha  = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7
+    date = 2026-12-25 04:47:43
+    msg  = [G22-366] 修正 G22-365 审计编码检测（BOM 分型+按编码解码统计行数），REPORT 增 §14 修订记录
+  → 与 368 / 371 / 372 同一根因（Gitea 侧禁止向 github.com 推送，可能是网络/白名单策略）。
+    本任务书禁止修改 NAS / Gitea / GitHub 镜像配置，故**未做任何修复尝试**，如实记录为 BLOCKED。
+
+[四] 敏感面自查（本次新增内容）
+  - 不含 gm.pass 内容或哈希；不含旧口令原文；不含新口令。
+  - 出库前对 docs/G22-373 做脱敏：具体内网主机 IP（<LAN-HOST>）、主机名（<HOST>）、用户目录（<USERPROFILE>）。
+  - 白名单网段通配 192.168.1.* 保留（与白名单语义一致，不含具体主机）。
+  - fix_v3/payload 仅 3 个 .aspx，无任何凭据文件。
+  - .gitattributes 的 `* -text -diff` 使 .txt/.ps1/.aspx 在 diff 中显示为 Bin —— 内容按字节原样存储，属既有策略，非本次异常。
+
+[五] 未做的事
+  未 force push、未改写历史、未删提交；未在生产目录 D:\g22 或 D:\G22_CENTER\01_Server 执行 git init；
+  未修改仓库远端配置与镜像配置。
