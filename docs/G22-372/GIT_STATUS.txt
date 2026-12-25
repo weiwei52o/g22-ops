@@ -1,26 +1,44 @@
 G22-372 三方 HEAD 与提交状态
-采集时间: 2026-12-25 19:03（提交前基线）
+采集时间: 2026-12-25 19:05（提交后实测）
 
-[1] 本地仓库 HEAD（本轮提交前）: 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80
-[2] 本地 status --short（本轮文档写入前）: (clean)
-[3] 本轮提交内容: docs/G22-372/（REPORT / DEPLOY_READINESS / ROLLBACK_PLAN / VERIFY_PLAN / SHA256SUMS / GIT_STATUS + 7 个脚本）
-[4] 本轮提交方式: 普通 git push（不加 --force，不改写历史，不动 370/371 包）
-[5] 不入库: payload\secrets\gm.pass（口令材料）、生产页面原件副本、任何凭据明文
+[1] 本轮提交内容: docs/G22-372/（REPORT / DEPLOY_READINESS / ROLLBACK_PLAN / VERIFY_PLAN / SHA256SUMS / GIT_STATUS + 7 个脚本，13 文件 516 行）
+[2] 本轮提交方式: 普通 git push（不加 --force，不改写历史，不动 370/371 包）
+[3] 不入库: payload\secrets\gm.pass（口令材料）、生产页面原件副本、任何凭据明文；已自检 明文凭据命中 = 0
 
 ---- 提交前状态（2026-12-25 19:02 实测）----
   本地  : 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80
-  Gitea : 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80（ls-remote refs/heads/main 实测一致）
-  GitHub: 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（BLOCKED；落后 Gitea 多个提交）
+  Gitea : 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80（ls-remote refs/heads/main 一致）
+  GitHub: 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（BLOCKED，停在 G22-366）
 
----- GitHub 镜像阻塞现状（沿用 368/371，本轮未动 NAS）----
-  Gitea push_mirror 错误原文:
-    performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
-  从 366 之后 GitHub 一直停在 27e2331，镜像未再前进。
-  根因方向（368 诊断，未执行）：N1 NAS /etc/hosts 固定 github IPv4；N2 app.ini [migrations] ALLOWED_DOMAINS 放行。
-  本轮处置：不改 NAS 配置、不强推、不改写历史；如实标记 BLOCKED。
+---- 提交后补记（2026-12-25 19:05 实测）----
+  本地 main : 77cedf7618c9c025b8058b3c10387fff89652328（[G22-372] 材料首提交）
+  Gitea main: 77cedf7618c9c025b8058b3c10387fff89652328（push 881698e..77cedf7 成功；ls-remote 一致）
+  GitHub    : 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（仍落后，BLOCKED）
+  最近 4 次提交:
+    77cedf7 [G22-372] GM ACL 与验证脚本修正候选包 v2 入库
+    881698e G22-371: GIT_STATUS 规范为无BOM UTF8(CRLF) 并重算 SHA256SUMS
+    f14328b G22-371: GIT_STATUS 补记四方实测
+    ...
 
----- 提交后补记 ----
-  （由第二次提交回填最终 SHA）
-  ★ 本文件不能自指自身提交号，故最终 HEAD 记录在提交链的下一格。
+---- GitHub 公共只读镜像同步（本轮尝试，未成功）----
+  push_mirror 配置（GET /api/v1/repos/wenwen/g22-ops/push_mirrors → HTTP 200）:
+    remote_name    = remote_mirror_aL5UO68cXV
+    remote_address = https://github.com/weiwei52o/g22-ops.git
+    interval       = 10m0s
+    sync_on_commit = true
+    last_update    = 2026-12-25T19:03:46+08:00（push 后自动触发过一次）
+    last_error     = performPush(code) failed: remote address is not allowed:
+                     migration/cloning from 'github.com' is not allowed.
+  手动触发（POST /push_mirrors-sync）:
+    body={}       → HTTP 422  {"message":"error occurred when syncing push mirrors: remote_mirror_aL5UO68cXV"}
+    body={"id":0} → HTTP 422  同上
+  触发后 GitHub 主分支复核: 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（未前进）
+  结论: **BLOCKED** —— 与 368/371 同源，Gitea 侧 push 镜像被「remote address is not allowed」拦截（域名白名单/出网解析问题）
+  处置: 未修改 NAS 配置（/etc/hosts、app.ini 均未触碰）；沿用 368 的 N1（NAS /etc/hosts 固定 github IPv4）/ N2（app.ini [migrations] ALLOWED_DOMAINS 放行）方案，待授权
+
+---- 口径说明 ----
+  · Gitea 保持 Private、GitHub 保持 Public 只读镜像的分工未变
+  · GitHub 未同步成功 → 如实标 BLOCKED，不宣称完成
+  · 本文件不能自指自身提交号，故最终 HEAD 记录在提交链的下一格
   强推/改写历史: 无
   生产影响: 无（本轮生产零写入，服务启停 0，数据库连接 0）
