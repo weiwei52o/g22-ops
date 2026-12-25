@@ -1,0 +1,558 @@
+﻿ID,Rows,Locales,LineNos,HasChinaRow,GenericRows,ChinaEffectiveSource,ChinaEffectiveCategory,Determinacy,DiffCause,SemanticDiffFields,RiskTokens,Name
+2000,2,,390|391,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category,money|not_given,Gold Coin
+2001,2,,392|393,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category|Price_Buy|Bundle_Type|Bundle_Max|Inv_XSize|Inv_YSize,money|not_given,Gold Coin
+2006,2,,403|404,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category|Price_Buy|Bundle_Type|Inv_XSize|Inv_YSize,money|not_given,Gold Coin
+2030,2,,432|433,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category|Price_Buy|Bundle_Type|Inv_XSize|Inv_YSize,money|not_given,Gold Coin
+2057,2,,461|462,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Lorna Goldbox
+2058,2,,463|464,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Pan Goldbox
+2094,4,|japan|usa,503|504|505|506,N,2,通用行,/usable/pouch/bag/extra_bag/exclusive_bag/free_bag/not_given/luxury_cloth_bag/no_npcshop_sellfee/,确定,locale,Category|Attr_ActionFlag,not_given|usable,Luxury Cloth Bag(10x14)
+2101,2,,515|516,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category|Price_Buy|Bundle_Type|Inv_XSize|Inv_YSize|Attr_ActionFlag,money|not_given,Gold Coin
+2106,2,,521|522,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Lorna Special Goldbox
+2107,2,,523|524,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Pan Special Goldbox
+2140,2,,557|558,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Lorna Special Goldbox
+2141,2,,559|560,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Pan Special Goldbox
+2207,2,,632|633,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category|Price_Buy|Bundle_Type|Bundle_Max|Inv_XSize|Inv_YSize,money|not_given,Gold Coin
+2223,2,,647|648,N,2,多条通用行,/usable/pouch/bag/extra_bag/not_given/free_bag/dyeable/,待查-重复定义,dup,Category,not_given|usable,Small Bag(6x5)
+2224,2,,649|650,N,2,多条通用行,/usable/pouch/bag/extra_bag/not_given/free_bag/dyeable/,待查-重复定义,dup,Category,not_given|usable,Medium Bag(6x7)
+2225,2,,651|652,N,2,多条通用行,/usable/pouch/bag/extra_bag/not_given/free_bag/dyeable/,待查-重复定义,dup,Category,not_given|usable,Big Bag(6x9)
+12145,3,|korea|usa,1985|1986|1987,N,1,通用行,/equip/accessary/not_partner_feed/not_dropable/destroyable/support_puppet/,确定,locale,Category|Attr_ActionFlag,destroyable|equip|not_dropable,Player Support Virtual Personality Program - Yui
+12198,4,|japan|taiwan|usa,2040|2041|2042|2043,N,1,通用行,/equip/accessary/not_partner_feed/support_puppet/unable_synthesis/not_dyeable/destroyable/not_dropable/expiring/self_destructive/not_skin_extract/not_skin_change/,确定,locale,Category,destroyable|equip|expiring|not_dropable|self_destructive,Support Puppet Pack
+12199,4,|japan|taiwan|usa,2044|2045|2046|2047,N,1,通用行,/equip/accessary/not_partner_feed/support_puppet/unable_synthesis/not_dyeable/destroyable/not_dropable/2018_RZ_Puppet01/expiring/self_destructive/,确定,locale,Category,destroyable|equip|expiring|not_dropable|self_destructive,Support Puppet Pack
+12612,4,|japan|taiwan|usa,2439|2440|2441|2442,N,1,通用行,/equip/accessary/not_partner_feed/support_puppet/unable_synthesis/not_dyeable/destroyable/not_dropable/2018_RZ_Puppet02/expiring/self_destructive/,确定,locale,Category,destroyable|equip|expiring|not_dropable|self_destructive,Support Puppet Pack
+13166,2,|korea,2671|2672,N,1,通用行,/equip/armor/heavyarmor/steel/smith_repairable/human_giant_only/,确定,locale,Category,equip,Dark Knight Armor for Men
+13167,2,|korea,2673|2674,N,1,通用行,/equip/armor/heavyarmor/steel/smith_repairable/human_giant_only/,确定,locale,Category,equip,Dark Knight Armor for Women
+13826,2,|korea,2732|2733,N,1,通用行,/equip/armor/heavyarmor/steel/smith_repairable/magic_armor/custom_idle_motion/dodge_enhance/,确定,locale,Category,equip,Saints Guardian Full Armor for Men
+13827,2,|korea,2734|2735,N,1,通用行,/equip/armor/heavyarmor/steel/smith_repairable/magic_armor/custom_idle_motion/dodge_enhance/,确定,locale,Category,equip,Saints Guardian Full Armor for Women
+14161,2,|korea,2901|2902,N,1,通用行,/equip/armor/lightarmor/steel/smith_repairable/magic_armor/custom_idle_motion/dodge_enhance/,确定,locale,Category,equip,Saints Guardian Leather Armor for Men
+14162,2,|korea,2903|2904,N,1,通用行,/equip/armor/lightarmor/steel/smith_repairable/magic_armor/custom_idle_motion/dodge_enhance/,确定,locale,Category,equip,Saints Guardian Leather Armor for Women
+15424,2,,3346|3347,N,2,多条通用行,/equip/armor/cloth/snapshot_equipment/not_enchantable/not_enhance/,待查-重复定义,dup,Category,equip,Printing Casual Wear
+15550,2,|korea,3446|3447,N,1,通用行,/equip/armor/cloth/not_dyeable/human_elf_only/,确定,locale,Category,equip,Elatha's Alchemist Suit
+15636,2,|korea,3537|3538,N,1,通用行,/equip/armor/cloth/halloween_scarer/,确定,locale,Category,equip,Halloween Vampire Suit
+15637,2,|korea,3539|3540,N,1,通用行,/equip/armor/cloth/halloween_scarer/,确定,locale,Category,equip,Halloween Vampire Dress
+15638,2,|korea,3541|3542,N,1,通用行,/equip/armor/cloth/halloween_scarer/,确定,locale,Category,equip,Halloween Frankenstein Suit
+15639,2,|korea,3543|3544,N,1,通用行,/equip/armor/cloth/halloween_scarer/,确定,locale,Category,equip,Halloween Frankenstein Dress
+15778,2,|china,3692|3693,Y,1,china 行,/equip/armor/cloth/,确定,locale,Category,equip,Snowball Santa Clothes for Men
+15779,2,|china,3694|3695,Y,1,china 行,/equip/armor/cloth/,确定,locale,Category,equip,Snowball Santa Clothes for Women
+15876,2,,3791|3792,N,2,多条通用行,/equip/armor/cloth/butlercloth/,待查-重复定义,dup,Category,equip,Men's Butler Suit
+15877,2,,3793|3794,N,2,多条通用行,/equip/armor/cloth/maidcloth/,待查-重复定义,dup,Category,equip,Women's Maid Wear
+15890,2,,3807|3808,N,2,多条通用行,/equip/armor/cloth/custom_idle_motion/,待查-重复定义,dup,Category,equip,Basanio's Clothes
+15894,2,,3812|3813,N,2,多条通用行,/equip/armor/cloth/custom_idle_motion/metalware_commerce/,待查-重复定义,dup,Category,equip,Basanio's Clothes
+15914,4,|china|korea|usa,3833|3834|3835|3836,Y,1,china 行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Fox Bell Wear Male
+15915,4,|china|korea|usa,3837|3838|3839|3840,Y,1,china 行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Fox Bell Wear Female
+15929,2,,3854|3855,N,2,多条通用行,/equip/armor/cloth/custom_idle_motion/,待查-重复定义,dup,Category,equip,Skatha's Clothes
+15930,2,,3856|3857,N,2,多条通用行,/equip/armor/cloth/custom_idle_motion/,待查-重复定义,dup,Category,equip,Witch Skatha's Clothes
+16162,2,,4092|4093,N,2,多条通用行,/equip/hand/glove/,待查-重复定义,dup,Category,equip,Men's Butler Glove
+16229,3,|korea|usa,4163|4164|4165,N,1,通用行,/equip/hand/glove/writelog_destroy_inven/destroyable/china_vip/not_partner_feed/,确定,locale,Category|Attr_ActionFlag,destroyable|equip,Soft Jelly Bears Glove
+16410,2,|korea,4335|4336,N,1,通用行,/equip/hand/glove/,确定,locale,Category,equip,Grim Reaper Gloves
+16411,2,|korea,4337|4338,N,1,通用行,/equip/hand/glove/,确定,locale,Category,equip,Grim Reaper Gloves
+16933,2,|korea,4572|4573,N,1,通用行,/equip/hand/gauntlet/steel/smith_repairable/human_giant_only/,确定,locale,Category,equip,Dark Knight Gauntlet
+17421,3,|korea|usa,5071|5072|5073,N,1,通用行,/equip/foot/shoes/writelog_destroy_inven/destroyable/china_vip/not_partner_feed/,确定,locale,Category|Attr_ActionFlag,destroyable|equip,Soft Jelly Bears Shoes
+17552,2,|korea,5205|5206,N,1,通用行,/equip/foot/shoes/not_dyeable/human_elf_only/,确定,locale,Category,equip,Elatha's Boots
+17627,2,|korea,5282|5283,N,1,通用行,/equip/foot/armorboots/steel/smith_repairable/human_giant_only/,确定,locale,Category,equip,Dark Knight Boots for Men
+17628,2,|korea,5284|5285,N,1,通用行,/equip/foot/armorboots/steel/smith_repairable/human_giant_only/,确定,locale,Category,equip,Dark Knight Boots for Women
+17938,2,,5595|5596,N,2,多条通用行,/equip/foot/shoes/,待查-重复定义,dup,Category,equip,Men's Butler Shoes
+17939,2,,5597|5598,N,2,多条通用行,/equip/foot/shoes/,待查-重复定义,dup,Category,equip,Women's Maid Shoes
+17947,2,,5606|5607,N,2,多条通用行,/equip/foot/shoes/,待查-重复定义,dup,Category,equip,Basanio's Shoes
+17951,2,,5611|5612,N,2,多条通用行,/equip/foot/shoes/,待查-重复定义,dup,Category,equip,Basanio's Shoes
+17974,2,,5639|5640,N,2,多条通用行,/equip/foot/shoes/,待查-重复定义,dup,Category,equip,Skatha's Shoes
+17975,2,,5641|5642,N,2,多条通用行,/equip/foot/shoes/,待查-重复定义,dup,Category,equip,Witch Skatha's Shoes
+18107,2,|usa,5776|5777,N,1,通用行,/equip/head/headgear/human_elf_only/destroytime_20min/,确定,locale,Category|Price_Buy,equip,Romantic Straw Hat
+18129,2,|usa,5799|5800,N,1,通用行,/equip/head/headgear/not_dyeable/human_elf_only/specialacc_not_ear/,确定,locale,Category|Price_Buy,equip,Watermelon Cap
+18130,2,|usa,5801|5802,N,1,通用行,/equip/head/headgear/human_elf_only/,确定,locale,Category|Price_Buy,equip,Straw Hat
+18287,3,|korea|usa,5963|5964|5965,N,1,通用行,/equip/head/headgear/normal_fixedcolor_dyeable/specialacc_not_ear/specialacc_not_eye/specialacc_not_mouth/,确定,locale,Category,equip,Monkey-shaped Mask
+18301,2,|korea,5980|5981,N,1,通用行,/equip/head/headgear/not_dyeable/,确定,locale,Category|Attr_ActionFlag,equip,Tiger Headgear
+18316,2,|korea,5996|5997,N,1,通用行,/equip/head/headgear/not_dyeable/human_elf_only/,确定,locale,Category,equip,Elatha's Horn
+18647,2,,6297|6298,N,2,多条通用行,/equip/head/headgear/,待查-重复定义,dup,Category,equip,Wig of Basanio
+18666,2,,6317|6318,N,2,多条通用行,/equip/head/headgear/,待查-重复定义,dup,Category,equip,Wig of Basanio
+18684,2,|korea,6336|6337,N,1,通用行,/equip/head/helmet/steel/smith_repairable/human_giant_only/specialacc_not_ear/specialacc_not_eye/specialacc_not_mouth/,确定,locale,Category,equip,Dark Knight Helmet
+18691,3,|china|taiwan,6344|6345|6346,Y,1,china 行,/equip/head/headgear/,确定,locale,Category,equip,Surgical Doctor Cap
+18706,2,|korea,6365|6366,N,1,通用行,/equip/head/headgear/magic_armor/,确定,locale,Category,equip,Saints Guardian helmet for Men
+18707,2,|korea,6367|6368,N,1,通用行,/equip/head/headgear/magic_armor/,确定,locale,Category,equip,Saints Guardian helmet for Women
+18708,2,|korea,6369|6370,N,1,通用行,/equip/head/headgear/magic_armor/,确定,locale,Category,equip,Saints Guardian Leather helmet for Men
+18709,2,|korea,6371|6372,N,1,通用行,/equip/head/headgear/magic_armor/,确定,locale,Category,equip,Saints Guardian Leather helmet for Women
+18936,2,,6457|6458,N,2,多条通用行,/equip/head/headgear/,待查-重复定义,dup,Category,equip,Women's Maid Accessory
+18941,2,,6465|6466,N,2,多条通用行,/equip/head/headgear/,待查-重复定义,dup,Category,equip,Skatha's Wig
+18942,2,,6467|6468,N,2,多条通用行,/equip/head/headgear/specialacc_not_ear/,待查-重复定义,dup,Category,equip,Skatha's Earrings and Wig
+18943,2,,6469|6470,N,2,多条通用行,/equip/head/headgear/specialacc_not_ear/,待查-重复定义,dup,Category,equip,Witch Skatha's Earrings and Wig
+18944,2,,6471|6472,N,2,多条通用行,/equip/head/headgear/not_dyeable/slot_changeable_item/specialacc_not_ear/,待查-重复定义,dup,Category,equip,Skatha's Earrings
+18945,2,,6473|6474,N,2,多条通用行,/equip/head/headgear/not_dyeable/slot_changeable_item/specialacc_not_ear/,待查-重复定义,dup,Category,equip,Witch Skatha's Earrings
+19208,5,|china|japan|taiwan|usa,6752|6753|6754|6755|6756,Y,1,china 行,/equip/wing/activate_action/action_butterfly_big_type/cloth/not_enchantable/not_dyeable/expiring/destroyable,确定,locale,Category|Attr_ActionFlag,destroyable|equip|expiring,Amazing wing of Ferghus
+19369,3,|korea|taiwan,6917|6918|6919,N,1,通用行,/equip/robe/not_dyeable/expiring/,确定,locale,Category,equip|expiring,Rainbow Sheep Robe
+19378,3,|korea|usa,6928|6929|6930,N,1,通用行,/equip/robe/writelog_destroy_inven/destroyable/china_vip/not_partner_feed/,确定,locale,Category|Attr_ActionFlag,destroyable|equip,Soft Jelly Bears Costume
+19384,3,|korea|usa,6936|6937|6938,N,1,通用行,/equip/robe/writelog_destroy_inven/destroyable/china_vip/not_partner_feed/,确定,locale,Category|Attr_ActionFlag,destroyable|equip,Soft Jelly Bears Costume
+19587,2,|korea,7138|7139,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Red Trenta Satin Ribbon Wing
+19588,2,|korea,7140|7141,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Blue Trenta Satin Ribbon Wing
+19589,2,|korea,7142|7143,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Yellow Trenta Satin Ribbon Wing
+19599,2,|korea,7153|7154,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Pink Trenta Satin Ribbon Wing
+19600,2,|korea,7155|7156,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Monochrome Trenta Satin Ribbon Wing
+19601,2,|korea,7157|7158,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Red Venti Satin Ribbon Wing
+19602,2,|korea,7159|7160,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Blue Venti Satin Ribbon Wing
+19603,2,|korea,7161|7162,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Yellow Venti Satin Ribbon Wing
+19604,2,|korea,7163|7164,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Pink Venti Satin Ribbon Wing
+19605,2,|korea,7165|7166,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Monochrome Venti Satin Ribbon Wing
+19606,2,|korea,7167|7168,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Red Grande Satin Ribbon Wing
+19607,2,|korea,7169|7170,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Blue Grande Satin Ribbon Wing
+19608,2,|korea,7171|7172,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Yellow Grande Satin Ribbon Wing
+19609,2,|korea,7173|7174,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Pink Grande Satin Ribbon Wing
+19610,2,|korea,7175|7176,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Monochrome Grande Satin Ribbon Wing
+19611,2,|korea,7177|7178,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/destroytime_20min/wing_of_trenta/custom_dye_only/enchantwing/,确定,locale,Category,equip,Colorful Trenta Satin Ribbon Wing
+19612,2,|korea,7179|7180,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/destroytime_20min/wing_of_venti/custom_dye_only/enchantwing/,确定,locale,Category,equip,Colorful Venti Satin Ribbon Wing
+19613,2,|korea,7181|7182,N,1,通用行,/equip/wing/activate_action/action_butterfly_type/cloth/destroytime_20min/wing_of_grende/custom_dye_only/enchantwing/,确定,locale,Category,equip,Colorful Grande Satin Ribbon Wing
+19621,2,|korea,7190|7191,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Noble Red Space Wing
+19622,2,|korea,7192|7193,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Noble Yellow Space Wing
+19623,2,|korea,7194|7195,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Noble Blue Space Wing
+19624,2,|korea,7196|7197,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Noble Green Space Wing
+19625,2,|korea,7198|7199,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Noble Black Space Wing
+19752,2,|taiwan,7315|7316,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/destroytime_20min/,确定,locale,Category,equip,Frost-flower Wing of Pure Glassland
+19753,2,|taiwan,7317|7318,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/destroytime_20min/,确定,locale,Category,equip,Frost-flower Wing of Serene Sunset
+19754,2,|taiwan,7319|7320,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/destroytime_20min/,确定,locale,Category,equip,Frost-flower Wing of Blue Sky
+19755,2,|taiwan,7321|7322,N,1,通用行,/equip/wing/activate_action/action_custom_type/cloth/not_enchantable/destroytime_20min/,确定,locale,Category,equip,Frost-flower Wing of Fertile Land
+19769,2,|taiwan,7334|7335,N,1,通用行,/equip/wing/activate_action/action_small_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Beige Devil's Wing
+19770,2,|taiwan,7336|7337,N,1,通用行,/equip/wing/activate_action/action_small_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Darkness Gray Devil's Wing
+19771,2,|taiwan,7338|7339,N,1,通用行,/equip/wing/activate_action/action_small_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Deep Pink Devil's Wing
+19772,2,|taiwan,7340|7341,N,1,通用行,/equip/wing/activate_action/action_small_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Deep Brown Devil's Wing
+19777,2,|china,7346|7347,Y,1,china 行,/equip/wing/activate_action/action_small_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Neon Blue Twinkle Butterfly Wing
+19778,2,|china,7348|7349,Y,1,china 行,/equip/wing/activate_action/action_small_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Chocolate Twinkle Butterfly Wing
+19779,2,|china,7350|7351,Y,1,china 行,/equip/wing/activate_action/action_small_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Deep Purple Twinkle Butterfly Wing
+19780,2,|china,7352|7353,Y,1,china 行,/equip/wing/activate_action/action_small_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Shining Yellow Twinkle Butterfly Wing
+19781,2,|china,7354|7355,Y,1,china 行,/equip/wing/activate_action/action_small_type/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Pure Red Twinkle Butterfly Wing
+19782,2,|taiwan,7356|7357,N,1,通用行,/equip/wing/activate_action/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Guardian Angel Wing
+19798,2,|taiwan,7369|7370,N,1,通用行,/equip/wing/activate_action/action_small_type/cloth/not_enchantable/not_dyeable/destroytime_20min/ ,确定,locale,Category,equip,Boiling Lava Devil's Wing
+19992,2,|china,7536|7537,Y,1,china 行,/equip/wing/activate_action/action_custom_type/action_cloth2/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Stellar Orbit Wing
+19993,2,|china,7538|7539,Y,1,china 行,/equip/wing/activate_action/action_custom_type/action_cloth2/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Stellar Orbit Wing
+19994,2,|china,7540|7541,Y,1,china 行,/equip/wing/activate_action/action_custom_type/action_cloth2/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Stellar Orbit Wing
+19995,2,|china,7542|7543,Y,1,china 行,/equip/wing/activate_action/action_custom_type/action_cloth2/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Stellar Orbit Wing
+19996,2,|china,7544|7545,Y,1,china 行,/equip/wing/activate_action/action_custom_type/action_cloth2/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Stellar Orbit Wing
+26137,2,|korea,7833|7834,N,1,通用行,/equip/foot/shoes/,确定,locale,Category,equip,Grim Reaper Shoes
+26138,2,|korea,7835|7836,N,1,通用行,/equip/foot/shoes/,确定,locale,Category,equip,Grim Reaper Shoes
+28512,3,|japan|taiwan,7858|7859|7860,N,1,通用行,/equip/head/headgear/,确定,locale,Category|Attr_ActionFlag,equip,Hamburger Hat
+28513,3,|japan|taiwan,7861|7862|7863,N,1,通用行,/equip/head/headgear/,确定,locale,Category|Attr_ActionFlag,equip,Triangle Kimbap Hat
+28514,3,|japan|taiwan,7864|7865|7866,N,1,通用行,/equip/head/headgear/,确定,locale,Category|Attr_ActionFlag,equip,Eaten Triangle Kimbap Hat
+31003,3,|china|taiwan,8781|8782|8783,Y,1,china 行,/equip/wing/activate_action/action_custom_type/action_cloth2/cloth/destroytime_20min/enchantwing/,确定,locale,Category,equip,Stellar Orbit Wing
+40002,2,,8960|8961,N,2,多条通用行,/equip/righthand/weapon/edged/wood/sword01/Wooden_Blade/smith_repairable/twin_sword/not_dyeable/blade/weapontype_combat/onehand_sword_weapon_skin/,待查-重复定义,dup,Category,equip,Wooden Blade
+40004,2,,8963|8964,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string01/Lute/misc_repairable/not_dyeable/human_elf_only/instrument_original/Festival_Lute/normal_lute/,待查-重复定义,dup,Category,equip,Lute
+40017,2,,8977|8978,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string02/Mandolin/misc_repairable/not_dyeable/human_elf_only/instrument_original/Festival_Mandolin/normal_mandolin/mandolin_weapon_skin/,待查-重复定义,dup,Category,equip,Mandolin
+40018,2,,8979|8980,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string03/Ukulele/misc_repairable/not_dyeable/human_elf_only/instrument_original/Festival_Ukulele/normal_ukulele/,待查-重复定义,dup,Category,equip,Ukulele
+40031,2,,8993|8994,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/smith_repairable/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Crossbow
+40048,2,,9016|9017,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/no_scale/instrument_original/Whistle/Festival_Whistle/normal_whistle/,待查-重复定义,dup,Category,equip,Whistle
+40049,2,,9018|9019,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/no_scale/instrument_original/Flute/Festival_Flute/normal_flute/,待查-重复定义,dup,Category,equip,Flute
+40050,2,,9020|9021,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/no_scale/instrument_original/normal_chalumeau/,待查-重复定义,dup,Category,equip,Chalumeau
+40071,2,,9042|9043,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,A Tone Bottle
+40072,2,,9044|9045,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,B Tone Bottle
+40073,2,,9046|9047,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,C Tone Bottle
+40074,2,,9048|9049,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,D Tone Bottle
+40075,2,,9050|9051,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,E Tone Bottle
+40076,2,,9052|9053,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,F Tone Bottle
+40077,2,,9054|9055,N,2,多条通用行,/equip/twohand/tool/instrument/not_repairable/not_enchantable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip|not_repairable,G Tone Bottle
+40163,2,,9145|9146,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/human_elf_only/instrument_original/normal_roncadora/,待查-重复定义,dup,Category,equip,Roncadora
+40179,2,,9163|9164,N,2,多条通用行,/equip/twohand/weapon/knuckle/spiked_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Spiked Knuckle
+40180,2,,9165|9166,N,2,多条通用行,/equip/twohand/weapon/knuckle/hobnail_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Hobnail Knuckle
+40214,2,,9205|9206,N,2,多条通用行,/equip/righthand/tool/instrument/wood/string02/bassdrum/misc_repairable/not_dyeable/huge_backtool/instrument_original/normal_bassdrum/,待查-重复定义,dup,Category,equip,Bass Drum
+40215,2,,9207|9208,N,2,多条通用行,/equip/righthand/tool/percussion/instrument/wood/string02/snare/misc_repairable/not_dyeable/instrument_original/normal_snare/,待查-重复定义,dup,Category,equip,Drum
+40216,2,,9209|9210,N,2,多条通用行,/equip/righthand/tool/percussion/instrument/wood/string02/cymbal/misc_repairable/not_dyeable/instrument_original/normal_cymbal/,待查-重复定义,dup,Category,equip,Cymbals
+40244,2,,9255|9256,N,2,多条通用行,/equip/twohand/weapon/knuckle/bear_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Bear Knuckle
+40252,2,,9268|9269,N,2,多条通用行,/equip/righthand/weapon/wand/emission_lightning_wand/lightning_wand/magic_school_repairable/not_dyeable/wand_weapon_skin/npc_weapon/,待查-重复定义,dup,Category,equip,Emission Lightning Wand
+40284,2,,9304|9305,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/flamer_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Fire Cylinder
+40285,2,,9306|9307,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/sand_burst_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Earth Cylinder
+40286,2,,9308|9309,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/wind_blast_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Wind Cylinder
+40287,2,,9310|9311,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/water_cannon_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Water Cylinder
+40291,2,,9315|9316,N,2,多条通用行,/equip/twohand/weapon/knuckle/knuckle_claw/giant_claw/smith_repairable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Iron Claw
+40336,2,,9362|9363,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/huge_backtool/giant_only/normal_tuba/,待查-重复定义,dup,Category,equip,Physis Tuba
+40338,2,,9365|9366,N,2,多条通用行,/equip/righthand/weapon/cylinder_turret/no_scale/not_ego/steel/need_install/huge_backtool/cylinder_repairable/cylinder_bag/,待查-重复定义,dup,Category,equip,Tower Cylinder
+40367,2,,9395|9396,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string02/battle_mandolin/misc_repairable/not_dyeable/no_scale/instrument_original/mandolin_weapon_skin/,待查-重复定义,dup,Category,equip,Battle Mandolin
+40380,2,,9410|9411,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/flamer_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Volcano Cylinder
+40381,2,,9412|9413,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/sand_burst_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Earthquake Cylinder
+40382,2,,9414|9415,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/wind_blast_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Hurricane Cylinder
+40383,2,,9416|9417,N,2,多条通用行,/equip/righthand/weapon/inverse_transmutator/water_cannon_cylinder/no_scale/not_ego/steel/cylinder_repairable/cylinder_bag/cylinder_weapon_skin/,待查-重复定义,dup,Category,equip,Tidalwave Cylinder
+40387,2,,9422|9423,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string02/2NE1_battle_mandolin/misc_repairable/not_dyeable/,待查-重复定义,dup,Category,equip,2NE1 Battle Mandolin
+40388,2,,9424|9425,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string02/2NE1_battle_mandolin2/misc_repairable/not_dyeable/,待查-重复定义,dup,Category,equip,2NE1 Battle Mandolin
+40400,2,,9437|9438,N,2,多条通用行,/equip/righthand/weapon/crossbow/steel/wood/Arbalest/smith_repairable/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Arbalest
+40401,2,,9439|9440,N,2,多条通用行,/equip/twohand/weapon/knuckle/giant_knuckle/smith_repairable/not_dyeable/glove_knuckle/,待查-重复定义,dup,Category,equip,Alex Luois Armstrong's Knuckle
+40429,2,,9468|9469,N,2,多条通用行,/equip/righthand/weapon/wand/lightning_wand/magic_school_repairable/not_dyeable/wand_weapon_skin/weapon_skin/,待查-重复定义,dup,Category,equip,Lightning Wand Of Fairy
+40430,2,,9470|9471,N,2,多条通用行,/equip/righthand/weapon/wand/fire_wand/magic_school_repairable/not_dyeable/wand_weapon_skin/weapon_skin/,待查-重复定义,dup,Category,equip,Fire Wand Of Fairy
+40431,2,,9472|9473,N,2,多条通用行,/equip/righthand/weapon/wand/ice_wand/magic_school_repairable/not_dyeable/wand_weapon_skin/weapon_skin/,待查-重复定义,dup,Category,equip,Ice Wand Of Fairy
+40472,2,,9516|9517,N,2,多条通用行,/equip/righthand/weapon/edged/wood/sword02/Wooden_Blade/smith_repairable/twin_sword/not_dyeable/blade/weapontype_combat/onehand_sword_weapon_skin/,待查-重复定义,dup,Category,equip,Wooden Blade
+40513,2,,9558|9559,N,2,多条通用行,/equip/righthand/ego_weapon/crossbow/wood/Crossbow/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip,Ego Crossbow
+40561,2,,9612|9613,N,2,多条通用行,/equip/righthand/ego_weapon/crossbow/steel/wood/Arbalest/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip,Ego Arbalest
+40571,2,,9623|9624,N,2,多条通用行,/equip/righthand/ego_weapon/edged/wood/sword01/Wooden_Blade/twin_sword/not_dyeable/blade/weapontype_combat/,待查-重复定义,dup,Category,equip,Ego Wooden Blade
+40582,2,,9635|9636,N,2,多条通用行,/equip/righthand/ego_weapon/edged/wood/sword02/Wooden_Blade/twin_sword/not_dyeable/blade/weapontype_combat/,待查-重复定义,dup,Category,equip,Ego Wooden Blade
+40600,2,,9652|9653,N,2,多条通用行,/equip/twohand/weapon/knuckle/hobnail_knuckle/giant_knuckle/demon_weapon/demon_repairable/not_ego/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Demon's Hobnail Knuckle
+40601,2,,9654|9655,N,2,多条通用行,/equip/twohand/weapon/knuckle/bear_knuckle/giant_knuckle/demon_weapon/demon_repairable/not_ego/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Demon's Bear Knuckle
+40611,2,,9665|9666,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/demon_weapon/demon_repairable/not_ego/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Demon's Crossbow
+40633,2,,9694|9695,N,2,多条通用行,/equip/righthand/weapon/crossbow/steel/wood/Arbalest/demon_weapon/demon_repairable/not_ego/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Demon's Arbalest
+40637,2,,9699|9700,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string01/Lute/misc_repairable/not_dyeable/human_elf_only/not_enchantable/instrument_original/instrument_jewelupgrade/,待查-重复定义,dup,Category,equip,Lute of Enthusiasm
+40638,2,,9701|9702,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string02/Mandolin/misc_repairable/not_dyeable/human_elf_only/not_enchantable/instrument_original/instrument_jewelupgrade/mandolin_weapon_skin/,待查-重复定义,dup,Category,equip,Mandolin of Enthusiasm
+40639,2,,9703|9704,N,2,多条通用行,/equip/righthand/tool/string/instrument/wood/string03/Ukulele/misc_repairable/not_dyeable/human_elf_only/not_enchantable/instrument_original/instrument_jewelupgrade/,待查-重复定义,dup,Category,equip,Ukulele of Enthusiasm
+40642,2,,9707|9708,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/human_elf_only/not_enchantable/instrument_original/instrument_jewelupgrade/,待查-重复定义,dup,Category,equip,Roncadora of Joy
+40646,2,,9712|9713,N,2,多条通用行,/equip/twohand/tool/wind/instrument/wood/misc_repairable/not_dyeable/huge_backtool/giant_only/not_enchantable/instrument_original/instrument_jewelupgrade/,待查-重复定义,dup,Category,equip,Physis Tuba of Respect
+40720,2,|korea,9776|9777,N,1,通用行,/equip/righthand/weapon/steel/smith_repairable/,确定,locale,Category,equip,Heart Sword
+40749,2,,9806|9807,N,2,多条通用行,/money/not_given/temp_money/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max|Inv_XSize|Inv_YSize,money|not_given,Gold Coin
+40823,2,|japan,9885|9886,N,1,通用行,/equip/twohand/weapon/blunt/wood/Club/smith_repairable/monster1hit/weapontype_combat/,确定,locale,Category,equip,Baseball Bat
+40824,2,|japan,9887|9888,N,1,通用行,/equip/twohand/weapon/blunt/Club/smith_repairable/pompoms/monster1hit/weapontype_combat/,确定,locale,Category,equip,Pom-Poms
+40826,3,|china|korea,9890|9891|9892,Y,1,china 行,/equip/twohand/weapon/edged/steel/twin_blade/chefs_rough_touch/smith_repairable/no_scale/twintype_oneweapon/destroyable/,确定,locale,Category|Attr_ActionFlag,destroyable|equip,Chef's Rough Touch
+40831,2,,9897|9898,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/smith_repairable/not_ego/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Sephiroth's Crossbow
+40834,2,|korea,9902|9903,N,1,通用行,/equip/twohand/weapon/sun_colt/gun/dualgun/steel/twintype_oneweapon/equip_usable/heulwen_e_weapon/heulwen/engineer_repairable/no_scale/not_ego/l_rod/not_new_ego_weapon/,确定,locale,Category,equip,Sun Rod Colt
+40835,3,|china|korea,9904|9905|9906,Y,1,china 行,/equip/twohand/weapon/sun_colt/gun/dualgun/steel/twintype_oneweapon/equip_usable/heulwen_e_weapon/heulwen/engineer_repairable/no_scale/not_ego/l_rod/destroyable/not_new_ego_weapon/,确定,locale,Category|Attr_ActionFlag,destroyable|equip,Oracle Sun Rod Colt
+40897,2,|korea,9970|9971,N,1,通用行,/equip/twohand/weapon/blunt/wood/club03/Club/smith_repairable/twin_club/weapontype_combat/no_scale/not_dyeable/,确定,locale,Category|Price_Buy,equip,Bouquet of romance
+40957,2,,10031|10032,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/smith_repairable/not_dyeable/human_elf_only/,待查-重复定义,dup,Category,equip,Toy Crossbow
+41082,2,,10156|10157,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/smith_repairable/not_dyeable/human_elf_only/wavedefence/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Crossbow
+41220,2,|china,10324|10325,Y,1,china 行,/equip/righthand/tool/string/instrument/wood/string02/battle_mandolin/misc_repairable/no_scale/instrument_original/elecguitar/not_dyeable_twinkling_color/not_holyfire/,确定,locale,Category,equip,Ipomoea Glory Electric Guitar
+41256,2,|korea,10363|10364,N,1,通用行,/equip/twohand/tool/microphone/standmic/misc_repairable/no_scale/instrument_jewelupgrade/instrument_milkyway/,确定,locale,Category,equip,Milky Way Stand Microphone
+41257,2,|korea,10365|10366,N,1,通用行,/equip/twohand/tool/microphone/wirelessmic/misc_repairable/no_scale/instrument_jewelupgrade/instrument_milkyway/,确定,locale,Category,equip,Milky Way Wireless Microphone
+41286,2,|japan,10397|10398,N,1,通用行,/equip/righthand/tool/not_enchantable/misc_repairable/uta_costume/,确定,locale,Category,equip,Fan of Haku
+41341,2,|korea,10453|10454,N,1,通用行,/equip/twohand/tool/steel/empty_springsound1/weapon/Weeding_Hoe/collecting_tool/not_enchantable/expiring/not_one_time_upgrade/not_modifydurability/not_bless/not_dyeable/,确定,locale,Category,equip|expiring,Special Tool of jela
+41342,2,|korea,10455|10456,N,1,通用行,/equip/twohand/tool/blade/steel/01/weapon/empty_springsound2/collecting_tool/not_enchantable/expiring/not_one_time_upgrade/not_modifydurability/not_bless/not_dyeable/,确定,locale,Category,equip|expiring,Special Tool of jela
+41343,2,|korea,10457|10458,N,1,通用行,/equip/twohand/tool/steel/empty_springsound3/weapon/Weeding_Hoe/collecting_tool/not_enchantable/expiring/not_one_time_upgrade/not_modifydurability/not_bless/not_dyeable/,确定,locale,Category,equip|expiring,Special Tool of jela
+41344,2,|korea,10459|10460,N,1,通用行,/equip/righthand/weapon/edged/empty_springsound4/not_enchantable/expiring/not_one_time_upgrade/not_modifydurability/not_bless/not_dyeable/,确定,locale,Category,equip|expiring,Special Tool of jela
+41345,2,|korea,10461|10462,N,1,通用行,/equip/righthand/tool/empty_springsound5/not_enchantable/expiring/not_one_time_upgrade/not_modifydurability/not_bless/not_dyeable/,确定,locale,Category,equip|expiring,Special Tool of jela
+41471,2,|korea,10585|10586,N,1,通用行,/equip/twohand/weapon/edged/steel/sword01/Rapier/smith_repairable/rapier_weapon_skin/weapon_skin/,确定,locale,Category|Price_Buy,equip,Saints Guardian Rapier
+41472,2,|korea,10587|10588,N,1,通用行,/equip/lefthand/shield/magic_armor/inverse_transmutator/no_scale/steel/cylinder_repairable/wavedefence/cylinder_bag/alchemy_shield/01/not_new_ego_weapon/guardcylinder_weapon_skin/,确定,locale,Category|Price_Buy,equip,Saints Guardian GuardCylinder
+44017,3,|japan|taiwan,10785|10786|10787,N,1,通用行,/equip/righthand/weapon/blunt/steel/hammer/01/Hammer/smith_repairable/weapontype_combat/,确定,locale,Category|Attr_ActionFlag,equip,Cheek Striker
+45104,2,|korea,10904|10905,N,1,通用行,/equip/lefthand/weapon/arrow/wood/arrow01/stack_item/not_dyeable/not_enchantable/not_stackable/,确定,locale,Category|Attr_ActionFlag,equip,Sharp Arrow for Bow
+46078,2,|china,11109|11110,Y,1,china 行,/equip/twohand/weapon/knuckle/solitude_knuckle/giant_knuckle/smith_repairable/no_scale/glove_knuckle/blacksmith_allenable/not_ego/lordweapon/china_vip/not_partner_feed/,确定,locale,Category|Attr_ActionFlag,equip,Tiger Knuckle
+46085,2,,11122|11123,N,2,多条通用行,/equip/twohand/weapon/shuriken/Hagi/smith_repairable/no_scale/not_ego/not_dropable/destroyable/not_dyeable/not_enchantable/not_holyfire/not_metalware/not_modifydurability/,待查-重复定义,dup,Category,destroyable|equip|not_dropable,Hagi shuriken
+50009,2,,37405|37406,N,2,多条通用行,/usable/food/cooking/solid/egg/expiring/stack_item/,待查-重复定义,dup,Category|Price_Buy,expiring|usable,Egg
+50010,3,,37407|37408|37409,N,3,多条通用行,/usable/food/cooking/solid/potato/expiring/stack_item/,待查-重复定义,dup,Category|Price_Buy,expiring|usable,Potato
+50108,2,,11311|11312,N,2,多条通用行,/usable/food/cooking/chicken_wing/no_hotkey/expiring/,待查-重复定义,dup,Category|Price_Buy|Bundle_Max,expiring|no_hotkey|usable,Chicken Wing
+50158,2,,11380|11381,N,2,多条通用行,/food/cooking/fish/no_hotkey/expiring/favorite_to_seal/usable/taitinncarp/,待查-重复定义,dup,Category|Price_Buy|Bundle_Max,expiring|no_hotkey|usable,Taitinn Carp
+50839,2,|korea,12109|12110,N,1,通用行,/usable/item/cashchair/writelog_use/sittable/show_durability/not_dyeable_twinkling_color/,确定,locale,Category,usable|writelog_use,Thinking Chair
+50934,3,,12212|12213|12214,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/destroytime_20min/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+50968,3,,12248|12249|12250,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/destroytime_20min/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+51032,3,,12363|12364|12365,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/tag_potion/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+51033,2,,12366|12367,N,2,多条通用行,/item/not_given/spirit_liquor/,待查-重复定义,dup,Category,not_given,Spirit's Liquor
+51564,2,|korea,12862|12863,N,1,通用行,/equip/accessary/halo/action_cloth/item_effect/,确定,locale,Category,equip,Oceanic Halo
+51565,2,|korea,12864|12865,N,1,通用行,/equip/accessary/halo/action_cloth/item_effect/,确定,locale,Category,equip,Oceanic Halo
+51566,2,|korea,12866|12867,N,1,通用行,/equip/accessary/halo/action_cloth/item_effect/,确定,locale,Category,equip,Oceanic Halo
+52027,3,,37434|37435|37436,N,3,多条通用行,/item/milling/wheat/stack_item/,待查-重复定义,dup,Category|Price_Buy,,Wheat
+52028,3,,37437|37438|37439,N,3,多条通用行,/item/milling/barley/stack_item/,待查-重复定义,dup,Category|Price_Buy,,Barley
+52029,4,,37440|37441|37442|37443,N,4,多条通用行,/item/milling/food/cooking/corn/expiring/stack_item/,待查-重复定义,dup,Category|Price_Buy,expiring,Corn
+52173,2,|korea,13085|13086,N,1,通用行,/item/,确定,locale,Category|Attr_ActionFlag,,Event Coupon
+53200,2,,13617|13618,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53201,2,,13619|13620,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53202,2,,13621|13622,N,2,多条通用行,/item/appraisal/after/chest/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53203,2,,13623|13624,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53204,2,,13625|13626,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53205,2,,13627|13628,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53206,2,,13629|13630,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53220,2,,13631|13632,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53221,2,,13633|13634,N,2,多条通用行,/item/appraisal/after/chest/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53222,2,,13635|13636,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53223,2,,13637|13638,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53224,2,,13639|13640,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53240,2,,13655|13656,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53241,2,,13657|13658,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53242,2,,13659|13660,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53243,2,,13661|13662,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53244,2,,13663|13664,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53245,2,,13665|13666,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53246,2,,13667|13668,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53247,2,,13669|13670,N,2,多条通用行,/item/appraisal/after/chest/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53248,2,,13671|13672,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53249,2,,13673|13674,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53250,2,,13675|13676,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53251,2,,13677|13678,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53252,2,,13679|13680,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53253,2,,13681|13682,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53254,2,,13683|13684,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53255,2,,13685|13686,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53256,2,,13687|13688,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53257,2,,13689|13690,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53258,2,,13691|13692,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53259,2,,13693|13694,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53260,2,,13695|13696,N,2,多条通用行,/item/appraisal/after/only_npc_sell/,待查-重复定义,dup,Category,,Appraised Relic
+53302,2,,13730|13731,N,2,多条通用行,/item/appraisal/recovered/chest/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53303,2,,13732|13733,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53304,2,,13734|13735,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53305,2,,13736|13737,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53306,2,,13738|13739,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53321,2,,13742|13743,N,2,多条通用行,/item/appraisal/recovered/chest/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53322,2,,13744|13745,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53323,2,,13746|13747,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53324,2,,13748|13749,N,2,多条通用行,/item/appraisal/recovered/chest/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53347,2,,13764|13765,N,2,多条通用行,/item/appraisal/recovered/chest/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53348,2,,13766|13767,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53349,2,,13768|13769,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53350,2,,13770|13771,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53351,2,,13772|13773,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53352,2,,13774|13775,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53353,2,,13776|13777,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53354,2,,13778|13779,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53355,2,,13780|13781,N,2,多条通用行,/item/appraisal/recovered/blue_Crystal_Gem/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53356,2,,13782|13783,N,2,多条通用行,/item/appraisal/recovered/red_Crystal_Gem/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53357,2,,13784|13785,N,2,多条通用行,/item/appraisal/recovered/white_Crystal_Gem/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53358,2,,13786|13787,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Ancient Fragment of Sun
+53359,2,,13788|13789,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Ancient Fragment of Lightning
+53360,2,,13790|13791,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Ancient Fragment of Snow
+53400,2,,13813|13814,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53401,2,,13815|13816,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53420,2,,13817|13818,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53440,2,,13819|13820,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53441,2,,13821|13822,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53442,2,,13823|13824,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53443,2,,13825|13826,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53444,2,,13827|13828,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53445,2,,13829|13830,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53446,2,,13831|13832,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53500,2,,13833|13834,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53520,2,,13835|13836,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53521,2,,13837|13838,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53540,2,,13839|13840,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53541,2,,13841|13842,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53542,2,,13843|13844,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+53943,2,,13907|13908,N,2,多条通用行,/jewel_powder/jewel_powder_02/bundle_egofeed/can_egofeed/,待查-重复定义,dup,Category,,Echostone Jewel Powder
+60120,3,|china|taiwan,15111|15112|15113,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60121,3,|china|taiwan,15114|15115|15116,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60122,3,|china|taiwan,15117|15118|15119,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60123,3,|china|taiwan,15120|15121|15122,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60124,3,|china|taiwan,15123|15124|15125,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60125,3,|china|taiwan,15126|15127|15128,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60126,3,|china|taiwan,15129|15130|15131,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60127,3,|china|taiwan,15132|15133|15134,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60128,3,|china|taiwan,15135|15136|15137,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60129,3,|china|taiwan,15138|15139|15140,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60130,3,|china|taiwan,15141|15142|15143,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60131,3,|china|taiwan,15144|15145|15146,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60132,3,|china|taiwan,15147|15148|15149,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+60133,3,|china|taiwan,15150|15151|15152,Y,1,china 行,/usable/personalshoplicense/bankingdisable/notTransServer/premiumvip/,确定,locale,Category,usable,Personal Shop Premium VIP License
+62070,2,,15450|15451,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62071,2,,15452|15453,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62072,2,,15454|15455,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62077,2,,15460|15461,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62078,2,,15462|15463,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62079,2,,15464|15465,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62080,2,,15466|15467,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62084,2,,15469|15470,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62085,2,,15471|15472,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+62086,2,,15473|15474,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+62087,2,,15475|15476,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+62088,2,,15477|15478,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+63000,3,,15479|15480|15481,N,3,多条通用行,/usable/resurrection/hotkey_bar/,待查-重复定义,dup,Category|Price_Buy|Bundle_Max,usable,Feather of Phoenix
+63012,2,,15491|15492,N,2,多条通用行,/usable/resurrection/02/hotkey_bar/,待查-重复定义,dup,Category,usable,Feather of Phoenix(Event)
+63048,2,,15525|15526,N,2,多条通用行,/usable/resurrection/remote/writelog_use/hotkey_bar/,待查-重复定义,dup,Category,usable|writelog_use,Advanced Feather of Phoenix
+63068,2,,15546|15547,N,2,多条通用行,/usable/potion/no_hotkey/writelog_use/expiring/tag_potion/doll_collect_potion/fast_harvest/ignore_same_condition/,待查-重复定义,dup,Category,expiring|no_hotkey|usable|writelog_use,High-speed Gathering Potion
+63344,2,|korea,15860|15861,N,1,通用行,/usable/hanabi/kit/event_firework/script/,确定,locale,Category,usable,11th Anniversary Firework Kit
+63368,2,|korea,15886|15887,N,1,通用行,/usable/hanabi/kit/event_firework/script/,确定,locale,Category,usable,12th Anniversary Firework Kit
+63607,3,|china|usa,16165|16166|16167,Y,1,china 行,/usable/hanabi/kit/event_firework/script/,确定,locale,Category,usable,13th Anniversary Firework Kit
+64061,3,|china|korea,16406|16407|16408,Y,1,china 行,/jewel/,确定,locale,Category|Attr_ActionFlag,,Cat's Eye
+64071,2,,16418|16419,N,2,多条通用行,/jewel_powder/jewel_powder_01/totem_enhance_stone/bundle_egofeed/can_egofeed/,待查-重复定义,dup,Category,,Common Jewel Powder
+64072,2,,16420|16421,N,2,多条通用行,/jewel_powder/jewel_powder_02/totem_enhance_stone/bundle_egofeed/can_egofeed/,待查-重复定义,dup,Category,,High Grade Jewel Powder
+64081,2,,16430|16431,N,2,多条通用行,/jewel_powder/jewel_powder_02/totem_enhance_stone/bundle_egofeed/can_egofeed/,待查-重复定义,dup,Category,,High Grade Jewel Powder
+64083,2,,37508|37509,N,2,多条通用行,/item/hide_of_disciple/dt_mat/,待查-重复定义,dup,Category,,Hide of Disciple
+64084,2,,37510|37511,N,2,多条通用行,/item/shining_fragment_of_disciple/dt_mat/,待查-重复定义,dup,Category,,Shining Fragment of Disciple
+64085,2,,37512|37513,N,2,多条通用行,/item/sharp_fragment_of_disciple/dt_mat/,待查-重复定义,dup,Category,,Sharp Fragment of Disciple
+64086,2,,37514|37515,N,2,多条通用行,/item/hard_fragment_of_disciple/dt_mat/,待查-重复定义,dup,Category,,Hard Fragment of Disciple
+64087,2,,37516|37517,N,2,多条通用行,/item/ring_of_disciple/dt_mat/,待查-重复定义,dup,Category,,Ring of Disciple
+64521,2,,16579|16580,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball1
+64522,2,,16581|16582,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball2
+64523,2,,16583|16584,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball3
+64524,2,,16585|16586,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball4
+64525,2,,16587|16588,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball5
+64526,2,,16589|16590,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball6
+64527,2,,16591|16592,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball7
+64528,2,,16593|16594,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball8
+64529,2,,16595|16596,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball9
+64530,2,,16597|16598,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Fireball10
+64551,2,,16619|16620,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver1
+64552,2,,16621|16622,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver2
+64553,2,,16623|16624,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver3
+64554,2,,16625|16626,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver4
+64555,2,,16627|16628,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver5
+64556,2,,16629|16630,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver6
+64557,2,,16631|16632,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver7
+64558,2,,16633|16634,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver8
+64559,2,,16635|16636,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver9
+64560,2,,16637|16638,N,2,多条通用行,/usable/scroll/lefthand/enchant/enchantscroll/no_abrasion/,待查-重复定义,dup,Category,usable,Seal of Arrowrevolver10
+64646,2,,16727|16728,N,2,多条通用行,/item/shattered_black_metal/dt_mat/,待查-重复定义,dup,Category,,Shattered Black Metal
+64650,2,,16732|16733,N,2,多条通用行,/item/Sharpen_Weapon_Fragment/dt_mat/,待查-重复定义,dup,Category,,Sharpen Weapon Fragment
+64658,2,,16741|16742,N,2,多条通用行,/item/Shining_Crystal_Piece/dt_mat/,待查-重复定义,dup,Category,,Shining Crystal Piece
+64659,2,,16743|16744,N,2,多条通用行,/item/Heartless_Sign/dt_mat/,待查-重复定义,dup,Category,,Heartless Sign
+65030,2,,16845|16846,N,2,多条通用行,/usable/potion/mana/usable_miniState/,待查-重复定义,dup,Category,usable,Mana 100 Protector
+65031,2,,16847|16848,N,2,多条通用行,/usable/potion/mana/usable_miniState/,待查-重复定义,dup,Category,usable,Mana 200 Protector
+65032,2,,16849|16850,N,2,多条通用行,/usable/potion/mana/usable_miniState/,待查-重复定义,dup,Category,usable,Mana 300 Protector
+66000,2,|usa,16940|16941,N,1,通用行,/item/quest_item/,确定,locale,Category,,Private Farm Ticket
+70268,2,,17525|17526,N,2,多条通用行,/purse02/not_given/,待查-重复定义,dup,Category,not_given,an money Moneybag
+70297,2,,17557|17558,N,2,多条通用行,/usable/npc_resurrection/resurrection/writelog_use/notTransServer/hotkey_bar/,待查-重复定义,dup,Category,usable|writelog_use,Feather of Phoenix
+70340,2,|china,17601|17602,Y,1,china 行,/usable/script/attendance/,确定,locale,Category,usable,Attendance Scroll
+73033,2,,18251|18252,N,2,多条通用行,/item/quest_item/dungeon_pass/,待查-重复定义,dup,Category,,The Black Orb
+75356,2,,19062|19063,N,2,多条通用行,/item/usable/script/quest_item/ask_when_use/,待查-重复定义,dup,Category,ask_when_use|usable,Rath Librarycard Gold
+75680,3,|japan|usa,19426|19427|19428,N,1,通用行,/item/usable/script/no_npcshop_sellfee/,确定,locale,Category|Attr_ActionFlag,usable,Luxury Cloth Bag Gift Box
+76135,2,|korea,19900|19901,N,1,通用行,/usable/script/no_hotkey/expiring/writelog_use/,确定,locale,Category|Attr_ActionFlag,expiring|no_hotkey|usable|writelog_use,Title Coupon
+76316,2,,20076|20077,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Chain Slash Skill Training EXP Seal
+76317,2,,20078|20079,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Chain Slash Skill Training EXP Seal
+76318,2,,20080|20081,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Chain Slash Skill Training EXP Seal
+76319,2,,20082|20083,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Chain Slash Skill Training EXP Seal
+76320,2,,20084|20085,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76321,2,,20086|20087,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76322,2,,20088|20089,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76323,2,,20090|20091,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76324,2,,20092|20093,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76325,2,,20094|20095,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76326,2,,20096|20097,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76327,2,,20098|20099,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76328,2,,20100|20101,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76329,2,,20102|20103,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76330,2,,20104|20105,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76331,2,,20106|20107,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76332,2,,20108|20109,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Skill Training EXP Seal
+76857,2,|china,20545|20546,Y,1,china 行,/item/usable/script/writelog_use/,确定,locale,Category,usable|writelog_use,Event Coupon
+77471,2,|china,21020|21021,Y,1,china 行,/item/not_dropable/not_dyeable/,确定,locale,Category,not_dropable,Yellow Petals of Sapling
+80286,2,|korea,21337|21338,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Lovely Snow Flower Coat
+80287,2,|korea,21339|21340,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Lovely Snow Flower Coat
+80318,2,|korea,21369|21370,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Magnificent Demigod Suit
+80319,2,|korea,21371|21372,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Magnificent Demigod Suit
+80423,2,|korea,21474|21475,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80424,2,|korea,21476|21477,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80425,2,|korea,21478|21479,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80426,2,|korea,21480|21481,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80427,2,|korea,21482|21483,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80428,2,|korea,21484|21485,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80429,2,|korea,21486|21487,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80430,2,|korea,21488|21489,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Oriental Clothes
+80443,5,|china|japan|korea|taiwan,21502|21503|21504|21505|21506,Y,1,china 行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Abaddon Noble Wear
+80444,5,|china|japan|korea|taiwan,21507|21508|21509|21510|21511,Y,1,china 行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Abaddon Lord Wear
+80447,5,|china|japan|korea|taiwan,21520|21521|21522|21523|21524,Y,1,china 行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Abaddon Noble Wear
+80448,5,|china|japan|korea|taiwan,21525|21526|21527|21528|21529,Y,1,china 行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Abaddon Lord Wear
+80700,2,|korea,21787|21788,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Special Classic Oriental Wear for Men
+80701,2,|korea,21789|21790,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Special Classic Oriental Wear for Women
+80999,2,|korea,22070|22071,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Peaceful Comfortable Wear for Men
+81000,2,|korea,22072|22073,N,1,通用行,/equip/armor/cloth/custom_idle_motion/,确定,locale,Category,equip,Peaceful Comfortable Dress for Women
+81203,5,china|japan|korea|taiwan|usa,22155|22156|22157|22158|22159,Y,0,china 行,/equip/armor/cloth/exchange_yokata/,确定,locale,Category|Inv_YSize,equip,Matsuri Yukata for Man
+83008,2,|korea,22303|22304,N,1,通用行,/equip/armor/cloth/custom_idle_motion/specialcostume/,确定,locale,Category,equip,Grim Reaper Special Suit
+83009,2,|korea,22305|22306,N,1,通用行,/equip/armor/cloth/custom_idle_motion/specialcostume/,确定,locale,Category,equip,Grim Reaper Special Dress
+83010,2,|korea,22307|22308,N,1,通用行,/equip/armor/cloth/,确定,locale,Category,equip,Grim Reaper Suit
+83011,2,|korea,22309|22310,N,1,通用行,/equip/armor/cloth/,确定,locale,Category,equip,Grim Reaper Dress
+85028,6,japan|korea|taiwan|usa,22380|22381|22382|22383|22384|22385,N,0,无适用行,,真实缺陷候选,locale,Category|Bundle_Max,,
+85030,4,|china|korea,22388|22389|22390|22391,Y,1,china 行,/usable/resurrection/remote/writelog_use/notTransServer/hotkey_bar/,确定,locale,Category,usable|writelog_use,Advanced Feather of Phoenix
+85031,4,|china|korea,22392|22393|22394|22395,Y,1,china 行,/usable/resurrection/party/writelog_use/notTransServer/hotkey_bar/,确定,locale,Category,usable|writelog_use,Feather of Phoenix For Party
+85035,11,china|europe|japan|korea|taiwan|usa,22400|22401|22402|22403|22404|22405|22406|22407|22408|22409|22410,Y,0,china 行,/usable/potion/production_rate_modify/expiring/notTransServer/,确定,locale,Category,expiring|usable,Failure Potion
+85048,2,,22435|22436,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+85049,2,,22437|22438,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+85050,2,,22439|22440,N,2,多条通用行,/item/appraisal/recovered/only_npc_sell/,待查-重复定义,dup,Category,,Recovered Relic
+85063,2,,22453|22454,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85064,2,,22455|22456,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85065,2,,22457|22458,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85066,2,|china,22459|22460,Y,1,china 行,/usable/potion/no_hotkey/expiring/writelog_use/status_buff_potion/not_feed/not_dropable/destroyable/,确定,locale,Category,destroyable|expiring|no_hotkey|not_dropable|usable|writelog_use,Manus' Secret Potion
+85087,2,,22499|22500,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85088,2,,22501|22502,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85089,2,,22503|22504,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85530,4,|china|korea,22769|22770|22771|22772,Y,1,china 行,/usable/resurrection/remote/writelog_use/notTransServer/hotkey_bar/,确定,locale,Category,usable|writelog_use,Advanced Feather of Phoenix
+85531,4,|china|korea,22773|22774|22775|22776,Y,1,china 行,/usable/resurrection/party/writelog_use/notTransServer/hotkey_bar/,确定,locale,Category,usable|writelog_use,Feather of Phoenix For Party
+85540,2,,22794|22795,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85541,2,,22796|22797,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85542,2,,22798|22799,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85543,2,,22800|22801,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85544,2,,22802|22803,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85545,2,,22804|22805,N,2,多条通用行,/item/appraisal/recovered/writelog_use/writelog_separated/writelog_combined/only_npc_sell/,待查-重复定义,dup,Category,writelog_use,Recovered Relic
+85569,2,|china,22829|22830,Y,1,china 行,/usable/metalwaretool/cash/expiring/,确定,locale,Category|Attr_ActionFlag,expiring|usable,High Quality of Metalware Tool
+85574,2,|korea,22835|22836,N,1,通用行,/usable/script/support_ego_move/writelog_use/notTransServer/expiring/,确定,locale,DB_StoreType|Category|Attr_ActionFlag,expiring|usable|writelog_use,Spirit's Liquor of Restoration
+85579,2,|korea,22843|22844,N,1,通用行,/usable/metalwaretool/cash/commerce/,确定,locale,Category,usable, Commerce of Metalware Tool
+85593,2,,22858|22859,N,2,多条通用行,/usable/resurrection/party/writelog_use/notTransServer/expiring/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Feather of Phoenix For Party
+85609,4,,22878|22879|22880|22881,N,4,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/tag_potion/destroyable/hotkey_bar/,待查-重复定义,dup,Category,destroyable|expiring|usable|writelog_use,Full Recovery Potion
+85621,3,,22894|22895|22896,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/not_stackable/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+85622,3,,22897|22898|22899,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/not_stackable/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+85623,3,,22900|22901|22902,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+85624,3,,22903|22904|22905,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/not_stackable/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+85638,2,,22919|22920,N,2,多条通用行,/usable/unlimited_dungeon_pass/no_hotkey/expiring/not_feed/dungeon_pass/,待查-重复定义,dup,Category,expiring|no_hotkey|usable,Unlimited Dungeon Pass
+85700,2,|china,22987|22988,Y,1,china 行,/usable/metalwaretool/metalware_ingame/expiring/,确定,locale,Category,expiring|usable,Mystery of Metalware Tool
+85752,2,|korea,23045|23046,N,1,通用行,/usable/potion/no_hotkey/writelog_use/expiring/skill_exp_boost/all_skill_exp_boost/,确定,locale,Category,expiring|no_hotkey|usable|writelog_use,Double Training EXP Potion - ALL
+85767,3,,23061|23062|23063,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+85781,3,|china|taiwan,23078|23079|23080,Y,1,china 行,/usable/no_hotkey/expiring/writelog_use/not_dyeable/create_pet/,确定,locale,Category|Attr_ActionFlag,expiring|no_hotkey|usable|writelog_use,Bone Dragon Whistle
+85783,5,|china|korea,23082|23083|23084|23085|23086,Y,1,china 行,/item/coupon/contents_coin/not_mailbox/expiring/destroyable/,确定,locale,Category|Attr_ActionFlag,destroyable|expiring,Seal of Adventurer
+85846,2,|korea,23157|23158,N,1,通用行,/usable/metalwaretool/cash/commerce/expiring/,确定,locale,Category,expiring|usable, Commerce of Metalware Tool
+86025,2,|china,23340|23341,Y,1,china 行,/usable/potion/no_hotkey/expiring/writelog_use/status_buff_potion/not_feed/not_dropable/destroyable/,确定,locale,Category,destroyable|expiring|no_hotkey|not_dropable|usable|writelog_use,Enhanced Manus' Secret Potion
+86086,3,korea|taiwan,23392|23393|23394,N,0,无适用行,,真实缺陷候选,locale,Category,,
+86150,2,,23467|23468,N,2,多条通用行,/usable/potion/no_hotkey/writelog_use/expiring/add_character_condition/tag_potion/,待查-重复定义,dup,Category,expiring|no_hotkey|usable|writelog_use,Music Boost Potion
+86438,2,,23692|23693,N,2,多条通用行,/usable/writelog_use/skill_exp_plus/script/expiring/destroyable/not_dropable/no_penalty/,待查-重复定义,dup,Category,destroyable|expiring|not_dropable|usable|writelog_use,Pet handling Skill Training EXP Seal
+91161,2,|usa,23998|23999,N,1,通用行,/item/repairarmorkit/bonitatwinribbon/destroytime_20min/,确定,locale,Category,,Bonita Twin Ribbon Repair Kit
+91320,2,,24169|24170,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,Lower Grade Palala's Grimoire
+91321,2,,24171|24172,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,Middle Grade Palala's Grimoire
+91322,2,,24173|24174,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,Higher Grade Palala's Grimoire
+91323,2,,24175|24176,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,The Highest Grade Palala's Grimoire
+91339,2,,24192|24193,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,The Grimoire of Eweca and Palala
+91340,2,,24194|24195,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,The Grimoire of Ladeca and Palala
+91341,2,,24196|24197,N,2,多条通用行,/equip/lefthand/shield/tool/not_dyeable/magic_assistance_book/destroytime_20min/use_magic_hammer/not_fountain_repairable/,待查-重复定义,dup,Category,equip,"The Grimoire of Eweca, Ladeca and Palala"
+91391,4,|japan|korea|usa,24250|24251|24252|24253,N,1,通用行,/usable/no_hotkey/expiring/writelog_use/not_dyeable/create_pet/,确定,locale,Category|Attr_ActionFlag,expiring|no_hotkey|usable|writelog_use,Whistle
+92016,3,,24945|24946|24947,N,3,多条通用行,/usable/resurrection/hotkey_bar/,待查-重复定义,dup,Category|Price_Buy|Bundle_Max,usable,Feather of Phoenix
+92995,5,|china|korea|taiwan|usa,25968|25969|25970|25971|25972,Y,1,china 行,/usable/skill_untrain_capsule/expiring/writelog_use/notTransServer/full_untrain/destroyable/,确定,locale,Category,destroyable|expiring|usable|writelog_use,All Skill Untrain Capsule
+93043,2,|korea,26020|26021,N,1,通用行,/usable/rebirth_reset/script/expiring/destroyable/,确定,locale,Category,destroyable|expiring|usable,Rebirth Potion
+93082,2,|taiwan,26064|26065,N,1,通用行,/usable/script_keep_bundle/no_hotkey/expiring/writelog_use/select_reward/ask_when_use/,确定,locale,Category,ask_when_use|expiring|no_hotkey|script_keep_bundle|usable|writelog_use,Welcome Bag Gift Box
+94188,2,|china,27070|27071,Y,1,china 行,/usable/script/no_hotkey/expiring/writelog_use/lampgacha/,确定,locale,Category,expiring|no_hotkey|usable|writelog_use,Fables of The Otherland handkerchief
+95000,2,|usa,27221|27222,N,1,通用行,/usable/script/no_hotkey/expiring/writelog_use/quest_item/destroyable/warp_scroll/,确定,locale,Category,destroyable|expiring|no_hotkey|usable|writelog_use,Letter From Little Tarlach
+95324,2,,27538|27539,N,2,多条通用行,/usable/resurrection/destroyable/hotkey_bar/,待查-重复定义,dup,Category,destroyable|usable,Feather of Phoenix
+96073,2,|china,27595|27596,Y,1,china 行,/usable/script/no_hotkey/expiring/writelog_use/ask_when_use/,确定,locale,Category,ask_when_use|expiring|no_hotkey|usable|writelog_use,Get It Beauty Handkerchief
+96120,2,|china,27620|27621,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Festival Handkerchief
+96129,3,|china|japan,27629|27630|27631,Y,1,china 行,/usable/script/no_hotkey/expiring/writelog_use/destroytime_20min/bingobox/gachapon_inventory/no_failmsg/,确定,locale,Category,expiring|no_hotkey|usable|writelog_use,Cake Needlepoint Handkerchief
+96165,2,|china,27654|27655,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Peaceful Handkerchief
+96218,2,|china,27690|27691,Y,1,china 行,/usable/script/no_hotkey/expiring/writelog_use/destroytime_20min/puzzlegacha_box/gachapon_inventory/no_failmsg/,确定,locale,Category,expiring|no_hotkey|usable|writelog_use,Cosmic The Galaxy Handkerchief
+96224,2,|china,27697|27698,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Chain Link Handkerchief
+96292,2,|china,27728|27729,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Sealed Chain Handkerchief
+96295,3,|china|korea,27730|27731|27732,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Magnificent Demigod Handkerchief
+96350,2,|china,27769|27770,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Scarlet Wicked Handkerchief
+96351,3,|china|korea,27771|27772|27773,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Netoju Handkerchief
+96352,2,|china,27774|27775,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Trendy Beauty Handkerchief
+96359,2,|china,27776|27777,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Reverent Handkerchief
+96373,2,|china,27791|27792,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Dia Jeweller Handkerchief
+96418,2,|china,27818|27819,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,New All Wing Handkerchief
+96442,2,|china,27840|27841,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Alban Knights Doll Bag Gift Handkerchief
+96495,2,|china,27875|27876,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Cupid Handkerchief
+96519,2,|china,27898|27899,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Military Academy Handkerchief
+96562,4,|china|japan|taiwan,27930|27931|27932|27933,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,DB_StoreType|Category|Attr_ActionFlag,no_hotkey|usable|writelog_use,Cherry Blossom Handkerchief
+96567,2,|china,27936|27937,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Abyss Dragon Handkerchief
+96601,2,|china,27957|27958,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Nature Blessing Box
+96611,2,|china,27965|27966,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Empire Commander Handkerchief
+96708,2,|china,28040|28041,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Get It Beauty Handkerchief
+96728,2,|china,28060|28061,Y,1,china 行,/usable/script/no_hotkey/writelog_use/lampgacha/,确定,locale,Category,no_hotkey|usable|writelog_use,Vanguard&amp;&amp;Assault Handkerchief
+97380,2,|taiwan,28503|28504,N,1,通用行,/usable/script/no_hotkey/expiring/writelog_use/,确定,locale,Category,expiring|no_hotkey|usable|writelog_use,Mystic Librarian Box
+140001,2,,28868|28869,N,2,多条通用行,/equip/twohand/weapon/knuckle/spiked_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Spiked Knuckle S
+140002,2,,28870|28871,N,2,多条通用行,/equip/twohand/weapon/knuckle/hobnail_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Hobnail Knuckle S
+140003,2,,28872|28873,N,2,多条通用行,/equip/twohand/weapon/knuckle/bear_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Bear Knuckle S
+140317,2,,28889|28890,N,2,多条通用行,/equip/righthand/weapon/edged/wood/sword02/Wooden_Blade/smith_repairable/twin_sword/not_dyeable/blade/weapontype_combat/onehand_sword_weapon_skin/,待查-重复定义,dup,Category,equip,Wooden Blade S
+142102,2,,28919|28920,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/smith_repairable/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Crossbow S
+142103,2,,28921|28922,N,2,多条通用行,/equip/righthand/weapon/crossbow/steel/wood/Arbalest/smith_repairable/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Arbalest S
+150002,2,,28961|28962,N,2,多条通用行,/equip/twohand/weapon/knuckle/hobnail_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Hobnail Knuckle R
+150003,2,,28963|28964,N,2,多条通用行,/equip/twohand/weapon/knuckle/bear_knuckle/giant_knuckle/smith_repairable/not_dyeable/no_scale/glove_knuckle/knuckle_weapon_skin/,待查-重复定义,dup,Category,equip,Bear Knuckle R
+150317,2,,28980|28981,N,2,多条通用行,/equip/righthand/weapon/edged/wood/sword02/Wooden_Blade/smith_repairable/twin_sword/not_dyeable/blade/weapontype_combat/onehand_sword_weapon_skin/,待查-重复定义,dup,Category,equip,Wooden Blade R
+152102,2,,29010|29011,N,2,多条通用行,/equip/righthand/weapon/crossbow/wood/Crossbow/smith_repairable/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Crossbow R
+152103,2,,29012|29013,N,2,多条通用行,/equip/righthand/weapon/crossbow/steel/wood/Arbalest/smith_repairable/not_dyeable/human_elf_only/crossbow_weapon_skin/,待查-重复定义,dup,Category,equip,Arbalest R
+210324,2,,29378|29379,N,2,多条通用行,/equip/armor/cloth/custom_idle_motion/random_box/,待查-重复定义,dup,Category,equip,Skatha's Clothes
+210325,2,,29380|29381,N,2,多条通用行,/equip/armor/cloth/custom_idle_motion/random_box/,待查-重复定义,dup,Category,equip,Witch Skatha's Clothes
+210326,2,,29382|29383,N,2,多条通用行,/equip/foot/shoes/random_box/,待查-重复定义,dup,Category,equip,Skatha's Shoes
+210327,2,,29384|29385,N,2,多条通用行,/equip/foot/shoes/random_box/,待查-重复定义,dup,Category,equip,Witch Skatha's Shoes
+2120115,2,|korea,30250|30251,N,1,通用行,/equip/head/headgear/,确定,locale,Category,equip,Squirrel Academy Wig for Men
+2120116,2,|korea,30252|30253,N,1,通用行,/equip/head/headgear/,确定,locale,Category,equip,Squirrel Academy Wig for Women
+3500082,2,|korea,32143|32144,N,1,通用行,/equip/wing/activate_action/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Black Rose Under Wing(Enchant)
+3500083,2,|korea,32145|32146,N,1,通用行,/equip/wing/activate_action/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Black Rose Under Wing(Enchant)
+3500084,2,|korea,32147|32148,N,1,通用行,/equip/wing/activate_action/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Black Rose Under Wing(Enchant)
+3500086,2,|korea,32150|32151,N,1,通用行,/equip/wing/activate_action/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Black Rose Upper Wing(Enchant)
+3500087,2,|korea,32152|32153,N,1,通用行,/equip/wing/activate_action/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Black Rose Upper Wing(Enchant)
+3500088,2,|korea,32154|32155,N,1,通用行,/equip/wing/activate_action/cloth/not_dyeable/destroytime_20min/enchantwing/,确定,locale,Category,equip,Black Rose Upper Wing(Enchant)
+4000230,2,|taiwan,32717|32718,N,1,通用行,/usable/script/no_hotkey/expiring/writelog_use/,确定,locale,Category,expiring|no_hotkey|usable|writelog_use,Street Graffiti Box
+4130224,2,!korea|korea,33812|33813,N,0,!korea 行(否定式),/item/usable/script/writelog_use/expiring/,确定(否定语义),locale,Category|Attr_ActionFlag,expiring|usable|writelog_use,
+5000066,2,,34766|34767,N,2,多条通用行,/usable/potion/no_hotkey/writelog_use/expiring/add_character_condition/tag_potion/,待查-重复定义,dup,Category,expiring|no_hotkey|usable|writelog_use,Music Boost Potion
+5000071,2,,34772|34773,N,2,多条通用行,/usable/resurrection/party/writelog_use/notTransServer/recovery/hotkey_bar/,待查-重复定义,dup,Category,usable|writelog_use,Feather of Phoenix For Party
+5000072,3,,34774|34775|34776,N,3,多条通用行,/usable/potion/full_recovery_potion/expiring/writelog_use/writelog_combined/writelog_separated/tag_potion/destroytime_20min/hotkey_bar/,待查-重复定义,dup,Category,expiring|usable|writelog_use,Full Recovery Potion
+5170000,2,,36005|36006,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170003,2,,36009|36010,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170004,2,,36011|36012,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170011,2,,36020|36021,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170013,2,,36024|36025,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170014,2,,36026|36027,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170015,2,,36028|36029,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170016,2,,36030|36031,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170017,2,,36032|36033,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170019,2,,36035|36036,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170021,2,,36038|36039,N,2,多条通用行,/usable/goldbox/script_keep_bundle/,待查-重复定义,dup,Category|Bundle_Type|Bundle_Max,script_keep_bundle|usable,Blony's Special Goldbox
+5170022,2,,36040|36041,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170025,2,,36044|36045,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170026,2,,36046|36047,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170027,2,,36048|36049,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170028,2,,36050|36051,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170030,2,,36052|36053,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+5170031,2,,36054|36055,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170032,2,,36056|36057,N,2,多条通用行,/item/not_given/trans_liquor/,待查-重复定义,dup,Category,not_given,Spirit Transmogrification Liquor
+5170033,2,,36058|36059,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170034,2,,36060|36061,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170037,2,,36062|36063,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170038,2,,36064|36065,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170043,2,,36069|36070,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
+5170044,2,,36071|36072,N,2,多条通用行,/item/not_given/trans_liquor/not_dropable/,待查-重复定义,dup,Category,not_dropable|not_given,Spirit Transmogrification Liquor
