@@ -80,3 +80,7 @@
 ## 五、停手状态
 
 E3 已 PASS，379 材料齐备，**停在待幽幽复核与部署授权**。本轮不发生任何生产变更；379 是否进维护窗口、何时进，由幽幽决定。
+
+## 交付清单口径（避免自我失效）
+
+`SHA256SUMS.txt` 仅登记稳定交付件（6 项：REPORT_381.md、DECISION_379.md、check_381.ps1、CHECK_SELFCHECK.txt、GIT_STATUS.txt、EVIDENCE\03-e3-authlog-sanitized.txt）。**`EVIDENCE\01`、`EVIDENCE\02` 不登记**：二者是 `check_381.ps1` / `check_379.ps1` 的运行输出，每次复跑都会重写，登记即必然失效（与 G22-379 清单同一根因）。

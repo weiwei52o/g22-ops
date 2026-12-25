@@ -1,21 +1,21 @@
-G22-381 部署前最终核对 时间=2026-12-25 21:10:08 模式=只读
+G22-381 部署前最终核对 时间=2026-12-25 21:12:17 模式=只读
 
 ---- 1. 生产三页仍为部署前基线 ----
-  PASS  default.aspx = 基线（174339 B，7895EE5CA6B5F7F7…）
   PASS  dlzip.aspx = 基线（10369 B，589DB609AEC79D4D…）
+  PASS  default.aspx = 基线（174339 B，7895EE5CA6B5F7F7…）
   PASS  dl.aspx = 基线（33226 B，4F7A2D3D53D84F5B…）
 ---- 1b. 其余 GM 文件与五个 .bak_* 未变 ----
-  PASS  RechargeAdmin.aspx.cs 未变
   PASS  RechargeAdmin.aspx 未变
-  PASS  default.aspx.bak_pushlink_20261204 在位且哈希未变
-  PASS  dlzip.aspx.bak_fp_1204 在位且哈希未变
-  PASS  push.aspx.bak_moved_20261204 在位且哈希未变
+  PASS  RechargeAdmin.aspx.cs 未变
   PASS  dl.aspx.bak_pushtoggle_20261204 在位且哈希未变
   PASS  dl.aspx.bak_fp_1204 在位且哈希未变
+  PASS  dlzip.aspx.bak_fp_1204 在位且哈希未变
+  PASS  push.aspx.bak_moved_20261204 在位且哈希未变
+  PASS  default.aspx.bak_pushlink_20261204 在位且哈希未变
 
 ---- 2. 379 候选包三页与清单 ----
-  PASS  候选 default.aspx = 登记值（183134 B）
   PASS  候选 dlzip.aspx = 登记值（20239 B）
+  PASS  候选 default.aspx = 登记值（183134 B）
   PASS  候选 dl.aspx = 登记值（43010 B）
   PASS  379 包含 apply_379.ps1
   PASS  379 包含 rollback_379.ps1
