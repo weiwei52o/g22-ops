@@ -1,0 +1,31 @@
+# G22-379 哈希与变更边界（本任务零写入生产）
+
+## 一、生产对象：全部未变
+
+| 对象 | 本轮取值 | 是否改动 |
+|---|---|---|
+| `…\web\gm\default.aspx` | `FACE111B（前 8 位；完整值仅本地保留）` | 否 |
+| `…\web\gm\dl.aspx` | 未触碰 | 否 |
+| `…\web\gm\dlzip.aspx` | 未触碰 | 否 |
+| `…\web\gm\RechargeAdmin.aspx(.cs)` | `B87EC578…` / 1,775 B | 否（377 只在候选包内） |
+| `server_gmsecret\gm.pass` | 8 B / SHA256 前 8 `1BC10EEC` | 否（DRY-RUN 已核对指纹未变） |
+| `server_gmsecret\gm.allow.txt` | 314 B / `3C619BFC（前 8 位；完整值仅本地保留）` | 否 |
+| IIS 站点 / 应用池配置 | `mabinogi-web` Started、`DefaultAppPool` 未见回收覆盖 | 否（只读导出） |
+| 数据库 | 未连接 | 否 |
+
+## 二、本任务产物
+
+| 文件 | SHA256 |
+|---|---|
+| `REPORT.md` | `1598E94C（前 8 位；完整值仅本地保留）` |
+| `PASS_ROTATE\rotate_random.ps1` | `03BE67CA（前 8 位；完整值仅本地保留）` |
+| `PASS_ROTATE\PLAN.md` | 见 `SHA256SUMS.txt` |
+| `dump_apppool.ps1` | 见 `SHA256SUMS.txt` |
+| `EVIDENCE\01-apppool.txt` | 应用池/站点/w3wp 只读导出（提权执行，exit=0） |
+| `PASS_ROTATE\EVIDENCE\rotate-dryrun.log` | 口令轮换 DRY-RUN：只输出长度与指纹，未写任何文件 |
+
+## 三、口令相关纪律确认
+
+- 本轮**没有**读取、输出或记录 `gm.pass` 的明文内容；DRY-RUN 日志只含长度（24）与 SHA256 前 8 位。
+- 生产 `gm.pass` 指纹与前文一致（`1BC10EEC`），可证 DRY-RUN 零写入。
+- 轮换只准备了脚本与步骤，**未执行 `-Commit`**。

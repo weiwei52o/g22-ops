@@ -1,0 +1,109 @@
+diff --git a/D:/G22_CENTER/07_Deploy/G22-377/work/RechargeAdmin.aspx.cs.ORIG b/D:/G22_CENTER/07_Deploy/G22-377/payload/gm/RechargeAdmin.aspx.cs
+index 634d430..21ef357 100644
+--- a/D:/G22_CENTER/07_Deploy/G22-377/work/RechargeAdmin.aspx.cs.ORIG
++++ b/D:/G22_CENTER/07_Deploy/G22-377/payload/gm/RechargeAdmin.aspx.cs
+@@ -4,32 +4,32 @@ using System.Data.SqlClient;
+ using System.Configuration;
+ using System.Text;
+ using System.Web;
+ using System.Text.RegularExpressions;
+ using System.Collections.Generic;
+ 
+ public partial class RechargeAdmin : System.Web.UI.Page
+ {
+-    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件
++    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件
+     private static string AdminPw { get { return GmSecret("gm.pass"); } }
+     public string MsgHtml = "";
+     public string BodyHtml = "";
+ 
+     private static readonly string ConnStr = System.Configuration.ConfigurationManager.ConnectionStrings["MabiWebShop"].ConnectionString;
+ 
+     private bool Logged
+     {
+         get { return Session["RC_ADMIN"] != null && (string)Session["RC_ADMIN"] == "1"; }
+     }
+ 
+     protected void Page_Load(object sender, EventArgs e)
+     {
+-        string act = (Request["act"] ?? "").Trim();
+-        // G22-370：任何动作都必须带 CSRF token，否则拒绝（GET 链接不再能改数据）
++        string act = (Request["act"] ?? "").Trim();
++        // G22-370：任何动作都必须带 CSRF token，否则拒绝（GET 链接不再能改数据）
+         if (act.Length > 0 && !CsrfOk()) { Response.StatusCode = 403; Response.Write("CSRF 校验失败：请刷新页面后重试"); return; }
+ 
+         if (!GmIpAllowed()) { GmAuthLog("deny-ip"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
+         if (AdminPw.Length == 0) { Response.StatusCode = 503; Response.Write("admin password not configured"); return; }
+ 
+         // 20261225 G22-370：原先的「本机 query 带口令一键进入」入口已整段移除（口令进 URL 会被 IIS 日志、浏览器历史、Referer 记录），一律走表单登录
+ 
+         if (act == "login")
+@@ -65,19 +65,37 @@ public partial class RechargeAdmin : System.Web.UI.Page
+         foreach (string d in GmSecDirs) { try { if (System.IO.Directory.Exists(d)) return d; } catch (Exception) { } }
+         return GmSecDirs[0];
+     }
+     private static string GmSecret(string file)
+     {
+         try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GmDir(), file), System.Text.Encoding.UTF8).Trim(); }
+         catch (Exception) { return ""; }
+     }
++    // 20261225 G22-377：与 default.aspx / dl.aspx / dlzip.aspx 逐字一致的注释过滤
++    // 原缺陷：整串按逗号切分会把 `#` 注释行里的文字与逗号粘到首个 IP 上，使 <LOOPBACK> / ::1 永远匹配不到（同 G22-373 F2 同源）
++    // 语义保持：空文件 / 全注释 / 读取失败 => 返回空串 => GmIpAllowed 仍 fail-closed 拒绝
++    private static string AllowClean(string s)
++    {
++        if (string.IsNullOrEmpty(s)) return "";
++        StringBuilder b = new StringBuilder();
++        string[] lines = s.Replace("\r", "").Split('\n');
++        foreach (string ln in lines)
++        {
++            string t = ln.Trim();
++            if (t.Length == 0) continue;
++            if (t.StartsWith("#")) continue;
++            if (b.Length > 0) b.Append(',');
++            b.Append(t);
++        }
++        return b.ToString();
++    }
+     private static bool GmIpAllowed()
+     {
+-        string allow = GmSecret("gm.allow.txt");
++        string allow = AllowClean(GmSecret("gm.allow.txt"));   // 20261225 G22-377：先过滤 # 注释行再按逗号切分
+         if (allow.Length == 0) { GmAuthLog("deny-noallow"); return false; }   // 20261225 G22-372：fail-closed，白名单缺失/为空/读取失败一律拒绝（原为 fail-open）
+         string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
+         if (ip == "::1") ip = "<LOOPBACK>";
+         if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
+         foreach (string s in allow.Split(','))
+         {
+             string t = s.Trim();
+             if (t.Length == 0) continue;
+@@ -133,27 +151,27 @@ public partial class RechargeAdmin : System.Web.UI.Page
+         string f = Request.Form["csrf"];
+         if (f == null || f.Length == 0) f = Request["csrf"];
+         if (f == null) f = "";
+         string y = c.Value;
+         if (f.Length != y.Length) return false;
+         int d = 0;
+         for (int i = 0; i < f.Length; i++) d |= (f[i] ^ y[i]);
+         return d == 0;
+-    }
++    }
+ // ===== 20261225 G22-370：动作改 POST 表单（GET 不再能改数据），带 CSRF token =====
+     private string PostBtn(string act, string pname, string pval, string label, bool red)
+     {
+         string extra = (pname == null || pname.Length == 0) ? "" :
+             "<input type='hidden' name='" + pname + "' value='" + HttpUtility.HtmlEncode(pval) + "' />";
+         return "<form method='post' action='RechargeAdmin.aspx' style='display:inline'>" +
+                "<input type='hidden' name='csrf' value='" + Csrf() + "' />" +
+                "<input type='hidden' name='act' value='" + act + "' />" + extra +
+                "<button class='btn" + (red ? " red" : "") + "' type='submit'>" + label + "</button></form>";
+-    }
++    }
+     private void Msg(string kind, string text) { MsgHtml = "<div class='msg " + kind + "'>" + HttpUtility.HtmlEncode(text) + "</div>"; }
+ 
+     private void GoSelf(string m)
+     {
+         Session["RC_ADMIN_MSG"] = m;
+         Response.Redirect("RechargeAdmin.aspx", false);
+         Context.ApplicationInstance.CompleteRequest();
+     }

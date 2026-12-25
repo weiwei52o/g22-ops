@@ -1,0 +1,56 @@
+diff --git a/D:/G22_CENTER/07_Deploy/G22-378/work/default.aspx.ORIG b/D:/G22_CENTER/07_Deploy/G22-378/payload/gm/default.aspx
+index 20e7b94..f378cd2 100644
+--- a/D:/G22_CENTER/07_Deploy/G22-378/work/default.aspx.ORIG
++++ b/D:/G22_CENTER/07_Deploy/G22-378/payload/gm/default.aspx
+@@ -100,13 +100,21 @@
+         for (int i = 0; i < a.Length; i++) diff |= (a[i] ^ b[i]);
+         return diff == 0;
+     }
+     // 20261225 G22-372：审计写入失败不再静默吞掉 —— 主落点失败退到 ASP.NET 编译目录(必可写)，再失败留 AUTHLOG_ERR 并通过 Trace 暴露
+     static string AUTHLOG_ERR = "";
++    // 20261225 G22-378：审计字段清洗 —— 去掉 CR/LF/竖线（防止换行伪造日志记录、防竖线破坏字段分隔），并限长（防超长输入撑爆单行/文件）
++    static string LogSafe(string s, int max)
++    {
++        if (s == null) return "";
++        s = s.Replace("\r", "").Replace("\n", "").Replace("|", "/");
++        if (s.Length > max) s = s.Substring(0, max) + "~";
++        return s;
++    }
+     static void GmAuthLog(string result, string tag)
+     {
+-        string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + tag + " | " + result + " | ip=" + Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress) + "\r\n";
++        string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + LogSafe(tag, 32) + " | " + LogSafe(result, 64) + " | ip=" + LogSafe(Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress), 64) + "\r\n";   // 20261225 G22-378：全部字段先清洗再落盘
+         try
+         {
+             System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"), line, Encoding.UTF8);
+             return;
+         }
+@@ -264,14 +272,15 @@
+                     long tk = 0;
+                     if (pp.Length > 1) long.TryParse(pp[1], out tk);
+                     if (tk > DateTime.Now.Ticks) { locked = true; lockMsg = new DateTime(tk).ToString("HH:mm:ss"); }
+                 }
+             }
+-            if (locked) { Response.Write(LoginHtml("密码连错太多次，已锁定到 " + lockMsg + "，稍后再试")); return; }
++            if (locked) { GmAuthLog("login-locked", "default"); Response.Write(LoginHtml("密码连错太多次，已锁定到 " + lockMsg + "，稍后再试")); return; }   // 20261225 G22-378：锁定命中留审计
+             if (GMPASS.Length > 0 && Same(F("pw"), GMPASS))
+             {
+                 lock (LOGIN_LOCK) { LOGIN_FAIL.Remove(ip); }
++                GmAuthLog("login-ok", "default");   // 20261225 G22-378：登录成功留审计（只记结果/IP，不记口令、Cookie、Token）
+                 HttpCookie c = new HttpCookie(COOKIE, Token());
+                 c.Expires = DateTime.Now.AddHours(12); c.HttpOnly = true; c.Path = "/gm"; c.SameSite = System.Web.SameSiteMode.Lax;
+                 Response.Cookies.Add(c);
+                 Response.Redirect("default.aspx"); return;
+             }
+@@ -282,10 +291,11 @@
+                 cnt++;
+                 long tk = 0;
+                 if (cnt >= 5) { tk = DateTime.Now.AddMinutes(5).Ticks; cnt = 0; }
+                 LOGIN_FAIL[ip] = cnt + "|" + tk;
+             }
++            GmAuthLog("login-bad", "default");   // 20261225 G22-378：登录失败留审计（原因分类=口令不符）
+             Response.Write(LoginHtml("密码不对（同一 IP 连错 5 次锁 5 分钟）")); return;
+         }
+         if (op == "logout")
+         {
+             HttpCookie c = new HttpCookie(COOKIE, ""); c.Expires = DateTime.Now.AddDays(-1); c.Path = "/gm";
