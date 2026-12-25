@@ -19,14 +19,14 @@
 
 ## 二、Gitea（私有主仓，唯一权威）
 
-- `GET /api/v1/repos/wenwen/g22-ops/branches/main` → `ce3649bd9147c471bed30c432effffb8edc48f82`
+- `GET /api/v1/repos/wenwen/g22-ops/branches/main` → `ce3649bd（前 8 位；完整值仅本地保留）`
 - 与本地 HEAD **一致**（`git rev-parse HEAD` == `git rev-parse origin/main` == Gitea main）
 
 ## 三、GitHub 只读镜像（如实记录：仍 BLOCKED）
 
 - 镜像配置：`remote=https://github.com/weiwei52o/g22-ops.git`、`interval=10m0s`、`sync_on_commit=True`
 - `last_update=2026-12-25 20:14:51`，`last_error=performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.`
-- GitHub 侧 main 仍停在 `27e2331c8ca9a3124b42472c3e1726456e8c5aa7`（2026-12-25 04:47:43，即 G22-374 之前的最后一个成功同步点）
+- GitHub 侧 main 仍停在 `27e2331c（前 8 位；完整值仅本地保留）`（2026-12-25 04:47:43，即 G22-374 之前的最后一个成功同步点）
 - 结论：**本次两个提交未同步到 GitHub**。原因在网络/策略层（Gitea 到 github.com 的出站被拦），**不在本轮授权范围内**，故未修改 NAS、Gitea 服务配置或 GitHub 镜像策略。
 
 ## 四、本轮未做（避免误解）
@@ -50,4 +50,11 @@ cd <REPO-ROOT>
 ## 六、补充
 
 - 本文件所在提交为 `ce3649b` 之后的**第三次补充提交**（仅新增本文件）。
-- 追加记录：本地 = Gitea = `__FINAL_HEAD__`
+- 追加记录：本地 = Gitea = ``01f2417`（= 第三次补充提交 01f24179（前 8 位；完整值仅本地保留））`
+
+## 七、收尾记录（2026-12-25 21:0x）
+
+- 第三次补充提交 `01f2417` 已推送：`ce3649b..01f2417  main -> main`（普通 push，未 force）。
+- 第四次提交（紧随其后）只做两件事：把 `01f2417` 的 hash 写回本文件、在 `REPORT.md` 追加收尾小节；其 hash 见 `git log -1`。
+- 台账收尾：CHG-20261225-042 / CHG-20261225-043 / TEST-20261225-037 / BUG-20261225-010 / TODO-20261225-032 / FIX-20261225-002；`mem.ps1 check` 完整性检查 **PASS**、`mem.ps1 selfcheck` **PASS**（日志见 `EVIDENCE\05-check.log`、`EVIDENCE\06-selfcheck.log`）。
+- `gm.pass` 因 ACL 仅管理员可读，`mem.ps1 log -Files` 无法计算指纹（Access denied）→ 台账条目改为在标题中登记路径与长度/前 8 哈希，不把密钥文件交给 `-Files`；这是刻意取舍，不是漏登记。

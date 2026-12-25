@@ -82,7 +82,7 @@ static string GmSecret(string file) {
 | 文件 | `<SERVER-ROOT>\server_gmsecret\gm.pass` | 同 |
 | 大小 | 24 B | **8 B** |
 | SHA256（前 8） | `C754FC9A` | **`1BC10EEC`** |
-| 完整 SHA256 | 见 `backup\gm.pass.bak_20261225_201035`（仅本地，不入库） | 见 `EVIDENCE\02-rotate-and-verify.log`（仅本地，不入库） |
+| 完整 SHA256 | 见 `backup\gm.pass.bak_20261225_201035`（本地证据，不入库） | 见 `EVIDENCE\02-rotate-and-verify.log`（本地证据，不入库） |
 | 编码 | UTF-8 无 BOM | UTF-8 无 BOM |
 | 结尾换行 | 无 | 无 |
 | mtime | 2026-12-25 18:02:24 | **2026-12-25 20:10:50** |
@@ -95,7 +95,7 @@ static string GmSecret(string file) {
 | 备份件 | 大小 | SHA256 | 用途 |
 | --- | --- | --- | --- |
 | `backup\gm.pass.bak_20261225_201035` | 24 B | `C754FC9A（前 8 位；完整值仅本地保留）` | 原位回滚点（G22-370 期口令） |
-| `backup\gm.allow.txt.bak_20261225_201152` | 243 B | `E54FFEC851D8F623887269D579FF1853BAB87E51952BA3B2A245C5C7B2766711` | G22-375 回滚点 |
+| `backup\gm.allow.txt.bak_20261225_201152` | 243 B | `E54FFEC8（前 8 位；完整值仅本地保留）` | G22-375 回滚点 |
 
 回滚步骤见 `ROLLBACK_PLAN.md`。
 
@@ -180,8 +180,8 @@ static string GmSecret(string file) {
 
 | 项 | 值 |
 | --- | --- |
-| 变更前 | 243 B，SHA256 `E54FFEC851D8F623887269D579FF1853BAB87E51952BA3B2A245C5C7B2766711`，CRLF，无 BOM，4 行（末行为空行） |
-| 变更后 | 314 B，SHA256 `3C619BFC74DF7E033BB67CB6D928851B664A977BCBF2284940BF0AF5A88EBDC4`，CRLF，无 BOM，同样 4 行 |
+| 变更前 | 243 B，SHA256 `E54FFEC8（前 8 位；完整值仅本地保留）`，CRLF，无 BOM，4 行（末行为空行） |
+| 变更后 | 314 B，SHA256 `3C619BFC（前 8 位；完整值仅本地保留）`，CRLF，无 BOM，同样 4 行 |
 | 第 1 行（改） | `# G22 /gm 访问白名单（逗号分隔；支持 1.2.3.* 前缀通配；# 开头为注释行，不参与匹配；文件缺失/为空/全为注释=拒绝全部访问）` |
 | 第 2 行 | **逐字符未变**（True） |
 | 第 3 行（规则行） | **逐字符未变**（True）：`127.0.0.1,::1,<LAN-SUBNET>.*` |
@@ -250,3 +250,29 @@ static string GmSecret(string file) {
 - 本轮结束动作：暂停，**等幽幽复核**；
 - 未经复核不做的事：修 F2/F3/F4、追加 GM 功能、清理 `.bak_*`、动 GitHub 镜像策略；
 - 下一步建议（按价值排序）：① 授权修 F2（充值页 404，10 分钟级）+ F3（登录审计 2 行）；② 把新口令交给**唯一可信渠道**（本机直接看文件或当面），并在下一次换口令时同步写进"交付确认"；③ 评估 F4（口令强度/锁定持久化）。
+
+## 十一、收尾记录（2026-12-25 21:0x，本轮最后一段）
+
+### 台账（已落库，编号可检索）
+| 类型 | 编号 | 内容 |
+| --- | --- | --- |
+| 变更 | CHG-20261225-042 | `gm.pass` 24 B→8 B 口令轮换（`C754FC9A…`→`1BC10EEC…`） |
+| 变更 | CHG-20261225-043 | G22-375 `gm.allow.txt` 第 1 行注释修正 |
+| 测试 | TEST-20261225-037 | 认证链路矩阵（新口令成功 / 旧口令与旧 Cookie 失效 / dl 链路 / 非 GM 无回归） |
+| 缺陷 | BUG-20261225-010 | F2 `RechargeAdmin.aspx` 本机 404（`GmIpAllowed` 未去注释），待修复 |
+| 待办 | TODO-20261225-032 | 等授权：F2 修复 / F3 登录审计 / F4 口令强度与锁定持久化 / 人工浏览器登录 |
+| 修复 | FIX-20261225-002 | “原密码登不进”根因定案：24 位随机串从未交付 |
+
+- `01_当前项目状态.md` 已追加本轮小节；`<WEB-ROOT-PARENT>\docs\G20魔改知识档案.md` 已追加“G22-376 GM 后台口令轮换”章节并重登记哈希（`1e7df95e（前 8 位；完整值仅本地保留）`，2,137,107 B）。
+- `mem.ps1 check` → **完整性检查：PASS**；`mem.ps1 selfcheck` → **selfcheck: PASS**（`EVIDENCE\05-check.log`、`EVIDENCE\06-selfcheck.log`）。
+- 说明：`mem.ps1 log -Files` 会对传入路径算 SHA256，而 `server_gmsecret\gm.pass` 非管理员不可读 → 首次登记因此 Access denied；改为不把密钥文件交给 `-Files`、在标题里记路径与“长度/前 8 哈希”，属刻意取舍。
+
+### Git（三次提交，均普通 push，无 force）
+`765d462`（376 五文档）→ `ce3649b`（375 文档）→ `01f2417`（GIT_STATUS 脱敏补充）→ 第四次（本次收尾：GIT_STATUS 回填 HEAD + 本小节）。本地 = Gitea；**GitHub 镜像仍 BLOCKED**（`remote address is not allowed: migration/cloning from 'github.com' is not allowed.`），未改任何镜像/NAS 配置。
+
+### 仍未做（NOT RUN，交幽幽）
+1. 浏览器人工用新口令登录 GM 后台、点按 9 个标签页、下载授权页真实取件。
+2. 任何业务 POST（发版/暂停/恢复/回退、充值、重置、加物品）与数据库业务校验。
+3. 外部来源 IP 的白名单拒绝实测（无法伪造公网源 IP，仅做离线语义验证）。
+4. F2 / F3 / F4 的修复（超出本轮授权）。
+5. 历史日志中旧口令的清理、五个 `.bak_*` 的移动（任务书明确不动）。
