@@ -1,0 +1,13 @@
+==== 旧实现（G22-365/366 Get-TextShape）在同一批样本上的行为 2026-12-25 16:48:19 ====
+case                       bomKind        lines    trusted  note
+04_gbk_nobom.txt           none           1        (无此字段)   NOT_VALID_UTF8（无 BOM 且非合法 UTF-8，需人工判定编码）
+    -> G22-367 实现: encoding=UNKNOWN trusted=False lines=n/a note=NOT_VALID_UTF8（无 BOM 且非合法 UTF-8，编码未判定）
+05_utf8_truncated.txt      none           1        (无此字段)   NOT_VALID_UTF8（无 BOM 且非合法 UTF-8，需人工判定编码）
+    -> G22-367 实现: encoding=UNKNOWN trusted=False lines=n/a note=NOT_VALID_UTF8（无 BOM 且非合法 UTF-8，编码未判定）
+11_utf16le_odd.txt         UTF-16LE       1        (无此字段)   ODD_BYTE_LENGTH（UTF-16 应为偶数长度）
+    -> G22-367 实现: encoding=UTF-16LE trusted=False lines=n/a note=ODD_BYTE_LENGTH（UTF-16 正文应为偶数长度）
+12_empty.txt               none           0        (无此字段)   
+    -> G22-367 实现: encoding=EMPTY trusted=True lines=0 note=EMPTY_FILE
+
+结论：旧实现遇到「无 BOM 非 UTF-8」和「UTF-16 奇数长度」仍返回具体行数（没有 UNKNOWN / 不可信标记），
+      审计脚本调用方无法区分「可信行数」与「乱码行数」——这正是 G22-367 A.1/A.2 要求修掉的点。

@@ -1,0 +1,199 @@
+================================================================
+ G22-367 审计（只读）  2026-12-25 16:48:19
+ 脚本：audit367.ps1 + TextShape367.ps1（编码口径见 G22-367 REPORT §A）
+================================================================
+
+---- 1 三通道核心文件（bytes / sha256 / mtime / 编码 / 版本 / 行数）----
+[Launcher]  D:\G22_CENTER\01_Server\Production\_master\Launcher
+  files.txt               177797 B  2026-12-25 10:02:04  enc=UTF-8(noBOM)  trusted=True  lines=1642          EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  files.txt.sig              344 B  2026-12-25 10:02:04  enc=UTF-8(noBOM)  trusted=True  lines=1             3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  version.txt                  6 B  2026-12-25 10:02:04  enc=UTF-8(noBOM)  trusted=True  lines=1             E7A843F014DEFB431582FC1FA918FCAECC9D493F39E70BFEED342025C80CDFEE
+  cleanup.txt                370 B  2026-12-03 16:23:04  enc=UTF-8(noBOM)  trusted=True  lines=6             E3963B0465DAC3CF8E92B70F920B3979899F9C20941517F4B66D59B4AEF36D3B
+  cleanup.txt.sig            344 B  2026-12-04 10:33:02  enc=UTF-8(noBOM)  trusted=True  lines=1             E1E69FF8BA08778C60EE4990EAFBEBE3E79DD943BB0DC386C2FF3E47EC40DCDA
+  removed.txt                482 B  2026-12-23 00:23:12  enc=UTF-8(noBOM)  trusted=True  lines=11            78A681A5E35072C0C5DD5688287F3D246C2806B1A14F73BDF7FDC13533C9421C
+  files.boot.txt             295 B  2026-12-19 14:13:22  enc=UTF-8(noBOM)  trusted=True  lines=4             4E03231508AB223974A1AB680714BF6F567DBBE5A36D04CAE26836D5C9392505
+  files.boot.txt.sig         344 B  2026-12-19 14:13:22  enc=UTF-8(noBOM)  trusted=True  lines=1             BF44AF2A12D5E6E0857DBFDCDAD9E07F8811A9C615C0DFABA86CFD05E82BE843
+[Launcher_dev]  D:\G22_CENTER\01_Server\Production\_master\Launcher_dev
+  files.txt               177901 B  2026-12-24 00:15:43  enc=UTF-8(noBOM)  trusted=True  lines=1643          49984C74415A968AC3A070FF5D00287848364E4E29D280954B4FAF853C558DF1
+  files.txt.sig              344 B  2026-12-24 00:15:52  enc=UTF-8(noBOM)  trusted=True  lines=1             2EE0128589E22E466480BE0F95B3DBC99A344354F96DCB36E6514F2EA8352D53
+  version.txt                  7 B  2026-12-19 14:13:23  enc=UTF-8(noBOM)  trusted=True  lines=1             63DA605D3402EC4EB7C332673867BB03A9D54ADF931D7B753F7E8F342BC479E3
+  cleanup.txt                370 B  2026-12-03 16:23:04  enc=UTF-8(noBOM)  trusted=True  lines=6             E3963B0465DAC3CF8E92B70F920B3979899F9C20941517F4B66D59B4AEF36D3B
+  cleanup.txt.sig      MISSING
+  removed.txt                372 B  2026-12-13 21:27:03  enc=UTF-8(noBOM)  trusted=True  lines=9             EA6CC70904C2A707E472E48930B37FB92773615F8BC987DFBB395808774226A0
+  files.boot.txt       MISSING
+  files.boot.txt.sig   MISSING
+[Launcher_pub]  D:\G22_CENTER\01_Server\Production\_master\Launcher_pub
+  files.txt               177661 B  2026-12-07 23:17:22  enc=UTF-8(noBOM)  trusted=True  lines=1641          60B15C63EC5E2A687A2E301D3794381CAB10BBD0F9CA85F96FA8F5B09410C651
+  files.txt.sig              344 B  2026-12-07 23:17:35  enc=UTF-8(noBOM)  trusted=True  lines=1             D3A38F09CAF53D39210F1CC1C27A53EBACD06CDFC6BA84A745ACB4A73FF1E194
+  version.txt                  6 B  2026-12-07 23:17:34  enc=UTF-8(noBOM)  trusted=True  lines=1             F3B5E8AC5F2910D0A0B1DD3FF17B06E905CAC84A63ACA884F8D6A205A5D8E102
+  cleanup.txt          MISSING
+  cleanup.txt.sig      MISSING
+  removed.txt          MISSING
+  files.boot.txt       MISSING
+  files.boot.txt.sig   MISSING
+
+---- 1b 版本号与清单条目数 ----
+  Launcher      version.txt=[1.5.99]  raw=6B trailingEOL=False  manifest entries=1639 commentLines=3
+  Launcher_dev  version.txt=[1.5.97\n]  raw=7B trailingEOL=True  manifest entries=1640 commentLines=3
+  Launcher_pub  version.txt=[1.5.70]  raw=6B trailingEOL=False  manifest entries=1638 commentLines=3
+
+---- 2 各通道「自己清单 + 自己版本号 + 自己签名」是否自洽 ----
+  [Launcher     ] sigBytes=256 verify=True canonSha=eb1b95fd958ab6d0e1d9b920ab22428c4feb7e1e727265ec43cb0268d7492885
+  [PASS] Launcher 通道签名与自身清单/版本号自洽
+  [Launcher_dev ] sigBytes=256 verify=True canonSha=49984c74415a968ac3a070ff5d00287848364e4e29d280954b4faf853c558df1
+  [PASS] Launcher_dev 通道签名与自身清单/版本号自洽
+  [Launcher_pub ] sigBytes=256 verify=True canonSha=60b15c63ec5e2a687a2e301d3794381cab10bbd0f9ca85f96fa8f5b09410c651
+  [PASS] Launcher_pub 通道签名与自身清单/版本号自洽
+
+---- 3 通道间 files.txt 逐行差异 ----
+  Launcher      条目数=1639  首行=7z.dll|640512|bb3d272d1b8f67724f77deab8b0fce886bc7bafd74ae2d53c462cd6c6fb61517
+  Launcher_dev  条目数=1640  首行=7z.dll|640512|bb3d272d1b8f67724f77deab8b0fce886bc7bafd74ae2d53c462cd6c6fb61517
+  Launcher_pub  条目数=1638  首行=7z.dll|640512|bb3d272d1b8f67724f77deab8b0fce886bc7bafd74ae2d53c462cd6c6fb61517
+  [Launcher vs Launcher_dev] Launcher独有=5  Launcher_dev独有=6  条目差=-1
+      -Launcher: data/local/xml/ItemDB.china.txt|8593169|e2302bf5be9a18b51d4f1e7aea4d173a9aaeea16853e13498e8f25c504e9d625
+      -Launcher: data/local/xml/npcinfo.china.txt|71648|c9acbff1f304dc0bba4e5319f1f0c0b7682e22ce1a20f2d247d2e5ec9d746d59
+      -Launcher: data/local/xml/recordbookquest.china.txt|36040|7b67ac73bfad9f1a6955bebe0b636ddab5ed72a98c4742b5ba994d63d11a16de
+      -Launcher: package/470_SQ.pack|433536262|3737e6b78f1eddd6046f38ef9c49131105a45e950dfe058be29729fda206d1a8|C
+      -Launcher: package/pack20250523.pack1|18633016|e404ac137038652915845356051e24e20a2b47d64c37e087e66392016b6c6690|C
+      +Launcher_dev: data/local/xml/ItemDB.china.txt|8593205|5f398a575e5f28305ed7ec6d7f2d73b0d16c6dc197bac90c6049d06444ef591f
+      +Launcher_dev: data/local/xml/npcinfo.china.txt|71648|06e8efec6dbeb44ed3c28737f31929d1b67b15d82299f9160b3ea498c73de3d0
+      +Launcher_dev: data/local/xml/recordbookquest.china.txt|36232|11bc4bdb72668a7f7c8561bdc673743b28413be2916baff70d19527542daec30
+      +Launcher_dev: package/470_SQ.pack|433536262|AB1D0213D755947540556F4DD1B4A5CA9A2BA96814ACB2ADF053BB28964198ED|C
+      +Launcher_dev: package/pack20250523.pack1|18633016|fb6ef868da2cdc0bda2dd212dd6cd25550a3e5d077bd4d3102f62414e703a9f4|C
+      +Launcher_dev: package/zz2k_texture.pack|1201639561|1dbfd2303549218cebfcbe60f61f67dcba99c0c173ea7f7437f97fbd0ed17d0d|C
+  [Launcher vs Launcher_pub] Launcher独有=45  Launcher_pub独有=44  条目差=1
+      -Launcher: data/db/layout/newcharacter/selectcolor.xml|1098|7df314f8974907bd6362f767038aba7590165203081e9dd147f4fb1c08d89248
+      -Launcher: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21258|3abe484490341ce0f4e8440ac0fba0e374e3d022b927263ce0788bfda08f3c84
+      -Launcher: data/db/layout2/newcharacter/selectcolor.xml|1098|7df314f8974907bd6362f767038aba7590165203081e9dd147f4fb1c08d89248
+      -Launcher: data/db/ServerList.xml|964|380b84380d6485cf19effd247fe764f7ab50106379a586c13013651df0fa9aa4
+      -Launcher: data/gfx/image/NPC/High_NPCportrait_Blaanid_1.dds|1398228|b2917e574bcc3f08a2dc47011ac4ee0f9306092741692a1283aad51ed828a45a
+      -Launcher: data/gfx/image/NPC/High_NPCportrait_Blaanid.dds|1398228|28222e1e4b3cca07714b1a9c279cfb489a9c68dae6166aa8609fc69e7a3d5a14
+      ... 共 45 行仅存在于 Launcher
+      +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+      +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+      +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+      +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+      +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+      +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+      ... 共 44 行仅存在于 Launcher_pub
+  [Launcher_dev vs Launcher_pub] Launcher_dev独有=41  Launcher_pub独有=39  条目差=2
+      -Launcher_dev: data/db/layout/newcharacter/selectcolor.xml|1098|7df314f8974907bd6362f767038aba7590165203081e9dd147f4fb1c08d89248
+      -Launcher_dev: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21258|3abe484490341ce0f4e8440ac0fba0e374e3d022b927263ce0788bfda08f3c84
+      -Launcher_dev: data/db/layout2/newcharacter/selectcolor.xml|1098|7df314f8974907bd6362f767038aba7590165203081e9dd147f4fb1c08d89248
+      -Launcher_dev: data/db/ServerList.xml|964|380b84380d6485cf19effd247fe764f7ab50106379a586c13013651df0fa9aa4
+      -Launcher_dev: data/gfx/image/NPC/High_NPCportrait_Blaanid_1.dds|1398228|b2917e574bcc3f08a2dc47011ac4ee0f9306092741692a1283aad51ed828a45a
+      -Launcher_dev: data/gfx/image/NPC/High_NPCportrait_Blaanid.dds|1398228|28222e1e4b3cca07714b1a9c279cfb489a9c68dae6166aa8609fc69e7a3d5a14
+      ... 共 41 行仅存在于 Launcher_dev
+      +Launcher_pub: G22Launcher.exe|4490000|ae9d8da20a205dc2d5278ce78f966a7cc8a629c426ca6f17878a7be437431fe4
+      +Launcher_pub: data/db/ServerList.xml|940|398105497ae811a57599004e2c9882c6a3325e0b7bbe17cc2a883b911ac83589
+      +Launcher_pub: data/db/layout/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+      +Launcher_pub: data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml|21432|280b45888a12a1eee16811ad66389bb6c25eeec19c4a6dd81f9e580542a01efe
+      +Launcher_pub: data/db/layout2/newcharacter/selectcolor.xml|1098|9050d8f4d5dca836cab6f97b708b83800dbf2c3061ad368f6f45aeb0db34f8eb
+      +Launcher_pub: data/db/npc/npcportrait_ani_blaanid.xml|3097|fe00409452375bf489de18a9dc2c9a5f9228aba06ec7017a97794d6e022cc02c
+      ... 共 39 行仅存在于 Launcher_pub
+
+---- 4 各通道清单 ↔ 实体比对（体积全量；<1MiB 逐件哈希）----
+  [Launcher     ] 实体根=updates  条目=1639 缺失=0 体积不符=1 哈希不符=1 哈希件数=1188 大件仅比体积=450
+      ! HASH data/local/xml/npcinfo.china.txt
+      ! SIZE data/local/xml/SkillLevelDescription.china.txt  reg=3602560 act=3602558
+  [Launcher_dev ] 实体根=updates_dev  条目=1640 缺失=1640 体积不符=0 哈希不符=0 哈希件数=0 大件仅比体积=0
+      ! MISSING 7z.dll
+      ! MISSING AfcTV.dll
+      ! MISSING bass.dll
+      ! MISSING bdcap32.dll
+      ! MISSING binkw32.dll
+      ! MISSING BlackCipher/BlackCall.aes
+  [Launcher_pub ] 实体根=updates  条目=1638 缺失=2 体积不符=31 哈希不符=7 哈希件数=1160 大件仅比体积=445
+      ! SIZE G22Launcher.exe  reg=4490000 act=4501504
+      ! SIZE data/db/ServerList.xml  reg=940 act=964
+      ! HASH data/db/layout/newcharacter/selectcolor.xml
+      ! SIZE data/db/layout2/newcharacter/renewal/newcharacter2renewal.xml  reg=21432 act=21258
+      ! HASH data/db/layout2/newcharacter/selectcolor.xml
+      ! MISSING data/db/npc/npcportrait_ani_blaanid.xml
+
+---- 5 G22-364 待发布/回滚六件复算（对照 G22-365 记录值）----
+  [PASS] payload\files.txt  177797B  7B2639660FC6F0A1A6CE3F35E2331E7E47730D9B49E474BE29EEED2984523EDA
+  [PASS] payload\files.txt.sig  344B  4DD3B44F0AC081013C03790419FCD50C8D0603B31F79DA55C6AA6F434972CAA9
+  [PASS] payload\npcinfo.china.txt  71648B  C9ACBFF1F304DC0BBA4E5319F1F0C0B7682E22CE1A20F2D247D2E5EC9D746D59
+  [PASS] payload_rollback\files.txt.BEFORE  177797B  EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [PASS] payload_rollback\files.txt.sig.BEFORE  344B  3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [PASS] payload_rollback\npcinfo.china.txt.BEFORE  71648B  06E8EFEC6DBEB44ED3C28737F31929D1B67B15D82299F9160B3EA498C73DE3D0
+
+---- 5b payload 三件与生产现役/回滚件的关系 ----
+  files.txt payload vs BEFORE                                same=False  7B2639660FC6F0A1A6CE3F35E2331E7E47730D9B49E474BE29EEED2984523EDA
+  sig payload vs BEFORE                                      same=False  4DD3B44F0AC081013C03790419FCD50C8D0603B31F79DA55C6AA6F434972CAA9
+  npcinfo payload vs BEFORE                                  same=False  C9ACBFF1F304DC0BBA4E5319F1F0C0B7682E22CE1A20F2D247D2E5EC9D746D59
+  BEFORE files.txt vs 现役 Launcher\files.txt                  same=True  EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [PASS] 回滚件与现役一致：BEFORE files.txt vs 现役 Launcher\files.txt
+  BEFORE sig vs 现役 Launcher\files.txt.sig                    same=True  3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [PASS] 回滚件与现役一致：BEFORE sig vs 现役 Launcher\files.txt.sig
+  BEFORE npcinfo vs 现役 updates\...\npcinfo                   same=True  06E8EFEC6DBEB44ED3C28737F31929D1B67B15D82299F9160B3EA498C73DE3D0
+  [PASS] 回滚件与现役一致：BEFORE npcinfo vs 现役 updates\...\npcinfo
+
+---- 5c payload 清单签名（用现役版本号 1.5.99）----
+  [PASS] payload files.txt.sig 对 payload files.txt + version 1.5.99 验签通过（sigBytes=256）
+
+---- 6 G22-364 四脚本 + check_manifest 哈希复算（对照 G22-365 记录）----
+  [PASS] apply.ps1  8874B  ECF772843032DC5969D790F2C098EE040078EE0A74F31BC0EAC402B93D2D3FE0
+  [PASS] rollback.ps1  6437B  704D7E6DDDDF220327BA81E5BB820C11D8B7F99B5CD2DFAF11666A9815BA7DF6
+  [PASS] verify.ps1  5192B  3B0AD4B11ED7A494A9657958ABB9BC367A3AD8500FCA3B3E66F34BE55DC75EF0
+  [PASS] run_sandbox_tests.ps1  12172B  E20CE8DFA7A1B8D773EC99EC2A4D83CEAD72117C9CD28FA5D88E84E1B52C12E3
+  [PASS] work\check_manifest.ps1  1953B  32687682B0D46C9C6CE23D881DF2F683E22707870608204C1AA209C6D32717D2
+
+---- 6b 脚本关键行为静态断言（文本包含判断，不改文件）----
+  [PASS] apply.ps1：正式路径禁止 -NoAtomic（抛错退出）
+  [PASS] rollback.ps1：正式路径禁止 -NoAtomic
+  [PASS] apply.ps1：预检强制 version.txt = 1.5.99（不升版本）
+  [PASS] apply.ps1：目标必须 BEFORE/AFTER 二态，第三种状态拒绝执行
+  [PASS] apply.ps1：写前备份并校验备份哈希
+  [PASS] apply.ps1：原子替换（File.Replace，非覆盖写）
+  [PASS] apply.ps1：异常即停止后续项
+  [PASS] apply.ps1：存在 UNKNOWN 时返回退出码 2
+  [PASS] rollback.ps1：回滚源哈希必须等于 BEFORE
+  [PASS] verify.ps1：内含签名篡改负例
+  [PASS] apply.ps1 写入顺序：npcinfo 实体 → files.txt → files.txt.sig
+  [PASS] rollback.ps1 回滚顺序与 apply 相反
+
+---- 7 cleanup.txt / removed.txt 内容（只读打印，便于判定历史残留）----
+  [Launcher] cleanup.txt  370B  enc=UTF-8(noBOM) trusted=True lines=6 sha=E3963B0465DAC3CF8E92B70F920B3979899F9C20941517F4B66D59B4AEF36D3B
+        1| # G22 launcher cleanup list
+        2| # 每行一个相对客户端根目录的路径；命中的文件会被直接删除。
+        3| # 以 # 开头的行是注释。当前没有需要强制清理的文件。
+        4| #
+        5| # 注意：这个文件由启动器 RunCleanup() 每次启动拉取 4 次（GET /Launcher/cleanup.txt），
+        6| # 文件缺失时会报 404 并在日志里写 "cleanup fail: 404"。
+  [Launcher] removed.txt  482B  enc=UTF-8(noBOM) trusted=True lines=11 sha=78A681A5E35072C0C5DD5688287F3D246C2806B1A14F73BDF7FDC13533C9421C
+        1| # G22 客户端文件删除授权清单
+        2| # 每行一个相对客户端根目录的路径；只有写在这里的文件，启动器才会在清单里消失后删除本地副本。
+        3| # 2026-12-13 授权删除以下文件（DXVK 回滚）
+        4| d3d9.dll
+        5| dxgi.dll
+        6| dxvk.conf
+        7| # 2026-12-13 回滚字体美化
+        8| data/gfx/font/chinesesimplfied.ttf
+        9| data\gfx\font\chinesesimplfied.ttf
+       10| # 2026-12-23 G22-248 授权删除 G20 遗留 2K 贴图包（恢复原版材质）
+       11| package/zz2k_texture.pack
+  [Launcher_dev] cleanup.txt  370B  enc=UTF-8(noBOM) trusted=True lines=6 sha=E3963B0465DAC3CF8E92B70F920B3979899F9C20941517F4B66D59B4AEF36D3B
+        1| # G22 launcher cleanup list
+        2| # 每行一个相对客户端根目录的路径；命中的文件会被直接删除。
+        3| # 以 # 开头的行是注释。当前没有需要强制清理的文件。
+        4| #
+        5| # 注意：这个文件由启动器 RunCleanup() 每次启动拉取 4 次（GET /Launcher/cleanup.txt），
+        6| # 文件缺失时会报 404 并在日志里写 "cleanup fail: 404"。
+  [Launcher_dev] removed.txt  372B  enc=UTF-8(noBOM) trusted=True lines=9 sha=EA6CC70904C2A707E472E48930B37FB92773615F8BC987DFBB395808774226A0
+        1| # G22 客户端文件删除授权清单
+        2| # 每行一个相对客户端根目录的路径；只有写在这里的文件，启动器才会在清单里消失后删除本地副本。
+        3| # 2026-12-13 授权删除以下文件（DXVK 回滚）
+        4| d3d9.dll
+        5| dxgi.dll
+        6| dxvk.conf
+        7| # 2026-12-13 回滚字体美化
+        8| data/gfx/font/chinesesimplfied.ttf
+        9| data\gfx\font\chinesesimplfied.ttf
+  [Launcher_pub] cleanup.txt : MISSING
+  [Launcher_pub] removed.txt : MISSING
+
+---- 8 结论 ----
+  FAIL 项 = 0
+  审计判定：PASS（只读盘点范围内）

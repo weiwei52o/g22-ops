@@ -1,0 +1,26 @@
+==== G22-367 编码边界测试 2026-12-25 16:48:18 ====
+样本目录: D:\G22_CENTER\07_Deploy\G22-367\samples
+
+case                       encoding         trusted lines   expLine result note
+01_utf8_bom.txt            UTF-8            True   2       2       PASS   UTF-8 BOM + CRLF
+02_utf8_nobom.txt          UTF-8(noBOM)     True   2       2       PASS   无 BOM ASCII
+03_utf8_nobom_cn.txt       UTF-8(noBOM)     True   2       2       PASS   无 BOM 中文 UTF-8
+04_gbk_nobom.txt           UNKNOWN          False  n/a     n/a     PASS   GBK 字节、无 BOM、非合法 UTF-8
+05_utf8_truncated.txt      UNKNOWN          False  n/a     n/a     PASS   截断的三字节序列
+06_utf8_bom_badbody.txt    UNKNOWN          False  n/a     n/a     PASS   UTF-8 BOM 后非法字节
+07_utf16le_bom.txt         UTF-16LE         True   2       2       PASS   UTF-16LE + BOM
+08_utf16be_bom.txt         UTF-16BE         True   2       2       PASS   UTF-16BE + BOM
+09_utf32le_bom.txt         UTF-32LE         True   2       2       PASS   UTF-32LE：若不先判 4 字节会被误判 UTF-16LE
+10_utf32be_bom.txt         UTF-32BE         True   2       2       PASS   UTF-32BE
+11_utf16le_odd.txt         UTF-16LE         False  n/a     n/a     PASS   UTF-16 奇数长度
+12_empty.txt               EMPTY            True   0       0       PASS   空文件
+13_lone_cr.txt             UTF-8(noBOM)     True   3       3       PASS   单独 CR 换行
+14_no_trailing_nl.txt      UTF-8(noBOM)     True   2       2       PASS   末尾无换行
+15_trailing_lf.txt         UTF-8(noBOM)     True   2       2       PASS   末尾有 LF 不多算一行
+16_trailing_crlf.txt       UTF-8(noBOM)     True   2       2       PASS   末尾有 CRLF 不多算一行
+17_mixed_eol.txt           UTF-8(noBOM)     True   4       4       PASS   CRLF+CR+LF 混合
+18_utf8_bom_only.txt       UTF-8            True   0       0       PASS   仅 BOM
+19_utf16le_bom_only.txt    UTF-16LE         True   0       0       PASS   仅 UTF-16LE BOM
+20_utf32le_4bytes_only.txt UTF-32LE         True   0       0       PASS   仅 UTF-32LE BOM（长度 4）
+
+SUMMARY total=20 pass=20 fail=0
