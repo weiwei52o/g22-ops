@@ -1,0 +1,15 @@
+=== G22-374 无副作用 GET 探针  2026-12-25 19:48:56 ===
+来源集合: 127.0.0.1, ::1, <LAN-HOST>
+
+127.0.0.1    /gm/default.aspx   HTTP=200  len=6506    NRE=NO           含登录表单
+127.0.0.1    /gm/dl.aspx        HTTP=200  len=2915    NRE=NO           含登录表单
+127.0.0.1    /gm/dlzip.aspx     HTTP=403  len=7       NRE=n/a          正文=no auth
+::1          /gm/default.aspx   HTTP=200  len=6506    NRE=NO           含登录表单
+::1          /gm/dl.aspx        HTTP=200  len=2915    NRE=NO           含登录表单
+::1          /gm/dlzip.aspx     HTTP=403  len=7       NRE=n/a          正文=no auth
+<LAN-HOST>  /gm/default.aspx   HTTP=200  len=6506    NRE=NO           含登录表单
+<LAN-HOST>  /gm/dl.aspx        HTTP=200  len=2915    NRE=NO           含登录表单
+<LAN-HOST>  /gm/dlzip.aspx     HTTP=403  len=7       NRE=n/a          正文=no auth
+
+站点存活对照 /version.txt => HTTP=200 body=1.0.0
+/gm/ 目录 => HTTP=200 len=6506

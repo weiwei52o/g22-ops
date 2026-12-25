@@ -1,0 +1,10 @@
+G22-374 关键结果摘要
+APPLY_V3_EXIT=0
+IsAdmin（提权会话）=True
+生产三页部署后: default.aspx=FACE111BE38E8404... dl.aspx=4F7A2D3D... dlzip.aspx=589DB609...
+备份: D:\G22_CENTER\07_Deploy\G22-373\rollback\v2_20261225_193115\gm (3件)
+GET: 127.0.0.1/::1/<LAN-HOST> => default 200(len6506) dl 200(len2915) dlzip 403(no auth, 白名单已过)
+审计: 743B -> 907B, 新增3条 no-cookie, deny-ip 新增0, deny-noallow 0
+gm.pass 未轮换(24B, SHA256前8=C754FC9A, mtime 18:02:24)
+gm.allow.txt 未改(243B, E54FFEC8..., mtime 18:03:21)
+ACL 未变; 服务未启停(W3SVC/WAS Running, w3wp=1)

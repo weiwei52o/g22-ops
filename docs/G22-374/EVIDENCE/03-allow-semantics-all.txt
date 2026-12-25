@@ -1,0 +1,35 @@
+=== G22-374 离线白名单语义矩阵（AllowClean 与 v3 逐字一致）===
+
+-- 场景 A：真实 gm.allow.txt（131 字符）--
+[real] ip=127.0.0.1  clean=[127.0.0.1,::1,192.168.1.*]  => ALLOW(exact 127.0.0.1)
+[real] ip=::1  clean=[127.0.0.1,::1,192.168.1.*]  => ALLOW(exact 127.0.0.1)
+[real] ip=::ffff:127.0.0.1  clean=[127.0.0.1,::1,192.168.1.*]  => ALLOW(exact 127.0.0.1)
+[real] ip=192.168.1.50  clean=[127.0.0.1,::1,192.168.1.*]  => ALLOW(wildcard 192.168.1.*)
+[real] ip=<LAN-HOST>  clean=[127.0.0.1,::1,192.168.1.*]  => ALLOW(wildcard 192.168.1.*)
+[real] ip=8.8.8.8  clean=[127.0.0.1,::1,192.168.1.*]  => REJECT(no-match)
+[real] ip=10.0.0.1  clean=[127.0.0.1,::1,192.168.1.*]  => REJECT(no-match)
+
+-- 场景 B：白名单文件缺失/读取失败（GmSecret 返回空串）--
+[missing] ip=127.0.0.1  clean=[]  => REJECT(deny-noallow, fail-closed)
+[missing] ip=::1  clean=[]  => REJECT(deny-noallow, fail-closed)
+[missing] ip=192.168.1.50  clean=[]  => REJECT(deny-noallow, fail-closed)
+[missing] ip=8.8.8.8  clean=[]  => REJECT(deny-noallow, fail-closed)
+
+-- 场景 C：空文件 / 只有空白 --
+[empty] ip=127.0.0.1  clean=[]  => REJECT(deny-noallow, fail-closed)
+[blank] ip=127.0.0.1  clean=[]  => REJECT(deny-noallow, fail-closed)
+[empty] ip=192.168.1.50  clean=[]  => REJECT(deny-noallow, fail-closed)
+[blank] ip=192.168.1.50  clean=[]  => REJECT(deny-noallow, fail-closed)
+
+-- 场景 D：全部是注释行 --
+[allcomment] ip=127.0.0.1  clean=[]  => REJECT(deny-noallow, fail-closed)
+[allcomment] ip=192.168.1.50  clean=[]  => REJECT(deny-noallow, fail-closed)
+[allcomment] ip=8.8.8.8  clean=[]  => REJECT(deny-noallow, fail-closed)
+
+-- 场景 E：只有 8.8.8.8（必须拒绝内网）--
+[only-public] ip=8.8.8.8  clean=[8.8.8.8]  => ALLOW(exact 8.8.8.8)
+[only-public] ip=127.0.0.1  clean=[8.8.8.8]  => REJECT(no-match)
+[only-public] ip=192.168.1.50  clean=[8.8.8.8]  => REJECT(no-match)
+
+-- 场景 F：对照 G22-373 的旧解析（整串按逗号切，无 AllowClean）--
+  [old] ip=127.0.0.1 首个token长度=115 命中=False
