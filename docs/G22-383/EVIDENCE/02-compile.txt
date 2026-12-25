@@ -1,0 +1,10 @@
+G22-383 编译  2026-12-25 22:37:36  csc=4.8.9232.0 built by: NET481REL1LAST_C
+  PASS: guardtest_383_v1.exe  host=guard_host_v1.cs 编译退出=0
+    <DEPLOY-ROOT>\G22-383\work\_cc\test_main.cs(237,13): warning CS0168: 声明了变量“sec”，但从未使用过
+    <DEPLOY-ROOT>\G22-383\work\_cc\test_main.cs(237,25): warning CS0168: 声明了变量“err”，但从未使用过
+    exe=<DEPLOY-ROOT>\G22-383\work\bin\guardtest_383_v1.exe  19968 B  SHA256=DC3136644358F723…
+  PASS: guardtest_383_v2.exe  host=guard_host_v2.cs 编译退出=0
+    <DEPLOY-ROOT>\G22-383\work\_cc\test_main.cs(237,13): warning CS0168: 声明了变量“sec”，但从未使用过
+    <DEPLOY-ROOT>\G22-383\work\_cc\test_main.cs(237,25): warning CS0168: 声明了变量“err”，但从未使用过
+    exe=<DEPLOY-ROOT>\G22-383\work\bin\guardtest_383_v2.exe  21504 B  SHA256=F2E532EA97AA0132…
+编译 FAIL=0

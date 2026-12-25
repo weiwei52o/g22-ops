@@ -1,0 +1,75 @@
+G22-383 沙箱部署/回滚演练 2026-12-25 22:39:43  沙箱=<DEPLOY-ROOT>\G22-383\work\sandbox\gm  生产零写入
+===== apply_383.ps1 -Commit（沙箱）=====
+G22-383 apply 模式=COMMIT 时间=2026-12-25 22:39:42  IsAdmin=False  目标=<DEPLOY-ROOT>\G22-383\work\sandbox\gm
+状态目录=<JUNCTION-SERVER>\server_gmsecret\_gmfail  应用池=DefaultAppPool  沙箱=True
+
+---- 1. 前置检查 ----
+  PASS  候选件存在 default.aspx
+  PASS  目标存在 default.aspx
+  PASS  候选哈希=登记值 default.aspx
+  PASS  目标当前哈希=基线 default.aspx（实际 1FB1F85421579032…）
+  PASS  候选件存在 dl.aspx
+  PASS  目标存在 dl.aspx
+  PASS  候选哈希=登记值 dl.aspx
+  PASS  目标当前哈希=基线 dl.aspx（实际 6DC589E50992F3EE…）
+  PASS  候选件存在 dlzip.aspx
+  PASS  目标存在 dlzip.aspx
+  PASS  候选哈希=登记值 dlzip.aspx
+  PASS  目标当前哈希=基线 dlzip.aspx（实际 081C776FA2855030…）
+
+---- 2. 计划 ----
+  ① 备份 3 个当前页（=382 现役）到 <DEPLOY-ROOT>\G22-383\backup\20261225_223942\
+  ② 不新建状态目录、不改 ACL（沿用 379 部署时的 _gmfail 最小权限）
+  ③ 覆盖 3 个候选页并逐字节校验
+  ④ 不启停服务、不回收应用池、不碰 gm.pass / gm.allow.txt / .bak_* / web.config / 数据库
+
+---- 3. 备份 ----
+  PASS  备份哈希=基线 default.aspx
+  PASS  备份哈希=基线 dl.aspx
+  PASS  备份哈希=基线 dlzip.aspx
+
+---- 4. 写入三页 ----
+  PASS  写后哈希=候选值 default.aspx
+  PASS  逐字节一致 default.aspx
+  PASS  写后哈希=候选值 dl.aspx
+  PASS  逐字节一致 dl.aspx
+  PASS  写后哈希=候选值 dlzip.aspx
+  PASS  逐字节一致 dlzip.aspx
+  服务后置: W3SVC=Running（本脚本未启停/未回收）
+
+COMMIT 结束 FAIL=0 备份=<DEPLOY-ROOT>\G22-383\backup\20261225_223942
+
+===== rollback_383.ps1 -Commit（沙箱）=====
+G22-383 rollback 模式=COMMIT 时间=2026-12-25 22:39:43 目标=<DEPLOY-ROOT>\G22-383\work\sandbox\gm
+备份来源=<DEPLOY-ROOT>\G22-383\backup\20261225_223942  沙箱=True
+
+  PASS  回滚源存在 default.aspx
+  PASS  回滚源哈希=382 基线 default.aspx
+  PASS  目标存在 default.aspx
+  PASS  目标当前哈希属于已知状态 default.aspx（5FB3E284D1E174CD…）
+  PASS  回滚源存在 dl.aspx
+  PASS  回滚源哈希=382 基线 dl.aspx
+  PASS  目标存在 dl.aspx
+  PASS  目标当前哈希属于已知状态 dl.aspx（7F25F14A43696CA1…）
+  PASS  回滚源存在 dlzip.aspx
+  PASS  回滚源哈希=382 基线 dlzip.aspx
+  PASS  目标存在 dlzip.aspx
+  PASS  目标当前哈希属于已知状态 dlzip.aspx（A170C51DA620D710…）
+
+说明：状态文件 state.tsv 不随页面回滚变动（379 起格式相同，383 未改字段结构，可被 382 页面直接读取）
+
+---- 执行回滚 ----
+  PASS  回滚后哈希=382 基线 default.aspx
+  PASS  回滚后哈希=382 基线 dl.aspx
+  PASS  回滚后哈希=382 基线 dlzip.aspx
+回滚结束 FAIL=0
+
+===== 沙箱回滚后哈希（应回到 382 基线）=====
+  default.aspx 1FB1F854（前 8 位；完整值仅本地保留）
+  dl.aspx 6DC589E5（前 8 位；完整值仅本地保留）
+  dlzip.aspx 081C776F（前 8 位；完整值仅本地保留）
+
+===== 生产哈希（必须仍为 382 现役）=====
+  default.aspx 1FB1F854（前 8 位；完整值仅本地保留）
+  dl.aspx 6DC589E5（前 8 位；完整值仅本地保留）
+  dlzip.aspx 081C776F（前 8 位；完整值仅本地保留）

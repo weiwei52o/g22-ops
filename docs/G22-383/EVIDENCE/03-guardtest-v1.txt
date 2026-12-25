@@ -1,0 +1,40 @@
+==== T1–T11：G22-379 原 18 项回归 ====
+PASS  T1 连错 4 次不锁定（计数=4）
+PASS  T1 第 5 次触发锁定，剩余 299 秒
+PASS  T1 触发后计数归零、锁定级别=1
+PASS  T2 退避序列 5/10/20/30/30 分钟（实测 299/599/1199/1800/1799 秒）
+PASS  T3 认证成功清空该 IP 记录与锁定
+PASS  T4 状态文件损坏 => fail-closed（fail-corrupt:badfields:line1）
+PASS  T4 损坏时本机回环仍放行（管理员恢复通道）
+PASS  T5 12 线程并发失败无丢失（锁定级别=2 余数=2，期望 2/2）
+PASS  T5 并发后无临时文件残留（0 个）
+PASS  T6 IPv4-mapped 归一
+PASS  T6 <LOOPBACK-V6> 归一为 <LOOPBACK>
+PASS  T6 IPv6 zone-id 剥离并小写
+PASS  T6 仅回环豁免
+PASS  T7 回环 10 次失败不计数、不落盘
+PASS  T8 条目上限生效（实际 200 行 ≤ 200）
+PASS  T9 过期锁定记录被回收、正常计数保留
+PASS  T10 空文件视为空状态，不误判损坏
+PASS  T11 状态目录缺失 => fail-closed（fail-corrupt:nodir）
+==== T12–T15：D1 条目上限 200 / 201 / 淘汰优先级 / 并发混合 ====
+PASS  T12 前置：种子 200 条已落盘（200）
+FAIL  T12 满额 200 后新增第 201 个 IP 仍被持久化（在库=False）
+PASS  T12 写入后行数仍 ≤ 200（200）
+FAIL  T13 满额下新 IP 连错 5 次仍触发锁定（级别=-1 余数=-1）
+FAIL  T14 淘汰先丢空闲记录、保留有效计数（空闲在库=True 新增在库=False 行数=200）
+PASS  T15 IPv4/IPv6 混合 10 线程并发新增无丢失（缺失=0 行数=200）
+PASS  T15 并发后无临时文件残留（0 个）
+==== T16–T20：D2 写失败 fail-closed / 权限拒绝 / 损坏恢复 / 审计区分 ====
+PASS  T16 文件被占用时写盘失败有审计标记（persist-write:IOException）
+FAIL  T16 写失败即按锁定处理（lockSec=0 秒）
+FAIL  T16 写失败后该来源被拒（why= 剩 0 秒）
+PASS  T16 写失败时回环仍可进（管理员恢复通道）
+FAIL  T17 只读状态文件写失败按锁定处理（persist-write:UnauthorizedAccessException / 0s）
+FAIL  T17 只读状态文件导致其他来源同样 fail-closed（why=）
+NOTE  T18 目录不可写场景由 run_d2_acl.ps1（提权 deny ACL）单独执行
+PASS  T19 损坏 => fail-closed，修复为空状态后立即恢复（前=True 后=False）
+PASS  T19 修复后计数恢复正常（fails=1）
+PASS  T20 状态损坏走 corrupt: 前缀且按锁定处理（corrupt:badfields:line1 / 1800s）
+PASS  T20 两类失败在审计中可区分（persist- vs corrupt:）
+SUMMARY pass=28 fail=7

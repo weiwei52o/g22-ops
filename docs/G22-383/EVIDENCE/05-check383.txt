@@ -1,0 +1,46 @@
+G22-383 候选包自检  2026-12-25 22:39:32  根=<DEPLOY-ROOT>\G22-383
+
+---- A. 候选件与基线（1-12）----
+   1. PASS  候选件存在 payload\gm\default.aspx
+   2. PASS  候选哈希=登记值 default.aspx
+   3. PASS  构建基线副本=382 现役哈希 default.aspx
+   4. PASS  候选体积大于基线 default.aspx（183134 -> 188202）
+   5. PASS  候选件存在 payload\gm\dl.aspx
+   6. PASS  候选哈希=登记值 dl.aspx
+   7. PASS  构建基线副本=382 现役哈希 dl.aspx
+   8. PASS  候选体积大于基线 dl.aspx（43010 -> 48078）
+   9. PASS  候选件存在 payload\gm\dlzip.aspx
+  10. PASS  候选哈希=登记值 dlzip.aspx
+  11. PASS  构建基线副本=382 现役哈希 dlzip.aspx
+  12. PASS  候选体积大于基线 dlzip.aspx（20239 -> 25307）
+---- B. 编码与结构（13-24）----
+  13. PASS  候选页未新增 CRLF default.aspx（候选=3 基线=3）
+  14. PASS  BOM 与基线一致 default.aspx（候选=False 基线=False）
+  15. PASS  v2 核心整块就位且唯一 default.aspx（命中 1 次）
+  16. PASS  379 旧核心已不存在 default.aspx（命中 0 次）
+  17. PASS  候选页未新增 CRLF dl.aspx（候选=4 基线=4）
+  18. PASS  BOM 与基线一致 dl.aspx（候选=False 基线=False）
+  19. PASS  v2 核心整块就位且唯一 dl.aspx（命中 1 次）
+  20. PASS  379 旧核心已不存在 dl.aspx（命中 0 次）
+  21. PASS  候选页未新增 CRLF dlzip.aspx（候选=2 基线=2）
+  22. PASS  BOM 与基线一致 dlzip.aspx（候选=False 基线=False）
+  23. PASS  v2 核心整块就位且唯一 dlzip.aspx（命中 1 次）
+  24. PASS  379 旧核心已不存在 dlzip.aspx（命中 0 次）
+---- C. 补丁内容与语义（25-33）----
+  25. PASS  v2 核心字符数与哈希=登记值（12608 字符）
+  26. PASS  state.tsv 仍为 tab 分隔四字段、行以 LF 结尾（Append('\t')×3 + Append('\n')×1）
+  27. PASS  D1 签名 = GmFailWrite(map, keepKey)（仍为 private static）
+  28. PASS  D1 满额判定使用 GMFAIL_MAX_ENTRIES（200）
+  29. PASS  D1 淘汰时跳过本次变更项（keepKey 出现 >=3 处且带 continue 保护）
+  30. PASS  D2 常量与 gate 字段就位
+  31. PASS  D2 可写性探测函数就位
+  32. PASS  D2 失败标记函数就位
+  33. PASS  D2 读成功后再做可写性探测（fail-state-ro）
+---- D. 测试与证据（34-38）----
+  34. PASS  v1/v2 两个测试程序均已编译（csc 4.8）
+  35. PASS  v2 测试全通过（SUMMARY pass=35 fail=0）
+  36. PASS  v1 未打补丁时确有多项失败（对照证据）
+  37. PASS  T18 目录权限拒绝实测 PASS
+  38. PASS  DIFF.txt 存在且核心删除行=10（实际 10）
+
+CHECK 383 结论：FAIL=0  通过=38/38

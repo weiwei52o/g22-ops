@@ -1,0 +1,14 @@
+  PASS  锚点命中 1 次：D2-1 常量与静态字段（实际 1）
+  PASS  锚点命中 1 次：D1-1 GmFailWrite 重写（排序淘汰 + keepKey）（实际 1）
+  PASS  锚点命中 1 次：D2-2 GmFailLocked 加写入失败 gate（实际 1）
+  PASS  锚点命中 1 次：D2-3 读后加可写性探测（跨回收仍有效）（实际 1）
+  PASS  锚点命中 1 次：D2-4 GmFailRegister 写失败 fail-closed（实际 1）
+  PASS  锚点命中 1 次：D2-5 调用点 GmFailClear（实际 1）
+  PASS  v2 核心为纯 LF
+  PASS  v2 关键标识齐全
+  PASS  GmFailRegister 调用更新唯一
+  PASS  GmFailClear 调用更新唯一
+G22-383 核心 v2 生成完成  FAIL=0  时间=2026-12-25 22:36:54
+  382 核心: 8120 字符  ->  v2 核心: 12608 字符（+4488）
+  382 哈希: FA5C6A5E（前 8 位；完整值仅本地保留）
+  v2  哈希: CC4C64C9（前 8 位；完整值仅本地保留）

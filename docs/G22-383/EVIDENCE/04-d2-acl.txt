@@ -1,0 +1,20 @@
+G22-383 T18 目录权限拒绝实测  2026-12-25 22:37:37  IsAdmin=True  用户=<HOST>\<USERPROFILE>
+  测试目录=<DEPLOY-ROOT>\G22-383\work\guardtest_acl\_gmfail
+  种子 state.tsv 内容: 203.0.113.50 / fails=1
+    已处理的文件: <DEPLOY-ROOT>\G22-383\work\guardtest_acl\_gmfail
+    已成功处理 1 个文件; 处理 0 个文件时失败
+  PASS  Deny(W,D) 已生效
+    ==== T18 目录权限拒绝（deny W）====
+      种子 state.tsv 存在=True  长度=19
+    PASS  T18 目录不可写时写盘失败有审计标记（persist-write:UnauthorizedAccessException）
+    PASS  T18 目录不可写时按锁定处理（lockSec=300 秒）
+    PASS  T18 目录不可写时其他来源 fail-closed（why=fail-persist:persist-write:UnauthorizedAccessException 剩 299 秒）
+    PASS  T18 目录不可写时回环仍放行
+    SUMMARY pass=4 fail=0
+  PASS  探针退出码=0
+  恢复: 已处理的文件: <DEPLOY-ROOT>\G22-383\work\guardtest_acl\_gmfail
+  恢复: 已成功处理 1 个文件; 处理 0 个文件时失败
+  PASS  Deny 条目已移除
+  PASS  恢复后可写（探测文件可创建/删除）
+  生产未触碰：本脚本只作用于 <DEPLOY-ROOT>\G22-383\work\guardtest_acl
+T18 结论：PASS

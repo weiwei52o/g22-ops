@@ -1,0 +1,42 @@
+G22-383 构建（G22-379 核心 -> v2：D1 上限淘汰 + D2 写失败 fail-closed）  时间=2026-12-25 22:36:54
+  382 核心 8120 字符 / v2 核心 12608 字符
+  PASS  生产 default.aspx 当前哈希=382 部署值（实际 1FB1F854…）
+  PASS  default.aspx 旧核心原样命中 1 次（实际 1）
+  PASS  default.aspx 新核心就位唯一
+  PASS  default.aspx 含 D2 常量与用法
+  PASS  default.aspx 含可写性探测（定义 + 调用）
+  PASS  default.aspx GmFailRegister 传 keepKey
+  PASS  default.aspx GmFailWrite 含 keepKey 淘汰逻辑
+  PASS  default.aspx 未新增 CRLF（原 3 处）
+  PASS  default.aspx BOM 与原件一致（BOM=False）
+  PASS  default.aspx 体积增加 183134 -> 188202 B
+  PASS  生产 dl.aspx 当前哈希=382 部署值（实际 6DC589E5…）
+  PASS  dl.aspx 旧核心原样命中 1 次（实际 1）
+  PASS  dl.aspx 新核心就位唯一
+  PASS  dl.aspx 含 D2 常量与用法
+  PASS  dl.aspx 含可写性探测（定义 + 调用）
+  PASS  dl.aspx GmFailRegister 传 keepKey
+  PASS  dl.aspx GmFailWrite 含 keepKey 淘汰逻辑
+  PASS  dl.aspx 未新增 CRLF（原 4 处）
+  PASS  dl.aspx BOM 与原件一致（BOM=False）
+  PASS  dl.aspx 体积增加 43010 -> 48078 B
+  PASS  生产 dlzip.aspx 当前哈希=382 部署值（实际 081C776F…）
+  PASS  dlzip.aspx 旧核心原样命中 1 次（实际 1）
+  PASS  dlzip.aspx 新核心就位唯一
+  PASS  dlzip.aspx 含 D2 常量与用法
+  PASS  dlzip.aspx 含可写性探测（定义 + 调用）
+  PASS  dlzip.aspx GmFailRegister 传 keepKey
+  PASS  dlzip.aspx GmFailWrite 含 keepKey 淘汰逻辑
+  PASS  dlzip.aspx 未新增 CRLF（原 2 处）
+  PASS  dlzip.aspx BOM 与原件一致（BOM=False）
+  PASS  dlzip.aspx 体积增加 20239 -> 25307 B
+  PASS  default.aspx 找到核心起始标记
+  PASS  dl.aspx 找到核心起始标记
+  PASS  dlzip.aspx 找到核心起始标记
+  PASS  三页核心归一化后逐字相同（2400CF64A797…）
+
+候选哈希（payload）：
+  default.aspx = 5FB3E284（前 8 位；完整值仅本地保留）  188202 B
+  dl.aspx = 7F25F14A（前 8 位；完整值仅本地保留）  48078 B
+  dlzip.aspx = A170C51D（前 8 位；完整值仅本地保留）  25307 B
+构建 FAIL=0

@@ -1,0 +1,634 @@
+G22-383 逐行差异（unified diff, --text）  生成 2026-12-25 22:38:42
+
+================ 一、核心块  a = src/guard_block_382.txt（379 现役核心）  b = src/guard_block_v2.txt（383 补丁核心） ================
+diff --git "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\core_382.txt" "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\core_v2.txt"
+index 6111746..24293a1 100644
+--- "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\core_382.txt"
++++ "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\core_v2.txt"
+@@ -10,6 +10,12 @@
+     const int GMFAIL_MAX_MIN = 30;
+     const int GMFAIL_MAX_ENTRIES = 200;
+     const int GMFAIL_STALE_HOURS = 24;
++    // 20261225 G22-383（D2）：状态无法可靠写盘时的临时拒绝窗口 + 可写性探测缓存，避免保护静默降级
++    const int GMFAIL_PERSIST_MIN = 5;
++    static long gmFailPersistBadUntil = 0;
++    static string gmFailPersistBadWhy = "";
++    static long gmFailProbeUntil = 0;
++    static bool gmFailProbeOk = true;
+     static readonly object GMFAIL_LOCK = new object();
+     static System.Threading.Mutex gmFailMutex = null;
+ 
+@@ -69,19 +75,46 @@
+     }
+ 
+     // 写：成功返回空串；失败返回错误标记（调用方写入审计，不静默）
+-    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map)
++    // 20261225 G22-383（D1）：超 200 条不再按字典枚举序中途 break（新 IP 可能永远写不进），
++    // 改为先按"淘汰顺序"排序再裁剪，并强制保留本次变更的 IP（keepKey）；state.tsv 字段不变。
++    // 淘汰顺序：①既无失败计数也无锁定(空闲) ②锁定时间更旧 ③失败计数更少 —— 优先丢保护价值最低的记录。
++    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map, string keepKey)
+     {
+         string p = GmFailPath();
+         long stale = DateTime.UtcNow.AddHours(-GMFAIL_STALE_HOURS).Ticks;
+-        System.Text.StringBuilder b = new System.Text.StringBuilder();
+-        int n = 0;
++        System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> keep =
++            new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>();
+         foreach (System.Collections.Generic.KeyValuePair<string, GmFailRec> kv in map)
+         {
+             GmFailRec r = kv.Value;
+-            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期记录顺手回收
+-            if (n >= GMFAIL_MAX_ENTRIES) break;
+-            b.Append(kv.Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+-            n++;
++            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期锁定记录顺手回收（原语义不变）
++            keep.Add(kv);
++        }
++        if (keep.Count > GMFAIL_MAX_ENTRIES)
++        {
++            keep.Sort(delegate(System.Collections.Generic.KeyValuePair<string, GmFailRec> x, System.Collections.Generic.KeyValuePair<string, GmFailRec> y)
++            {
++                int vx = (x.Value.Fails > 0 || x.Value.Until > 0) ? 1 : 0;
++                int vy = (y.Value.Fails > 0 || y.Value.Until > 0) ? 1 : 0;
++                if (vx != vy) return vx - vy;
++                if (x.Value.Until != y.Value.Until) return x.Value.Until < y.Value.Until ? -1 : 1;
++                return x.Value.Fails - y.Value.Fails;
++            });
++            int over = keep.Count - GMFAIL_MAX_ENTRIES;
++            System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> cut =
++                new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>(keep.Count);
++            for (int i = 0; i < keep.Count; i++)
++            {
++                if (over > 0 && keep[i].Key != keepKey) { over--; continue; }   // 按淘汰顺序裁剪，但不裁掉本次变更项
++                cut.Add(keep[i]);
++            }
++            keep = cut;
++        }
++        System.Text.StringBuilder b = new System.Text.StringBuilder();
++        for (int i = 0; i < keep.Count; i++)
++        {
++            GmFailRec r = keep[i].Value;
++            b.Append(keep[i].Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+         }
+         string tmp = p + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
+         try
+@@ -103,6 +136,15 @@
+     {
+         remainSec = 0; why = "";
+         if (GmIpExempt(nip)) return false;
++        // 20261225 G22-383（D2）：状态写入失败后的窗口内，对所有非回环来源 fail-closed，不静默放行
++        long pbad = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        if (pbad > DateTime.UtcNow.Ticks)
++        {
++            long pLeft = (pbad - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
++            remainSec = (int)(pLeft < 1 ? 1 : pLeft);
++            why = "fail-persist:" + gmFailPersistBadWhy;
++            return true;
++        }
+         System.Threading.Mutex m = GmFailMutex();
+         bool got = false;
+         try { got = m.WaitOne(3000); } catch (Exception) { got = false; }
+@@ -111,6 +153,7 @@
+             System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+             string err;
+             if (!GmFailRead(map, out err)) { why = "fail-corrupt:" + err; remainSec = GMFAIL_MAX_MIN * 60; return true; }
++            if (!GmFailWritable()) { why = "fail-state-ro:" + gmFailPersistBadWhy; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+             GmFailRec r;
+             if (map.TryGetValue(nip, out r) && r.Until > DateTime.UtcNow.Ticks)
+             {
+@@ -150,8 +193,14 @@
+                 r.Until = DateTime.UtcNow.AddMinutes(min).Ticks;
+                 lockSec = min * 60;
+             }
+-            err = GmFailWrite(map);
+-            if (err.Length > 0) { err = "persist-" + err; }
++            err = GmFailWrite(map, nip);
++            if (err.Length > 0)
++            {
++                // 20261225 G22-383（D2）：状态无法可靠保存 => 本次及随后 5 分钟按锁定处理（fail-closed），并留审计标记
++                err = "persist-" + err;
++                GmFailMarkPersistBad(err);
++                if (lockSec < GMFAIL_PERSIST_MIN * 60) lockSec = GMFAIL_PERSIST_MIN * 60;
++            }
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+     }
+@@ -168,7 +217,49 @@
+             System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+             string rerr;
+             if (!GmFailRead(map, out rerr)) return;   // 损坏时不清（保持 fail-closed），由 clear_gm_fail.ps1 人工处理
+-            if (map.Remove(nip)) GmFailWrite(map);
++            if (map.Remove(nip)) GmFailWrite(map, "");
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+     }
++
++    // 20261225 G22-383（D2）：置"状态不可写"临时拒绝窗口（取较晚者，避免被更短窗口覆盖）
++    static void GmFailMarkPersistBad(string why)
++    {
++        gmFailPersistBadWhy = why;
++        long until = DateTime.UtcNow.AddMinutes(GMFAIL_PERSIST_MIN).Ticks;
++        long cur = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        while (until > cur)
++        {
++            long prev = System.Threading.Interlocked.CompareExchange(ref gmFailPersistBadUntil, until, cur);
++            if (prev == cur) break;
++            cur = prev;
++        }
++    }
++
++    // 20261225 G22-383（D2）：状态文件（或状态目录）是否可写；60 秒缓存，避免每次请求都探测
++    static bool GmFailWritable()
++    {
++        long now = DateTime.UtcNow.Ticks;
++        if (now < System.Threading.Interlocked.Read(ref gmFailProbeUntil)) return gmFailProbeOk;
++        bool ok = true; string why = "";
++        try
++        {
++            string p = GmFailPath();
++            if (System.IO.File.Exists(p))
++            {
++                using (System.IO.FileStream fs = new System.IO.FileStream(p, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite, System.IO.FileShare.ReadWrite)) { }
++            }
++            else
++            {
++                string dir = System.IO.Path.GetDirectoryName(p);
++                string tmp = System.IO.Path.Combine(dir, ".g22wtest." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp");
++                System.IO.File.WriteAllText(tmp, "", new System.Text.UTF8Encoding(false));
++                System.IO.File.Delete(tmp);
++            }
++        }
++        catch (Exception ex) { ok = false; why = "probe:" + ex.GetType().Name; }
++        gmFailProbeOk = ok;
++        System.Threading.Interlocked.Exchange(ref gmFailProbeUntil, now + 60L * TimeSpan.TicksPerSecond);
++        if (!ok) GmFailMarkPersistBad(why);
++        return ok;
++    }
+
+================ 二、页面  a = work/default.aspx.BASE382（382 现役）  b = payload/gm/default.aspx（383 候选） ================
+diff --git "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\default.aspx.base" "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\default.aspx.cand"
+index e608264..321ac03 100644
+--- "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\default.aspx.base"
++++ "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\default.aspx.cand"
+@@ -255,4 +255,10 @@
+     const int GMFAIL_MAX_ENTRIES = 200;
+     const int GMFAIL_STALE_HOURS = 24;
++    // 20261225 G22-383（D2）：状态无法可靠写盘时的临时拒绝窗口 + 可写性探测缓存，避免保护静默降级
++    const int GMFAIL_PERSIST_MIN = 5;
++    static long gmFailPersistBadUntil = 0;
++    static string gmFailPersistBadWhy = "";
++    static long gmFailProbeUntil = 0;
++    static bool gmFailProbeOk = true;
+     static readonly object GMFAIL_LOCK = new object();
+     static System.Threading.Mutex gmFailMutex = null;
+@@ -314,17 +320,44 @@
+ 
+     // 写：成功返回空串；失败返回错误标记（调用方写入审计，不静默）
+-    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map)
++    // 20261225 G22-383（D1）：超 200 条不再按字典枚举序中途 break（新 IP 可能永远写不进），
++    // 改为先按"淘汰顺序"排序再裁剪，并强制保留本次变更的 IP（keepKey）；state.tsv 字段不变。
++    // 淘汰顺序：①既无失败计数也无锁定(空闲) ②锁定时间更旧 ③失败计数更少 —— 优先丢保护价值最低的记录。
++    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map, string keepKey)
+     {
+         string p = GmFailPath();
+         long stale = DateTime.UtcNow.AddHours(-GMFAIL_STALE_HOURS).Ticks;
+-        System.Text.StringBuilder b = new System.Text.StringBuilder();
+-        int n = 0;
++        System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> keep =
++            new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>();
+         foreach (System.Collections.Generic.KeyValuePair<string, GmFailRec> kv in map)
+         {
+             GmFailRec r = kv.Value;
+-            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期记录顺手回收
+-            if (n >= GMFAIL_MAX_ENTRIES) break;
+-            b.Append(kv.Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+-            n++;
++            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期锁定记录顺手回收（原语义不变）
++            keep.Add(kv);
++        }
++        if (keep.Count > GMFAIL_MAX_ENTRIES)
++        {
++            keep.Sort(delegate(System.Collections.Generic.KeyValuePair<string, GmFailRec> x, System.Collections.Generic.KeyValuePair<string, GmFailRec> y)
++            {
++                int vx = (x.Value.Fails > 0 || x.Value.Until > 0) ? 1 : 0;
++                int vy = (y.Value.Fails > 0 || y.Value.Until > 0) ? 1 : 0;
++                if (vx != vy) return vx - vy;
++                if (x.Value.Until != y.Value.Until) return x.Value.Until < y.Value.Until ? -1 : 1;
++                return x.Value.Fails - y.Value.Fails;
++            });
++            int over = keep.Count - GMFAIL_MAX_ENTRIES;
++            System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> cut =
++                new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>(keep.Count);
++            for (int i = 0; i < keep.Count; i++)
++            {
++                if (over > 0 && keep[i].Key != keepKey) { over--; continue; }   // 按淘汰顺序裁剪，但不裁掉本次变更项
++                cut.Add(keep[i]);
++            }
++            keep = cut;
++        }
++        System.Text.StringBuilder b = new System.Text.StringBuilder();
++        for (int i = 0; i < keep.Count; i++)
++        {
++            GmFailRec r = keep[i].Value;
++            b.Append(keep[i].Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+         }
+         string tmp = p + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
+@@ -348,4 +381,13 @@
+         remainSec = 0; why = "";
+         if (GmIpExempt(nip)) return false;
++        // 20261225 G22-383（D2）：状态写入失败后的窗口内，对所有非回环来源 fail-closed，不静默放行
++        long pbad = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        if (pbad > DateTime.UtcNow.Ticks)
++        {
++            long pLeft = (pbad - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
++            remainSec = (int)(pLeft < 1 ? 1 : pLeft);
++            why = "fail-persist:" + gmFailPersistBadWhy;
++            return true;
++        }
+         System.Threading.Mutex m = GmFailMutex();
+         bool got = false;
+@@ -356,4 +398,5 @@
+             string err;
+             if (!GmFailRead(map, out err)) { why = "fail-corrupt:" + err; remainSec = GMFAIL_MAX_MIN * 60; return true; }
++            if (!GmFailWritable()) { why = "fail-state-ro:" + gmFailPersistBadWhy; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+             GmFailRec r;
+             if (map.TryGetValue(nip, out r) && r.Until > DateTime.UtcNow.Ticks)
+@@ -395,6 +438,12 @@
+                 lockSec = min * 60;
+             }
+-            err = GmFailWrite(map);
+-            if (err.Length > 0) { err = "persist-" + err; }
++            err = GmFailWrite(map, nip);
++            if (err.Length > 0)
++            {
++                // 20261225 G22-383（D2）：状态无法可靠保存 => 本次及随后 5 分钟按锁定处理（fail-closed），并留审计标记
++                err = "persist-" + err;
++                GmFailMarkPersistBad(err);
++                if (lockSec < GMFAIL_PERSIST_MIN * 60) lockSec = GMFAIL_PERSIST_MIN * 60;
++            }
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+@@ -413,8 +462,50 @@
+             string rerr;
+             if (!GmFailRead(map, out rerr)) return;   // 损坏时不清（保持 fail-closed），由 clear_gm_fail.ps1 人工处理
+-            if (map.Remove(nip)) GmFailWrite(map);
++            if (map.Remove(nip)) GmFailWrite(map, "");
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+     }
++
++    // 20261225 G22-383（D2）：置"状态不可写"临时拒绝窗口（取较晚者，避免被更短窗口覆盖）
++    static void GmFailMarkPersistBad(string why)
++    {
++        gmFailPersistBadWhy = why;
++        long until = DateTime.UtcNow.AddMinutes(GMFAIL_PERSIST_MIN).Ticks;
++        long cur = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        while (until > cur)
++        {
++            long prev = System.Threading.Interlocked.CompareExchange(ref gmFailPersistBadUntil, until, cur);
++            if (prev == cur) break;
++            cur = prev;
++        }
++    }
++
++    // 20261225 G22-383（D2）：状态文件（或状态目录）是否可写；60 秒缓存，避免每次请求都探测
++    static bool GmFailWritable()
++    {
++        long now = DateTime.UtcNow.Ticks;
++        if (now < System.Threading.Interlocked.Read(ref gmFailProbeUntil)) return gmFailProbeOk;
++        bool ok = true; string why = "";
++        try
++        {
++            string p = GmFailPath();
++            if (System.IO.File.Exists(p))
++            {
++                using (System.IO.FileStream fs = new System.IO.FileStream(p, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite, System.IO.FileShare.ReadWrite)) { }
++            }
++            else
++            {
++                string dir = System.IO.Path.GetDirectoryName(p);
++                string tmp = System.IO.Path.Combine(dir, ".g22wtest." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp");
++                System.IO.File.WriteAllText(tmp, "", new System.Text.UTF8Encoding(false));
++                System.IO.File.Delete(tmp);
++            }
++        }
++        catch (Exception ex) { ok = false; why = "probe:" + ex.GetType().Name; }
++        gmFailProbeOk = ok;
++        System.Threading.Interlocked.Exchange(ref gmFailProbeUntil, now + 60L * TimeSpan.TicksPerSecond);
++        if (!ok) GmFailMarkPersistBad(why);
++        return ok;
++    }
+     // ================= 主入口 =================
+     protected void Page_Load(object sender, EventArgs e)
+
+================ 二、页面  a = work/dl.aspx.BASE382（382 现役）  b = payload/gm/dl.aspx（383 候选） ================
+diff --git "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dl.aspx.base" "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dl.aspx.cand"
+index 1aa49aa..022965d 100644
+--- "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dl.aspx.base"
++++ "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dl.aspx.cand"
+@@ -150,4 +150,10 @@
+     const int GMFAIL_MAX_ENTRIES = 200;
+     const int GMFAIL_STALE_HOURS = 24;
++    // 20261225 G22-383（D2）：状态无法可靠写盘时的临时拒绝窗口 + 可写性探测缓存，避免保护静默降级
++    const int GMFAIL_PERSIST_MIN = 5;
++    static long gmFailPersistBadUntil = 0;
++    static string gmFailPersistBadWhy = "";
++    static long gmFailProbeUntil = 0;
++    static bool gmFailProbeOk = true;
+     static readonly object GMFAIL_LOCK = new object();
+     static System.Threading.Mutex gmFailMutex = null;
+@@ -209,17 +215,44 @@
+ 
+     // 写：成功返回空串；失败返回错误标记（调用方写入审计，不静默）
+-    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map)
++    // 20261225 G22-383（D1）：超 200 条不再按字典枚举序中途 break（新 IP 可能永远写不进），
++    // 改为先按"淘汰顺序"排序再裁剪，并强制保留本次变更的 IP（keepKey）；state.tsv 字段不变。
++    // 淘汰顺序：①既无失败计数也无锁定(空闲) ②锁定时间更旧 ③失败计数更少 —— 优先丢保护价值最低的记录。
++    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map, string keepKey)
+     {
+         string p = GmFailPath();
+         long stale = DateTime.UtcNow.AddHours(-GMFAIL_STALE_HOURS).Ticks;
+-        System.Text.StringBuilder b = new System.Text.StringBuilder();
+-        int n = 0;
++        System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> keep =
++            new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>();
+         foreach (System.Collections.Generic.KeyValuePair<string, GmFailRec> kv in map)
+         {
+             GmFailRec r = kv.Value;
+-            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期记录顺手回收
+-            if (n >= GMFAIL_MAX_ENTRIES) break;
+-            b.Append(kv.Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+-            n++;
++            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期锁定记录顺手回收（原语义不变）
++            keep.Add(kv);
++        }
++        if (keep.Count > GMFAIL_MAX_ENTRIES)
++        {
++            keep.Sort(delegate(System.Collections.Generic.KeyValuePair<string, GmFailRec> x, System.Collections.Generic.KeyValuePair<string, GmFailRec> y)
++            {
++                int vx = (x.Value.Fails > 0 || x.Value.Until > 0) ? 1 : 0;
++                int vy = (y.Value.Fails > 0 || y.Value.Until > 0) ? 1 : 0;
++                if (vx != vy) return vx - vy;
++                if (x.Value.Until != y.Value.Until) return x.Value.Until < y.Value.Until ? -1 : 1;
++                return x.Value.Fails - y.Value.Fails;
++            });
++            int over = keep.Count - GMFAIL_MAX_ENTRIES;
++            System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> cut =
++                new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>(keep.Count);
++            for (int i = 0; i < keep.Count; i++)
++            {
++                if (over > 0 && keep[i].Key != keepKey) { over--; continue; }   // 按淘汰顺序裁剪，但不裁掉本次变更项
++                cut.Add(keep[i]);
++            }
++            keep = cut;
++        }
++        System.Text.StringBuilder b = new System.Text.StringBuilder();
++        for (int i = 0; i < keep.Count; i++)
++        {
++            GmFailRec r = keep[i].Value;
++            b.Append(keep[i].Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+         }
+         string tmp = p + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
+@@ -243,4 +276,13 @@
+         remainSec = 0; why = "";
+         if (GmIpExempt(nip)) return false;
++        // 20261225 G22-383（D2）：状态写入失败后的窗口内，对所有非回环来源 fail-closed，不静默放行
++        long pbad = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        if (pbad > DateTime.UtcNow.Ticks)
++        {
++            long pLeft = (pbad - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
++            remainSec = (int)(pLeft < 1 ? 1 : pLeft);
++            why = "fail-persist:" + gmFailPersistBadWhy;
++            return true;
++        }
+         System.Threading.Mutex m = GmFailMutex();
+         bool got = false;
+@@ -251,4 +293,5 @@
+             string err;
+             if (!GmFailRead(map, out err)) { why = "fail-corrupt:" + err; remainSec = GMFAIL_MAX_MIN * 60; return true; }
++            if (!GmFailWritable()) { why = "fail-state-ro:" + gmFailPersistBadWhy; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+             GmFailRec r;
+             if (map.TryGetValue(nip, out r) && r.Until > DateTime.UtcNow.Ticks)
+@@ -290,6 +333,12 @@
+                 lockSec = min * 60;
+             }
+-            err = GmFailWrite(map);
+-            if (err.Length > 0) { err = "persist-" + err; }
++            err = GmFailWrite(map, nip);
++            if (err.Length > 0)
++            {
++                // 20261225 G22-383（D2）：状态无法可靠保存 => 本次及随后 5 分钟按锁定处理（fail-closed），并留审计标记
++                err = "persist-" + err;
++                GmFailMarkPersistBad(err);
++                if (lockSec < GMFAIL_PERSIST_MIN * 60) lockSec = GMFAIL_PERSIST_MIN * 60;
++            }
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+@@ -308,8 +357,50 @@
+             string rerr;
+             if (!GmFailRead(map, out rerr)) return;   // 损坏时不清（保持 fail-closed），由 clear_gm_fail.ps1 人工处理
+-            if (map.Remove(nip)) GmFailWrite(map);
++            if (map.Remove(nip)) GmFailWrite(map, "");
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+     }
++
++    // 20261225 G22-383（D2）：置"状态不可写"临时拒绝窗口（取较晚者，避免被更短窗口覆盖）
++    static void GmFailMarkPersistBad(string why)
++    {
++        gmFailPersistBadWhy = why;
++        long until = DateTime.UtcNow.AddMinutes(GMFAIL_PERSIST_MIN).Ticks;
++        long cur = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        while (until > cur)
++        {
++            long prev = System.Threading.Interlocked.CompareExchange(ref gmFailPersistBadUntil, until, cur);
++            if (prev == cur) break;
++            cur = prev;
++        }
++    }
++
++    // 20261225 G22-383（D2）：状态文件（或状态目录）是否可写；60 秒缓存，避免每次请求都探测
++    static bool GmFailWritable()
++    {
++        long now = DateTime.UtcNow.Ticks;
++        if (now < System.Threading.Interlocked.Read(ref gmFailProbeUntil)) return gmFailProbeOk;
++        bool ok = true; string why = "";
++        try
++        {
++            string p = GmFailPath();
++            if (System.IO.File.Exists(p))
++            {
++                using (System.IO.FileStream fs = new System.IO.FileStream(p, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite, System.IO.FileShare.ReadWrite)) { }
++            }
++            else
++            {
++                string dir = System.IO.Path.GetDirectoryName(p);
++                string tmp = System.IO.Path.Combine(dir, ".g22wtest." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp");
++                System.IO.File.WriteAllText(tmp, "", new System.Text.UTF8Encoding(false));
++                System.IO.File.Delete(tmp);
++            }
++        }
++        catch (Exception ex) { ok = false; why = "probe:" + ex.GetType().Name; }
++        gmFailProbeOk = ok;
++        System.Threading.Interlocked.Exchange(ref gmFailProbeUntil, now + 60L * TimeSpan.TicksPerSecond);
++        if (!ok) GmFailMarkPersistBad(why);
++        return ok;
++    }
+ // ===== 20261225 G22-370：动作用 POST 表单提交（GET 不再能改数据），带 CSRF token =====
+     string Act(string code, string act, string label, string confirmText, string color)
+
+================ 二、页面  a = work/dlzip.aspx.BASE382（382 现役）  b = payload/gm/dlzip.aspx（383 候选） ================
+diff --git "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dlzip.aspx.base" "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dlzip.aspx.cand"
+index abbc7c2..83406c7 100644
+--- "a/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dlzip.aspx.base"
++++ "b/C:\\Users\\<USERPROFILE>\\AppData\\Local\\Temp\\d383diff\\dlzip.aspx.cand"
+@@ -119,4 +119,10 @@
+     const int GMFAIL_MAX_ENTRIES = 200;
+     const int GMFAIL_STALE_HOURS = 24;
++    // 20261225 G22-383（D2）：状态无法可靠写盘时的临时拒绝窗口 + 可写性探测缓存，避免保护静默降级
++    const int GMFAIL_PERSIST_MIN = 5;
++    static long gmFailPersistBadUntil = 0;
++    static string gmFailPersistBadWhy = "";
++    static long gmFailProbeUntil = 0;
++    static bool gmFailProbeOk = true;
+     static readonly object GMFAIL_LOCK = new object();
+     static System.Threading.Mutex gmFailMutex = null;
+@@ -178,17 +184,44 @@
+ 
+     // 写：成功返回空串；失败返回错误标记（调用方写入审计，不静默）
+-    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map)
++    // 20261225 G22-383（D1）：超 200 条不再按字典枚举序中途 break（新 IP 可能永远写不进），
++    // 改为先按"淘汰顺序"排序再裁剪，并强制保留本次变更的 IP（keepKey）；state.tsv 字段不变。
++    // 淘汰顺序：①既无失败计数也无锁定(空闲) ②锁定时间更旧 ③失败计数更少 —— 优先丢保护价值最低的记录。
++    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map, string keepKey)
+     {
+         string p = GmFailPath();
+         long stale = DateTime.UtcNow.AddHours(-GMFAIL_STALE_HOURS).Ticks;
+-        System.Text.StringBuilder b = new System.Text.StringBuilder();
+-        int n = 0;
++        System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> keep =
++            new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>();
+         foreach (System.Collections.Generic.KeyValuePair<string, GmFailRec> kv in map)
+         {
+             GmFailRec r = kv.Value;
+-            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期记录顺手回收
+-            if (n >= GMFAIL_MAX_ENTRIES) break;
+-            b.Append(kv.Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+-            n++;
++            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期锁定记录顺手回收（原语义不变）
++            keep.Add(kv);
++        }
++        if (keep.Count > GMFAIL_MAX_ENTRIES)
++        {
++            keep.Sort(delegate(System.Collections.Generic.KeyValuePair<string, GmFailRec> x, System.Collections.Generic.KeyValuePair<string, GmFailRec> y)
++            {
++                int vx = (x.Value.Fails > 0 || x.Value.Until > 0) ? 1 : 0;
++                int vy = (y.Value.Fails > 0 || y.Value.Until > 0) ? 1 : 0;
++                if (vx != vy) return vx - vy;
++                if (x.Value.Until != y.Value.Until) return x.Value.Until < y.Value.Until ? -1 : 1;
++                return x.Value.Fails - y.Value.Fails;
++            });
++            int over = keep.Count - GMFAIL_MAX_ENTRIES;
++            System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> cut =
++                new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>(keep.Count);
++            for (int i = 0; i < keep.Count; i++)
++            {
++                if (over > 0 && keep[i].Key != keepKey) { over--; continue; }   // 按淘汰顺序裁剪，但不裁掉本次变更项
++                cut.Add(keep[i]);
++            }
++            keep = cut;
++        }
++        System.Text.StringBuilder b = new System.Text.StringBuilder();
++        for (int i = 0; i < keep.Count; i++)
++        {
++            GmFailRec r = keep[i].Value;
++            b.Append(keep[i].Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+         }
+         string tmp = p + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
+@@ -212,4 +245,13 @@
+         remainSec = 0; why = "";
+         if (GmIpExempt(nip)) return false;
++        // 20261225 G22-383（D2）：状态写入失败后的窗口内，对所有非回环来源 fail-closed，不静默放行
++        long pbad = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        if (pbad > DateTime.UtcNow.Ticks)
++        {
++            long pLeft = (pbad - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
++            remainSec = (int)(pLeft < 1 ? 1 : pLeft);
++            why = "fail-persist:" + gmFailPersistBadWhy;
++            return true;
++        }
+         System.Threading.Mutex m = GmFailMutex();
+         bool got = false;
+@@ -220,4 +262,5 @@
+             string err;
+             if (!GmFailRead(map, out err)) { why = "fail-corrupt:" + err; remainSec = GMFAIL_MAX_MIN * 60; return true; }
++            if (!GmFailWritable()) { why = "fail-state-ro:" + gmFailPersistBadWhy; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+             GmFailRec r;
+             if (map.TryGetValue(nip, out r) && r.Until > DateTime.UtcNow.Ticks)
+@@ -259,6 +302,12 @@
+                 lockSec = min * 60;
+             }
+-            err = GmFailWrite(map);
+-            if (err.Length > 0) { err = "persist-" + err; }
++            err = GmFailWrite(map, nip);
++            if (err.Length > 0)
++            {
++                // 20261225 G22-383（D2）：状态无法可靠保存 => 本次及随后 5 分钟按锁定处理（fail-closed），并留审计标记
++                err = "persist-" + err;
++                GmFailMarkPersistBad(err);
++                if (lockSec < GMFAIL_PERSIST_MIN * 60) lockSec = GMFAIL_PERSIST_MIN * 60;
++            }
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+@@ -277,8 +326,50 @@
+             string rerr;
+             if (!GmFailRead(map, out rerr)) return;   // 损坏时不清（保持 fail-closed），由 clear_gm_fail.ps1 人工处理
+-            if (map.Remove(nip)) GmFailWrite(map);
++            if (map.Remove(nip)) GmFailWrite(map, "");
+         }
+         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+     }
++
++    // 20261225 G22-383（D2）：置"状态不可写"临时拒绝窗口（取较晚者，避免被更短窗口覆盖）
++    static void GmFailMarkPersistBad(string why)
++    {
++        gmFailPersistBadWhy = why;
++        long until = DateTime.UtcNow.AddMinutes(GMFAIL_PERSIST_MIN).Ticks;
++        long cur = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
++        while (until > cur)
++        {
++            long prev = System.Threading.Interlocked.CompareExchange(ref gmFailPersistBadUntil, until, cur);
++            if (prev == cur) break;
++            cur = prev;
++        }
++    }
++
++    // 20261225 G22-383（D2）：状态文件（或状态目录）是否可写；60 秒缓存，避免每次请求都探测
++    static bool GmFailWritable()
++    {
++        long now = DateTime.UtcNow.Ticks;
++        if (now < System.Threading.Interlocked.Read(ref gmFailProbeUntil)) return gmFailProbeOk;
++        bool ok = true; string why = "";
++        try
++        {
++            string p = GmFailPath();
++            if (System.IO.File.Exists(p))
++            {
++                using (System.IO.FileStream fs = new System.IO.FileStream(p, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite, System.IO.FileShare.ReadWrite)) { }
++            }
++            else
++            {
++                string dir = System.IO.Path.GetDirectoryName(p);
++                string tmp = System.IO.Path.Combine(dir, ".g22wtest." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp");
++                System.IO.File.WriteAllText(tmp, "", new System.Text.UTF8Encoding(false));
++                System.IO.File.Delete(tmp);
++            }
++        }
++        catch (Exception ex) { ok = false; why = "probe:" + ex.GetType().Name; }
++        gmFailProbeOk = ok;
++        System.Threading.Interlocked.Exchange(ref gmFailProbeUntil, now + 60L * TimeSpan.TicksPerSecond);
++        if (!ok) GmFailMarkPersistBad(why);
++        return ok;
++    }
+     static uint[] crcTable;
+     static uint Crc(byte[] data, int len)

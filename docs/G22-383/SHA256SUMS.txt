@@ -1,0 +1,37 @@
+# G22-383 SHA256 清单  生成 2026-12-25 22:41:03
+# 路径相对 <DEPLOY-ROOT>\G22-383\
+0CB7FBBD（前 8 位；完整值仅本地保留）        7706 B  REPORT_383.md
+7010E176（前 8 位；完整值仅本地保留）        6352 B  TEST_REPORT.md
+24119F48（前 8 位；完整值仅本地保留）        3606 B  ROLLBACK_PLAN.md
+1654ADA4（前 8 位；完整值仅本地保留）       34962 B  DIFF.txt
+02BCB4B4（前 8 位；完整值仅本地保留）        2748 B  CHECK_383.txt
+FA5C6A5E（前 8 位；完整值仅本地保留）        8894 B  src\guard_block_382.txt
+CC4C64C9（前 8 位；完整值仅本地保留）       13962 B  src\guard_block_v2.txt
+51EB4DCD（前 8 位；完整值仅本地保留）       11955 B  make_v2_core.ps1
+3E24D7DC（前 8 位；完整值仅本地保留）        4522 B  build_383.ps1
+5FB3E284（前 8 位；完整值仅本地保留）      188202 B  payload\gm\default.aspx
+7F25F14A（前 8 位；完整值仅本地保留）       48078 B  payload\gm\dl.aspx
+A170C51D（前 8 位；完整值仅本地保留）       25307 B  payload\gm\dlzip.aspx
+1FB1F854（前 8 位；完整值仅本地保留）      183134 B  work\default.aspx.BASE382
+6DC589E5（前 8 位；完整值仅本地保留）       43010 B  work\dl.aspx.BASE382
+081C776F（前 8 位；完整值仅本地保留）       20239 B  work\dlzip.aspx.BASE382
+4D6F80C8（前 8 位；完整值仅本地保留）        7135 B  apply_383.ps1
+2E70C108（前 8 位；完整值仅本地保留）        4315 B  rollback_383.ps1
+9E483F81（前 8 位；完整值仅本地保留）        6522 B  check_383.ps1
+74D76F2A（前 8 位；完整值仅本地保留）        3053 B  run_d2_acl.ps1
+A43B3CE2（前 8 位；完整值仅本地保留）        2827 B  compile_tests.ps1
+4418747A（前 8 位；完整值仅本地保留）       16112 B  work\_cc\test_main.cs
+F301E898（前 8 位；完整值仅本地保留）        9390 B  work\_cc\guard_host_v1.cs
+BE94C895（前 8 位；完整值仅本地保留）       14479 B  work\_cc\guard_host_v2.cs
+DC313664（前 8 位；完整值仅本地保留）       19968 B  work\bin\guardtest_383_v1.exe
+F2E532EA（前 8 位；完整值仅本地保留）       21504 B  work\bin\guardtest_383_v2.exe
+26F785CF（前 8 位；完整值仅本地保留）         942 B  EVIDENCE\00-core-v2.txt
+9C511A1F（前 8 位；完整值仅本地保留）        2308 B  EVIDENCE\01-build.txt
+0FEA6BF6（前 8 位；完整值仅本地保留）         967 B  EVIDENCE\02-compile.txt
+2C8E0444（前 8 位；完整值仅本地保留）        2581 B  EVIDENCE\03-guardtest-v1.txt
+D34B01B9（前 8 位；完整值仅本地保留）        2676 B  EVIDENCE\03-guardtest-v2.txt
+BFC218F1（前 8 位；完整值仅本地保留）        1276 B  EVIDENCE\04-d2-acl.txt
+02BCB4B4（前 8 位；完整值仅本地保留）        2748 B  EVIDENCE\05-check383.txt
+1F0B1571（前 8 位；完整值仅本地保留）        3689 B  EVIDENCE\06-sandbox-apply-rollback.txt
+
+# 条目=33  缺失=0
