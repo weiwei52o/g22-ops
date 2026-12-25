@@ -8,3 +8,18 @@ GitHub 公共只读镜像 weiwei52o/g22-ops：仍停留在 2026-12-25 04:47:47Z 
 本轮不尝试修复 NAS 镜像配置（需单独授权），故 GitHub 侧 HEAD 必然落后于本地/Gitea。
 
 说明：本文件在提交前生成，故不含本轮提交自身的 SHA；提交后由 handoff 记录最终 SHA。
+
+=========================================================================
+补充（G22-369 收尾，2026-12-25）
+本地 HEAD  = a4ad0169f6e20e0397f5d2a33211181df08da7d5
+Gitea main = a4ad0169f6e20e0397f5d2a33211181df08da7d5   (ls-remote 实测一致)
+GitHub     = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7   (仍为 G22-366 提交，BLOCKED)
+同步尝试   = POST /api/v1/repos/wenwen/g22-ops/push_mirrors-sync -> 422
+             error: remote_mirror_aL5UO68cXV
+             last_error: performPush(code) failed: remote address is not allowed:
+                         migration/cloning from 'github.com' is not allowed.
+             last_update: 2026-12-25 17:27:56
+结论       = Gitea 侧已收 369 材料；GitHub 公共只读镜像未同步，原因与 G22-368 完全一致（NAS 侧
+             Gitea 对 github.com 的出向/解析被拦），属未修复遗留项，本轮未改 NAS 配置。
+             若本文件之后再有提交，最终 HEAD 以 git log 第一条为准。
+=========================================================================
