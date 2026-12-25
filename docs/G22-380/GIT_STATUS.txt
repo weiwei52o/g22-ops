@@ -1,21 +1,29 @@
-G22-380 Git 状态记录
-时间：2026-12-25 21:10（本地 UTC+8）
+G22-380 Git 状态记录（三面分别如实记录）
+时间：2026-12-25 21:14（本地 UTC+8）
 
-一、本轮起点（开工时实测）
+一、开工时（实测）
   本地 HEAD                        = 567e6d95（前 8 位；完整值仅本地保留）
   Gitea main                       = 567e6d95（前 8 位；完整值仅本地保留）（一致）
   GitHub（weiwei52o/g22-ops）main   = 27e2331c（前 8 位；完整值仅本地保留）
-  工作区                          = clean（git status --porcelain 无输出）
+  工作区                          = clean
 
-二、GitHub 只读镜像
-  状态      = BLOCKED（非本轮操作导致，本轮未改任何镜像/NAS/Gitea 配置）
-  last_update = 2026-12-25 20:53:21
+二、本轮提交
+  22a266c  [G22-380] 379 候选包最终复核（FAIL=0）与 378 登录审计取证工具
+           —— docs/G22-380（9 文件 + EVIDENCE 5 件）、docs/G22-379/rollback_379.ps1 刷新
+  普通 push：`567e6d9..22a266c  main -> main`（无 force、无历史改写）
+  推送后 Gitea main = 22a266c6（前 8 位；完整值仅本地保留）（API 复核一致）
+
+三、GitHub 只读镜像
+  状态        = BLOCKED（非本轮引入，本轮未改任何镜像/NAS/Gitea 配置）
+  last_update = 2026-12-25 21:05:38（本次 push 触发 Gitea 自动推镜像）
   last_error  = performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
-  结论      = Gitea 出站策略禁止 clone/push github.com，镜像推送无法完成；本地与 Gitea 不受影响。
+  GitHub main = 27e2331c（前 8 位；完整值仅本地保留）（未前进）
+  结论        = Gitea 出站策略禁止 clone/push github.com，镜像链路问题在 NAS 侧，需用户决定是否处理；本地与 Gitea 不受影响。
 
-三、本轮生产侧改动
-  无。生产 6 个 GM 文件 + 5 个 .bak_* 哈希与上一轮部署后基线完全一致（见 EVIDENCE\04-secretdir-acl.txt）。
-  本轮只有 07_Deploy 下的复核脚本与文档改动（rollback_379.ps1 新增 -RemoveState；新增 verify_380.ps1 等）。
+四、本轮生产侧改动
+  无。生产 6 个 GM 文件 + 5 个 .bak_* 哈希与上一轮部署后基线完全一致（EVIDENCE\04-secretdir-acl.txt）。
+  本轮改动只在 07_Deploy（复核脚本/文档）与记忆台账、知识档案。
 
-四、本轮提交（见下方“提交后”段落）
-  提交主题：[G22-380] 379 候选包最终复核（FAIL=0）与 378 登录审计取证工具
+五、本文件的提交位置
+  本文件与 CHECK_SELFCHECK.txt、重算后的 SHA256SUMS.txt 随“G22-380 材料补录”提交入库；
+  该提交之后的最终 HEAD 以 `git -C <repo> rev-parse HEAD` 与 Gitea API 为准（两者应一致）。

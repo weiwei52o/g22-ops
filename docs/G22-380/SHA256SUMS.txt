@@ -1,3 +1,4 @@
+4593DD9A（前 8 位；完整值仅本地保留）  CHECK_SELFCHECK.txt  459 B
 5C7C9A74（前 8 位；完整值仅本地保留）  DEPLOY_READINESS.md  4626 B
 21B8A7AF（前 8 位；完整值仅本地保留）  EVIDENCE\02-check379-rerun.txt  2694 B
 78D9AD26（前 8 位；完整值仅本地保留）  EVIDENCE\03-review-379.txt  5299 B
@@ -5,6 +6,7 @@
 0DD45738（前 8 位；完整值仅本地保留）  EVIDENCE\04b-apppool-identity.txt  1264 B
 9480E334（前 8 位；完整值仅本地保留）  EVIDENCE\06-rollback-removestate.txt  1040 B
 8986C1B8（前 8 位；完整值仅本地保留）  EVIDENCE\07-authlog-baseline.txt  1770 B
+B1AB7E87（前 8 位；完整值仅本地保留）  GIT_STATUS.txt  1866 B
 4FEF0721（前 8 位；完整值仅本地保留）  probe_380_admin.ps1  4181 B
 3B377F84（前 8 位；完整值仅本地保留）  probe_apppool_id.ps1  1238 B
 97377099（前 8 位；完整值仅本地保留）  read_authlog_admin.ps1  2366 B
