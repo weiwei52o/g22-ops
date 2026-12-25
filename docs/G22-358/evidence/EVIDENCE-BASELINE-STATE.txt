@@ -1,0 +1,30 @@
+G22-358 baseline evidence   collected 2026-12-25 08:59:53
+
+role|path|bytes|mtime|sha256|state
+publish-root loose|D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt|8593205|2026-12-24 00:15:36|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F|PRE-358
+alias D:\g22 view|D:\g22\_newshop\server\_master\updates\data\local\xml\ItemDB.china.txt|8593205|2026-12-24 00:15:36|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F|PRE-358
+client-master loose|D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt|8593205|2026-12-24 00:15:36|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F|PRE-358
+server GameServer64_ch1 loose|D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\local\xml\ItemDB.china.txt|8318114|2026-12-14 14:05:45|860AD965CC7A8925CAEB164CC38B79DA48B221D0F9BE6904BE959B20E4AC5E28|OTHER
+staged 358 fix|D:\G22_CENTER\07_Deploy\G22-358\ItemDB.china.txt.358staged|8593169|2026-12-25 08:56:30|E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625|POST-358
+launcher files.txt|D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt|177797|2026-12-24 16:23:03|437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854|OTHER
+launcher files.txt.sig|D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt.sig|344|2026-12-24 16:23:10|B5FF304505D8F99D9AB07F1E87D897354F9151C3487165A6732ABF23C8905118|OTHER
+launcher version.txt|D:\G22_CENTER\01_Server\Production\_master\Launcher\version.txt|6|2026-12-24 16:22:23|3C2E526E7C5EE1799A1B0BE21DAE29EBCF8E465DADF6DE9104053C0A8CC8C657|OTHER
+
+--- fsutil hardlink list (proves the two paths are one physical file) ---
+  \G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt
+
+--- verify358.ps1 output ---
+  === G22-358 verifier  2026-12-25 08:59:53 ===
+  --- loose text table copies ---
+  publish-root loose   PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+  alias D:\g22 view    PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+  client-master loose  PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+  --- launcher manifest ---
+  manifest           177797 B  sha=437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854
+  line PRE-358 hits  1
+  line POST-358 hits 0
+  version.txt        1.5.98
+  --- signature (launcher public key) ---
+  files.txt.sig      344 B   verify=True
+  --- verdict ---
+  STATE: PRE-358  (fix not applied yet)  -- expected before -Commit

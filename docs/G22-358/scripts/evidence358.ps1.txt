@@ -1,0 +1,154 @@
+﻿# G22-358 evidence358.ps1 -- READ-ONLY evidence collector
+#
+# Produces reproducible evidence files under 06_Documentation\G22-358\_evidence:
+#   EVIDENCE-BASELINE-STATE.txt        production state of every file 358 will touch
+#   EVIDENCE-TEXT-KEY.txt              key 48639 / 48640 as it really sits in each layer
+#   EVIDENCE-TEXTTABLE-INVENTORY.txt   every ItemDB.china.txt* copy on the box (>7 MB)
+#   EVIDENCE-MANIFEST.txt              live launcher manifest line + version + sig
+#
+# Writes nothing outside the evidence dir. ASCII file, UTF-8 BOM, parses on 5.1 and 7.
+
+[CmdletBinding()]
+param(
+    [string]$OutDir = 'D:\G22_CENTER\06_Documentation\G22-358\_evidence'
+)
+
+$ErrorActionPreference = 'Stop'
+
+$OLD_SHA = '5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F'
+$NEW_SHA = 'E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625'
+
+$PUB  = 'D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt'
+$CLI  = 'D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt'
+$ALI  = 'D:\g22\_newshop\server\_master\updates\data\local\xml\ItemDB.china.txt'
+$SRVL = 'D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\local\xml\ItemDB.china.txt'
+$LAU  = 'D:\G22_CENTER\01_Server\Production\_master\Launcher'
+$STG  = 'D:\G22_CENTER\07_Deploy\G22-358\ItemDB.china.txt.358staged'
+$PACK_A = 'D:\G22_CENTER\05_Tools\_temp\pack_itemdb.china.txt'
+$PACK_B = 'D:\G22_CENTER\05_Tools\_temp\pack1_xml_itemdb.txt'
+$PACK_C = 'D:\G22_CENTER\05_Tools\_temp\pack1_root_itemdb.txt'
+
+if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir -Force | Out-Null }
+
+function Sha([string]$p) { if (Test-Path -LiteralPath $p) { return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant() } return '<missing>' }
+function Bytes([string]$p) { if (Test-Path -LiteralPath $p) { return (Get-Item -LiteralPath $p).Length } return -1 }
+function MTime([string]$p) { if (Test-Path -LiteralPath $p) { return (Get-Item -LiteralPath $p).LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss') } return '-' }
+
+# return @{ v = value string; kind = ASCII-CJK / HANGUL / MIXED / MISSING ; bytes = length }
+function KeyValue([string]$file, [string]$key) {
+    if (-not (Test-Path -LiteralPath $file)) { return @{ v = '<file missing>'; kind = 'MISSING'; bytes = 0 } }
+    $txt = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($file))
+    $m = [regex]::Match($txt, '(?m)^' + $key + "`t([^`r`n]*)")
+    if (-not $m.Success) { return @{ v = '<key missing>'; kind = 'MISSING'; bytes = 0 } }
+    $v = $m.Groups[1].Value
+    $kind = 'ASCII'
+    if ($v -match '[\uAC00-\uD7A3\u1100-\u11FF]') { $kind = 'HANGUL' }
+    elseif ($v -match '[\u4e00-\u9FFF]') { $kind = 'CJK' }
+    else { $kind = 'ASCII' }
+    if (($kind -ne 'HANGUL') -and ($v -match '[\u4e00-\u9FFF]')) { $kind = 'CJK' }
+    return @{ v = $v; kind = $kind; bytes = [Text.Encoding]::UTF8.GetByteCount($v) }
+}
+
+# ---------------------------------------------------------------- 1. baseline state
+$o = New-Object System.Collections.ArrayList
+$o.Add('G22-358 baseline evidence   collected ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) | Out-Null
+$o.Add('') | Out-Null
+$o.Add('role|path|bytes|mtime|sha256|state') | Out-Null
+$rows = @(
+    @{ r = 'publish-root loose'; p = $PUB },
+    @{ r = 'alias D:\g22 view';  p = $ALI },
+    @{ r = 'client-master loose'; p = $CLI },
+    @{ r = 'server GameServer64_ch1 loose'; p = $SRVL },
+    @{ r = 'staged 358 fix'; p = $STG },
+    @{ r = 'launcher files.txt'; p = (Join-Path $LAU 'files.txt') },
+    @{ r = 'launcher files.txt.sig'; p = (Join-Path $LAU 'files.txt.sig') },
+    @{ r = 'launcher version.txt'; p = (Join-Path $LAU 'version.txt') }
+)
+foreach ($x in $rows) {
+    $s = Sha $x.p
+    $st = 'OTHER'
+    if ($s -eq $OLD_SHA) { $st = 'PRE-358' }
+    elseif ($s -eq $NEW_SHA) { $st = 'POST-358' }
+    $o.Add(($x.r + '|' + $x.p + '|' + (Bytes $x.p) + '|' + (MTime $x.p) + '|' + $s + '|' + $st)) | Out-Null
+}
+$o.Add('') | Out-Null
+$o.Add('--- fsutil hardlink list (proves the two paths are one physical file) ---') | Out-Null
+$hl = & fsutil hardlink list $PUB 2>&1 | Out-String
+foreach ($l in ($hl -split "`r?`n")) { if ($l.Trim()) { $o.Add('  ' + $l.Trim()) | Out-Null } }
+$o.Add('') | Out-Null
+$o.Add('--- verify358.ps1 output ---') | Out-Null
+$v = & pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\G22_CENTER\07_Deploy\G22-358\verify358.ps1' 2>&1 | Out-String
+foreach ($l in ($v -split "`r?`n")) { if ($l.Trim()) { $o.Add('  ' + $l.Trim()) | Out-Null } }
+$f1 = Join-Path $OutDir 'EVIDENCE-BASELINE-STATE.txt'
+$o | Set-Content -LiteralPath $f1 -Encoding UTF8
+
+# ---------------------------------------------------------------- 2. key evidence
+$o2 = New-Object System.Collections.ArrayList
+$o2.Add('G22-358 key 48639 / 48640 evidence   collected ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) | Out-Null
+$o2.Add('item: ItemID 92392  Text_Name1=_LT[xml.itemdb.48639]  Text_Desc1=_LT[xml.itemdb.48640]') | Out-Null
+$o2.Add('') | Out-Null
+$o2.Add('layer|file|bytes|sha256|48639 kind|48639 value|48640 kind|48640 bytes|48640 value') | Out-Null
+$srcs = @(
+    @{ n = 'pack 470_SQ.pack -> local\xml\itemdb.china.txt'; p = $PACK_A },
+    @{ n = 'pack pack20250523.pack1 -> local\xml\ItemDB.china.txt'; p = $PACK_B },
+    @{ n = 'pack pack20250523.pack1 -> local\ItemDB.china.txt'; p = $PACK_C },
+    @{ n = 'loose publish-root (client really reads these bytes)'; p = $PUB },
+    @{ n = 'loose client-master'; p = $CLI },
+    @{ n = 'loose server GameServer64_ch1'; p = $SRVL },
+    @{ n = 'staged 358 fix'; p = $STG }
+)
+foreach ($s in $srcs) {
+    $a = KeyValue $s.p '48639'
+    $b = KeyValue $s.p '48640'
+    $o2.Add(($s.n + '|' + $s.p + '|' + (Bytes $s.p) + '|' + (Sha $s.p) + '|' + $a.kind + '|' + $a.v + '|' + $b.kind + '|' + $b.bytes + '|' + $b.v)) | Out-Null
+}
+$o2.Add('') | Out-Null
+$o2.Add('reading: HANGUL value in 48640 = the tooltip cannot be drawn by the Chinese client font') | Out-Null
+$o2.Add('         (every Hangul syllable has no glyph -> renders as ?), which is exactly the reported symptom.') | Out-Null
+$f2 = Join-Path $OutDir 'EVIDENCE-TEXT-KEY.txt'
+$o2 | Set-Content -LiteralPath $f2 -Encoding UTF8
+
+# ---------------------------------------------------------------- 3. inventory
+$o3 = New-Object System.Collections.ArrayList
+$o3.Add('G22-358 inventory of every ItemDB.china.txt* copy > 7 MB on D:\G22_CENTER') | Out-Null
+$o3.Add('collected ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) | Out-Null
+$o3.Add('purpose: prove that NO copy on this machine carries a Chinese translation of key 48640') | Out-Null
+$o3.Add('') | Out-Null
+$o3.Add('path|bytes|48640 kind|48640 bytes|sha256') | Out-Null
+$all = Get-ChildItem -LiteralPath 'D:\G22_CENTER' -Recurse -File -ErrorAction SilentlyContinue |
+       Where-Object { $_.Name -like 'ItemDB.china.txt*' -and $_.Length -gt 7000000 }
+$n = 0; $hangul = 0; $cjk = 0
+foreach ($f in ($all | Sort-Object FullName)) {
+    $b = KeyValue $f.FullName '48640'
+    if ($b.kind -eq 'HANGUL') { $hangul++ } elseif ($b.kind -eq 'CJK') { $cjk++ }
+    $o3.Add(($f.FullName + '|' + $f.Length + '|' + $b.kind + '|' + $b.bytes + '|' + (Sha $f.FullName))) | Out-Null
+    $n++
+}
+$o3.Add('') | Out-Null
+$o3.Add(('total copies = ' + $n + '   key 48640 HANGUL = ' + $hangul + '   CJK = ' + $cjk)) | Out-Null
+$o3.Add('conclusion: no official Chinese text for 48640 exists locally -> the only defensible fix is a') | Out-Null
+$o3.Add('            faithful translation of the official Korean source, clearly labelled as a translation.') | Out-Null
+$f3 = Join-Path $OutDir 'EVIDENCE-TEXTTABLE-INVENTORY.txt'
+$o3 | Set-Content -LiteralPath $f3 -Encoding UTF8
+
+# ---------------------------------------------------------------- 4. manifest
+$o4 = New-Object System.Collections.ArrayList
+$o4.Add('G22-358 launcher manifest evidence   collected ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) | Out-Null
+$o4.Add('') | Out-Null
+$mb = [IO.File]::ReadAllBytes((Join-Path $LAU 'files.txt'))
+$mt = [Text.Encoding]::UTF8.GetString($mb)
+$o4.Add(('files.txt bytes=' + $mb.Length + '  lines=' + (([regex]::Matches($mt, "`n")).Count) + '  CRLF=' + $mt.Contains("`r`n") + '  BOM=' + ($mb[0] -eq 0xEF))) | Out-Null
+$o4.Add(('files.txt sha256=' + (Sha (Join-Path $LAU 'files.txt')))) | Out-Null
+$o4.Add(('version.txt=' + ((Get-Content -LiteralPath (Join-Path $LAU 'version.txt') -Raw).Trim()) + '  bytes=' + (Bytes (Join-Path $LAU 'version.txt')))) | Out-Null
+$o4.Add(('files.txt.sig bytes=' + (Bytes (Join-Path $LAU 'files.txt.sig')) + '  sha256=' + (Sha (Join-Path $LAU 'files.txt.sig')))) | Out-Null
+$o4.Add('') | Out-Null
+$o4.Add('lines that mention the 358 target:') | Out-Null
+foreach ($l in ($mt -split "`n")) {
+    if ($l -match 'ItemDB\.china\.txt' -or $l -match '470_SQ\.pack' -or $l -match 'pack20250523\.pack1') { $o4.Add('  ' + $l.TrimEnd("`r")) | Out-Null }
+}
+$f4 = Join-Path $OutDir 'EVIDENCE-MANIFEST.txt'
+$o4 | Set-Content -LiteralPath $f4 -Encoding UTF8
+
+Write-Host 'evidence written:'
+foreach ($f in @($f1, $f2, $f3, $f4)) { Write-Host ('  ' + $f + '  ' + (Bytes $f) + ' B') }
+Write-Host ('inventory copies scanned = ' + $n + '  (HANGUL 48640 = ' + $hangul + ', CJK = ' + $cjk + ')')

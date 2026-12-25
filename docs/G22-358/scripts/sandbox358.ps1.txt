@@ -1,0 +1,235 @@
+﻿# G22-358 sandbox358.ps1 -- all write tests happen on a private replica, production is only READ
+#
+#   1. builds a sandbox replica of the 5 real files + the staged file
+#   2. generates *_sandbox.ps1 from the real scripts by literal path substitution
+#      (the only thing that changes is WHERE they point)
+#   3. positive path: verify PRE -> apply dry-run -> apply commit -> verify POST ->
+#      rollback dry-run -> rollback commit -> verify PRE -> full-tree hash == baseline
+#   4. negative path: staged missing / staged corrupt / target third-state / manifest
+#      pre-state wrong / rollback without backup -- each must fail BEFORE writing
+#   5. writes a timestamped transcript + tree-hash files into the output dir
+#
+# Production paths are only ever read (Get-FileHash / ReadAllBytes). No write outside _sandbox.
+
+[CmdletBinding()]
+param(
+    [string]$OutDir = 'D:\G22_CENTER\07_Deploy\G22-358\_sandbox',
+    [Parameter(Mandatory=$true)][string]$PrivKey
+)
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+
+$SRC      = 'D:\G22_CENTER\07_Deploy\G22-358'
+$PROD_UPD = 'D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt'
+$PROD_CLI = 'D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt'
+$PROD_ALI = 'D:\g22\_newshop\server\_master\updates\data\local\xml\ItemDB.china.txt'
+$PROD_LAU = 'D:\G22_CENTER\01_Server\Production\_master\Launcher'
+$PROD_BAK = 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-358'
+
+$OLD_SHA = '5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F'
+$NEW_SHA = 'E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625'
+$OLD_VER = '1.5.98'
+$NEW_VER = '1.5.99'
+
+$stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+$script:log = New-Object System.Collections.ArrayList
+$script:fail = 0
+$script:pass = 0
+
+function Say([string]$s) { Write-Host $s; $script:log.Add($s) | Out-Null }
+function Case([string]$name, [bool]$ok) {
+    if ($ok) { $script:pass++; Say ('[PASS] ' + $name) } else { $script:fail++; Say ('[FAIL] ' + $name) }
+}
+function Sha([string]$p) {
+    if (-not (Test-Path -LiteralPath $p)) { return '<missing>' }
+    return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant()
+}
+
+$SB  = Join-Path $OutDir 'replica'
+$UP  = Join-Path $SB 'updates\data\local\xml'
+$CL  = Join-Path $SB 'Client\data\local\xml'
+$LA  = Join-Path $SB 'Launcher'
+$BAK = Join-Path $SB 'backups'
+$PUB = Join-Path $UP 'ItemDB.china.txt'
+$CLI = Join-Path $CL 'ItemDB.china.txt'
+$SGN = Join-Path $SRC 'ItemDB.china.txt.358staged'
+$REALKEY = $PrivKey
+
+if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir -Force | Out-Null }
+
+function Reset-Replica {
+    foreach ($d in @($UP, $CL, $LA, $BAK)) {
+        if (Test-Path -LiteralPath $d) {
+            $n = 0
+            while ($true) {
+                try { Remove-Item -LiteralPath $d -Recurse -Force -ErrorAction Stop; break }
+                catch { $n++; if ($n -ge 8) { throw }; Start-Sleep -Milliseconds 400 }
+            }
+        }
+        New-Item -ItemType Directory -Path $d -Force | Out-Null
+    }
+    Copy-Item -LiteralPath $PROD_UPD -Destination $PUB -Force
+    Copy-Item -LiteralPath $PROD_CLI -Destination $CLI -Force
+    Copy-Item -LiteralPath ($PROD_LAU + '\files.txt')     -Destination (Join-Path $LA 'files.txt') -Force
+    Copy-Item -LiteralPath ($PROD_LAU + '\files.txt.sig') -Destination (Join-Path $LA 'files.txt.sig') -Force
+    Copy-Item -LiteralPath ($PROD_LAU + '\version.txt')   -Destination (Join-Path $LA 'version.txt') -Force
+    Copy-Item -LiteralPath $SGN -Destination (Join-Path $SB 'ItemDB.china.txt.358staged') -Force
+}
+
+function Gen-Scripts {
+    foreach ($n in @('apply', 'rollback', 'verify358')) {
+        $t = [IO.File]::ReadAllText((Join-Path $SRC ($n + '.ps1')))
+        $t = $t.Replace($PROD_UPD, $PUB)
+        $t = $t.Replace($PROD_CLI, $CLI)
+        $t = $t.Replace($PROD_ALI, $PUB)
+        $t = $t.Replace(($PROD_LAU + '\'), ($LA + '\'))
+        $t = $t.Replace($PROD_LAU, $LA)
+        $t = $t.Replace($PROD_BAK, $BAK)
+        [IO.File]::WriteAllText((Join-Path $SB ($n + '_sandbox.ps1')), $t, (New-Object System.Text.UTF8Encoding($true)))
+    }
+}
+
+function Run([string]$scriptName, [string[]]$extra) {
+    $p = Join-Path $SB ($scriptName + '_sandbox.ps1')
+    if ($scriptName -eq 'apply') { $extra = $extra + @('-PrivKey', $REALKEY) }
+    $argv = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $p) + $extra
+    $o = & pwsh @argv 2>&1 | Out-String
+    $code = $LASTEXITCODE
+    $script:log.Add('--- ' + (Split-Path $p -Leaf) + ' ' + ($extra -join ' ') + '  (exit ' + $code + ')') | Out-Null
+    foreach ($l in ($o -split "`r?`n")) { if ($l.Trim() -ne '') { $script:log.Add('    ' + $l) } }
+    return @{ code = $code; out = $o }
+}
+
+function TreeHash([string]$path, [string]$file) {
+    $rows = Get-ChildItem -LiteralPath $path -Recurse -File |
+        Where-Object { $_.FullName -notmatch '\\backups\\' -and $_.Name -notmatch '\.bak[\._]' } |
+        Sort-Object FullName | ForEach-Object {
+            (($_.FullName.Substring($path.Length).TrimStart('\')) + '|' + $_.Length + '|' +
+             (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToUpperInvariant())
+        }
+    $rows | Set-Content -LiteralPath $file -Encoding ASCII
+    return (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToUpperInvariant()
+}
+
+function ManagedHash {
+    $r = foreach ($p in @($PUB, $CLI, (Join-Path $LA 'files.txt'), (Join-Path $LA 'files.txt.sig'), (Join-Path $LA 'version.txt'))) {
+        ((Split-Path $p -Leaf) + '|' + (Sha $p))
+    }
+    return ($r -join ';')
+}
+
+function ManifestBytes([string]$p) { return [IO.File]::ReadAllBytes($p) }
+
+Say ('=== G22-358 sandbox run ' + $stamp + ' ===')
+Say 'production read-only inputs (must all be PRE-358):'
+Say ('  publish loose ' + (Sha $PROD_UPD))
+Say ('  client loose  ' + (Sha $PROD_CLI))
+Say ('  alias D:\g22  ' + (Sha $PROD_ALI))
+Say ('  files.txt     ' + (Sha ($PROD_LAU + '\files.txt')))
+if ((Sha $PROD_UPD) -ne $OLD_SHA -or (Sha $PROD_CLI) -ne $OLD_SHA -or (Sha $PROD_ALI) -ne $OLD_SHA) {
+    Say '[ABORT] production is not in the expected PRE-358 state'
+    exit 2
+}
+
+# ================================================================ positive path
+Reset-Replica
+Gen-Scripts
+$baseTree = TreeHash $SB (Join-Path $OutDir ('tree.baseline.' + $stamp + '.txt'))
+$baseManaged = ManagedHash
+Say ('baseline tree hash    : ' + $baseTree)
+Say ('baseline managed files : ' + $baseManaged)
+
+$r = Run 'verify358' @()
+Case 'V1 verify on fresh replica says PRE-358 + signature OK' (($r.out -match 'STATE: PRE-358') -and ($r.out -match 'verify=True'))
+
+$r = Run 'apply' @()
+Case 'A0 apply DRY-RUN exits 0 and writes nothing' (($r.code -eq 0) -and ($r.out -match 'DRY-RUN') -and ((Sha $PUB) -eq $OLD_SHA))
+
+$r = Run 'apply' @('-Commit')
+Case 'A1 apply COMMIT passes and installs new bytes on both copies' (($r.code -eq 0) -and ((Sha $PUB) -eq $NEW_SHA) -and ((Sha $CLI) -eq $NEW_SHA))
+
+$mb = ManifestBytes (Join-Path $LA 'files.txt')
+$mt = [Text.Encoding]::UTF8.GetString($mb)
+Case 'A2 manifest carries new size+sha line' ($mt.Contains('data/local/xml/ItemDB.china.txt|8593169|e2302bf5be9a18b51d4f1e7aea4d173a9aaeea16853e13498e8f25c504e9d625'))
+Case 'A3 manifest LF-only, no BOM, same line count' ((-not $mt.Contains("`r`n")) -and (-not ($mb[0] -eq 0xEF -and $mb[1] -eq 0xBB)) -and (([regex]::Matches($mt, "`n")).Count -eq ([regex]::Matches([Text.Encoding]::UTF8.GetString((ManifestBytes ($PROD_LAU + '\files.txt'))), "`n")).Count))
+Case 'A4 version.txt == 1.5.99' (((Get-Content -LiteralPath (Join-Path $LA 'version.txt') -Raw).Trim()) -eq $NEW_VER)
+Case 'A5 sig is 344 B' ((Get-Item -LiteralPath (Join-Path $LA 'files.txt.sig')).Length -eq 344)
+
+$r = Run 'verify358' @()
+Case 'V2 verify after apply says POST-358 + signature OK' (($r.out -match 'STATE: POST-358') -and ($r.out -match 'verify=True'))
+
+$r = Run 'apply' @('-Commit')
+Case 'A6 second apply refused by pre-check, post bytes untouched' (($r.code -ne 0) -and ($r.out -match '\[FAIL\]') -and ((Sha $PUB) -eq $NEW_SHA))
+
+$stampB = ((Get-ChildItem -LiteralPath $BAK -Filter 'files.txt.*' | Select-Object -First 1).Name -replace '^files\.txt\.', '')
+Say ('backup stamp from apply: ' + $stampB)
+
+$r = Run 'rollback' @('-BackupStamp', $stampB)
+Case 'R0 rollback DRY-RUN exits 0 and writes nothing' (($r.code -eq 0) -and ((Sha $PUB) -eq $NEW_SHA))
+
+$r = Run 'rollback' @('-BackupStamp', $stampB, '-Commit')
+Case 'R1 rollback COMMIT restores PRE bytes on both copies' (($r.code -eq 0) -and ((Sha $PUB) -eq $OLD_SHA) -and ((Sha $CLI) -eq $OLD_SHA))
+Case 'R2 version.txt back to 1.5.98' (((Get-Content -LiteralPath (Join-Path $LA 'version.txt') -Raw).Trim()) -eq $OLD_VER)
+
+$r = Run 'verify358' @()
+Case 'V3 verify after rollback says PRE-358 + signature OK' (($r.out -match 'STATE: PRE-358') -and ($r.out -match 'verify=True'))
+
+$afterTree = TreeHash $SB (Join-Path $OutDir ('tree.after-rollback.' + $stamp + '.txt'))
+$afterManaged = ManagedHash
+Case 'T1 replica tree byte-identical to baseline after apply+rollback round trip' ($baseTree -eq $afterTree)
+Case 'T1b the 5 managed files carry exactly the baseline hashes again' ($baseManaged -eq $afterManaged)
+Say ('after-roundtrip tree   : ' + $afterTree)
+Say ('after-roundtrip managed: ' + $afterManaged)
+$byp = Get-ChildItem -LiteralPath $SB -Recurse -File | Where-Object { $_.Name -match '\.bak[\._]' } | ForEach-Object { $_.FullName.Substring($SB.Length) }
+Say ('signer byproducts left (expected, same style as production): ' + ((@($byp) -join ', ')))
+
+# ================================================================ negative path
+function NegCase([string]$name, [scriptblock]$setup, [string]$scriptName, [string[]]$extra, [string]$mustMatch, [string]$guard) {
+    Reset-Replica; Gen-Scripts
+    & $setup
+    $g0 = Sha $guard
+    $res = Run $scriptName $extra
+    $g1 = Sha $guard
+    $ok = ($res.code -ne 0) -and ($res.out -match $mustMatch) -and ($g0 -eq $g1)
+    Case $name $ok
+    if (-not $ok) { Say ('        exit=' + $res.code + '  guard ' + $g0 + ' -> ' + $g1) }
+}
+
+NegCase 'N1 staged file missing -> abort before any write' {
+    Remove-Item -LiteralPath (Join-Path $SB 'ItemDB.china.txt.358staged') -Force
+} 'apply' @('-Commit') 'staged file missing' $PUB
+
+NegCase 'N2 staged file corrupted -> abort before any write' {
+    $p = Join-Path $SB 'ItemDB.china.txt.358staged'
+    $b = [IO.File]::ReadAllBytes($p); $b[$b.Length - 100] = $b[$b.Length - 100] -bxor 0xFF
+    [IO.File]::WriteAllBytes($p, $b)
+} 'apply' @('-Commit') 'staged sha' $PUB
+
+NegCase 'N3 second target in third state -> abort before any write' {
+    $p = Join-Path $SB 'Client\data\local\xml\ItemDB.china.txt'
+    $b = [IO.File]::ReadAllBytes($p); $b[1000] = $b[1000] -bxor 0x01
+    [IO.File]::WriteAllBytes($p, $b)
+} 'apply' @('-Commit') 'target sha mismatch' $PUB
+
+NegCase 'N4 manifest pre-state wrong -> abort before any write' {
+    $p = Join-Path $LA 'files.txt'
+    $t = [IO.File]::ReadAllText($p)
+    $t = $t.Replace('|8593205|5f398a575e5f28305ed7ec6d7f2d73b0d16c6dc197bac90c6049d06444ef591f', '|8593205|0000000000000000000000000000000000000000000000000000000000000000')
+    [IO.File]::WriteAllText($p, $t, (New-Object System.Text.UTF8Encoding($false)))
+} 'apply' @('-Commit') 'manifest old line occurrences' $PUB
+
+Reset-Replica; Gen-Scripts
+$b = [IO.File]::ReadAllBytes($PUB); $b[2000] = $b[2000] -bxor 0x01
+[IO.File]::WriteAllBytes($PUB, $b)
+$guard = Sha $PUB
+$res = Run 'rollback' @('-BackupStamp', 'nonexistent_stamp', '-Commit')
+Case 'N5 rollback with missing backup stamp refuses, guarded file untouched' (($res.code -ne 0) -and ($res.out -match 'backup file missing') -and ((Sha $PUB) -eq $guard))
+
+Say ''
+Say ('=== RESULT: PASS=' + $script:pass + '  FAIL=' + $script:fail + ' ===')
+$tf = Join-Path $OutDir ('SANDBOX-TRANSCRIPT.' + $stamp + '.txt')
+$script:log | Set-Content -LiteralPath $tf -Encoding UTF8
+Say ('transcript: ' + $tf)
+if ($script:fail -gt 0) { exit 1 }
+exit 0

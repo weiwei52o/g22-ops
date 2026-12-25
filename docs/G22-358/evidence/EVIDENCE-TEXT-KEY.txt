@@ -1,0 +1,14 @@
+G22-358 key 48639 / 48640 evidence   collected 2026-12-25 08:59:53
+item: ItemID 92392  Text_Name1=_LT[xml.itemdb.48639]  Text_Desc1=_LT[xml.itemdb.48640]
+
+layer|file|bytes|sha256|48639 kind|48639 value|48640 kind|48640 bytes|48640 value
+pack 470_SQ.pack -> local\xml\itemdb.china.txt|D:\G22_CENTER\05_Tools\_temp\pack_itemdb.china.txt|8593625|053AF0C5DAB3C60346AFB46C0422DD2F743DEFE64F4807457CBECEC9B74C563F|HANGUL|이웨카의 수정 구슬|HANGUL|180|이웨카의 빛과 마나를 듬뿍 머금은 수정 구슬. 이 수정 구슬을 깰 때 응축되어있던 신비한 힘의 효과로 인해 무엇인가로 변한다고 한다.
+pack pack20250523.pack1 -> local\xml\ItemDB.china.txt|D:\G22_CENTER\05_Tools\_temp\pack1_xml_itemdb.txt|8318876|BD42F323B1F3BA1E96B42A45CD4D6A32788D27A397FB32906CB34CA922CD7E81|HANGUL|이웨카의 수정 구슬|HANGUL|180|이웨카의 빛과 마나를 듬뿍 머금은 수정 구슬. 이 수정 구슬을 깰 때 응축되어있던 신비한 힘의 효과로 인해 무엇인가로 변한다고 한다.
+pack pack20250523.pack1 -> local\ItemDB.china.txt|D:\G22_CENTER\05_Tools\_temp\pack1_root_itemdb.txt|8318530|A8B4C5609BA6DA2CC550FFCE713F6945194D00F9E0FA39D8D0AD1194C1B6906A|HANGUL|이웨카의 수정 구슬|HANGUL|180|이웨카의 빛과 마나를 듬뿍 머금은 수정 구슬. 이 수정 구슬을 깰 때 응축되어있던 신비한 힘의 효과로 인해 무엇인가로 변한다고 한다.
+loose publish-root (client really reads these bytes)|D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt|8593205|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F|CJK|伊维卡的结晶珠|HANGUL|180|이웨카의 빛과 마나를 듬뿍 머금은 수정 구슬. 이 수정 구슬을 깰 때 응축되어있던 신비한 힘의 효과로 인해 무엇인가로 변한다고 한다.
+loose client-master|D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt|8593205|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F|CJK|伊维卡的结晶珠|HANGUL|180|이웨카의 빛과 마나를 듬뿍 머금은 수정 구슬. 이 수정 구슬을 깰 때 응축되어있던 신비한 힘의 효과로 인해 무엇인가로 변한다고 한다.
+loose server GameServer64_ch1|D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\local\xml\ItemDB.china.txt|8318114|860AD965CC7A8925CAEB164CC38B79DA48B221D0F9BE6904BE959B20E4AC5E28|CJK|100点卷|HANGUL|180|이웨카의 빛과 마나를 듬뿍 머금은 수정 구슬. 이 수정 구슬을 깰 때 응축되어있던 신비한 힘의 효과로 인해 무엇인가로 변한다고 한다.
+staged 358 fix|D:\G22_CENTER\07_Deploy\G22-358\ItemDB.china.txt.358staged|8593169|E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625|CJK|伊维卡的结晶珠|CJK|144|蕴含着伊维卡之光与充沛魔力的结晶珠。据说打碎这颗结晶珠时，其中凝聚的神秘力量会使其变成某种东西。
+
+reading: HANGUL value in 48640 = the tooltip cannot be drawn by the Chinese client font
+         (every Hangul syllable has no glyph -> renders as ?), which is exactly the reported symptom.

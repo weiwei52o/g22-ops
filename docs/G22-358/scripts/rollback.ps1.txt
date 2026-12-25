@@ -1,0 +1,116 @@
+﻿# G22-358 rollback.ps1 -- restore what apply.ps1 changed, nothing else
+#
+# Restores (from the backup stamp produced by apply.ps1):
+#   * publish-root loose text table + client-master loose text table
+#   * Launcher files.txt, files.txt.sig, version.txt
+# Verifies: every restore target must currently hold the NEW bytes (otherwise refuse:
+# it means someone else changed it and a blind restore would destroy that change),
+# and after restore every hash must equal the recorded OLD hash.
+#
+# default is DRY-RUN; -Commit to write.  ASCII-only on purpose.
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$BackupStamp,
+    [switch]$Commit,
+    [string]$BackupRoot = 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-358'
+)
+
+$ErrorActionPreference = 'Stop'
+
+$NEW_SHA = 'E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625'
+$OLD_SHA = '5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F'
+$OLD_VER = '1.5.98'
+
+$TARGETS = @(
+    'D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt',
+    'D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt'
+)
+$ALIAS    = 'D:\g22\_newshop\server\_master\updates\data\local\xml\ItemDB.china.txt'
+$MANIFEST = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt'
+$SIG      = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt.sig'
+$VERFILE  = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\version.txt'
+$PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+
+$pairs = @(
+    @{ bak = (Join-Path $BackupRoot ('ItemDB.china.txt.publishroot.' + $BackupStamp)); dst = $TARGETS[0]; kind = 'text' },
+    @{ bak = (Join-Path $BackupRoot ('ItemDB.china.txt.clientmaster.' + $BackupStamp)); dst = $TARGETS[1]; kind = 'text' },
+    @{ bak = (Join-Path $BackupRoot ('files.txt.' + $BackupStamp)); dst = $MANIFEST; kind = 'manifest' },
+    @{ bak = (Join-Path $BackupRoot ('files.txt.sig.' + $BackupStamp)); dst = $SIG; kind = 'sig' },
+    @{ bak = (Join-Path $BackupRoot ('version.txt.' + $BackupStamp)); dst = $VERFILE; kind = 'version' }
+)
+
+function Get-Sha([string]$p) {
+    if (-not (Test-Path -LiteralPath $p)) { return $null }
+    return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant()
+}
+function Fail([string]$m) { Write-Host ('[FAIL] ' + $m) -ForegroundColor Red; exit 1 }
+function Ok([string]$m) { Write-Host ('[ OK ] ' + $m) -ForegroundColor Green }
+
+$mode = 'DRY-RUN'
+if ($Commit) { $mode = 'COMMIT' }
+Write-Host ('=== G22-358 rollback  stamp=' + $BackupStamp + '  mode=' + $mode + ' ===')
+
+# ---------------- pre-checks ----------------
+foreach ($p in $pairs) {
+    if (-not (Test-Path -LiteralPath $p.bak)) { Fail ('backup file missing: ' + $p.bak) }
+}
+Ok 'all 5 backup files present'
+
+foreach ($p in $pairs | Where-Object { $_.kind -eq 'text' }) {
+    $s = Get-Sha $p.dst
+    if ($s -eq $null) { Fail ('target missing: ' + $p.dst) }
+    if ($s -ne $NEW_SHA) {
+        Fail ('target is not in the post-apply state (' + $s + '): ' + $p.dst + ' -- refusing to overwrite a third state')
+    }
+}
+Ok 'both text targets currently hold the post-apply bytes'
+
+$manTxt = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($MANIFEST))
+if (-not $manTxt.Contains('data/local/xml/ItemDB.china.txt|8593169|e2302bf5be9a18b51d4f1e7aea4d173a9aaeea16853e13498e8f25c504e9d625')) {
+    Fail 'files.txt does not carry the post-apply line -- refusing (third state)'
+}
+Ok 'files.txt carries the post-apply line'
+
+if (-not $Commit) {
+    Write-Host ''
+    Write-Host '[DRY-RUN] would restore 5 files from ' + $BackupRoot
+    foreach ($p in $pairs) { Write-Host ('          ' + $p.bak + '  ->  ' + $p.dst) }
+    Write-Host ('[DRY-RUN] expected state after restore: text ' + $OLD_SHA + ' / version ' + $OLD_VER)
+    exit 0
+}
+
+# ---------------- restore ----------------
+foreach ($p in $pairs) {
+    Copy-Item -LiteralPath $p.bak -Destination $p.dst -Force
+    if ($p.kind -eq 'text') {
+        $s = Get-Sha $p.dst
+        if ($s -ne $OLD_SHA) { Fail ('restored hash != old hash: ' + $p.dst + ' = ' + $s) }
+        Ok ('restored + verified: ' + $p.dst)
+    } else {
+        Ok ('restored: ' + $p.dst)
+    }
+}
+if ((Get-Sha $ALIAS) -ne $OLD_SHA) { Fail 'alias view does not see the restored bytes' }
+Ok 'alias view sees the restored bytes'
+
+$ver = (Get-Content -LiteralPath $VERFILE -Raw).Trim()
+if ($ver -ne $OLD_VER) { Fail ('version.txt after restore = ' + $ver) }
+Ok ('version.txt = ' + $ver)
+
+# signature must verify against the restored manifest + restored version
+$man = [IO.File]::ReadAllBytes($MANIFEST)
+$sha = ([BitConverter]::ToString(([Security.Cryptography.SHA256]::Create()).ComputeHash($man)) -replace '-', '').ToLowerInvariant()
+$canon = "G20S2-MANIFEST`n$ver`n$sha"
+$pubXml = Get-Content -LiteralPath $PUBKEY -Raw
+if ($pubXml -notmatch '<RSAKeyValue>') { $pubXml = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($pubXml.Trim())) }
+$rsa = New-Object Security.Cryptography.RSACryptoServiceProvider
+$rsa.FromXmlString($pubXml)
+$sigOk = $rsa.VerifyData([Text.Encoding]::UTF8.GetBytes($canon), 'SHA256', [Convert]::FromBase64String((Get-Content -LiteralPath $SIG -Raw).Trim()))
+if (-not $sigOk) { Fail 'restored signature does not verify' }
+Ok 'restored manifest signature verifies'
+
+Write-Host ''
+Write-Host '=== RESULT: PASS (rolled back to pre-apply state) ==='
+Write-Host ('text table : ' + (Get-Item -LiteralPath $TARGETS[0]).Length + ' B  ' + $OLD_SHA)
+Write-Host ('version    : ' + $ver)

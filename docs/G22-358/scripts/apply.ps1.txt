@@ -1,0 +1,194 @@
+﻿# G22-358 apply.ps1 -- publish the corrected ItemDB text table line (key 48640)
+#
+# Scope (STRICT):
+#   * only touches: the loose text table (2 physical copies) + Launcher manifest line + manifest signature + version.txt
+#   * does NOT touch any .pack, does NOT rebuild any pack, does NOT start/stop services, does NOT touch the database
+#   * default is DRY-RUN; production write requires -Commit
+#
+# Design notes:
+#   * full byte-level backup + manifest csv before any write, hashes verified right after backup
+#   * every write is followed by a re-read + SHA256 check; mismatch = stop and report written/not-written
+#   * ASCII-only source on purpose (parses identically under PowerShell 5.1 and 7)
+
+[CmdletBinding()]
+param(
+    [switch]$Commit,
+    [string]$Staged = (Join-Path $PSScriptRoot 'ItemDB.china.txt.358staged'),
+    [string]$BackupRoot = 'D:\G22_CENTER\03_Project_Memory\_backups\20261225_G22-358',
+    [string]$NewVersion = '1.5.99',
+    [string]$PrivKey = ''
+)
+
+$ErrorActionPreference = 'Stop'
+
+# ---------------- constants (must match the review package exactly) ----------------
+$NEW_SIZE = 8593169
+$NEW_SHA  = 'E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625'
+$OLD_SIZE = 8593205
+$OLD_SHA  = '5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F'
+$OLD_VER  = '1.5.98'
+
+$TARGETS = @(
+    'D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt',
+    'D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt'
+)
+$ALIAS   = 'D:\g22\_newshop\server\_master\updates\data\local\xml\ItemDB.china.txt'
+$MANIFEST = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt'
+$SIG      = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt.sig'
+$VERFILE  = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\version.txt'
+$SIGNER   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\签名更新清单.ps1'
+$PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+# launcher signing private key is supplied at run time via -PrivKey (never hardcoded, never committed)
+
+$MANIFEST_REL = 'data/local/xml/ItemDB.china.txt'
+$OLD_LINE = ($MANIFEST_REL + '|' + $OLD_SIZE + '|' + $OLD_SHA.ToLowerInvariant())
+$NEW_LINE = ($MANIFEST_REL + '|' + $NEW_SIZE + '|' + $NEW_SHA.ToLowerInvariant())
+
+$stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+$mode  = if ($Commit) { 'COMMIT' } else { 'DRY-RUN' }
+$written = New-Object System.Collections.ArrayList
+
+function Get-Sha([string]$p) {
+    if (-not (Test-Path -LiteralPath $p)) { return $null }
+    return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant()
+}
+function Fail([string]$msg) {
+    Write-Host ''
+    Write-Host ("[FAIL] " + $msg) -ForegroundColor Red
+    if ($written.Count -gt 0) {
+        Write-Host ('[STATE] already written in this run:')
+        foreach ($w in $written) { Write-Host ('         ' + $w) }
+    } else {
+        Write-Host '[STATE] nothing written in this run'
+    }
+    exit 1
+}
+function Ok([string]$msg) { Write-Host ("[ OK ] " + $msg) -ForegroundColor Green }
+
+Write-Host ('=== G22-358 apply  mode=' + $mode + '  stamp=' + $stamp + ' ===')
+
+# ---------------- 1. pre-checks (all before any write) ----------------
+if (-not (Test-Path -LiteralPath $Staged)) { Fail ('staged file missing: ' + $Staged) }
+$st = Get-Item -LiteralPath $Staged
+$stSha = Get-Sha $Staged
+if ($st.Length -ne $NEW_SIZE) { Fail ('staged size ' + $st.Length + ' != ' + $NEW_SIZE) }
+if ($stSha -ne $NEW_SHA)     { Fail ('staged sha  ' + $stSha + ' != ' + $NEW_SHA) }
+Ok ('staged  ' + $st.Length + ' B  ' + $stSha)
+
+foreach ($t in $TARGETS) {
+    if (-not (Test-Path -LiteralPath $t)) { Fail ('target missing: ' + $t) }
+    $i = Get-Item -LiteralPath $t
+    $s = Get-Sha $t
+    if ($i.Length -ne $OLD_SIZE) { Fail ('target size mismatch: ' + $t + ' = ' + $i.Length) }
+    if ($s -ne $OLD_SHA)         { Fail ('target sha mismatch: '  + $t + ' = ' + $s) }
+    Ok ('target  ' + $i.Length + ' B  ' + $s + '  ' + $t)
+}
+if ((Get-Sha $ALIAS) -ne $OLD_SHA) { Fail ('alias view not equal to old sha: ' + $ALIAS) }
+Ok 'alias view (D:\g22 junction) carries the same old bytes'
+
+$mBytes = [IO.File]::ReadAllBytes($MANIFEST)
+$mText  = [Text.Encoding]::UTF8.GetString($mBytes)
+$mOldCount = ([regex]::Matches($mText, [regex]::Escape($OLD_LINE))).Count
+if ($mOldCount -ne 1) { Fail ('manifest old line occurrences = ' + $mOldCount + ' (expected 1)') }
+if ($mText.Contains($NEW_LINE)) { Fail 'manifest already carries the new line -- wrong pre-state' }
+Ok ('manifest line found once, bytes=' + $mBytes.Length)
+
+$curVer = ([IO.File]::ReadAllText($VERFILE)).Trim()
+if ($curVer -ne $OLD_VER) { Fail ('version.txt = ' + $curVer + ', expected ' + $OLD_VER) }
+Ok ('version.txt = ' + $curVer + '  ->  ' + $NewVersion)
+
+if ([string]::IsNullOrWhiteSpace($PrivKey)) { Fail 'signature private key not supplied: pass -PrivKey <path to the launcher signing key file>' }
+foreach ($p in @($SIGNER, $PUBKEY, $PrivKey)) {
+    if (-not (Test-Path -LiteralPath $p)) { Fail ('prerequisite missing: ' + $p) }
+}
+Ok 'signer + pubkey + privkey present'
+
+if (-not $Commit) {
+    Write-Host ''
+    Write-Host '[DRY-RUN] all pre-checks passed; nothing was written.'
+    Write-Host ('[DRY-RUN] would backup to : ' + $BackupRoot + '   (2 text copies + files.txt + sig + version.txt)')
+    Write-Host ('[DRY-RUN] would replace    : ' + ($TARGETS -join ' ; '))
+    Write-Host ('[DRY-RUN] would rewrite    : ' + $OLD_LINE + '  ->  ' + $NEW_LINE)
+    Write-Host ('[DRY-RUN] would re-sign files.txt as version ' + $NewVersion)
+    exit 0
+}
+
+# ---------------- 2. backup ----------------
+if (-not (Test-Path -LiteralPath $BackupRoot)) { New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null }
+$bk = @()
+$bk += @{ src = $TARGETS[0]; dst = (Join-Path $BackupRoot ('ItemDB.china.txt.publishroot.' + $stamp)) }
+$bk += @{ src = $TARGETS[1]; dst = (Join-Path $BackupRoot ('ItemDB.china.txt.clientmaster.' + $stamp)) }
+$bk += @{ src = $MANIFEST;   dst = (Join-Path $BackupRoot ('files.txt.' + $stamp)) }
+$bk += @{ src = $SIG;        dst = (Join-Path $BackupRoot ('files.txt.sig.' + $stamp)) }
+$bk += @{ src = $VERFILE;    dst = (Join-Path $BackupRoot ('version.txt.' + $stamp)) }
+$rows = @('path|bytes|sha256')
+foreach ($b in $bk) {
+    Copy-Item -LiteralPath $b.src -Destination $b.dst -Force
+    $h0 = Get-Sha $b.src; $h1 = Get-Sha $b.dst
+    $l0 = (Get-Item -LiteralPath $b.src).Length
+    $l1 = (Get-Item -LiteralPath $b.dst).Length
+    if ($h0 -ne $h1 -or $l0 -ne $l1) { Fail ('backup verification failed for ' + $b.src) }
+    $rows += ($b.dst + '|' + $l1 + '|' + $h1)
+}
+$rows | Set-Content -LiteralPath (Join-Path $BackupRoot ('BACKUP-MANIFEST.' + $stamp + '.csv')) -Encoding ASCII
+Ok ('backup done + verified: ' + $BackupRoot)
+
+# ---------------- 3. replace the two loose copies ----------------
+foreach ($t in $TARGETS) {
+    Copy-Item -LiteralPath $Staged -Destination $t -Force
+    $written.Add($t) | Out-Null
+    $s = Get-Sha $t
+    if ($s -ne $NEW_SHA) { Fail ('post-write sha mismatch: ' + $t + ' = ' + $s) }
+    Ok ('written + verified: ' + $t + '  ' + $s)
+}
+if ((Get-Sha $ALIAS) -ne $NEW_SHA) { Fail 'alias view does not see the new bytes (junction broken?)' }
+Ok 'alias view sees the new bytes'
+
+# ---------------- 4. manifest line ----------------
+$newText = $mText.Replace($OLD_LINE, $NEW_LINE)
+if ($newText -eq $mText) { Fail 'manifest text unchanged after replace' }
+$nlCountOld = ([regex]::Matches($mText, "`n")).Count
+$nlCountNew = ([regex]::Matches($newText, "`n")).Count
+if ($nlCountOld -ne $nlCountNew) { Fail ('line-ending count changed: ' + $nlCountOld + ' -> ' + $nlCountNew) }
+$enc = New-Object System.Text.UTF8Encoding($false)
+[IO.File]::WriteAllBytes($MANIFEST, $enc.GetBytes($newText))
+$written.Add($MANIFEST) | Out-Null
+$mb2 = [IO.File]::ReadAllBytes($MANIFEST)
+$mT2 = [Text.Encoding]::UTF8.GetString($mb2)
+if (-not $mT2.Contains($NEW_LINE)) { Fail 'manifest rewrite did not land' }
+if ($mT2.Contains($OLD_LINE))    { Fail 'manifest still contains the old line' }
+if ($mb2[0] -eq 0xEF -and $mb2[1] -eq 0xBB) { Fail 'manifest gained a BOM' }
+Ok ('manifest updated: ' + $MANIFEST + '  ' + $mb2.Length + ' B  sha=' + (Get-Sha $MANIFEST))
+
+# ---------------- 5. re-sign + version ----------------
+& $SIGNER -Manifest $MANIFEST -Version $NewVersion -PrivKey $PrivKey -LauncherPubKey $PUBKEY -Write
+$sigLen = (Get-Item -LiteralPath $SIG).Length
+if ($sigLen -ne 344) { Fail ('sig length ' + $sigLen + ' != 344') }
+$written.Add($SIG) | Out-Null
+Ok ('files.txt.sig re-signed, 344 B')
+
+[IO.File]::WriteAllText($VERFILE, $NewVersion, (New-Object System.Text.ASCIIEncoding))
+$written.Add($VERFILE) | Out-Null
+if ((Get-Content -LiteralPath $VERFILE -Raw).Trim() -ne $NewVersion) { Fail 'version.txt rewrite failed' }
+Ok ('version.txt = ' + $NewVersion)
+
+# ---------------- 6. independent signature verification ----------------
+$man = [IO.File]::ReadAllBytes($MANIFEST)
+$sha = ([BitConverter]::ToString(([Security.Cryptography.SHA256]::Create()).ComputeHash($man)) -replace '-', '').ToLowerInvariant()
+$canon = "G20S2-MANIFEST`n$NewVersion`n$sha"
+$pubXml = Get-Content -LiteralPath $PUBKEY -Raw
+if ($pubXml -notmatch '<RSAKeyValue>') { $pubXml = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($pubXml.Trim())) }
+$rsa = New-Object Security.Cryptography.RSACryptoServiceProvider
+$rsa.FromXmlString($pubXml)
+$sigOk = $rsa.VerifyData([Text.Encoding]::UTF8.GetBytes($canon), 'SHA256', [Convert]::FromBase64String((Get-Content -LiteralPath $SIG -Raw).Trim()))
+if (-not $sigOk) { Fail 'independent signature verification FAILED' }
+Ok 'independent signature verification PASS (launcher public key)'
+
+Write-Host ''
+Write-Host '=== RESULT: PASS ==='
+Write-Host ('text table : ' + $NEW_SIZE + ' B  ' + $NEW_SHA)
+Write-Host ('manifest   : ' + $MANIFEST + '  ' + $man.Length + ' B')
+Write-Host ('sig/version: 344 B / ' + $NewVersion)
+Write-Host ('backup     : ' + $BackupRoot + '  (stamp ' + $stamp + ')')
+Write-Host 'Next: clients pick this up on next launcher start (one 8.59 MB loose-file sync).'
+Write-Host 'Rollback: rollback.ps1 -BackupStamp ' + $stamp + ' -Commit'

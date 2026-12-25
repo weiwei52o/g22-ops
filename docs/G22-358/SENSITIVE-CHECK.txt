@@ -1,0 +1,23 @@
+G22-358 敏感信息检查（docs/G22-358 全树；SENSITIVE-CHECK.txt 自身与 HASHES.txt 不计入）
+checked at 2026-12-25 09:03:22
+files scanned = 21
+
+rule|hits
+password/passwd/pwd|0
+token/secret/apikey|0
+private key material|0
+account@host|0
+internal IP|0
+public domain|0
+known accounts|0
+base64 blob >120|0
+key storage path|0
+
+total hits = 0
+
+判定：
+ - 明文口令 / 令牌 / API key / 私钥材料：0
+ - 私钥存放路径字面：0（apply.ps1 用 -PrivKey 运行期参数；沙箱 transcript 已把该路径统一替换为 <KEY_PATH>）
+ - 内网地址 / 对外域名 / Gitea 地址：0
+ - 账号口令、玩家数据、数据库连接串：0
+ - 完整游戏文本资源（8.59MB）未入库，仅登记 SHA256

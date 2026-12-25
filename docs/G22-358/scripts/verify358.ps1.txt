@@ -1,0 +1,92 @@
+﻿# G22-358 verify358.ps1 -- read-only state report (never writes anything)
+#
+# Answers three questions:
+#   1. which state is the loose text table in: PRE-358 / POST-358 / THIRD-STATE / MIXED
+#   2. does the launcher manifest line match the file that is actually on disk
+#   3. does files.txt.sig verify against the current manifest + version.txt (launcher public key)
+#
+# ASCII-only on purpose; safe under PowerShell 5.1 and 7.
+
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = 'Stop'
+
+$OLD_SHA = '5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F'
+$NEW_SHA = 'E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625'
+$HDR = 'G22-358 verifier'
+
+$TARGETS = @(
+    @{ role = 'publish-root loose'; path = 'D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\ItemDB.china.txt' },
+    @{ role = 'alias D:\g22 view';  path = 'D:\g22\_newshop\server\_master\updates\data\local\xml\ItemDB.china.txt' },
+    @{ role = 'client-master loose'; path = 'D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt' }
+)
+$MANIFEST = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt'
+$SIG      = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt.sig'
+$VERFILE  = 'D:\G22_CENTER\01_Server\Production\_master\Launcher\version.txt'
+$PUBKEY   = 'D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64'
+$MANIFEST_REL = 'data/local/xml/ItemDB.china.txt'
+
+function Get-Sha([string]$p) {
+    if (-not (Test-Path -LiteralPath $p)) { return $null }
+    return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant()
+}
+function Classify([string]$sha) {
+    if ($sha -eq $null) { return 'MISSING' }
+    if ($sha -eq $OLD_SHA) { return 'PRE-358' }
+    if ($sha -eq $NEW_SHA) { return 'POST-358' }
+    return 'THIRD-STATE'
+}
+
+Write-Host ('=== ' + $HDR + '  ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ===')
+Write-Host ''
+Write-Host '--- loose text table copies ---'
+$states = @{}
+foreach ($t in $TARGETS) {
+    $sha = Get-Sha $t.path
+    $len = $null
+    if (Test-Path -LiteralPath $t.path) { $len = (Get-Item -LiteralPath $t.path).Length }
+    $cls = Classify $sha
+    $states[$t.role] = $cls
+    Write-Host ('{0,-20} {1,-12} {2,10} B  {3}' -f $t.role, $cls, $len, $sha)
+}
+
+Write-Host ''
+Write-Host '--- launcher manifest ---'
+$mBytes = [IO.File]::ReadAllBytes($MANIFEST)
+$mText  = [Text.Encoding]::UTF8.GetString($mBytes)
+$lineOld = ($MANIFEST_REL + '|8593205|' + $OLD_SHA.ToLowerInvariant())
+$lineNew = ($MANIFEST_REL + '|8593169|' + $NEW_SHA.ToLowerInvariant())
+$nOld = ([regex]::Matches($mText, [regex]::Escape($lineOld))).Count
+$nNew = ([regex]::Matches($mText, [regex]::Escape($lineNew))).Count
+Write-Host ('manifest           {0} B  sha={1}' -f $mBytes.Length, (Get-Sha $MANIFEST))
+Write-Host ('line PRE-358 hits  {0}' -f $nOld)
+Write-Host ('line POST-358 hits {0}' -f $nNew)
+
+$ver = (Get-Content -LiteralPath $VERFILE -Raw).Trim()
+Write-Host ('version.txt        {0}' -f $ver)
+
+Write-Host ''
+Write-Host '--- signature (launcher public key) ---'
+$sha = ([BitConverter]::ToString(([Security.Cryptography.SHA256]::Create()).ComputeHash($mBytes)) -replace '-', '').ToLowerInvariant()
+$canon = "G20S2-MANIFEST`n$ver`n$sha"
+$pubXml = Get-Content -LiteralPath $PUBKEY -Raw
+if ($pubXml -notmatch '<RSAKeyValue>') { $pubXml = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($pubXml.Trim())) }
+$rsa = New-Object Security.Cryptography.RSACryptoServiceProvider
+$rsa.FromXmlString($pubXml)
+$sigOk = $rsa.VerifyData([Text.Encoding]::UTF8.GetBytes($canon), 'SHA256', [Convert]::FromBase64String((Get-Content -LiteralPath $SIG -Raw).Trim()))
+$sigLen = (Get-Item -LiteralPath $SIG).Length
+Write-Host ('files.txt.sig      {0} B   verify={1}' -f $sigLen, $sigOk)
+
+Write-Host ''
+$allPre  = -not ($states.Values | Where-Object { $_ -ne 'PRE-358' })
+$allPost = -not ($states.Values | Where-Object { $_ -ne 'POST-358' })
+Write-Host '--- verdict ---'
+if ($allPre)  { Write-Host 'STATE: PRE-358  (fix not applied yet)  -- expected before -Commit' }
+elseif ($allPost) { Write-Host 'STATE: POST-358 (fix applied on disk)' }
+else { Write-Host 'STATE: MIXED / THIRD-STATE  -- investigate before any apply or rollback' }
+if ($allPre -and $nNew -gt 0) { Write-Host 'WARN: disk is PRE but manifest already carries the POST line' }
+if ($allPost -and $nOld -gt 0) { Write-Host 'WARN: disk is POST but manifest still carries the PRE line' }
+if (-not $sigOk) { Write-Host 'WARN: manifest signature does not verify' }
+if ($allPre -and $nOld -ne 1) { Write-Host 'WARN: PRE line hits != 1' }
+if ($allPost -and $nNew -ne 1) { Write-Host 'WARN: POST line hits != 1' }

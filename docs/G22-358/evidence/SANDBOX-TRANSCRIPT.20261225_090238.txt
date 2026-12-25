@@ -1,0 +1,183 @@
+﻿=== G22-358 sandbox run 20261225_090238 ===
+production read-only inputs (must all be PRE-358):
+  publish loose 5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+  client loose  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+  alias D:\g22  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+  files.txt     437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854
+baseline tree hash    : EFC350A63DBA6809AAA07087D58AF8FC69F6C09C347E6CB82729EC5CC8CD66B1
+baseline managed files : ItemDB.china.txt|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F;ItemDB.china.txt|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F;files.txt|437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854;files.txt.sig|B5FF304505D8F99D9AB07F1E87D897354F9151C3487165A6732ABF23C8905118;version.txt|3C2E526E7C5EE1799A1B0BE21DAE29EBCF8E465DADF6DE9104053C0A8CC8C657
+--- verify358_sandbox.ps1   (exit 0)
+    === G22-358 verifier  2026-12-25 09:02:38 ===
+    --- loose text table copies ---
+    publish-root loose   PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    alias D:\g22 view    PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    client-master loose  PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    --- launcher manifest ---
+    manifest           177797 B  sha=437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854
+    line PRE-358 hits  1
+    line POST-358 hits 0
+    version.txt        1.5.98
+    --- signature (launcher public key) ---
+    files.txt.sig      344 B   verify=True
+    --- verdict ---
+    STATE: PRE-358  (fix not applied yet)  -- expected before -Commit
+[PASS] V1 verify on fresh replica says PRE-358 + signature OK
+--- apply_sandbox.ps1 -PrivKey <KEY_PATH>  (exit 0)
+    === G22-358 apply  mode=DRY-RUN  stamp=20261225_090238 ===
+    [ OK ] staged  8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt
+    [ OK ] alias view (D:\g22 junction) carries the same old bytes
+    [ OK ] manifest line found once, bytes=177797
+    [ OK ] version.txt = 1.5.98  ->  1.5.99
+    [ OK ] signer + pubkey + privkey present
+    [DRY-RUN] all pre-checks passed; nothing was written.
+    [DRY-RUN] would backup to : D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups   (2 text copies + files.txt + sig + version.txt)
+    [DRY-RUN] would replace    : D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt ; D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt
+    [DRY-RUN] would rewrite    : data/local/xml/ItemDB.china.txt|8593205|5f398a575e5f28305ed7ec6d7f2d73b0d16c6dc197bac90c6049d06444ef591f  ->  data/local/xml/ItemDB.china.txt|8593169|e2302bf5be9a18b51d4f1e7aea4d173a9aaeea16853e13498e8f25c504e9d625
+    [DRY-RUN] would re-sign files.txt as version 1.5.99
+[PASS] A0 apply DRY-RUN exits 0 and writes nothing
+--- apply_sandbox.ps1 -Commit -PrivKey <KEY_PATH>  (exit 0)
+    === G22-358 apply  mode=COMMIT  stamp=20261225_090239 ===
+    [ OK ] staged  8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt
+    [ OK ] alias view (D:\g22 junction) carries the same old bytes
+    [ OK ] manifest line found once, bytes=177797
+    [ OK ] version.txt = 1.5.98  ->  1.5.99
+    [ OK ] signer + pubkey + privkey present
+    [ OK ] backup done + verified: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups
+    [ OK ] written + verified: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [ OK ] written + verified: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [ OK ] alias view sees the new bytes
+    [ OK ] manifest updated: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt  177797 B  sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+      manifest  : D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt
+      bytes     : 177797
+      version   : 1.5.99
+      sha256    : eb1b95fd958ab6d0e1d9b920ab22428c4feb7e1e727265ec43cb0268d7492885
+      pubkey    : D:\G22_CENTER\04_Repository\g22-ops\tools\launcher_signing\launcher_pubkey.b64
+      sig bytes : 256   self-verify : True   launcher-pubkey : True
+      旧 sig 已备份: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt.sig.bak.20261225_090239
+      已写出: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt.sig  (344 B)
+    [ OK ] files.txt.sig re-signed, 344 B
+    [ OK ] version.txt = 1.5.99
+    [ OK ] independent signature verification PASS (launcher public key)
+    === RESULT: PASS ===
+    text table : 8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    manifest   : D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt  177797 B
+    sig/version: 344 B / 1.5.99
+    backup     : D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups  (stamp 20261225_090239)
+    Next: clients pick this up on next launcher start (one 8.59 MB loose-file sync).
+    Rollback: rollback.ps1 -BackupStamp  + 20261225_090239 +  -Commit
+[PASS] A1 apply COMMIT passes and installs new bytes on both copies
+[PASS] A2 manifest carries new size+sha line
+[PASS] A3 manifest LF-only, no BOM, same line count
+[PASS] A4 version.txt == 1.5.99
+[PASS] A5 sig is 344 B
+--- verify358_sandbox.ps1   (exit 0)
+    === G22-358 verifier  2026-12-25 09:02:39 ===
+    --- loose text table copies ---
+    publish-root loose   POST-358        8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    alias D:\g22 view    POST-358        8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    client-master loose  POST-358        8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    --- launcher manifest ---
+    manifest           177797 B  sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+    line PRE-358 hits  0
+    line POST-358 hits 1
+    version.txt        1.5.99
+    --- signature (launcher public key) ---
+    files.txt.sig      344 B   verify=True
+    --- verdict ---
+    STATE: POST-358 (fix applied on disk)
+[PASS] V2 verify after apply says POST-358 + signature OK
+--- apply_sandbox.ps1 -Commit -PrivKey <KEY_PATH>  (exit 1)
+    === G22-358 apply  mode=COMMIT  stamp=20261225_090240 ===
+    [ OK ] staged  8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [FAIL] target size mismatch: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt = 8593169
+    [STATE] nothing written in this run
+[PASS] A6 second apply refused by pre-check, post bytes untouched
+backup stamp from apply: 20261225_090239
+--- rollback_sandbox.ps1 -BackupStamp 20261225_090239  (exit 0)
+    === G22-358 rollback  stamp=20261225_090239  mode=DRY-RUN ===
+    [ OK ] all 5 backup files present
+    [ OK ] both text targets currently hold the post-apply bytes
+    [ OK ] files.txt carries the post-apply line
+    [DRY-RUN] would restore 5 files from  + D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups
+              D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups\ItemDB.china.txt.publishroot.20261225_090239  ->  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt
+              D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups\ItemDB.china.txt.clientmaster.20261225_090239  ->  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt
+              D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups\files.txt.20261225_090239  ->  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt
+              D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups\files.txt.sig.20261225_090239  ->  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt.sig
+              D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups\version.txt.20261225_090239  ->  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\version.txt
+    [DRY-RUN] expected state after restore: text 5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F / version 1.5.98
+[PASS] R0 rollback DRY-RUN exits 0 and writes nothing
+--- rollback_sandbox.ps1 -BackupStamp 20261225_090239 -Commit  (exit 0)
+    === G22-358 rollback  stamp=20261225_090239  mode=COMMIT ===
+    [ OK ] all 5 backup files present
+    [ OK ] both text targets currently hold the post-apply bytes
+    [ OK ] files.txt carries the post-apply line
+    [ OK ] restored + verified: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt
+    [ OK ] restored + verified: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt
+    [ OK ] restored: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt
+    [ OK ] restored: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\files.txt.sig
+    [ OK ] restored: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Launcher\version.txt
+    [ OK ] alias view sees the restored bytes
+    [ OK ] version.txt = 1.5.98
+    [ OK ] restored manifest signature verifies
+    === RESULT: PASS (rolled back to pre-apply state) ===
+    text table : 8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    version    : 1.5.98
+[PASS] R1 rollback COMMIT restores PRE bytes on both copies
+[PASS] R2 version.txt back to 1.5.98
+--- verify358_sandbox.ps1   (exit 0)
+    === G22-358 verifier  2026-12-25 09:02:41 ===
+    --- loose text table copies ---
+    publish-root loose   PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    alias D:\g22 view    PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    client-master loose  PRE-358         8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F
+    --- launcher manifest ---
+    manifest           177797 B  sha=437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854
+    line PRE-358 hits  1
+    line POST-358 hits 0
+    version.txt        1.5.98
+    --- signature (launcher public key) ---
+    files.txt.sig      344 B   verify=True
+    --- verdict ---
+    STATE: PRE-358  (fix not applied yet)  -- expected before -Commit
+[PASS] V3 verify after rollback says PRE-358 + signature OK
+[PASS] T1 replica tree byte-identical to baseline after apply+rollback round trip
+[PASS] T1b the 5 managed files carry exactly the baseline hashes again
+after-roundtrip tree   : EFC350A63DBA6809AAA07087D58AF8FC69F6C09C347E6CB82729EC5CC8CD66B1
+after-roundtrip managed: ItemDB.china.txt|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F;ItemDB.china.txt|5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F;files.txt|437A7C7F8C1C4BB4B93B8268876151E55E0A04D0231D043E90E1503113086854;files.txt.sig|B5FF304505D8F99D9AB07F1E87D897354F9151C3487165A6732ABF23C8905118;version.txt|3C2E526E7C5EE1799A1B0BE21DAE29EBCF8E465DADF6DE9104053C0A8CC8C657
+signer byproducts left (expected, same style as production): \Launcher\files.txt.sig.bak.20261225_090239
+--- apply_sandbox.ps1 -Commit -PrivKey <KEY_PATH>  (exit 1)
+    === G22-358 apply  mode=COMMIT  stamp=20261225_090241 ===
+    [FAIL] staged file missing: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\ItemDB.china.txt.358staged
+    [STATE] nothing written in this run
+[PASS] N1 staged file missing -> abort before any write
+--- apply_sandbox.ps1 -Commit -PrivKey <KEY_PATH>  (exit 1)
+    === G22-358 apply  mode=COMMIT  stamp=20261225_090242 ===
+    [FAIL] staged sha  95E2495B306EE405E9E56536D0A9F69AA8EB1627D67B4A0F17F95150F3FBFFF2 != E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [STATE] nothing written in this run
+[PASS] N2 staged file corrupted -> abort before any write
+--- apply_sandbox.ps1 -Commit -PrivKey <KEY_PATH>  (exit 1)
+    === G22-358 apply  mode=COMMIT  stamp=20261225_090242 ===
+    [ OK ] staged  8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt
+    [FAIL] target sha mismatch: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt = E611F434C78AD0E05EB8864CF5F9C731F636476983D8CBEF1FDAEA9AE8816DE5
+    [STATE] nothing written in this run
+[PASS] N3 second target in third state -> abort before any write
+--- apply_sandbox.ps1 -Commit -PrivKey <KEY_PATH>  (exit 1)
+    === G22-358 apply  mode=COMMIT  stamp=20261225_090242 ===
+    [ OK ] staged  8593169 B  E2302BF5BE9A18B51D4F1E7AEA4D173A9AAEEA16853E13498E8F25C504E9D625
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\updates\data\local\xml\ItemDB.china.txt
+    [ OK ] target  8593205 B  5F398A575E5F28305ED7EC6D7F2D73B0D16C6DC197BAC90C6049D06444EF591F  D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\Client\data\local\xml\ItemDB.china.txt
+    [ OK ] alias view (D:\g22 junction) carries the same old bytes
+    [FAIL] manifest old line occurrences = 0 (expected 1)
+    [STATE] nothing written in this run
+[PASS] N4 manifest pre-state wrong -> abort before any write
+--- rollback_sandbox.ps1 -BackupStamp nonexistent_stamp -Commit  (exit 1)
+    === G22-358 rollback  stamp=nonexistent_stamp  mode=COMMIT ===
+    [FAIL] backup file missing: D:\G22_CENTER\07_Deploy\G22-358\_sandbox\replica\backups\ItemDB.china.txt.publishroot.nonexistent_stamp
+[PASS] N5 rollback with missing backup stamp refuses, guarded file untouched
+
+=== RESULT: PASS=20  FAIL=0 ===
