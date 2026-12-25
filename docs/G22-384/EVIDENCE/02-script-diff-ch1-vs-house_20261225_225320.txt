@@ -1,0 +1,542 @@
+# 仅存在于 ch1 的脚本
+event/item/item50002003.mint
+puzzle/comdamage.mint
+
+# 仅存在于 house 的脚本
+event/item/item52391 - 副本 (2).mint
+event/item/item52391 - 副本 (3).mint
+event/item/item52391 - 副本.mint
+korea/npc/variable/event - 副本/10th_event_landmark.mint
+korea/npc/variable/event - 副本/11th_event_landmark.mint
+korea/npc/variable/event - 副本/2012_halloweencaravanjoe.mint
+korea/npc/variable/event - 副本/2012_nightmareevent.mint
+korea/npc/variable/event - 副本/2012_snowfightevent.mint
+korea/npc/variable/event - 副本/2013_9th_anniversary.mint
+korea/npc/variable/event - 副本/2013_again_again_event.mint
+korea/npc/variable/event - 副本/2013_caravanjoe_mission_dunbarton.mint
+korea/npc/variable/event - 副本/2013_caravanjoe_mission_normal.mint
+korea/npc/variable/event - 副本/2013_colorful_privatefarm_event.mint
+korea/npc/variable/event - 副本/2013_dailyloginevent_japan.mint
+korea/npc/variable/event - 副本/2013_dualgunjobevent.mint
+korea/npc/variable/event - 副本/2013_halloween_carriage.mint
+korea/npc/variable/event - 副本/2013_halloween_horseman.mint
+korea/npc/variable/event - 副本/2013_halloween_party_butler.mint
+korea/npc/variable/event - 副本/2013_halloween_party_g1.mint
+korea/npc/variable/event - 副本/2013_halloween_party_g2.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest1.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest10.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest11.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest2.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest3.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest4.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest5.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest6.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest7.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest8.mint
+korea/npc/variable/event - 副本/2013_halloween_party_guest9.mint
+korea/npc/variable/event - 副本/2013_halloween_party_maid1.mint
+korea/npc/variable/event - 副本/2013_halloween_party_maid2.mint
+korea/npc/variable/event - 副本/2013_hide_and_seek_event.mint
+korea/npc/variable/event - 副本/2013_treasure_find_event.mint
+korea/npc/variable/event - 副本/2013_whitedayprivatefarmevent.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_dev.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_dungeonguide.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_eventfox.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_eventguide.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_eventhall_helper.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_foodfighterguide.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_hammerguide.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_idealworldcupguide.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_manager.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_merchant_ice.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_merchant_salty.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_merchant_sweet.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_rouletteguide.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_sayhello_wolf.mint
+korea/npc/variable/event - 副本/2014_10th_anniversary_sayhello.mint
+korea/npc/variable/event - 副本/2014_election2014_commissioner.mint
+korea/npc/variable/event - 副本/2014_election2014_ferghus_supporter.mint
+korea/npc/variable/event - 副本/2014_election2014_fleta_supporter.mint
+korea/npc/variable/event - 副本/2014_newyearevent.mint
+korea/npc/variable/event - 副本/2014_ninja_pre_event.mint
+korea/npc/variable/event - 副本/2014_suneung_eventnpc.mint
+korea/npc/variable/event - 副本/2014_vip_return_event.mint
+korea/npc/variable/event - 副本/2014_welcomeback.mint
+korea/npc/variable/event - 副本/2014_whiteday_event_hanson.mint
+korea/npc/variable/event - 副本/2014_whiteday_event_joanna.mint
+korea/npc/variable/event - 副本/2014_wintercamp_eventnpc.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_dev.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_dungeonguide.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_eventfox.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_eventguide.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_eventhall_helper.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_foodfighterguide.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_hammerguide.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_idealworldcupguide.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_manager.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_merchant_ice.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_merchant_salty.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_merchant_sweet.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_rouletteguide.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_sayhello_wolf.mint
+korea/npc/variable/event - 副本/2015_11th_anniversary_sayhello.mint
+korea/npc/variable/event - 副本/2015_constellation_event.mint
+korea/npc/variable/event - 副本/2015_mabiaradmaple_collaboration_japan.mint
+korea/npc/variable/event - 副本/2015_nightmareevent_renovation.mint
+korea/npc/variable/event - 副本/2015_pungdeung.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_cave_of_trial_guide.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_dev.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_eventfox.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_eventguide.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_foodfighterguide.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_foodfighterpanda.mint
+korea/npc/variable/event - 副本/2016_12th_anniversary_idealworldcupguide.mint
+korea/npc/variable/event - 副本/2017_chainevent_guide.mint
+korea/npc/variable/event - 副本/2017_erinnholidayevent_annie.mint
+korea/npc/variable/event - 副本/2017_fishing_event_jacca.mint
+korea/npc/variable/event - 副本/2017_fishing_event_tib.mint
+korea/npc/variable/event - 副本/2017_haberdasherevent_s.mint
+korea/npc/variable/event - 副本/2017_halloween_event_korea_aislinn_story.mint
+korea/npc/variable/event - 副本/2017_halloween_event_korea_aislinn.mint
+korea/npc/variable/event - 副本/2017_halloween_event_korea_carrie.mint
+korea/npc/variable/event - 副本/2017_halloween_event_korea_loch.mint
+korea/npc/variable/event - 副本/2017_halloween_event_korea_object.mint
+korea/npc/variable/event - 副本/2017_halloween_event_korea_vran.mint
+korea/npc/variable/event - 副本/2017_halloween_shop.mint
+korea/npc/variable/event - 副本/2017_valentine_bongbong.mint
+korea/npc/variable/event - 副本/2017_valentine_chocolat.mint
+korea/npc/variable/event - 副本/2017_winterfishing_event_jan_friend.mint
+korea/npc/variable/event - 副本/2017_winterfishing_event_jan.mint
+korea/npc/variable/event - 副本/2018_beach_vacation_bear.mint
+korea/npc/variable/event - 副本/2018_beach_vacation_elephant.mint
+korea/npc/variable/event - 副本/2018_beach_vacation_hafgan.mint
+korea/npc/variable/event - 副本/2018_beach_vacation_subman.mint
+korea/npc/variable/event - 副本/2018_beach_vacation_subwoman.mint
+korea/npc/variable/event - 副本/2018_blacksmith_spirit.mint
+korea/npc/variable/event - 副本/2018_bubble_caravanjoe.mint
+korea/npc/variable/event - 副本/2018_freeseason_npc.mint
+korea/npc/variable/event - 副本/2018_orphan_easel.mint
+korea/npc/variable/event - 副本/2018_orphan_guard.mint
+korea/npc/variable/event - 副本/2018_orphan_letter.mint
+korea/npc/variable/event - 副本/2018_orphan_overseas.mint
+korea/npc/variable/event - 副本/2018_street_cleaner.mint
+korea/npc/variable/event - 副本/2018_tirchonaill_fishing_antonius.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_bike.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_carriage.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_delivery.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_gwen.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_liam.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_sub_female1.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_sub_giant1.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_sub_male1.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_sub_male2.mint
+korea/npc/variable/event - 副本/2019_sweet_coffee_sub_male3.mint
+korea/npc/variable/event - 副本/carasek_seniorofficer.mint
+korea/npc/variable/event - 副本/caravanjoe_athletic_event.mint
+korea/npc/variable/event - 副本/caravanjoe_catching_tail_event_job.mint
+korea/npc/variable/event - 副本/caravanjoe_catching_tail_event.mint
+korea/npc/variable/event - 副本/caravanjoe_commonevent.mint
+korea/npc/variable/event - 副本/caravanjoe_cookiedg_event.mint
+korea/npc/variable/event - 副本/caravanjoe_criticalmathevent.mint
+korea/npc/variable/event - 副本/caravanjoe_dailyloginevent2014.mint
+korea/npc/variable/event - 副本/caravanjoe_ds2allclear.mint
+korea/npc/variable/event - 副本/caravanjoe_dungeonallpass.mint
+korea/npc/variable/event - 副本/caravanjoe_fishing_mafia_event.mint
+korea/npc/variable/event - 副本/caravanjoe_g19_eventhelper.mint
+korea/npc/variable/event - 副本/caravanjoe_g21event.mint
+korea/npc/variable/event - 副本/caravanjoe_halloweenrps_reward.mint
+korea/npc/variable/event - 副本/caravanjoe_halloweenrps.mint
+korea/npc/variable/event - 副本/caravanjoe_harvestfestival2014.mint
+korea/npc/variable/event - 副本/caravanjoe_newyear2013_snake.mint
+korea/npc/variable/event - 副本/caravanjoe_ontime_event.mint
+korea/npc/variable/event - 副本/caravanjoe_romanticisland_guide.mint
+korea/npc/variable/event - 副本/caravanjoe_rps.mint
+korea/npc/variable/event - 副本/caravanjoe_sheep_wolf_event.mint
+korea/npc/variable/event - 副本/caravanjoe_summervacation.mint
+korea/npc/variable/event - 副本/caravanjoejapan8th_01.mint
+korea/npc/variable/event - 副本/caravanjoejapan8th_03.mint
+korea/npc/variable/event - 副本/cc_collaboration_eventhelper.mint
+korea/npc/variable/event - 副本/chain_before_overseas_caravanjoe.mint
+korea/npc/variable/event - 副本/chainslash_caravanjoe.mint
+korea/npc/variable/event - 副本/chainslash_developer_note.mint
+korea/npc/variable/event - 副本/chainslash_tomorrow_gift.mint
+korea/npc/variable/event - 副本/china_boxdrop_girl.mint
+korea/npc/variable/event - 副本/choicetalent_vendor.mint
+korea/npc/variable/event - 副本/cookiedg_event_extra.mint
+korea/npc/variable/event - 副本/cookiedg_event_guide.mint
+korea/npc/variable/event - 副本/cookiedg_event_main.mint
+korea/npc/variable/event - 副本/cookiedg_event_mg_card.mint
+korea/npc/variable/event - 副本/cookiedg_event_mg_hitmole.mint
+korea/npc/variable/event - 副本/cookiedg_event_mg_stacking.mint
+korea/npc/variable/event - 副本/cookiedg_event_q_collect.mint
+korea/npc/variable/event - 副本/cookiedg_event_q_product.mint
+korea/npc/variable/event - 副本/cookiedg_event_tent.mint
+korea/npc/variable/event - 副本/cookiedg_event_witch.mint
+korea/npc/variable/event - 副本/cookiedg_event_world.mint
+korea/npc/variable/event - 副本/dice_guard_npc.mint
+korea/npc/variable/event - 副本/dice_select_npc.mint
+korea/npc/variable/event - 副本/dragonevent_dragon_eventnpc.mint
+korea/npc/variable/event - 副本/dragonevent_eventdragon_event.mint
+korea/npc/variable/event - 副本/dragonevent_gentledragon_event.mint
+korea/npc/variable/event - 副本/dragonevent_lovelydragon_event.mint
+korea/npc/variable/event - 副本/dragonevent_wilddragon_event.mint
+korea/npc/variable/event - 副本/dragonevent2_hiccup_eventnpc.mint
+korea/npc/variable/event - 副本/dragonevent2_tameddragon_event.mint
+korea/npc/variable/event - 副本/enchant_helper.mint
+korea/npc/variable/event - 副本/event_royal_alchemist.mint
+korea/npc/variable/event - 副本/g19_clearevent_eventhelper.mint
+korea/npc/variable/event - 副本/g22_brighorb_caravanjoe.mint
+korea/npc/variable/event - 副本/g22_tomorrow_gift.mint
+korea/npc/variable/event - 副本/g22_wingheart_caravanjoe.mint
+korea/npc/variable/event - 副本/greennogi_guide.mint
+korea/npc/variable/event - 副本/gulliverjoe_giant_plan.mint
+korea/npc/variable/event - 副本/japan_2015newyear_event.mint
+korea/npc/variable/event - 副本/japan_8th_event03_kendoa.mint
+korea/npc/variable/event - 副本/japan_8th_event03_kendob.mint
+korea/npc/variable/event - 副本/japan_8th_event03_kendoc.mint
+korea/npc/variable/event - 副本/japan_8th_event03_kendod.mint
+korea/npc/variable/event - 副本/japan_8th_event03_musica.mint
+korea/npc/variable/event - 副本/japan_8th_event03_musicb.mint
+korea/npc/variable/event - 副本/japan_8th_event03_musicc.mint
+korea/npc/variable/event - 副本/japan_8th_event03_musicd.mint
+korea/npc/variable/event - 副本/japan_8th_event03_occulta.mint
+korea/npc/variable/event - 副本/japan_8th_event03_occultb.mint
+korea/npc/variable/event - 副本/japan_8th_event03_occultc.mint
+korea/npc/variable/event - 副本/japan_8th_event03_occultd.mint
+korea/npc/variable/event - 副本/japan_8th_event03_occulte.mint
+korea/npc/variable/event - 副本/japan_8th_event03_occultf.mint
+korea/npc/variable/event - 副本/japan_privatefarmevent_caravanjoe.mint
+korea/npc/variable/event - 副本/littleghost_alphie.mint
+korea/npc/variable/event - 副本/littleghost_colton.mint
+korea/npc/variable/event - 副本/littleghost_house.mint
+korea/npc/variable/event - 副本/littleghost_kyle.mint
+korea/npc/variable/event - 副本/littleghost_scarecrow.mint
+korea/npc/variable/event - 副本/littleghost_william.mint
+korea/npc/variable/event - 副本/mabi_df_eventcaravanjoe.mint
+korea/npc/variable/event - 副本/mabi_df_eventdanjin.mint
+korea/npc/variable/event - 副本/mabi_df_eventdanjina_manjin.mint
+korea/npc/variable/event - 副本/mabi_df_eventdanjinb_arin.mint
+korea/npc/variable/event - 副本/mabi_df_eventdanjinc_pokin.mint
+korea/npc/variable/event - 副本/mabi_df_eventdanjind_cadin.mint
+korea/npc/variable/event - 副本/mabirze_m.mint
+korea/npc/variable/event - 副本/mabirze_ra.mint
+korea/npc/variable/event - 副本/mabirze_s.mint
+korea/npc/variable/event - 副本/maplestory_2016_farm.mint
+korea/npc/variable/event - 副本/maplestory_2016.mint
+korea/npc/variable/event - 副本/masters_order_guide.mint
+korea/npc/variable/event - 副本/masters_order_selector.mint
+korea/npc/variable/event - 副本/monthlymission_guide.mint
+korea/npc/variable/event - 副本/mr_cuite_bunny.mint
+korea/npc/variable/event - 副本/mushmom.mint
+korea/npc/variable/event - 副本/musicpop_event_01_meic.mint
+korea/npc/variable/event - 副本/musicpop_event_01_npc.mint
+korea/npc/variable/event - 副本/musicpop_event_02_npc.mint
+korea/npc/variable/event - 副本/nao_ferghus2.mint
+korea/npc/variable/event - 副本/ninja_launchevent_korea_npc.mint
+korea/npc/variable/event - 副本/npcconcert_event.mint
+korea/npc/variable/event - 副本/oversease_g21_caravanjoe.mint
+korea/npc/variable/event - 副本/pan_rainbowsheep_event.mint
+korea/npc/variable/event - 副本/premusicpop_caravanjoe.mint
+korea/npc/variable/event - 副本/racing_competition_helper.mint
+korea/npc/variable/event - 副本/rebirth_caravanjoe.mint
+korea/npc/variable/event - 副本/reposeofsoul_soc.mint
+korea/npc/variable/event - 副本/sa_collaboration_eventhelper.mint
+korea/npc/variable/event - 副本/samhain_adventurer1.mint
+korea/npc/variable/event - 副本/samhain_adventurer2.mint
+korea/npc/variable/event - 副本/samhain_adventurer3.mint
+korea/npc/variable/event - 副本/samhain_adventurer4.mint
+korea/npc/variable/event - 副本/samhain_adventurer5.mint
+korea/npc/variable/event - 副本/samhain_rg.mint
+korea/npc/variable/event - 副本/samhain_rin.mint
+korea/npc/variable/event - 副本/sao_combocard.mint
+korea/npc/variable/event - 副本/sao_kirito.mint
+korea/npc/variable/event - 副本/sao_lizbeth.mint
+korea/npc/variable/event - 副本/sao_mystery_character.mint
+korea/npc/variable/event - 副本/sao_nishida.mint
+korea/npc/variable/event - 副本/sao_reset_test.mint
+korea/npc/variable/event - 副本/sao_secret_agent.mint
+korea/npc/variable/event - 副本/sao_server_manager.mint
+korea/npc/variable/event - 副本/sao_twonsource.mint
+korea/npc/variable/event - 副本/shy_event.mint
+korea/npc/variable/event - 副本/skillpromotionhelper_caravanjoe.mint
+korea/npc/variable/event - 副本/spring_2018_hydie.mint
+korea/npc/variable/event - 副本/spring_2018_luke.mint
+korea/npc/variable/event - 副本/springsound_jela.mint
+korea/npc/variable/event - 副本/springsound_luke.mint
+korea/npc/variable/event - 副本/spritevillage_event_npc.mint
+korea/npc/variable/event - 副本/stamprally_event_tin.mint
+korea/npc/variable/event - 副本/tempschool_student.mint
+korea/npc/variable/event - 副本/tempschool_teacher.mint
+korea/npc/variable/event - 副本/triathlon_talent.mint
+korea/npc/variable/event - 副本/twilight_admirer.mint
+korea/npc/variable/event - 副本/valentine2015_japan_event.mint
+korea/npc/variable/event - 副本/wishbone_messenger.mint
+korea/npc/variable/event/china_boxdrop_girl - 副本.mint
+korea/npc/variable/event/shy_event - 副本.mint
+korea/npc/variable/event修改后/10th_event_landmark.mint
+korea/npc/variable/event修改后/11th_event_landmark.mint
+korea/npc/variable/event修改后/2012_halloweencaravanjoe.mint
+korea/npc/variable/event修改后/2012_nightmareevent.mint
+korea/npc/variable/event修改后/2012_snowfightevent.mint
+korea/npc/variable/event修改后/2013_9th_anniversary.mint
+korea/npc/variable/event修改后/2013_again_again_event.mint
+korea/npc/variable/event修改后/2013_caravanjoe_mission_dunbarton.mint
+korea/npc/variable/event修改后/2013_caravanjoe_mission_normal.mint
+korea/npc/variable/event修改后/2013_colorful_privatefarm_event.mint
+korea/npc/variable/event修改后/2013_dailyloginevent_japan.mint
+korea/npc/variable/event修改后/2013_dualgunjobevent.mint
+korea/npc/variable/event修改后/2013_halloween_carriage.mint
+korea/npc/variable/event修改后/2013_halloween_horseman.mint
+korea/npc/variable/event修改后/2013_halloween_party_butler.mint
+korea/npc/variable/event修改后/2013_halloween_party_g1.mint
+korea/npc/variable/event修改后/2013_halloween_party_g2.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest1.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest10.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest11.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest2.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest3.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest4.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest5.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest6.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest7.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest8.mint
+korea/npc/variable/event修改后/2013_halloween_party_guest9.mint
+korea/npc/variable/event修改后/2013_halloween_party_maid1.mint
+korea/npc/variable/event修改后/2013_halloween_party_maid2.mint
+korea/npc/variable/event修改后/2013_hide_and_seek_event.mint
+korea/npc/variable/event修改后/2013_treasure_find_event.mint
+korea/npc/variable/event修改后/2013_whitedayprivatefarmevent.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_dev.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_dungeonguide.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_eventfox.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_eventguide.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_eventhall_helper.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_foodfighterguide.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_hammerguide.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_idealworldcupguide.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_manager.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_merchant_ice.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_merchant_salty.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_merchant_sweet.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_rouletteguide.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_sayhello_wolf.mint
+korea/npc/variable/event修改后/2014_10th_anniversary_sayhello.mint
+korea/npc/variable/event修改后/2014_election2014_commissioner.mint
+korea/npc/variable/event修改后/2014_election2014_ferghus_supporter.mint
+korea/npc/variable/event修改后/2014_election2014_fleta_supporter.mint
+korea/npc/variable/event修改后/2014_newyearevent.mint
+korea/npc/variable/event修改后/2014_ninja_pre_event.mint
+korea/npc/variable/event修改后/2014_suneung_eventnpc.mint
+korea/npc/variable/event修改后/2014_vip_return_event.mint
+korea/npc/variable/event修改后/2014_welcomeback.mint
+korea/npc/variable/event修改后/2014_whiteday_event_hanson.mint
+korea/npc/variable/event修改后/2014_whiteday_event_joanna.mint
+korea/npc/variable/event修改后/2014_wintercamp_eventnpc.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_dev.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_dungeonguide.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_eventfox.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_eventguide.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_eventhall_helper.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_foodfighterguide.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_hammerguide.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_idealworldcupguide.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_manager.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_merchant_ice.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_merchant_salty.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_merchant_sweet.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_rouletteguide.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_sayhello_wolf.mint
+korea/npc/variable/event修改后/2015_11th_anniversary_sayhello.mint
+korea/npc/variable/event修改后/2015_constellation_event.mint
+korea/npc/variable/event修改后/2015_mabiaradmaple_collaboration_japan.mint
+korea/npc/variable/event修改后/2015_nightmareevent_renovation.mint
+korea/npc/variable/event修改后/2015_pungdeung.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_cave_of_trial_guide.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_dev.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_eventfox.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_eventguide.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_foodfighterguide.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_foodfighterpanda.mint
+korea/npc/variable/event修改后/2016_12th_anniversary_idealworldcupguide.mint
+korea/npc/variable/event修改后/2017_chainevent_guide.mint
+korea/npc/variable/event修改后/2017_erinnholidayevent_annie.mint
+korea/npc/variable/event修改后/2017_fishing_event_jacca.mint
+korea/npc/variable/event修改后/2017_fishing_event_tib.mint
+korea/npc/variable/event修改后/2017_haberdasherevent_s.mint
+korea/npc/variable/event修改后/2017_halloween_event_korea_aislinn_story.mint
+korea/npc/variable/event修改后/2017_halloween_event_korea_aislinn.mint
+korea/npc/variable/event修改后/2017_halloween_event_korea_carrie.mint
+korea/npc/variable/event修改后/2017_halloween_event_korea_loch.mint
+korea/npc/variable/event修改后/2017_halloween_event_korea_object.mint
+korea/npc/variable/event修改后/2017_halloween_event_korea_vran.mint
+korea/npc/variable/event修改后/2017_halloween_shop.mint
+korea/npc/variable/event修改后/2017_valentine_bongbong.mint
+korea/npc/variable/event修改后/2017_valentine_chocolat.mint
+korea/npc/variable/event修改后/2017_winterfishing_event_jan_friend.mint
+korea/npc/variable/event修改后/2017_winterfishing_event_jan.mint
+korea/npc/variable/event修改后/2018_beach_vacation_bear.mint
+korea/npc/variable/event修改后/2018_beach_vacation_elephant.mint
+korea/npc/variable/event修改后/2018_beach_vacation_hafgan.mint
+korea/npc/variable/event修改后/2018_beach_vacation_subman.mint
+korea/npc/variable/event修改后/2018_beach_vacation_subwoman.mint
+korea/npc/variable/event修改后/2018_blacksmith_spirit.mint
+korea/npc/variable/event修改后/2018_bubble_caravanjoe.mint
+korea/npc/variable/event修改后/2018_freeseason_npc.mint
+korea/npc/variable/event修改后/2018_orphan_easel.mint
+korea/npc/variable/event修改后/2018_orphan_guard.mint
+korea/npc/variable/event修改后/2018_orphan_letter.mint
+korea/npc/variable/event修改后/2018_orphan_overseas.mint
+korea/npc/variable/event修改后/2018_street_cleaner.mint
+korea/npc/variable/event修改后/2018_tirchonaill_fishing_antonius.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_bike.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_carriage.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_delivery.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_gwen.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_liam.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_sub_female1.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_sub_giant1.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_sub_male1.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_sub_male2.mint
+korea/npc/variable/event修改后/2019_sweet_coffee_sub_male3.mint
+korea/npc/variable/event修改后/carasek_seniorofficer.mint
+korea/npc/variable/event修改后/caravanjoe_athletic_event.mint
+korea/npc/variable/event修改后/caravanjoe_catching_tail_event_job.mint
+korea/npc/variable/event修改后/caravanjoe_catching_tail_event.mint
+korea/npc/variable/event修改后/caravanjoe_commonevent.mint
+korea/npc/variable/event修改后/caravanjoe_cookiedg_event.mint
+korea/npc/variable/event修改后/caravanjoe_criticalmathevent.mint
+korea/npc/variable/event修改后/caravanjoe_dailyloginevent2014.mint
+korea/npc/variable/event修改后/caravanjoe_ds2allclear.mint
+korea/npc/variable/event修改后/caravanjoe_dungeonallpass.mint
+korea/npc/variable/event修改后/caravanjoe_fishing_mafia_event.mint
+korea/npc/variable/event修改后/caravanjoe_g19_eventhelper.mint
+korea/npc/variable/event修改后/caravanjoe_g21event.mint
+korea/npc/variable/event修改后/caravanjoe_halloweenrps_reward.mint
+korea/npc/variable/event修改后/caravanjoe_halloweenrps.mint
+korea/npc/variable/event修改后/caravanjoe_harvestfestival2014.mint
+korea/npc/variable/event修改后/caravanjoe_newyear2013_snake.mint
+korea/npc/variable/event修改后/caravanjoe_ontime_event.mint
+korea/npc/variable/event修改后/caravanjoe_romanticisland_guide.mint
+korea/npc/variable/event修改后/caravanjoe_rps.mint
+korea/npc/variable/event修改后/caravanjoe_sheep_wolf_event.mint
+korea/npc/variable/event修改后/caravanjoe_summervacation.mint
+korea/npc/variable/event修改后/caravanjoejapan8th_01.mint
+korea/npc/variable/event修改后/caravanjoejapan8th_03.mint
+korea/npc/variable/event修改后/cc_collaboration_eventhelper.mint
+korea/npc/variable/event修改后/chain_before_overseas_caravanjoe.mint
+korea/npc/variable/event修改后/chainslash_caravanjoe.mint
+korea/npc/variable/event修改后/chainslash_developer_note.mint
+korea/npc/variable/event修改后/chainslash_tomorrow_gift.mint
+korea/npc/variable/event修改后/china_boxdrop_girl - 副本.mint
+korea/npc/variable/event修改后/china_boxdrop_girl.mint
+korea/npc/variable/event修改后/choicetalent_vendor.mint
+korea/npc/variable/event修改后/cookiedg_event_extra.mint
+korea/npc/variable/event修改后/cookiedg_event_guide.mint
+korea/npc/variable/event修改后/cookiedg_event_main.mint
+korea/npc/variable/event修改后/cookiedg_event_mg_card.mint
+korea/npc/variable/event修改后/cookiedg_event_mg_hitmole.mint
+korea/npc/variable/event修改后/cookiedg_event_mg_stacking.mint
+korea/npc/variable/event修改后/cookiedg_event_q_collect.mint
+korea/npc/variable/event修改后/cookiedg_event_q_product.mint
+korea/npc/variable/event修改后/cookiedg_event_tent.mint
+korea/npc/variable/event修改后/cookiedg_event_witch.mint
+korea/npc/variable/event修改后/cookiedg_event_world.mint
+korea/npc/variable/event修改后/dice_guard_npc.mint
+korea/npc/variable/event修改后/dice_select_npc.mint
+korea/npc/variable/event修改后/dragonevent_dragon_eventnpc.mint
+korea/npc/variable/event修改后/dragonevent_eventdragon_event.mint
+korea/npc/variable/event修改后/dragonevent_gentledragon_event.mint
+korea/npc/variable/event修改后/dragonevent_lovelydragon_event.mint
+korea/npc/variable/event修改后/dragonevent_wilddragon_event.mint
+korea/npc/variable/event修改后/dragonevent2_hiccup_eventnpc.mint
+korea/npc/variable/event修改后/dragonevent2_tameddragon_event.mint
+korea/npc/variable/event修改后/enchant_helper.mint
+korea/npc/variable/event修改后/event_royal_alchemist.mint
+korea/npc/variable/event修改后/g19_clearevent_eventhelper.mint
+korea/npc/variable/event修改后/g22_brighorb_caravanjoe.mint
+korea/npc/variable/event修改后/g22_tomorrow_gift.mint
+korea/npc/variable/event修改后/g22_wingheart_caravanjoe.mint
+korea/npc/variable/event修改后/greennogi_guide.mint
+korea/npc/variable/event修改后/gulliverjoe_giant_plan.mint
+korea/npc/variable/event修改后/japan_2015newyear_event.mint
+korea/npc/variable/event修改后/japan_8th_event03_kendoa.mint
+korea/npc/variable/event修改后/japan_8th_event03_kendob.mint
+korea/npc/variable/event修改后/japan_8th_event03_kendoc.mint
+korea/npc/variable/event修改后/japan_8th_event03_kendod.mint
+korea/npc/variable/event修改后/japan_8th_event03_musica.mint
+korea/npc/variable/event修改后/japan_8th_event03_musicb.mint
+korea/npc/variable/event修改后/japan_8th_event03_musicc.mint
+korea/npc/variable/event修改后/japan_8th_event03_musicd.mint
+korea/npc/variable/event修改后/japan_8th_event03_occulta.mint
+korea/npc/variable/event修改后/japan_8th_event03_occultb.mint
+korea/npc/variable/event修改后/japan_8th_event03_occultc.mint
+korea/npc/variable/event修改后/japan_8th_event03_occultd.mint
+korea/npc/variable/event修改后/japan_8th_event03_occulte.mint
+korea/npc/variable/event修改后/japan_8th_event03_occultf.mint
+korea/npc/variable/event修改后/japan_privatefarmevent_caravanjoe.mint
+korea/npc/variable/event修改后/littleghost_alphie.mint
+korea/npc/variable/event修改后/littleghost_colton.mint
+korea/npc/variable/event修改后/littleghost_house.mint
+korea/npc/variable/event修改后/littleghost_kyle.mint
+korea/npc/variable/event修改后/littleghost_scarecrow.mint
+korea/npc/variable/event修改后/littleghost_william.mint
+korea/npc/variable/event修改后/mabi_df_eventcaravanjoe.mint
+korea/npc/variable/event修改后/mabi_df_eventdanjin.mint
+korea/npc/variable/event修改后/mabi_df_eventdanjina_manjin.mint
+korea/npc/variable/event修改后/mabi_df_eventdanjinb_arin.mint
+korea/npc/variable/event修改后/mabi_df_eventdanjinc_pokin.mint
+korea/npc/variable/event修改后/mabi_df_eventdanjind_cadin.mint
+korea/npc/variable/event修改后/mabirze_m.mint
+korea/npc/variable/event修改后/mabirze_ra.mint
+korea/npc/variable/event修改后/mabirze_s.mint
+korea/npc/variable/event修改后/maplestory_2016_farm.mint
+korea/npc/variable/event修改后/maplestory_2016.mint
+korea/npc/variable/event修改后/masters_order_guide.mint
+korea/npc/variable/event修改后/masters_order_selector.mint
+korea/npc/variable/event修改后/monthlymission_guide.mint
+korea/npc/variable/event修改后/mr_cuite_bunny.mint
+korea/npc/variable/event修改后/mushmom.mint
+korea/npc/variable/event修改后/musicpop_event_01_meic.mint
+korea/npc/variable/event修改后/musicpop_event_01_npc.mint
+korea/npc/variable/event修改后/musicpop_event_02_npc.mint
+korea/npc/variable/event修改后/nao_ferghus2.mint
+korea/npc/variable/event修改后/ninja_launchevent_korea_npc.mint
+korea/npc/variable/event修改后/npcconcert_event.mint
+korea/npc/variable/event修改后/oversease_g21_caravanjoe.mint
+korea/npc/variable/event修改后/pan_rainbowsheep_event.mint
+korea/npc/variable/event修改后/premusicpop_caravanjoe.mint
+korea/npc/variable/event修改后/racing_competition_helper.mint
+korea/npc/variable/event修改后/rebirth_caravanjoe.mint
+korea/npc/variable/event修改后/reposeofsoul_soc.mint
+korea/npc/variable/event修改后/sa_collaboration_eventhelper.mint
+korea/npc/variable/event修改后/samhain_adventurer1.mint
+korea/npc/variable/event修改后/samhain_adventurer2.mint
+korea/npc/variable/event修改后/samhain_adventurer3.mint
+korea/npc/variable/event修改后/samhain_adventurer4.mint
+korea/npc/variable/event修改后/samhain_adventurer5.mint
+korea/npc/variable/event修改后/samhain_rg.mint
+korea/npc/variable/event修改后/samhain_rin.mint
+korea/npc/variable/event修改后/sao_combocard.mint
+korea/npc/variable/event修改后/sao_kirito.mint
+korea/npc/variable/event修改后/sao_lizbeth.mint
+korea/npc/variable/event修改后/sao_mystery_character.mint
+korea/npc/variable/event修改后/sao_nishida.mint
+korea/npc/variable/event修改后/sao_reset_test.mint
+korea/npc/variable/event修改后/sao_secret_agent.mint
+korea/npc/variable/event修改后/sao_server_manager.mint
+korea/npc/variable/event修改后/sao_twonsource.mint
+korea/npc/variable/event修改后/shy_event - 副本.mint
+korea/npc/variable/event修改后/shy_event.mint
+korea/npc/variable/event修改后/skillpromotionhelper_caravanjoe.mint
+korea/npc/variable/event修改后/spring_2018_hydie.mint
+korea/npc/variable/event修改后/spring_2018_luke.mint
+korea/npc/variable/event修改后/springsound_jela.mint
+korea/npc/variable/event修改后/springsound_luke.mint
+korea/npc/variable/event修改后/spritevillage_event_npc.mint
+korea/npc/variable/event修改后/stamprally_event_tin.mint
+korea/npc/variable/event修改后/tempschool_student.mint
+korea/npc/variable/event修改后/tempschool_teacher.mint
+korea/npc/variable/event修改后/triathlon_talent.mint
+korea/npc/variable/event修改后/twilight_admirer.mint
+korea/npc/variable/event修改后/valentine2015_japan_event.mint
+korea/npc/variable/event修改后/wishbone_messenger.mint

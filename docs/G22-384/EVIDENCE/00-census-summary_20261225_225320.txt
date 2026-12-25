@@ -1,0 +1,22 @@
+G22-384 静态普查引擎输出  2026-12-25 22:53:48
+
+扫描根: <SERVER>\GameServer64_ch1\data
+全量 .mint 引用扫描: 文件=20799 引用点=63186 缺失目标=76
+脚本差异: 仅ch1=2 仅house=537
+itemdb 条目=38102 中文名缺失=20376
+NPC 条目=19
+任务悬空引用=49
+
+--- 明细摘要 ---
+mint 索引: ch1 键=17035  house 键=17574
+引用扫描: 文件=20799 引用点=63186 缺失目标(=basename 不在 ch1 script 树)=76
+脚本差异: 仅ch1=2  仅house=537
+DungeonDB.xml: 副本条目 73
+DungeonDB2.xml: 副本条目 349
+DungeonDB3.xml: 副本条目 0
+任务 id（按文件名前缀 6 位）= 4524
+任务引用悬空 id = 49
+itemdb 条目(ID 去重) = 38102  原始匹配=40402
+ItemDB.china.txt 键数 = 70873
+itemdb 有定义但中文名缺失 = 20376
+NPC.xml 条目(ID 去重) = 19

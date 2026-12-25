@@ -1,0 +1,27 @@
+G22-384 自检  2026-12-25 22:56:49  根=<DEPLOY>\G22-384
+---- A. 交付文档（1-5）----
+   1. PASS  交付文档存在且非空 REPORT_384.md
+   2. PASS  交付文档存在且非空 INVENTORY.md
+   3. PASS  交付文档存在且非空 MATRIX.md
+   4. PASS  交付文档存在且非空 GAPS.md
+   5. PASS  交付文档存在且非空 ISSUES.md
+   6. PASS  交付文档存在且非空 ROADMAP.md
+---- B. 证据文件（6-14）----
+   7. PASS  证据存在 00-census-summary_*
+   8. PASS  证据存在 01-missing-mint-refs_*
+   9. PASS  证据存在 02-script-diff-ch1-vs-house_*
+  10. PASS  证据存在 03-dungeon-db-vs-script_*
+  11. PASS  证据存在 06-item-name-keys-missing_*
+  12. PASS  证据存在 07-items-without-name_*
+  13. PASS  证据存在 08-quest-keys-missing_*
+  14. PASS  证据存在 10-missing-mint-attribution_*
+  15. PASS  证据存在 11-quest-dangling-authoritative_*
+---- C. 关键数字可复算（15-20）----
+  16. PASS  ch1 mint 数 = 8610（实际 8610）
+  17. PASS  db XML 数 = 11961（实际 11961）
+  18. PASS  DungeonDB3 引用 679/去重 648/缺 5（实际 679/648/5）
+  19. PASS  缺失 mint 目标行数 = 76（实际 76）
+  20. PASS  权威口径任务悬空 = 0（实际 0）
+  21. PASS  G22-383 三页哈希未变（普查未改生产）
+
+CHECK 384 结论：FAIL=0  通过=21/21
