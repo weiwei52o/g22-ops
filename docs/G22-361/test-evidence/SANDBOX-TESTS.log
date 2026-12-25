@@ -1,0 +1,896 @@
+**********************
+PowerShell transcript start
+Start time: 20261225105036
+Username: DESKTOP-IAI62H7\youyou
+RunAs User: DESKTOP-IAI62H7\youyou
+Configuration Name: 
+Machine: DESKTOP-IAI62H7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Users\youyou\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\pwsh\pwsh.dll -NoProfile -File .\run_sandbox_tests.ps1
+Process ID: 19968
+PSVersion: 7.6.4
+PSEdition: Core
+GitCommitId: 7.6.4
+OS: Microsoft Windows 10.0.19045
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+#### G22-361 沙箱测试开始 2026-12-25T10:50:36 ####
+合成测试配置：payload 四件各翻转 1 字节（after != before），清单=D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\MANIFEST.csv
+文件清单：Launcher\files.txt | Launcher\files.txt.sig | updates\package\pack20250523.pack1 | updates\package\pack20250523.pack1.chunks
+
+=========== T01  staged 文件缺失 → 整体中止、零写入 ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_missing
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105036_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=-1           sha=<缺失> FAIL
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:95
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:95
+Line |
+Line |
+  95 |      if (-not $ok) { throw "staged 预校验失败，整体中止（生产零写入）：$p" }
+  95 |      if (-not $ok) { throw "staged 预校验失败，整体中止（生产零写入）：$p" }
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | staged 预校验失败，整体中止（生产零写入）：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_missing\files.txt.sig
+     | staged 预校验失败，整体中止（生产零写入）：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_missing\files.txt.sig
+  (exit=1)
+--- 状态快照：T01 后（应全 BEFORE） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T02  staged 哈希不符 → 整体中止、零写入 ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_badsha
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105037_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B FAIL
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:95
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:95
+Line |
+Line |
+  95 |      if (-not $ok) { throw "staged 预校验失败，整体中止（生产零写入）：$p" }
+  95 |      if (-not $ok) { throw "staged 预校验失败，整体中止（生产零写入）：$p" }
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | staged 预校验失败，整体中止（生产零写入）：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_badsha\files.txt.sig
+     | staged 预校验失败，整体中止（生产零写入）：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_badsha\files.txt.sig
+  (exit=1)
+--- 状态快照：T02 后（应全 BEFORE） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T03  现役为第三种状态 → 拒绝覆盖、零写入 ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105037_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       THIRD_STATE    sha=3449A3E0FF51AC8E5C9E5021C0D2B464E000461C9FF3913C4E2503E5E06017C1
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:117
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:117
+Line |
+Line |
+ 117 |  … D_STATE') { throw "现役文件处于第三种哈希，拒绝覆盖，必须人工调查：$t`n  现役=$sh`n  before=$($ …
+ 117 |  … D_STATE') { throw "现役文件处于第三种哈希，拒绝覆盖，必须人工调查：$t`n  现役=$sh`n  before=$($ …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 现役文件处于第三种哈希，拒绝覆盖，必须人工调查：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror\Launcher\files.txt
+     | 现役文件处于第三种哈希，拒绝覆盖，必须人工调查：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror\Launcher\files.txt  
+     | 现役=3449A3E0FF51AC8E5C9E5021C0D2B464E000461C9FF3913C4E2503E5E06017C1
+     | 现役=3449A3E0FF51AC8E5C9E5021C0D2B464E000461C9FF3913C4E2503E5E06017C1  
+     | before=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+     | before=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885  
+     | after=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1
+     | after=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1
+  (exit=1)
+--- 状态快照：T03 后（main 全 BEFORE；mirror files.txt=THIRD） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       THIRD
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T04  DryRun 只读、零写入 ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : DryRun（只读校验）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105038_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+DryRun 完成：预校验全部通过，未写入任何文件。
+  待写条目 = 8
+  (exit=0)
+--- 状态快照：T04 后（应全 BEFORE） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T05  正常 Commit（双根 8 件） ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105039_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+---- 3) 备份现役文件 → D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105039_G22-361-R2 ----
+  [ok] main Launcher\files.txt → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt → 备份哈希与字节数一致
+  [ok] main Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+
+---- 4) 写入并逐文件复核 ----
+  [已写入] main Launcher\files.txt
+  [已写入] mirror Launcher\files.txt
+  [已写入] main Launcher\files.txt.sig
+  [已写入] mirror Launcher\files.txt.sig
+  [已写入] main updates\package\pack20250523.pack1
+  [已写入] mirror updates\package\pack20250523.pack1
+  [已写入] main updates\package\pack20250523.pack1.chunks
+  [已写入] mirror updates\package\pack20250523.pack1.chunks
+
+---- 汇总 ----
+  计划条目        = 8
+  已写入          = 8
+  未写入          = 0
+  状态不明        = 0
+  未处理（已停止） = 0
+  备份目录        = D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105039_G22-361-R2
+完成。回滚请执行： pwsh -NoProfile -File rollback.ps1 -BackupDir 'D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105039_G22-361-R2' -Commit
+  (exit=0)
+--- 状态快照：T05 后（应全 AFTER） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   AFTER
+  main   updates\package\pack20250523.pack1       AFTER
+  main   updates\package\pack20250523.pack1.chunks AFTER
+  mirror Launcher\files.txt                       AFTER
+  mirror Launcher\files.txt.sig                   AFTER
+  mirror updates\package\pack20250523.pack1       AFTER
+  mirror updates\package\pack20250523.pack1.chunks AFTER
+T05 备份留档: D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk05
+
+=========== T06  重复 Commit（已 AFTER）→ 无写入、exit 0 ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105039_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       ALREADY_AFTER  sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1
+      → 已是目标状态，跳过（不备份、不重写）
+  [mirror] Launcher\files.txt                       ALREADY_AFTER  sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1
+      → 已是目标状态，跳过（不备份、不重写）
+  [main  ] Launcher\files.txt.sig                   ALREADY_AFTER  sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54
+      → 已是目标状态，跳过（不备份、不重写）
+  [mirror] Launcher\files.txt.sig                   ALREADY_AFTER  sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54
+      → 已是目标状态，跳过（不备份、不重写）
+  [main  ] updates\package\pack20250523.pack1       ALREADY_AFTER  sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77
+      → 已是目标状态，跳过（不备份、不重写）
+  [mirror] updates\package\pack20250523.pack1       ALREADY_AFTER  sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77
+      → 已是目标状态，跳过（不备份、不重写）
+  [main  ] updates\package\pack20250523.pack1.chunks ALREADY_AFTER  sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412
+      → 已是目标状态，跳过（不备份、不重写）
+  [mirror] updates\package\pack20250523.pack1.chunks ALREADY_AFTER  sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412
+      → 已是目标状态，跳过（不备份、不重写）
+
+全部条目已是目标状态（ALREADY_AFTER），无需任何写入。
+  (exit=0)
+
+=========== T07  正常回滚（双根 8 件） ===========
+==== G22-361 R2 分发包 rollback ====
+  模式   : COMMIT（真回滚）
+  备份   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk05
+  主根   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根 : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+
+---- 1) 完整性预校验 ----
+  [ok] main Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+  [ok] main Launcher\files.txt.sig 备份一致（344 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1 备份一致（18633016 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1.chunks 备份一致（883 B），目标状态=AFTER
+  [ok] mirror Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+  [ok] mirror Launcher\files.txt.sig 备份一致（344 B），目标状态=AFTER
+  [ok] mirror updates\package\pack20250523.pack1 备份一致（18633016 B），目标状态=AFTER
+  [ok] mirror updates\package\pack20250523.pack1.chunks 备份一致（883 B），目标状态=AFTER
+
+---- 2) 回滚并逐文件复核 ----
+  [已回滚] main Launcher\files.txt
+  [已回滚] main Launcher\files.txt.sig
+  [已回滚] main updates\package\pack20250523.pack1
+  [已回滚] main updates\package\pack20250523.pack1.chunks
+  [已回滚] mirror Launcher\files.txt
+  [已回滚] mirror Launcher\files.txt.sig
+  [已回滚] mirror updates\package\pack20250523.pack1
+  [已回滚] mirror updates\package\pack20250523.pack1.chunks
+
+---- 汇总 ----
+  计划回滚        = 8
+  已回滚          = 8
+  未回滚          = 0
+  状态不明        = 0
+  未处理（已停止） = 0
+  跳过（该侧无备份）= 0
+  (exit=0)
+--- 状态快照：T07 后（应全 BEFORE） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T08  单侧部署后只回滚 main（mirror 无备份不判失败） ===========
+==== G22-361 R2 分发包 rollback ====
+  模式   : COMMIT（真回滚）
+  备份   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk_only_main
+  主根   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根 : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+
+---- 1) 完整性预校验 ----
+  [ok] main Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+  [ok] main Launcher\files.txt.sig 备份一致（344 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1 备份一致（18633016 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1.chunks 备份一致（883 B），目标状态=AFTER
+  [skip] mirror Launcher\files.txt 该侧无备份，跳过
+  [skip] mirror Launcher\files.txt.sig 该侧无备份，跳过
+  [skip] mirror updates\package\pack20250523.pack1 该侧无备份，跳过
+  [skip] mirror updates\package\pack20250523.pack1.chunks 该侧无备份，跳过
+
+---- 2) 回滚并逐文件复核 ----
+  [已回滚] main Launcher\files.txt
+  [已回滚] main Launcher\files.txt.sig
+  [已回滚] main updates\package\pack20250523.pack1
+  [已回滚] main updates\package\pack20250523.pack1.chunks
+
+---- 汇总 ----
+  计划回滚        = 4
+  已回滚          = 4
+  未回滚          = 0
+  状态不明        = 0
+  未处理（已停止） = 0
+  跳过（该侧无备份）= 4
+  (exit=0)
+--- 状态快照：T08 后（main BEFORE；mirror BEFORE 且被跳过） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T09  回滚时目标为第三种状态 → 拒绝覆盖、保留现场 ===========
+==== G22-361 R2 分发包 rollback ====
+  模式   : COMMIT（真回滚）
+  备份   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk05
+  主根   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根 : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+
+---- 1) 完整性预校验 ----
+  [ok] main Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+Exception: D:\G22_CENTER\07_Deploy\G22-361\rollback.ps1:84
+Exception: D:\G22_CENTER\07_Deploy\G22-361\rollback.ps1:84
+Line |
+Line |
+  84 |  … D_STATE') { throw "目标处于第三种状态，拒绝覆盖，保留现场交人工调查：$target`n  现=$tsh/$tsz" } …
+  84 |  … D_STATE') { throw "目标处于第三种状态，拒绝覆盖，保留现场交人工调查：$target`n  现=$tsh/$tsz" } …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 目标处于第三种状态，拒绝覆盖，保留现场交人工调查：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main\Launcher\files.txt.sig
+     | 目标处于第三种状态，拒绝覆盖，保留现场交人工调查：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main\Launcher\files.txt.sig  
+     | 现=7FF1129A42662166368CCD7752EC064F50E6EDEE17B9734C25C2F26D8A0CC8EF/344
+     | 现=7FF1129A42662166368CCD7752EC064F50E6EDEE17B9734C25C2F26D8A0CC8EF/344
+  (exit=1)
+  目标仍为第三态: 7FF1129A42662166368CCD7752EC064F50E6EDEE17B9734C25C2F26D8A0CC8EF
+
+=========== T10  备份哈希不符 → 拒绝回滚 ===========
+==== G22-361 R2 分发包 rollback ====
+  模式   : COMMIT（真回滚）
+  备份   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk_tampered
+  主根   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根 : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+
+---- 1) 完整性预校验 ----
+Exception: D:\G22_CENTER\07_Deploy\G22-361\rollback.ps1:73
+Exception: D:\G22_CENTER\07_Deploy\G22-361\rollback.ps1:73
+Line |
+Line |
+  73 |              throw "备份与清单 before 不符（哈希或字节数），拒绝回滚：$bk`n  备份=$bs/$bsz 期望 …
+  73 |              throw "备份与清单 before 不符（哈希或字节数），拒绝回滚：$bk`n  备份=$bs/$bsz 期望 …
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 备份与清单 before
+     | 备份与清单 before
+     | 不符（哈希或字节数），拒绝回滚：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk_tampered\main__Launcher__files.txt
+     | 不符（哈希或字节数），拒绝回滚：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk_tampered\main__Launcher__files.txt  
+     | 备份=55DD864EABC878C0B51A6848AFB111B8B03A6FCFEDDEEFF7F2254A8473B8B567/177797
+     | 备份=55DD864EABC878C0B51A6848AFB111B8B03A6FCFEDDEEFF7F2254A8473B8B567/177797
+     | 期望=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885/177797
+     | 期望=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885/177797
+  (exit=1)
+--- 状态快照：T10 后（应仍 AFTER） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   AFTER
+  main   updates\package\pack20250523.pack1       AFTER
+  main   updates\package\pack20250523.pack1.chunks AFTER
+  mirror Launcher\files.txt                       AFTER
+  mirror Launcher\files.txt.sig                   AFTER
+  mirror updates\package\pack20250523.pack1       AFTER
+  mirror updates\package\pack20250523.pack1.chunks AFTER
+
+=========== T11  目标被独占占用（无法校验）→ 中止、零写入 ===========
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105043_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       UNREADABLE     sha=UNREADABLE
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:116
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:116
+Line |
+Line |
+ 116 |  … eq 'UNREADABLE') { throw "现役文件无法读取（被占用/无权限），不能校验即不能写入，中止（生产零写入）：$t" }
+ 116 |  … eq 'UNREADABLE') { throw "现役文件无法读取（被占用/无权限），不能校验即不能写入，中止（生产零写入）：$t" }
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |
+     |
+     | 现役文件无法读取（被占用/无权限），不能校验即不能写入，中止（生产零写入）：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main\updates\package\pack20250523.pack1
+     | 现役文件无法读取（被占用/无权限），不能校验即不能写入，中止（生产零写入）：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main\updates\package\pack20250523.pack1
+  (exit=1)
+--- 状态快照：T11 后（应全 BEFORE） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T12  清单被改成 3 条 → 拒绝执行 ===========
+Import-Csv: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:56
+Import-Csv: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:56
+Line |
+Line |
+  56 |  $rows = Import-Csv -LiteralPath $Manifest
+  56 |  $rows = Import-Csv -LiteralPath $Manifest
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The member "177797" is already present.
+     | The member "177797" is already present.
+  (exit=1)
+
+=========== T13  复制后目标哈希不符（第2项）→ 状态不明 + 停止后续 ===========
+  [故障注入] stagedBeforeCopy=0 postCopy=2 copyThrow=0 backupThrow=0（仅沙箱）
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105044_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+---- 3) 备份现役文件 → D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105044_G22-361-R2 ----
+  [ok] main Launcher\files.txt → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt → 备份哈希与字节数一致
+  [ok] main Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+
+---- 4) 写入并逐文件复核 ----
+  [已写入] main Launcher\files.txt
+  [注入] 第 2 次复制后篡改目标字节（模拟落盘不一致）
+  [状态不明] mirror Launcher\files.txt 写入后哈希/尺寸不符（43DDE60200CE7FBA99A29994C486942AF4CF8CC637AE48D3FE89D3C5337CAE68/177797），停止后续写入
+
+!! 第 2 项出现「写入后目标与目标值不符」，立即停止后续写入（剩余 6 项未处理）
+
+---- 汇总 ----
+  计划条目        = 8
+  已写入          = 1
+  未写入          = 0
+  状态不明        = 1
+  未处理（已停止） = 6
+      - main Launcher\files.txt.sig 未处理（因前项失败已停止）
+      - mirror Launcher\files.txt.sig 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+  停止原因        = 写入后目标与目标值不符
+  备份目录        = D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105044_G22-361-R2
+  (exit=2)
+--- 状态快照：T13 后（第1项 AFTER、第2项 THIRD、第3-8项应 BEFORE） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       THIRD
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T14  staged 预校验后被修改（第2项）→ 拒绝复制 + 停止后续 ===========
+  [故障注入] stagedBeforeCopy=2 postCopy=0 copyThrow=0 backupThrow=0（仅沙箱）
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\p_t14
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105045_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+---- 3) 备份现役文件 → D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105045_G22-361-R2 ----
+  [ok] main Launcher\files.txt → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt → 备份哈希与字节数一致
+  [ok] main Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+
+---- 4) 写入并逐文件复核 ----
+  [已写入] main Launcher\files.txt
+  [注入] 第 2 次复制前篡改 staged 源字节
+  [未写入] mirror Launcher\files.txt staged 源在预校验后被修改（现=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885/177797），拒绝复制
+
+---- 汇总 ----
+  计划条目        = 8
+  已写入          = 1
+  未写入          = 1
+  状态不明        = 0
+  未处理（已停止） = 6
+      - main Launcher\files.txt.sig 未处理（因前项失败已停止）
+      - mirror Launcher\files.txt.sig 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+  停止原因        = staged 源被并发修改
+  备份目录        = D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105045_G22-361-R2
+  (exit=3)
+--- 状态快照：T14 后（第1项 AFTER、第2项起应 BEFORE） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T15  非沙箱 -Root + 故障注入 → 参数强制关闭（DryRun） ===========
+  [守卫] -Root 不在沙箱路径，故障注入参数已强制关闭
+==== G22-361 R2 分发包 apply ====
+  模式      : DryRun（只读校验）
+  主根      : D:\g22\_newshop\server\_master
+  镜像根    : (跳过)
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\03_Project_Memory\_backups\20261225_105045_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+DryRun 完成：预校验全部通过，未写入任何文件。
+  待写条目 = 4
+  (exit=0)
+
+=========== T16  复制抛异常（第2项）→ 判未写入 + 立即停止，第3项起绝不写入 ===========
+  [故障注入] stagedBeforeCopy=0 postCopy=0 copyThrow=2 backupThrow=0（仅沙箱）
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105046_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+---- 3) 备份现役文件 → D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105046_G22-361-R2 ----
+  [ok] main Launcher\files.txt → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt → 备份哈希与字节数一致
+  [ok] main Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+
+---- 4) 写入并逐文件复核 ----
+  [已写入] main Launcher\files.txt
+  [未写入] mirror Launcher\files.txt 复制失败且目标仍为 before：合成复制异常（故障注入第 2 次）
+
+!! 第 2 项出现「复制失败（目标未变）」，立即停止后续写入（剩余 6 项未处理）
+
+---- 汇总 ----
+  计划条目        = 8
+  已写入          = 1
+  未写入          = 1
+  状态不明        = 0
+  未处理（已停止） = 6
+      - main Launcher\files.txt.sig 未处理（因前项失败已停止）
+      - mirror Launcher\files.txt.sig 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+  停止原因        = 复制失败（目标未变）
+  备份目录        = D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105046_G22-361-R2
+  (exit=3)
+--- 状态快照：T16 后（第1项 AFTER、第2项起应全 BEFORE） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+  关键断言①第3项仍为 BEFORE = True
+  关键断言②第4项仍为 BEFORE = True
+
+=========== T17  复制抛异常（第5项 = main pack1）→ 停止，第6-8项绝不写入 ===========
+  [故障注入] stagedBeforeCopy=0 postCopy=0 copyThrow=5 backupThrow=0（仅沙箱）
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105046_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+---- 3) 备份现役文件 → D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105046_G22-361-R2 ----
+  [ok] main Launcher\files.txt → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt → 备份哈希与字节数一致
+  [ok] main Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] mirror Launcher\files.txt.sig → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1 → 备份哈希与字节数一致
+  [ok] main updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+  [ok] mirror updates\package\pack20250523.pack1.chunks → 备份哈希与字节数一致
+
+---- 4) 写入并逐文件复核 ----
+  [已写入] main Launcher\files.txt
+  [已写入] mirror Launcher\files.txt
+  [已写入] main Launcher\files.txt.sig
+  [已写入] mirror Launcher\files.txt.sig
+  [未写入] main updates\package\pack20250523.pack1 复制失败且目标仍为 before：合成复制异常（故障注入第 5 次）
+
+!! 第 5 项出现「复制失败（目标未变）」，立即停止后续写入（剩余 3 项未处理）
+
+---- 汇总 ----
+  计划条目        = 8
+  已写入          = 4
+  未写入          = 1
+  状态不明        = 0
+  未处理（已停止） = 3
+      - mirror updates\package\pack20250523.pack1 未处理（因前项失败已停止）
+      - main updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+      - mirror updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止）
+  停止原因        = 复制失败（目标未变）
+  备份目录        = D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105046_G22-361-R2
+  (exit=3)
+--- 状态快照：T17 后（第1-4项 AFTER；第5项起应全 BEFORE） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   AFTER
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       AFTER
+  mirror Launcher\files.txt.sig                   AFTER
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+  关键断言③第6项(mirror pack1) 仍为 BEFORE = True
+  关键断言④第8项(mirror chunks) 仍为 BEFORE = True
+
+=========== T18  备份阶段抛异常（第2次）→ 整体中止、生产零写入 ===========
+  [故障注入] stagedBeforeCopy=0 postCopy=0 copyThrow=0 backupThrow=2（仅沙箱）
+==== G22-361 R2 分发包 apply ====
+  模式      : COMMIT（真写）
+  主根      : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+  payload   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\cfg\payload
+  备份根    : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105047_G22-361-R2
+
+---- 1) staged 文件预校验 ----
+  Launcher\files.txt                       size=177797       sha=896ABE4E2DB5EB762CB09461EA9951E98CEC86CBEA545F1670A94C2BE65775C1 OK
+  Launcher\files.txt.sig                   size=344          sha=1AF5D78FF1395378F03BC4A0E1DB3C22BB395E6134DFF60FEC2008C03ACD4E54 OK
+  updates\package\pack20250523.pack1       size=18633016     sha=531BE44DC499B19E5284F414EF23B38D0A77831B0BAE4C27607E023AA9E56D77 OK
+  updates\package\pack20250523.pack1.chunks size=883          sha=66AE62206151AAC5B66F98371AFEC96D37F53652E1599C6398E0C025A3B42412 OK
+
+---- 2) 现役文件预校验（含第三种哈希判定）----
+  [main  ] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [mirror] Launcher\files.txt                       BEFORE         sha=EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+  [main  ] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [mirror] Launcher\files.txt.sig                   BEFORE         sha=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B
+  [main  ] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [mirror] updates\package\pack20250523.pack1       BEFORE         sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+  [main  ] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+  [mirror] updates\package\pack20250523.pack1.chunks BEFORE         sha=BFADFF94C086001E8B24F8E1B89E3756037D1C5A6B9D9F540245D7693DB9DD39
+
+---- 3) 备份现役文件 → D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_backups\20261225_105047_G22-361-R2 ----
+  [ok] main Launcher\files.txt → 备份哈希与字节数一致
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:148
+Exception: D:\G22_CENTER\07_Deploy\G22-361\apply.ps1:148
+Line |
+Line |
+ 148 |          throw "备份失败，整体中止（生产尚未写入任何文件）：$($p.base) $($p.rel)`n  原因：$($_. …
+ 148 |          throw "备份失败，整体中止（生产尚未写入任何文件）：$($p.base) $($p.rel)`n  原因：$($_. …
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 备份失败，整体中止（生产尚未写入任何文件）：mirror Launcher\files.txt   原因：合成备份异常（故障注入第 2 次）
+     | 备份失败，整体中止（生产尚未写入任何文件）：mirror Launcher\files.txt   原因：合成备份异常（故障注入第 2 次）
+  (exit=1)
+--- 状态快照：T18 后（应全 BEFORE，一次写入都没发生） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   BEFORE
+  main   updates\package\pack20250523.pack1       BEFORE
+  main   updates\package\pack20250523.pack1.chunks BEFORE
+  mirror Launcher\files.txt                       BEFORE
+  mirror Launcher\files.txt.sig                   BEFORE
+  mirror updates\package\pack20250523.pack1       BEFORE
+  mirror updates\package\pack20250523.pack1.chunks BEFORE
+
+=========== T19  回滚后目标哈希不符（第2项）→ 停止后续回滚并分类 ===========
+==== G22-361 R2 分发包 rollback ====
+  模式   : COMMIT（真回滚）
+  备份   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk05
+  主根   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根 : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+
+---- 1) 完整性预校验 ----
+  [ok] main Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+  [ok] main Launcher\files.txt.sig 备份一致（344 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1 备份一致（18633016 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1.chunks 备份一致（883 B），目标状态=AFTER
+  [ok] mirror Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+  [ok] mirror Launcher\files.txt.sig 备份一致（344 B），目标状态=AFTER
+  [ok] mirror updates\package\pack20250523.pack1 备份一致（18633016 B），目标状态=AFTER
+  [ok] mirror updates\package\pack20250523.pack1.chunks 备份一致（883 B），目标状态=AFTER
+
+---- 2) 回滚并逐文件复核 ----
+  [已回滚] main Launcher\files.txt
+  [注入] 第 2 次回滚后篡改目标字节
+  [未回滚] main Launcher\files.txt.sig 回滚后哈希/尺寸=6CCAF844A5ACBA4D4605425EB1209B43CB07B471D2E0A2F1385F6FE22A85B9BC/344 期望=3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B/344
+
+!! 第 2 项出现「回滚后与 before 不符」，立即停止后续回滚（剩余 6 项未处理）
+
+---- 汇总 ----
+  计划回滚        = 8
+  已回滚          = 1
+  未回滚          = 1
+  状态不明        = 0
+  未处理（已停止） = 6
+      - main updates\package\pack20250523.pack1 未处理（因前项失败已停止，当前仍在 after）
+      - main updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止，当前仍在 after）
+      - mirror Launcher\files.txt 未处理（因前项失败已停止，当前仍在 after）
+      - mirror Launcher\files.txt.sig 未处理（因前项失败已停止，当前仍在 after）
+      - mirror updates\package\pack20250523.pack1 未处理（因前项失败已停止，当前仍在 after）
+      - mirror updates\package\pack20250523.pack1.chunks 未处理（因前项失败已停止，当前仍在 after）
+  跳过（该侧无备份）= 0
+  停止原因        = 回滚后与 before 不符
+  (exit=3)
+--- 状态快照：T19 后（第1项 BEFORE、第2项 THIRD、其余仍 AFTER 未处理） ---
+  main   Launcher\files.txt                       BEFORE
+  main   Launcher\files.txt.sig                   THIRD
+  main   updates\package\pack20250523.pack1       AFTER
+  main   updates\package\pack20250523.pack1.chunks AFTER
+  mirror Launcher\files.txt                       AFTER
+  mirror Launcher\files.txt.sig                   AFTER
+  mirror updates\package\pack20250523.pack1       AFTER
+  mirror updates\package\pack20250523.pack1.chunks AFTER
+
+=========== T20  回滚时目标被占用（无法校验）→ 拒绝回滚、保留现场 ===========
+==== G22-361 R2 分发包 rollback ====
+  模式   : COMMIT（真回滚）
+  备份   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\_keep\bk05
+  主根   : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\main
+  镜像根 : D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror
+
+---- 1) 完整性预校验 ----
+  [ok] main Launcher\files.txt 备份一致（177797 B），目标状态=AFTER
+  [ok] main Launcher\files.txt.sig 备份一致（344 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1 备份一致（18633016 B），目标状态=AFTER
+  [ok] main updates\package\pack20250523.pack1.chunks 备份一致（883 B），目标状态=AFTER
+Exception: D:\G22_CENTER\07_Deploy\G22-361\rollback.ps1:83
+Exception: D:\G22_CENTER\07_Deploy\G22-361\rollback.ps1:83
+Line |
+Line |
+  83 |  … ($tState -eq 'UNREADABLE') { throw "目标文件无法读取（被占用/无权限），不能回滚：$target" }
+  83 |  … ($tState -eq 'UNREADABLE') { throw "目标文件无法读取（被占用/无权限），不能回滚：$target" }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 目标文件无法读取（被占用/无权限），不能回滚：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror\Launcher\files.txt
+     | 目标文件无法读取（被占用/无权限），不能回滚：D:\G22_CENTER\07_Deploy\G22-361\_sandbox\mirror\Launcher\files.txt
+  (exit=1)
+--- 状态快照：T20 后（应仍全 AFTER） ---
+  main   Launcher\files.txt                       AFTER
+  main   Launcher\files.txt.sig                   AFTER
+  main   updates\package\pack20250523.pack1       AFTER
+  main   updates\package\pack20250523.pack1.chunks AFTER
+  mirror Launcher\files.txt                       AFTER
+  mirror Launcher\files.txt.sig                   AFTER
+  mirror updates\package\pack20250523.pack1       AFTER
+  mirror updates\package\pack20250523.pack1.chunks AFTER
+
+#### 测试结束 2026-12-25T10:50:49 ####
+**********************
+PowerShell transcript end
+End time: 20261225105049
+**********************
