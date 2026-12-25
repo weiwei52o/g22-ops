@@ -55,7 +55,7 @@
 - 事件分布：`dlzip` 15（其中 no-cookie 12、bad-cookie 1、deny-ip 2）、`default` 9（deny-ip 7、login-bad 1、login-ok 1）、`dl` 3（deny-ip 2、login-ok 1）。
 - 存在**两代格式**：G22-378 之前为 3 段 `时间 | 事件 | ip=…`（7 行），之后为 4 段 `时间 | tag | 事件 | ip=…`（27 行）。属历史演进，非缺陷；解析脚本需兼容两种（本轮扫描已兼容）。
 
-### 2.5 三端 HEAD（提交前基线，`EVIDENCE\06-three-heads-precommit.txt`）
+### 2.5 三端 HEAD（提交前基线 + 推送后，`EVIDENCE\06-three-heads.txt`）
 
 - 本地 = Gitea main = `425b0634（前 8 位；完整值仅本地保留）`，工作区 clean。
 - GitHub `weiwei52o/g22-ops` main = `425b063…`（**镜像已追平**，`push_mirror` 记录 `last_update 2026-12-25 22:15:57`、`last_error` 空）。
@@ -149,6 +149,6 @@
 - `EVIDENCE\03-authlog-unparsed-shape.txt` 旧格式 7 行形态
 - `EVIDENCE\04-prod-snapshot.txt` 三页哈希/服务/应用池/gm 目录 ACL
 - `EVIDENCE\05-code-review.txt` 生产源码按行号抽取（330 行）
-- `EVIDENCE\06-three-heads-precommit.txt` 三端 HEAD 基线
+- `EVIDENCE\06-three-heads.txt` 三端 HEAD（提交前 / 推送后两阶段）
 
 外部引用（不在本目录）：`G22-382\EVIDENCE\05-post-deploy-verify_*.txt`（部署后验收 FAIL=0、guardtest 18/18）、`G22-379\EVIDENCE\02-check.txt`、`G22-381R\EVIDENCE\`。

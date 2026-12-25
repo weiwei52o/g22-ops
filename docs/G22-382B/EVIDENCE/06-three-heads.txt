@@ -1,0 +1,20 @@
+G22-382 三端 HEAD 核对（两阶段）
+
+【阶段一 提交前 22:20:55】
+  本地 HEAD      = 425b0634（前 8 位；完整值仅本地保留）
+  本地 状态      = clean
+  Gitea main     = 425b0634（前 8 位；完整值仅本地保留）
+  push_mirror    = remote=https://github.com/weiwei52o/g22-ops.git  last_update=2026-12-25 22:15:57  last_error=（空）
+  GitHub main    = 425b0634（前 8 位；完整值仅本地保留）  [G22-381] 报告补收尾实测（HEAD 8b9f966 / GitHub 镜像已同步）+ 清单重算
+  → 三端完全一致（381R 轮"GitHub 落后一条纯文档提交"已消解）
+
+【阶段二 推送后（commit + push 完成，22:26/22:28 两次核查）】
+  本地 HEAD      = 9cebd932（前 8 位；完整值仅本地保留）
+  本地 状态      = clean
+  Gitea main     = 9cebd932（前 8 位；完整值仅本地保留）   （push 425b063..9cebd93 main -> main）
+  push_mirror    = last_update 仍为 2026-12-25 22:15:57、last_error 空
+  GitHub main    = 425b0634（前 8 位；完整值仅本地保留）
+  → 本地 = Gitea = 9cebd93；GitHub 尚未跟上本次提交，镜像无报错，属镜像调度周期未到（上一轮 22:15:57 成功过），不属 BLOCKED，也不修改 NAS 出站策略
+
+【说明】
+  镜像为飞牛侧定时 push，非本机行为；本轮不触发手工镜像、不改配置。下一次调度后 GitHub 应追上 9cebd93。
