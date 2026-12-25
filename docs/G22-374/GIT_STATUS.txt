@@ -1,0 +1,30 @@
+G22-374 GIT_STATUS.txt   生成 2026-12-25 19:52（部署后）
+
+[一] 本地仓库 D:\G22_CENTER\04_Repository\g22-ops
+- 本任务提交：04164804dd828109c7911e6b6fc381bb4b871deb  "[G22-374] v3 热修复部署交付：F1/F2 修复证据、白名单语义矩阵、审计增量、部署前后哈希"
+   （短号 0416480；上一提交 68a35ff = G22-373 交付）
+- 提交方式：普通 fast-forward push（68a35ff..0416480），未 force、未改写历史
+- 脱敏：docs/G22-374 与 EVIDENCE 出库前替换 主机名→<HOST>、本机 LAN IP→<LAN-HOST>、用户目录→<USERPROFILE>；残留检查"无残留"
+- 未入库：AllowTest.exe（编译产物）、SHA256SUMS.txt（与 HASHES.txt 同内容，避免重复）
+- 本次入库文件 14 件（含 EVIDENCE 7 件）
+
+[二] Gitea（私有主仓，http://<GITEA-HOST>:3000/wenwen/g22-ops.git）
+- refs/heads/main = 04164804dd828109c7911e6b6fc381bb4b871deb（ls-remote 实测）
+- 与本地 HEAD 一致：是
+
+[三] GitHub 公开只读镜像（https://github.com/weiwei52o/g22-ops）
+- 远端 main HEAD = 27e2331（"[G22-366] 修正 G22-365 审计编码检测…"）—— **未同步到 0416480**
+- Gitea 镜像 last_error 原文：performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+- Gitea 镜像 last_update = 2026-12-25 19:50:54（sync_on_commit=True，interval=10m）
+- 判定：GitHub 侧 BLOCKED（Gitea 服务端策略禁止 clone/push 到 github.com 地址），非本仓库内容问题
+- 处置：未修改 NAS / Gitea / GitHub 任何配置，未 force push，未绕过；如实记录，等待单独授权排查
+
+[四] 公开面安全自查
+- 三个页面源码与 v3 候选包、部署证据中均不含 gm.pass 明文，也不含其完整哈希（报告只写"前 8 位 C754FC9A"用于证明未轮换）
+- gm.allow.txt 原文含 2 行说明注释 + 白名单 CIDR/通配（127.0.0.1,::1,192.168.1.*），不含任何凭据
+- 内部主机名、本机内网 IP、用户目录已占位化
+- 旧口令：未在本次任何文档、日志、提交中出现
+
+[五] 边界
+- 未 git init 生产目录；未改 .gitattributes；未删除历史提交/分支/标签
+- 未部署 G22-364；未触碰 dev / pub
