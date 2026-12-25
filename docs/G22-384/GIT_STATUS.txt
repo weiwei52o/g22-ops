@@ -1,0 +1,20 @@
+G22-384 Git 三端状态  2026-12-25 23:03:40
+本地 HEAD          : fe05849eb3d93cf926b0126eaa69d7d03956d626
+Gitea origin/main  : fe05849eb3d93cf926b0126eaa69d7d03956d626
+GitHub refs/main   : fe05849eb3d93cf926b0126eaa69d7d03956d626
+一致性              : 三端一致 PASS
+工作区              : clean（0 变更）
+最近提交            :
+fe05849 [G22-384] 全项目功能缺口普查交付（只读）：P0=0/P1=0/P2=8/P3=6/UNKNOWN=7，生产零写入
+704b77d G22-383 部署：GM 登录保护 D1/D2 上生产（5FB3E284/7F25F14A/A170C51D），附部署后验收与只读证据
+镜像                : https://github.com/weiwei52o/g22-ops.git  interval=10m0s sync_on_commit=True
+镜像 last_update    : 12/25/2026 23:03:07   last_error=[performPush(code) failed: PushToExternal failed: push failed: context deadline exceeded
+signal: terminated -  - 
+]
+推送方式            : 普通 push（未使用 force、未改写历史）
+入库内容            : docs/G22-384/ 20 文件（10 文档脚本 + 10 证据），脱敏自检 0 命中
+备注（如实记录）：
+- 本文件记录的 fe05849 是交付提交（docs/G22-384 20 文件）。随后又补了一个「补记 Git 状态」提交，最终 HEAD 以 git log 为准。
+- 23:03:07 镜像再次自动尝试时报 performPush(code) failed: PushToExternal failed: push failed: context deadline exceeded / signal: terminated，
+  但此刻 GitHub efs/heads/main 已是 fe05849（23:01:00 那次同步成功），**内容一致、无实际滞后**，属重复推送超时噪音，未做任何强制推送。
+- 无 force push、无历史改写；生产目录 D:\G22_CENTER 未 git init。
