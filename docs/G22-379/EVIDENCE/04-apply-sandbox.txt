@@ -1,0 +1,40 @@
+G22-379 沙箱演练（apply -Commit -TargetRoot work\sandbox）
+时间: 2026-12-25 20:49:09
+退出码: 0
+说明: 沙箱跳过 ACL 分支、不强制 IsAdmin；生产三页未参与。
+G22-379 apply 模式=COMMIT 时间=2026-12-25 20:49:09  IsAdmin=False  目标=<DEPLOY-ROOT>\G22-379\work\sandbox
+状态目录=<JUNCTION-SERVER>\server_gmsecret\_gmfail  应用池=DefaultAppPool  沙箱=True
+
+---- 1. 前置检查 ----
+  PASS  候选件存在 default.aspx
+  PASS  目标存在 default.aspx
+  PASS  候选哈希=登记值 default.aspx
+  PASS  目标当前哈希=基线 default.aspx（实际 7895EE5CA6B5F7F7…）
+  PASS  候选件存在 dl.aspx
+  PASS  目标存在 dl.aspx
+  PASS  候选哈希=登记值 dl.aspx
+  PASS  目标当前哈希=基线 dl.aspx（实际 4F7A2D3D53D84F5B…）
+  PASS  候选件存在 dlzip.aspx
+  PASS  目标存在 dlzip.aspx
+  PASS  候选哈希=登记值 dlzip.aspx
+  PASS  目标当前哈希=基线 dlzip.aspx（实际 589DB609AEC79D4D…）
+
+---- 2. 计划 ----
+  ① 备份 3 个当前页到 <DEPLOY-ROOT>\G22-379\backup\20261225_204909\
+  ④ 覆盖 3 个候选页并逐字节校验；不启停服务、不回收应用池、不碰 gm.pass / gm.allow.txt / .bak_* / web.config
+
+---- 3. 备份 ----
+  PASS  备份哈希=基线 default.aspx
+  PASS  备份哈希=基线 dl.aspx
+  PASS  备份哈希=基线 dlzip.aspx
+
+---- 5. 写入三页 ----
+  PASS  写后哈希=候选值 default.aspx
+  PASS  逐字节一致 default.aspx
+  PASS  写后哈希=候选值 dl.aspx
+  PASS  逐字节一致 dl.aspx
+  PASS  写后哈希=候选值 dlzip.aspx
+  PASS  逐字节一致 dlzip.aspx
+  服务后置: W3SVC=Running（本脚本未启停/未回收）
+
+COMMIT 结束 FAIL=0 备份=<DEPLOY-ROOT>\G22-379\backup\20261225_204909

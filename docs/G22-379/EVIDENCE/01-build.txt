@@ -1,0 +1,43 @@
+  PASS  锁定核心块已载入
+  PASS  锁定核心块为纯 LF
+  PASS  生产 default.aspx 当前哈希=379 基线（实际 7895EE5CA6B5F7F7…）
+  PASS  插入锚点命中 1 次：default：插入锁定核心（实际 1）
+  PASS  锚点命中 1 次：default：锁定判断改落盘（实际 1）
+  PASS  锚点命中 1 次：default：成功清零（实际 1）
+  PASS  锚点命中 1 次：default：失败计数改落盘（实际 1）
+  PASS  插入锚点命中 1 次：dl：插入锁定核心（实际 1）
+  PASS  锚点命中 1 次：dl：入口加锁定检查（实际 1）
+  PASS  锚点命中 1 次：dl：成功清零（实际 1）
+  PASS  锚点命中 1 次：dl：失败计数（实际 1）
+  PASS  插入锚点命中 1 次：dlzip：插入锁定核心（实际 1）
+  PASS  锚点命中 1 次：dlzip：入口加锁定 + 计数（实际 1）
+  PASS  default.aspx BOM 状态与原件一致（原件 BOM=False）
+  PASS  default.aspx 未新增 CRLF（原 3 处）
+  PASS  default.aspx 体积增加：174339 -> 183134 B
+  PASS  default.aspx 含锁定核心（阈值常量 + 调用）
+  PASS  default.aspx GmFailLocked 定义唯一
+  PASS  default.aspx 有失败计数调用
+  PASS  default.aspx 锁定核心自带读写实现（不依赖外部类）
+  PASS  dl.aspx BOM 状态与原件一致（原件 BOM=False）
+  PASS  dl.aspx 未新增 CRLF（原 4 处）
+  PASS  dl.aspx 体积增加：33226 -> 43010 B
+  PASS  dl.aspx 含锁定核心（阈值常量 + 调用）
+  PASS  dl.aspx GmFailLocked 定义唯一
+  PASS  dl.aspx 有失败计数调用
+  PASS  dl.aspx 锁定核心自带读写实现（不依赖外部类）
+  PASS  dlzip.aspx BOM 状态与原件一致（原件 BOM=False）
+  PASS  dlzip.aspx 未新增 CRLF（原 2 处）
+  PASS  dlzip.aspx 体积增加：10369 -> 20239 B
+  PASS  dlzip.aspx 含锁定核心（阈值常量 + 调用）
+  PASS  dlzip.aspx GmFailLocked 定义唯一
+  PASS  dlzip.aspx 有失败计数调用
+  PASS  dlzip.aspx 锁定核心自带读写实现（不依赖外部类）
+G22-379 构建完成  FAIL=0  时间=2026-12-25 20:46:37
+基线哈希（379 起始态 = 已部署的 377+378 版本）：
+  default.aspx = 7895EE5C（前 8 位；完整值仅本地保留）
+  dl.aspx = 4F7A2D3D（前 8 位；完整值仅本地保留）
+  dlzip.aspx = 589DB609（前 8 位；完整值仅本地保留）
+候选哈希：
+  default.aspx = 1FB1F854（前 8 位；完整值仅本地保留）  183134 B
+  dl.aspx = 6DC589E5（前 8 位；完整值仅本地保留）  43010 B
+  dlzip.aspx = 081C776F（前 8 位；完整值仅本地保留）  20239 B

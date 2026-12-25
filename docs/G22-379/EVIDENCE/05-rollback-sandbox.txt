@@ -1,0 +1,20 @@
+G22-379 沙箱演练（rollback -Last -Commit -TargetRoot work\sandbox）
+时间: 2026-12-25 20:49:09
+退出码: 0
+G22-379 rollback 模式=COMMIT 备份集=20261225_204909 目标=<DEPLOY-ROOT>\G22-379\work\sandbox 时间=2026-12-25 20:49:09
+  PASS  备份存在 default.aspx
+  PASS  备份哈希=基线 default.aspx
+  PASS  目标存在 default.aspx
+  PASS  目标当前=候选值（可回滚）default.aspx
+  PASS  备份存在 dlzip.aspx
+  PASS  备份哈希=基线 dlzip.aspx
+  PASS  目标存在 dlzip.aspx
+  PASS  目标当前=候选值（可回滚）dlzip.aspx
+  PASS  备份存在 dl.aspx
+  PASS  备份哈希=基线 dl.aspx
+  PASS  目标存在 dl.aspx
+  PASS  目标当前=候选值（可回滚）dl.aspx
+  PASS  已恢复 default.aspx
+  PASS  已恢复 dlzip.aspx
+  PASS  已恢复 dl.aspx
+  状态目录 _gmfail 保留未删（回滚后三页不再读它；确认无引用后可人工清理）

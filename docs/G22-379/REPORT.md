@@ -1,111 +1,100 @@
-# G22-379 REPORT —— GM 登录失败锁定机制调查与方案设计（只调查，不改生产认证）
+# G22-379 报告：GM 登录防暴力锁定（A 方案候选包，**未部署**）
 
-范围：`default.aspx` 现役锁定逻辑 + 其余 GM 入口的同类缺口 + 应用池生命周期影响。**本任务未修改任何生产文件、未启停服务、未写数据库。**
+状态：**候选包已构建并通过离线校验 + 沙箱往返演练；生产零写入，等待幽幽批准部署。**
 
----
+## 一、问题（三入口现状，只读取证）
 
-## 一、现行机制（代码事实）
+| 入口 | 现役哈希 | 口令校验位置 | 原锁定 | 缺陷 |
+| --- | --- | --- | --- | --- |
+| `gm/default.aspx` | 174,339 B / `7895EE5C…` | 表单 `pw` | 进程内 `static Dictionary LOGIN_FAIL`，5 次锁 5 分钟 | **应用池回收即清零**，退避不递增，IP 未归一（`::1` 与 `<LOOPBACK>` 分别计数） |
+| `gm/dl.aspx` | 33,226 B / `4F7A2D3D…` | 第 338–353 行 `Request.Form["pw"]` | **无** | 零计数，可无限尝试 |
+| `gm/dlzip.aspx` | 10,369 B / `589DB609…` | 只认 `g22dl` Cookie（`Authed()`） | **无** | 无口令入口，但穷举/伪造 Cookie 无代价 |
 
-`default.aspx` 第 254–288 行，`op=login` 分支：
+结论：三入口口径不一致，且主入口锁定状态不跨进程生命周期，属低成本可绕过的防护。
 
-```csharp
-string ip = Convert.ToString(Request.UserHostAddress);      // 原始值，未做 ::1/::ffff: 归一
-static readonly Dictionary<string,string> LOGIN_FAIL;         // 进程内静态字典，key=IP，value="次数|解锁Tick"
-static readonly object LOGIN_LOCK;
-// 命中锁 → locked=true → 直接输出"已锁定到 HH:mm:ss"
-// 成功   → LOGIN_FAIL.Remove(ip) + 下发 gm_auth Cookie（12h）
-// 失败   → cnt++；cnt>=5 → 锁定 5 分钟（tk=Now+5min）且 cnt 归 0；写回 "cnt|tk"
-```
+## 二、A 方案设计（已实现）
 
-参数事实：**阈值 5 次、窗口/锁定时长 5 分钟、维度=单个客户端 IP、存储=工作进程内存、成功后清零、锁定期内直接拒绝不再校验口令。**
+- **状态持久化**：`<JUNCTION-SERVER>\server_gmsecret\_gmfail\state.tsv`，行格式 `ip \t 失败数 \t 锁定级别 \t 到期UTC_Ticks`
+  - 放**独立子目录** `_gmfail` 而非密钥目录本身：原子替换需在同目录建临时文件，而 G22-372 已定「密钥目录本身不给写权限」
+- **并发安全**：命名互斥体 `G22_GM_FAIL_MUTEX`（`WaitOne` 超时降级为“不落盘但不放行”）+ 临时文件 + `File.Replace`（同卷、保留目标 ACL、原子替换）
+- **阈值与退避**：失败 5 次触发；首次 5 分钟，之后按锁定级别倍增 5 → 10 → 20 → 30 分钟封顶；成功登录清零（连锁定级别一起清）
+- **IP 归一**：`::1`、`::ffff:<LOOPBACK>`、`::ffff:a.b.c.d` 统一成 IPv4 形态，避免换写法绕过
+- **fail-closed**：状态文件解析失败 / 状态目录缺失 → 非本机 IP 一律拒绝（`why=fail-corrupt:…` 进审计）；**仅本机回环永久豁免**（管理员恢复通道）
+- **三入口统一**：`default.aspx`（锁定判断 / 成功清零 / 失败计数三处整体替换）、`dl.aspx`（口令前加锁定、下发 Cookie 后清零、`login-fail` 前计数）、`dlzip.aspx`（`IpAllowed` 后加锁定；**带错 Cookie 才算无效凭据计数，无 Cookie 属未登录不计数**）
+- **可运维**：条目上限 200、过期 24h 顺手回收；`clear_gm_fail.ps1` 提供 `-List` / `-ClearIp` / `-ResetAll`（默认只读，改动前备份 `state.tsv.bak_<时间戳>`，非管理员 `exit 3`）
+- **不引入 App_Code**：站点 `App_Code` 已有 `DataBase.cs`(62,708 B) 等 4 文件，新增类一旦编译失败会 **全站 500**；故三页各自内联一份**逐字相同**的锁定核心（与既有 `AllowClean`/`GmAuthLog` 复制风格一致），核心 8,120 字符
 
----
+## 三、候选件
 
-## 二、弱点清单（每条都有代码或配置证据）
+| 文件 | 基线 | 候选 | 体积 | 增/删行 |
+| --- | --- | --- | --- | --- |
+| `default.aspx` | `7895EE5C（前 8 位；完整值仅本地保留）` | `1FB1F854（前 8 位；完整值仅本地保留）` | 174,339 → 183,134 B | +185 / −24 |
+| `dl.aspx` | `4F7A2D3D（前 8 位；完整值仅本地保留）` | `6DC589E5（前 8 位；完整值仅本地保留）` | 33,226 → 43,010 B | +187 / −1 |
+| `dlzip.aspx` | `589DB609（前 8 位；完整值仅本地保留）` | `081C776F（前 8 位；完整值仅本地保留）` | 10,369 → 20,239 B | +194 / −1 |
 
-| 编号 | 弱点 | 证据 | 风险 |
-|---|---|---|---|
-| W1 | **锁定状态随工作进程消失**：字典是 `static` 字段，应用池回收 / 闲置超时 / `bin` 或配置变更重启后全部归零 | `applicationPoolDefaults` 与 `DefaultAppPool` 均**未见显式** `idleTimeout` / `periodicRestart` 覆盖（`EVIDENCE\01-apppool.txt`），即走 IIS 默认（闲置约 20 分钟回收、周期回收约 29 小时）；实测当前 `w3wp` 只有 1 个进程、启动于 19:00:35 | 攻击者只要拖过一个回收周期，配额重置；运维改动文件也会顺手清锁 |
-| W2 | **单 IP 维度可被多 IP 绕过**：每 IP 各算各的，没有全局/账号维度 | 代码 key=IP，无其他维度 | 多出口/代理池可把 5 次/5 分钟放大成 N×5 次；反向看，同一 NAT 后的多人共享同一配额（**误伤**） |
-| W3 | **IP 未归一**：登录分支用 `Request.UserHostAddress` 原值，而 `IpAllowed()` 里有 `::1→<LOOPBACK>`、`::ffff:` 剥离 | 第 256 行 vs 第 83–84 行 | 同一台机走 `::1` 与 `<LOOPBACK>` 可拿两份配额（5+5 次） |
-| W4 | **固定节流、无指数退避**：锁定恒为 5 分钟、次数恒为 5，且锁定时 `cnt` 清零 | 第 282–285 行 | 持续爆破可稳定获得约 5 次/5 分钟 ≈ **1,440 次/天/IP**，弱口令（尤其短口令）在长时间窗内可被拿下 |
-| W5 | **字典永不淘汰**：过期键不清理，无上限 | 只有 `Remove` 与索引器赋值 | 纯内存缓慢增长；量级小但不规范 |
-| W6 | **只有 `default.aspx` 有锁定，其余入口零限速** | `RechargeAdmin.aspx.cs` 仅 `Session["RC_ADMIN"]` 判定（第 21/39 行），无失败计数；`dl.aspx` 第 340 行直接 `Same(Request.Form["pw"], GMPASS)` 无计数；`dlzip.aspx` 只认 cookie，拿到 cookie 后不限次 | 三个入口共用同一 `gm.pass`：攻击者专打无限速的入口，`default.aspx` 的锁形同虚设 |
-| W7 | **锁定事件当时无审计**（378 修复后才会有 `login-locked`） | 现役 `default.aspx` 登录三态无 `GmAuthLog` 调用 | 爆破发生时无法事后取证/告警 |
-| W8 | **并发正确性 OK**：读计数与写计数都在 `lock (LOGIN_LOCK)` 内，无丢更新 | 第 258–268、278–286 行 | 无风险项，仅记录结论 |
+完整差异见 `DIFF.txt`（676 行），逐文件哈希见 `HASHES.txt` / `SHA256SUMS.txt`。
 
-> 结论一句话：**现行锁定是"单进程、单 IP、5 次/5 分钟、可被重启清零、且可绕过到别的入口"的弱防护**，属于"有总比没有强"，但不能算防爆破。
+## 四、校验结果（全部实测）
 
----
+**A 段 三页离线编译**（`csc /langversion:5` + `System.Web.dll` 等 6 引用）：三页均 0 error 0 warning。
 
-## 三、方案对比（≥2 方案）
+**B 段 18 项单测**（真实编译核心 + 独立测试宿主，状态落临时目录）：
 
-### 方案 A：文件持久化计数 + 统一入口限速（推荐）
+| 用例 | 内容 | 结果 |
+| --- | --- | --- |
+| T1 | 阈值 5、成功归零、锁定级别递增 | PASS |
+| T2 | 退避 5/10/20/30/30 分钟（±1 秒容差） | PASS |
+| T3 | 成功登录清零（含级别） | PASS |
+| T4 | 状态文件损坏 → fail-closed，但回环仍放行 | PASS |
+| T5 | **12 线程并发无丢失**（末态 级别=2 余数=2，无 `.tmp` 残留） | PASS |
+| T6 | IP 归一化 + 仅回环豁免 | PASS |
+| T7 | 回环连错 10 次不落盘 | PASS |
+| T8 | 条目上限 ≤200 | PASS |
+| T9 | 过期记录回收 | PASS |
+| T10 | 空文件不误判为损坏 | PASS |
+| T11 | 状态目录缺失 → fail-closed | PASS |
 
-- 计数落 `<JUNCTION-SERVER>\server_gmsecret\_gm_fail.tsv`（与 `_gm_auth.log` 同目录，复用现有 ACL：`SYSTEM`/`Administrators` 完全控制、`DefaultAppPool` 读写该单文件；**不给目录写权限**）。
-- 规则：滑动窗口（如 10 分钟内 ≥5 次失败 → 锁定 15 分钟）+ 指数退避（连续触发 2、4、8…倍，上限 24h）；IP 统一归一再计数；另加**全局维度**计数（所有 IP 合计 10 分钟内 ≥30 次失败 → 全局降速，防多 IP 喷洒）。
-- 写入用 `lock` + 临时文件 + `File.Replace` 原子替换，单文件按 IP 行存储、超过 N 行或超期行在写入时顺带清理。
-- 覆盖范围：`default.aspx`（登录）、`dl.aspx`（口令）、`RechargeAdmin.aspx`（登录）统一调用同一份计数函数（同一口令应同一道闸）。
+**C 段 静态断言**：`AllowClean` 未改动、`IpAllowed`/`GmAuthLog` 仍各 1 处唯一、无硬编码口令、无明文账号、白名单仍走 `AllowClean`、三页锁定核心逐字一致（8,120 字符）——全 PASS。
 
-| 维度 | 评价 |
-|---|---|
-| 持久性 | ✅ 跨进程、跨回收、跨重启保持 |
-| 依赖 | 仅文件系统，无外部服务；`server_gmsecret` 已在 |
-| 误伤控制 | IP 归一 + 可配白名单豁免（本机/局域网固定 IP 不计入，避免运维把自己锁死） |
-| 部署风险 | 中：新增 1 个计数文件 + 1 段公共函数，需 ACL 与新文件配套 |
-| 回滚 | 简单：换回旧文件即恢复旧行为，计数文件可删 |
-| 代码量 | 约 80–120 行（含清洗/过期/原子写） |
-| 缺点 | 文件写放大（每次失败一次写）；多进程时需再确认原子性（当前单 `w3wp`，风险可控） |
+**沙箱往返演练**（`work\sandbox\`，不触碰生产）：
+- `apply_379.ps1 -Commit -TargetRoot work\sandbox` → exit 0：备份哈希=基线、写后哈希=候选、逐字节一致、FAIL=0（`EVIDENCE\04-apply-sandbox.txt`）
+- `rollback_379.ps1 -Last -Commit -TargetRoot <同路径>` → exit 0：三页恢复基线（`EVIDENCE\05-rollback-sandbox.txt`）
+- 演练后沙箱三页哈希 = 生产三页哈希（一致）→ 生产全程未被触碰
+- 沙箱备份集已移到 `work\sandbox_backup\`，**不在** `backup\` 真实回滚根里，避免误用
 
-### 方案 B：数据库计数（`mabinogi.dbo` 新表）
+**正式路径 DRY-RUN（预期被拒，门禁有效）**：`apply_379.ps1` 无参数运行 → `FAIL=3`、exit 1，三项为 `IsAdmin=False`、`appcmd` 读配置权限不足、密钥目录 ACL 未含 DefaultAppPool。这是设计预期：**正式部署必须在管理员会话执行**，普通会话不会写任何东西。
 
-- 新建表 `dbo.gm_login_fail(ip varchar(64), window_start datetime, fail_cnt int, lock_until datetime, ...)`，登录时 `UPDATE/INSERT`。
+## 五、过程中修掉的自身缺陷（如实记录）
 
-| 维度 | 评价 |
-|---|---|
-| 持久性 | ✅ 最强，跨站点/跨机可聚合 |
-| 依赖 | ❌ 登录路径引入 DB 依赖：DB 慢/挂时登录会连带受影响（需要"DB 失败则退本地内存/文件"的兜底，实现复杂度上升） |
-| 部署风险 | 高：要 DDL + 写数据库（本轮明令禁止写库，且改动面超出 GM 页面） |
-| 回滚 | 中：需删表/回滚脚本 |
-| 代码量 | 约 120–180 行 + DDL |
-| 适用 | 未来若 GM 后台扩展到多站点/多进程，才值得上 |
+1. `apply_379.ps1` 中 `"IIS APPPOOL\$AppPool:(OI)(CI)M"` 被解析成作用域变量 → 整脚本 ParserError（沙箱分支虽不执行，但解析全文即失败）。已改为 `${AppPool}:`，`Parser.ParseFile` 验证 **PARSE_OK**。
+2. `build_379.ps1` 静态断言 `-notmatch 'App_Code'` 被我自己写在核心注释里的“不用 App_Code 是为了避免全站重编译”误命中。已改为断言“读写实现自带（`GmFailWrite`/`GmFailRead` 各 1 处）”。
 
-### 方案 C：IIS 动态 IP 限制模块（不改代码）
+## 六、部署时会做什么（`apply_379.ps1 -Commit` 计划）
 
-- 装 `Dynamic IP Restrictions` 并配置 `denyByConcurrentRequests` / `denyByRequestRate`。
+1. 前置 6 项：三页哈希=基线、应用池=DefaultAppPool、密钥目录存在、密钥目录 ACL 含 DefaultAppPool 读、`IsAdmin=True`、候选哈希=登记值
+2. 备份三页到 `backup\<时间戳>\`
+3. 建 `server_gmsecret\_gmfail\`：`/inheritance:r` + `SYSTEM`/`Administrators` 完全控制、`IIS APPPOOL\DefaultAppPool` 修改、`IIS_IUSRS` 只读 —— **只给该子目录写权限，密钥目录本身不加写**
+4. 预建空 `state.tsv`（继承上述 ACL，供 `File.Replace` 保留）
+5. 覆盖三页 + 写后哈希 + 逐字节校验
+6. 不启停 IIS、不回收应用池、不碰 `gm.pass` / `gm.allow.txt` / `web.config` / 五个 `.bak_*`
 
-| 维度 | 评价 |
-|---|---|
-| 持久性 | ✅ 由 IIS 维护，重启保留 |
-| 改代码 | ✅ 零 |
-| 局限 | 只管"请求速率"，不管"口令对不对"；`default.aspx` 登录是 POST 同 URL，规则粒度粗；需要装模块（生产变更）、需要重启 IIS（本轮禁止启停） |
-| 误伤 | 中：正常运维点几下也可能触发 |
+## 七、部署后需人工确认的点
 
----
+- 本机回环连错 10 次**不应**被锁（管理员恢复通道），审计应有 `login-fail` 但无锁定
+- 局域网另一台机器连错 5 次应被锁 5 分钟，第 6 次提示剩余时间；继续连错进入 10 分钟档
+- **应用池回收后锁定状态仍在**（本方案与旧实现的本质区别，必须实测一次）
+- `clear_gm_fail.ps1 -List` 能看到该 IP，`-ClearIp <ip> -Commit` 能解锁
 
-## 四、推荐
+## 八、未做 / 不能做
 
-**先做 A（文件持久化 + IP 归一 + 指数退避 + 覆盖三个入口），B 留作二期，C 不作为主方案。**
+- **未部署**（任务卡明示只做候选包），生产三页哈希与部署前一致
+- 未改 `gm.pass`、未轮换口令、未生成随机密码；本报告与全部日志不含任何口令明文
+- 未改 NAS / Gitea 服务配置 / GitHub 镜像策略；未强推、未改历史
+- 未处理五个 `.bak_*`（原位未动）
+- 未处理 G22-368 遗留项
 
-理由：A 不引入外部依赖、不动数据库、不改 IIS 配置，只需 1 个新文件与 1 段公共代码；能真正解决 W1/W2/W3/W4/W6 的主干；误伤可用"本机/局域网豁免"兜住。B 的持久性优势在单站点场景用不上，代价却是登录路径依赖 DB。C 只能做粗粒度补强，且需要装模块与重启 IIS。
+## 九、待拍板的三个口径
 
-建议参数（待拍板）：
-
-| 参数 | 建议值 | 说明 |
-|---|---|---|
-| 单 IP 窗口 | 10 分钟 | 比现在的 5 分钟宽，但配合退避更狠 |
-| 单 IP 阈值 | 5 次 | 维持现状手感 |
-| 锁定时长 | 15 分钟起，连续触发 2×/4×/8×，上限 24h | 抑制长期爆破 |
-| 全局窗口/阈值 | 10 分钟 / 30 次失败 | 防多 IP 喷洒 |
-| 豁免 | <LOOPBACK>、`<LAN-SUBNET>.*`（可配） | 防运维自锁 |
-| 存储 | `_gm_fail.tsv`（与 `_gm_auth.log` 同目录同 ACL） | 复用现有最小权限 |
-| 生效入口 | `default.aspx`、`dl.aspx`、`RechargeAdmin.aspx` | 三处共用同一口令 |
-
----
-
-## 五、本轮明确没做的事
-
-- 未修改 `default.aspx` / `dl.aspx` / `dlzip.aspx` / `RechargeAdmin.aspx.cs` 的认证逻辑（379 只调查）。
-- 未新建计数文件、未写数据库、未装 IIS 模块、未启停服务或回收应用池。
-- 未改 `gm.allow.txt`、未改 `gm.pass`、未扩大白名单。
-- 方案参数（阈值/窗口/豁免范围）等幽幽拍板后才谈实现；实现时会另开候选包并走同样的离线验证 + DRY-RUN + 沙箱演练流程。
+1. `dlzip.aspx` 的“带错 Cookie 才计数、无 Cookie 不计数”是否满足“三入口统一计数”的字面要求？
+2. `server_gmsecret\_gmfail\` 子目录给 DefaultAppPool 修改权限是否可接受（密钥目录本身不加写）？
+3. 部署时机（需管理员会话，建议与下次维护窗口合并）。
