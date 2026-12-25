@@ -1,0 +1,47 @@
+G22-359 ｜ SHA256 与体积对照（2026-12-25 实测）
+执行机：DESKTOP-IAI62H7（PowerShell 7.6.4）
+
+# 一、现役五包（清理后终态，只读计算）
+470_SQ.pack        433,536,262  3737e6b78f1eddd6046f38ef9c49131105a45e950dfe058be29729fda206d1a8
+gfx1_SQ.pack     3,676,964,215  eb58f83d5acc2959ceb407a91135a5ed068eec0e31aa379cb511b43f0d448d6a
+gfx2_SQ.pack     1,397,780,876  a82f51010580ba6546a2aba5043499e3a56ba1bb11ea60b395e685510b0ba4f2
+material1_SQ.pack  773,728,445  f0d94688be6c8b59c00eefb6b3f7896ac6c2eb94fff5923298bb8051d12b68aa
+pack20250523.pack1  18,633,219  f8e2e4b820de56810312584439f3d09ba9cd9efbd97b0cce41687aefae0be37f
+
+# 二、分发清单（_master\Launcher\files.txt）声明的 5 行
+package/470_SQ.pack             433536262  3737e6b78f1e…
+package/gfx1_SQ.pack           3676964215  eb58f83d5acc…  -> 与现役一致
+package/gfx2_SQ.pack           1397780876  a82f51010580…  -> 与现役一致
+package/material1_SQ.pack        773728445  f0d94688be6c…  -> 与现役一致
+package/pack20250523.pack1        18633016  e404ac1370…    -> 现役 18,633,219 / f8e2e4b8…（差 203B，遗留 R2）
+
+# 三、2K 包（已移入隔离）
+zz2k_texture.pack  1,201,639,561  1dbfd2303549218cebfcbe60f61f67dcba99c0c173ea7f7437f97fbd0ed17d0d
+位置：D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\package\zz2k_texture.pack
+
+# 四、G22-358 发布件（POST-358）
+_master\updates\data\local\xml\ItemDB.china.txt     8,593,169  e2302bf5be9a18b51d4f1e7aea4d173a9aaeea16853e13498e8f25c504e9d625
+02_Client\Client\data\local\xml\ItemDB.china.txt    8,593,169  同上
+_master\Launcher\files.txt                            177,797  eb1b95fd958ab6d0e1d9b920ab22428c4feb7e1e727265ec43cb0268d7492885
+_master\Launcher\files.txt.sig                            344  3ae03d0c09db478c272c3b2f5540d4f7a2a1011acda8324504f684ede3ce881b
+_master\Launcher\version.txt                                -  1.5.99
+（改前：ItemDB 8,593,205 / 5F398A57…EF591F；files.txt 177,797 / 437A7C7F…6854）
+
+# 五、本轮删除件（2 个，同哈希重复）
+pack20250523.pack1.bak  18,633,219  f8e2e4b820de56810312584439f3d09ba9cd9efbd97b0cce41687aefae0be37f
+G22Launcher.exe.bak      4,493,312  8e65b8b5a604202cbbde871757711b36c3e622d30d3fec1a6141229983b8e24a
+
+# 六、本轮隔离件（体积）
+客户端侧 1,248.76 MB（51 项）；分发侧 433.27 MB（37 项）；合计 1,682.06 MB（88 件 + 2 清单）
+逐项 SHA256：CLEANUP-MANIFEST.client.csv / CLEANUP-MANIFEST.server.csv（同目录）
+
+# 七、目录体积（清理前后）
+02_Client\Client        1,700 文件 / 10,528.7 MB  ->  1,647 文件 / 9,257.9 MB   (-53 / -1,270.8 MB)
+  其中 package\         7 文件   /  7,172.5 MB    ->  5 文件   /  6,008.6 MB
+_master\updates\package  42 文件 /  ~5,245 MB      ->  10 文件  / ~6,300 MB 清单对齐面（433.27 MB 备份件移出）
+D 盘可用                104.69 GB -> 104.68 GB
+
+# 八、chunk 自洽
+470_SQ.pack.chunks            414 块（=⌈433,536,262/1MB⌉） 末块 474,374 B
+pack20250523.pack1.chunks      18 块                        末块 807,224 B（=官方包长度；本地 807,427 B → R2）
+gfx1/gfx2/material1 chunks     181,297 / 68,300 / 37,525 B（未改）
