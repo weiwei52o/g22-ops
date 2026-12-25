@@ -1,0 +1,57 @@
+exit=0
+G22-379 离线校验  时间=2026-12-25 21:10:09
+
+---- A. .aspx <script runat="server"> + 渲染块编译（csc /langversion:5，与站点 .NET 4.0 对齐） ----
+  PASS  default.aspx 抽取 server script 块
+  PASS  default.aspx 编译通过
+  PASS  dl.aspx 抽取 server script 块
+  PASS  dl.aspx 编译通过
+  PASS  dlzip.aspx 抽取 server script 块
+  PASS  dlzip.aspx 编译通过
+
+---- B. 锁定核心单元测试（真实文件、并发、损坏、归一化、上限、过期回收） ----
+  PASS  测试宿主编译通过
+  PASS  T1 连错 4 次不锁定（计数=4）
+  PASS  T1 第 5 次触发锁定，剩余 300 秒
+  PASS  T1 触发后计数归零、锁定级别=1
+  PASS  T2 退避序列 5/10/20/30/30 分钟（实测 300/600/1199/1799/1800 秒）
+  PASS  T3 认证成功清空该 IP 记录与锁定
+  PASS  T4 状态文件损坏 => fail-closed（fail-corrupt:badfields:line1）
+  PASS  T4 损坏时本机回环仍放行（管理员恢复通道）
+  PASS  T5 12 线程并发失败无丢失（锁定级别=2 余数=2，期望 2/2）
+  PASS  T5 并发后无临时文件残留（0 个）
+  PASS  T6 IPv4-mapped 归一
+  PASS  T6 ::1 归一为 <LOOPBACK>
+  PASS  T6 IPv6 zone-id 剥离并小写
+  PASS  T6 仅回环豁免
+  PASS  T7 回环 10 次失败不计数、不落盘
+  PASS  T8 条目上限生效（实际 200 行 ≤ 200）
+  PASS  T9 过期锁定记录被回收、正常计数保留
+  PASS  T10 空文件视为空状态，不误判损坏
+  PASS  T11 状态目录缺失 => fail-closed（fail-corrupt:nodir）
+  SUMMARY pass=18 fail=0
+  PASS  锁定核心全部单元测试通过
+
+---- C. 静态断言（不得删原有安全逻辑、不得引入口令明文） ----
+  PASS  default.aspx AllowClean 未被改动
+  PASS  default.aspx IpAllowed 唯一
+  PASS  default.aspx GmAuthLog 唯一
+  PASS  default.aspx 未硬编码口令
+  PASS  default.aspx 不含口令明文
+  PASS  default.aspx 白名单仍走 AllowClean（fail-closed 不变）
+  PASS  dl.aspx AllowClean 未被改动
+  PASS  dl.aspx IpAllowed 唯一
+  PASS  dl.aspx GmAuthLog 唯一
+  PASS  dl.aspx 未硬编码口令
+  PASS  dl.aspx 不含口令明文
+  PASS  dl.aspx 白名单仍走 AllowClean（fail-closed 不变）
+  PASS  dlzip.aspx AllowClean 未被改动
+  PASS  dlzip.aspx IpAllowed 唯一
+  PASS  dlzip.aspx GmAuthLog 唯一
+  PASS  dlzip.aspx 未硬编码口令
+  PASS  dlzip.aspx 不含口令明文
+  PASS  dlzip.aspx 白名单仍走 AllowClean（fail-closed 不变）
+  PASS  dl.aspx 锁定核心与 default.aspx 逐字一致（8120 字符）
+  PASS  dlzip.aspx 锁定核心与 default.aspx 逐字一致（8120 字符）
+
+结论 FAIL=0

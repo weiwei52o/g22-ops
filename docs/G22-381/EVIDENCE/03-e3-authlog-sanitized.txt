@@ -1,0 +1,36 @@
+E3 实机证据（脱敏副本）
+原始文件：<DEPLOY-ROOT>\G22-380\EVIDENCE\07-authlog-after-login.txt（未脱敏，仅本地保留）
+脱敏规则：局域网 IP → <LAN-HOST-x>，回环 → <LOOPBACK>，绝对路径 → 占位符，长哈希 → 前 8 位
+本文件不含任何口令、Cookie、Token 或会话标识。
+G22-380 审计日志读取 tag=after-login 时间=2026-12-25 21:09:24
+IsAdmin=True
+Length=1486 B  mtime=2026-12-25 21:08:54  总行数=28
+SHA256=DB19F5EB（前 8 位；完整值仅本地保留）
+---- 事件类型统计 ----
+  2026-12-25 19    17
+  2026-12-25 20    9
+  2026-12-25 21    2
+---- 末尾 20 行（原样，字段：时间|事件|来源IP|页面|结果） ----
+  [   9] 2026-12-25 19:19:34 | dl | deny-ip | ip=<LOOPBACK>
+  [  10] 2026-12-25 19:19:34 | dlzip | deny-ip | ip=<LOOPBACK>
+  [  11] 2026-12-25 19:19:34 | deny-ip | ip=<LOOPBACK>
+  [  12] 2026-12-25 19:19:34 | default | deny-ip | ip=<LOOPBACK>
+  [  13] 2026-12-25 19:19:43 | default | deny-ip | ip=<LOOPBACK>
+  [  14] 2026-12-25 19:19:43 | deny-ip | ip=<LOOPBACK>
+  [  15] 2026-12-25 19:48:56 | dlzip | no-cookie | ip=<LOOPBACK>
+  [  16] 2026-12-25 19:48:56 | dlzip | no-cookie | ip=::1
+  [  17] 2026-12-25 19:48:56 | dlzip | no-cookie | ip=<LAN-HOST-A>
+  [  18] 2026-12-25 20:11:18 | dlzip | no-cookie | ip=<LOOPBACK>
+  [  19] 2026-12-25 20:11:18 | deny-ip | ip=<LOOPBACK>
+  [  20] 2026-12-25 20:11:25 | deny-ip | ip=<LOOPBACK>
+  [  21] 2026-12-25 20:12:03 | dlzip | no-cookie | ip=<LOOPBACK>
+  [  22] 2026-12-25 20:12:03 | deny-ip | ip=<LOOPBACK>
+  [  23] 2026-12-25 20:12:48 | dl | login-ok | ip=<LOOPBACK>
+  [  24] 2026-12-25 20:44:32 | deny-ip | ip=<LOOPBACK>
+  [  25] 2026-12-25 20:44:32 | dlzip | no-cookie | ip=<LOOPBACK>
+  [  26] 2026-12-25 20:44:54 | dlzip | no-cookie | ip=<LOOPBACK>
+  [  27] 2026-12-25 21:08:50 | default | login-bad | ip=<LAN-HOST-C>
+  [  28] 2026-12-25 21:08:54 | default | login-ok | ip=<LAN-HOST-C>
+---- 口令泄露静态检查（日志内不得出现口令/凭据） ----
+  含口令明文的行数 = 0（期望 0）
+  含 'pass'/'pw=' 字样的行数 = 0（期望 0）

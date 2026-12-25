@@ -1,0 +1,11 @@
+G22-381 check / selfcheck 实测（2026-12-25 21:11:18）
+=== check 末尾 ===
+指纹一致: <DEPLOY-ROOT>\G22-379\GIT_STATUS.txt
+指纹一致: <DEPLOY-ROOT>\G22-379\SHA256SUMS.txt
+完整性检查：PASS
+=== selfcheck 末尾 ===
+---- 台账完整性 ----
+完整性检查：PASS
+selfcheck: PASS
+结论：check PASS、selfcheck PASS
+指纹：<WEB-ROOT-PARENT>\docs\G20魔改知识档案.md = A75AD158…8265（2,147,268 B）

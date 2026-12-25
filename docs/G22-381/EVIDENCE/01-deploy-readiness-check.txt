@@ -1,0 +1,46 @@
+G22-381 部署前最终核对 时间=2026-12-25 21:10:08 模式=只读
+
+---- 1. 生产三页仍为部署前基线 ----
+  PASS  default.aspx = 基线（174339 B，7895EE5CA6B5F7F7…）
+  PASS  dlzip.aspx = 基线（10369 B，589DB609AEC79D4D…）
+  PASS  dl.aspx = 基线（33226 B，4F7A2D3D53D84F5B…）
+---- 1b. 其余 GM 文件与五个 .bak_* 未变 ----
+  PASS  RechargeAdmin.aspx.cs 未变
+  PASS  RechargeAdmin.aspx 未变
+  PASS  default.aspx.bak_pushlink_20261204 在位且哈希未变
+  PASS  dlzip.aspx.bak_fp_1204 在位且哈希未变
+  PASS  push.aspx.bak_moved_20261204 在位且哈希未变
+  PASS  dl.aspx.bak_pushtoggle_20261204 在位且哈希未变
+  PASS  dl.aspx.bak_fp_1204 在位且哈希未变
+
+---- 2. 379 候选包三页与清单 ----
+  PASS  候选 default.aspx = 登记值（183134 B）
+  PASS  候选 dlzip.aspx = 登记值（20239 B）
+  PASS  候选 dl.aspx = 登记值（43010 B）
+  PASS  379 包含 apply_379.ps1
+  PASS  379 包含 rollback_379.ps1
+  PASS  379 包含 check_379.ps1
+  PASS  379 包含 clear_gm_fail.ps1
+  PASS  379 包含 REPORT.md
+  PASS  379 包含 ROLLBACK_PLAN.md
+  PASS  379 包含 VERIFY_PLAN.md
+  PASS  379 包含 SHA256SUMS.txt
+  PASS  379 SHA256SUMS 逐项复核（38 项，不符 0）
+
+---- 3. 回滚与 ACL 双重保险（静态断言） ----
+  PASS  rollback_379 支持 -RemoveState
+  PASS  保险一：状态目录名必须恰为 _gmfail
+  PASS  保险二：三页未回基线则拒绝清理
+  PASS  清理前自动备份 state.tsv
+  PASS  回滚只接受哈希=基线的备份
+  PASS  apply 授权用 ${AppPool} 写法（避免作用域变量）
+  PASS  apply 对新状态目录断开继承
+  PASS  apply 给 state.tsv 文件级修改权
+  PASS  apply 有管理员门禁
+  PASS  apply 可执行语句不读写 gm.pass（注释/输出文案里提到不算，实际命中 0）
+
+---- 4. 复跑离线校验 ----
+  PASS  check_379.ps1 exit=0
+  PASS  check 输出无 FAIL 项（“fail-corrupt”等字样不算）
+
+SUMMARY FAIL=0
