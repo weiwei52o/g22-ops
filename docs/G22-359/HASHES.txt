@@ -45,3 +45,9 @@ D 盘可用                104.69 GB -> 104.68 GB
 470_SQ.pack.chunks            414 块（=⌈433,536,262/1MB⌉） 末块 474,374 B
 pack20250523.pack1.chunks      18 块                        末块 807,224 B（=官方包长度；本地 807,427 B → R2）
 gfx1/gfx2/material1 chunks     181,297 / 68,300 / 37,525 B（未改）
+
+# 九、提交记录
+Gitea main = 9ab15b721cdbc246fee4de45cae3964ce85f69f4
+GitHub main = 9ab15b721cdbc246fee4de45cae3964ce85f69f4（Push Mirror 同步，两端一致）
+上一提交（G22-358 staged）= 97082b97b5554e514773cc907f28cd57e3f88557
+

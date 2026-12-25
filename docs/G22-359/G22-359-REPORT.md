@@ -133,3 +133,16 @@
 - 回滚方式：按清单 `To → From` 反向 `Move-Item`；删除的 2 个重复件无需回滚（现役同名文件仍在且哈希相同）。
 - 服务端：**0 逻辑改动**（未动站点代码、未动数据库、未启停服务）；只动了 `updates\package` 内的非清单文件位置。
 - 部署/回滚脚本：**未执行** `apply.ps1` / `rollback.ps1`（本轮跑的是 358 的发布，已在上文记录；357 系列脚本仅静态存在）。
+
+---
+
+## 七、提交记录
+
+| 端 | main |
+| --- | --- |
+| 本地 D:\G22_CENTER\04_Repository\g22-ops | 9ab15b721cdbc246fee4de45cae3964ce85f69f4 |
+| Gitea wenwen/g22-ops | 9ab15b721cdbc246fee4de45cae3964ce85f69f4 |
+| GitHub 镜像 weiwei52o/g22-ops | 9ab15b721cdbc246fee4de45cae3964ce85f69f4 |
+
+上一提交：97082b9（G22-358 staged）。本次提交 13 文件、+492/−2 行，只新增文档与 PROJECT_STATUS.md 两处事实更新，**未改任何脚本、pack、配置、生产文件**。
+
