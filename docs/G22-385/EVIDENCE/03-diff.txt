@@ -1,0 +1,51 @@
+G22-385 DIFF（原件 vs 候选）  2026-12-25 23:17:41
+
+================ [ch1] 794013_Final.mint ================
+编码=utf-16LE  BOM=FF-FE  字节 26052 -> 26004  行数 432 -> 432
+SHA256 原 = AEC6C91DA2689A428A33EB1C13D5D54056C064FE164504798508613442CA6F95
+SHA256 新 = B75DC240663AFF74F889CF24BE4C0B661E735F11F9A927BE99A8AC0208995E6C
+  @@ L79
+  - 	monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnNpcDie`);
+  + 	monsterGroup.SetOnKillFunction(`794013_Final.mint::OnNpcDie`);
+  @@ L125
+  - 		monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster`);
+  + 		monsterGroup.SetOnKillFunction(`794013_Final.mint::OnKillMonster`);
+  @@ L129
+  - 		monsterGroup2.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster2`);
+  + 		monsterGroup2.SetOnKillFunction(`794013_Final.mint::OnKillMonster2`);
+
+================ [ch1] 780406_G22_Clue_Tracking_2.mint ================
+编码=utf-16LE  BOM=FF-FE  字节 26056 -> 26060  行数 375 -> 375
+SHA256 原 = FA0FDA59A357AF24D70F63A2F8F09FAB7B3AA4E5F24E3045A8153B36FC52EDD2
+SHA256 新 = 318E44CD1A9FABCA2B0C5AB4617FFB5A836647CD05AA0A6DC69AE92C31651966
+  @@ L275
+  - 		_puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  + 		_puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  @@ L329
+  - 			_puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  + 			_puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+
+================ [house] 794013_Final.mint ================
+编码=utf-16LE  BOM=FF-FE  字节 26052 -> 26004  行数 432 -> 432
+SHA256 原 = AEC6C91DA2689A428A33EB1C13D5D54056C064FE164504798508613442CA6F95
+SHA256 新 = B75DC240663AFF74F889CF24BE4C0B661E735F11F9A927BE99A8AC0208995E6C
+  @@ L79
+  - 	monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnNpcDie`);
+  + 	monsterGroup.SetOnKillFunction(`794013_Final.mint::OnNpcDie`);
+  @@ L125
+  - 		monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster`);
+  + 		monsterGroup.SetOnKillFunction(`794013_Final.mint::OnKillMonster`);
+  @@ L129
+  - 		monsterGroup2.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster2`);
+  + 		monsterGroup2.SetOnKillFunction(`794013_Final.mint::OnKillMonster2`);
+
+================ [house] 780406_G22_Clue_Tracking_2.mint ================
+编码=utf-16LE  BOM=FF-FE  字节 26056 -> 26060  行数 375 -> 375
+SHA256 原 = FA0FDA59A357AF24D70F63A2F8F09FAB7B3AA4E5F24E3045A8153B36FC52EDD2
+SHA256 新 = 318E44CD1A9FABCA2B0C5AB4617FFB5A836647CD05AA0A6DC69AE92C31651966
+  @@ L275
+  - 		_puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  + 		_puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  @@ L329
+  - 			_puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  + 			_puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);

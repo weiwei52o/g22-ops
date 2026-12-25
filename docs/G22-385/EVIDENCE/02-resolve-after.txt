@@ -1,0 +1,30 @@
+G22-385 引用解析验证  2026-12-25 23:17:20
+扫描口径：与 G22-384 census 一致（ch1 树、db/local/script/locale、跳过 .bak 与 >60MB）
+
+候选前：文件=20799 引用点=63186 缺失目标=76
+候选后：文件=20799 引用点=63186 缺失目标=74
+差额=2（期望 2）
+
+消失的目标：
+  - 794013_ghostatcastle.mint  （候选前出现 3 次）
+  - 80406_g22_clue_tracking_2.mint  （候选前出现 2 次）
+新增的缺失目标（应为空）：
+  （无）
+
+--- 目标真实性（证明不是为降数字而改名）---
+  794003_GhostAtCastle.mint: ch1=True (29864 B)  house=True (29864 B)
+  794013_Final.mint: ch1=True (26052 B)  house=True (26052 B)
+  780406_G22_Clue_Tracking_2.mint: ch1=True (26056 B)  house=True (26056 B)
+--- 被引用函数在目标文件内的定义 ---
+  794013_Final.mint :: OnNpcDie 定义 -> 存在 L88
+  794013_Final.mint :: OnKillMonster 定义 -> 存在 L175
+  794013_Final.mint :: OnKillMonster2 定义 -> 存在 L214
+  780406_G22_Clue_Tracking_2.mint :: TracePlayer 定义 -> 存在 L230
+
+--- 候选内旧名残留 / 新名解析 ---
+  [ch1] 794013_Final.mint: 旧名残留 794013_GhostAtCastle=0 80406=0 ; 新名出现 794013_Final=4 780406=0
+  [ch1] 780406_G22_Clue_Tracking_2.mint: 旧名残留 794013_GhostAtCastle=0 80406=0 ; 新名出现 794013_Final=0 780406=8
+  [house] 794013_Final.mint: 旧名残留 794013_GhostAtCastle=0 80406=0 ; 新名出现 794013_Final=4 780406=0
+  [house] 780406_G22_Clue_Tracking_2.mint: 旧名残留 794013_GhostAtCastle=0 80406=0 ; 新名出现 794013_Final=0 780406=8
+
+结论：PASS
