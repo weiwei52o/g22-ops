@@ -1,0 +1,44 @@
+G22-377+378 无副作用验证  阶段=post  时间=2026-12-25 20:44:53
+探测方式：仅 GET，无参数、无 Cookie、不跟随重定向；不 POST、不登录、不连库、不启停服务
+
+---- 1. 服务与进程状态（只读） ----
+  W3SVC=Running  w3wp数量=1  Id=1188/Start=
+  D 盘可用 103 GB
+
+---- 2. 四个 GM 页面 GET（无参数） ----
+  [default.aspx] HTTP=200  长度=6506  270ms  err=
+    开头: <!DOCTYPE html><html><head><meta charset='utf-8'/><script>var GM_CSRF='e46e207c（前 8 位；完整值仅本地保留）';(function(){document.addEventListener('submit',function
+  [RechargeAdmin.aspx] HTTP=200  长度=1925  8ms  err=
+    开头:  <!DOCTYPE html> <html> <head> <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> <title>充值管理</title> <style> *{box-sizing:border-box} body{m
+  [dl.aspx] HTTP=200  长度=2915  14ms  err=
+    开头:  <!DOCTYPE html> <html><head><meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1" /> <title>G22 下载授权后台</title> <style> 
+  [dlzip.aspx] HTTP=403  长度=7  10ms  err=
+    开头: no auth
+  PASS  default.aspx 未出现 HTTP 500（实际 200）
+  PASS  default.aspx 页面未抛 ASP.NET 异常
+  PASS  RechargeAdmin.aspx 未出现 HTTP 500（实际 200）
+  PASS  RechargeAdmin.aspx 页面未抛 ASP.NET 异常
+  PASS  dl.aspx 未出现 HTTP 500（实际 200）
+  PASS  dl.aspx 页面未抛 ASP.NET 异常
+  PASS  dlzip.aspx 未出现 HTTP 500（实际 403）
+  PASS  dlzip.aspx 页面未抛 ASP.NET 异常
+
+---- 3. 充值页白名单（本机 <LOOPBACK> 属白名单） ----
+  PASS  <LOOPBACK> GET 充值页不再 404（实际 200）
+
+---- 4. 非 GM 链路 GET ----
+  [站点根 /] HTTP=302  长度=158  err=
+  PASS  站点根 / 未出现 500
+  [dl.ashx 无指纹头] HTTP=403  长度=8  err=
+  PASS  dl.ashx 无指纹头 未出现 500
+
+---- 5. 生产文件哈希（旁证：只有两个目标文件变了） ----
+  RechargeAdmin.aspx.cs  27747 B  8722CF950EFE1E0F…  mtime=20:27:09
+  default.aspx  174339 B  7895EE5CA6B5F7F7…  mtime=20:28:17
+  RechargeAdmin.aspx  1775 B  54EBC6C27A7897DC…  mtime=19:54:06
+  dl.aspx  33226 B  4F7A2D3D53D84F5B…  mtime=19:22:00
+  dlzip.aspx  10369 B  589DB609AEC79D4D…  mtime=19:22:00
+
+---- 结论 ----
+  阶段=post  FAIL=0
+  未执行（本次不做的项）：登录 POST / 业务 POST / 充值与重置 / 数据库业务校验 / 服务启停 / 应用池回收
