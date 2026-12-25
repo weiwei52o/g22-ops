@@ -1,0 +1,26 @@
+G22-372 三方 HEAD 与提交状态
+采集时间: 2026-12-25 19:03（提交前基线）
+
+[1] 本地仓库 HEAD（本轮提交前）: 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80
+[2] 本地 status --short（本轮文档写入前）: (clean)
+[3] 本轮提交内容: docs/G22-372/（REPORT / DEPLOY_READINESS / ROLLBACK_PLAN / VERIFY_PLAN / SHA256SUMS / GIT_STATUS + 7 个脚本）
+[4] 本轮提交方式: 普通 git push（不加 --force，不改写历史，不动 370/371 包）
+[5] 不入库: payload\secrets\gm.pass（口令材料）、生产页面原件副本、任何凭据明文
+
+---- 提交前状态（2026-12-25 19:02 实测）----
+  本地  : 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80
+  Gitea : 881698e5ad0ae1f0358a041fdc4ead2ebaa24c80（ls-remote refs/heads/main 实测一致）
+  GitHub: 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（BLOCKED；落后 Gitea 多个提交）
+
+---- GitHub 镜像阻塞现状（沿用 368/371，本轮未动 NAS）----
+  Gitea push_mirror 错误原文:
+    performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+  从 366 之后 GitHub 一直停在 27e2331，镜像未再前进。
+  根因方向（368 诊断，未执行）：N1 NAS /etc/hosts 固定 github IPv4；N2 app.ini [migrations] ALLOWED_DOMAINS 放行。
+  本轮处置：不改 NAS 配置、不强推、不改写历史；如实标记 BLOCKED。
+
+---- 提交后补记 ----
+  （由第二次提交回填最终 SHA）
+  ★ 本文件不能自指自身提交号，故最终 HEAD 记录在提交链的下一格。
+  强推/改写历史: 无
+  生产影响: 无（本轮生产零写入，服务启停 0，数据库连接 0）
