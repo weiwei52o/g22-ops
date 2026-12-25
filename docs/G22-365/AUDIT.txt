@@ -1,0 +1,65 @@
+=== G22-365 独立复核审计 2026-12-25 12:37:56 ===
+
+---- 1. payload 三件（现算） ----
+  files.txt               177797 B  7B2639660FC6F0A1A6CE3F35E2331E7E47730D9B49E474BE29EEED2984523EDA  BOM=False  LF=1642 CRLF=0 lines=1642  mtime=2026-12-25 12:04:15
+  files.txt.sig              344 B  4DD3B44F0AC081013C03790419FCD50C8D0603B31F79DA55C6AA6F434972CAA9  BOM=False  LF=0 CRLF=0 lines=1  mtime=2026-12-25 12:04:19
+  npcinfo.china.txt        71648 B  C9ACBFF1F304DC0BBA4E5319F1F0C0B7682E22CE1A20F2D247D2E5EC9D746D59  BOM=False  LF=3343 CRLF=0 lines=3344  mtime=2026-12-24 16:22:22
+
+---- 2. 正式目标（生产现役，应仍为 BEFORE） ----
+  npcinfo  D:\G22_CENTER\01_Server\Production\_master\updates\data\local\xml\npcinfo.china.txt
+           71648 B  06E8EFEC6DBEB44ED3C28737F31929D1B67B15D82299F9160B3EA498C73DE3D0  mtime=2026-12-02 12:32:08
+           回滚件 71648 B 06E8EFEC6DBEB44ED3C28737F31929D1B67B15D82299F9160B3EA498C73DE3D0  与现役一致=True
+  files    D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt
+           177797 B  EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885  mtime=2026-12-25 10:02:04
+           回滚件 177797 B EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885  与现役一致=True
+  sig      D:\G22_CENTER\01_Server\Production\_master\Launcher\files.txt.sig
+           344 B  3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B  mtime=2026-12-25 10:02:04
+           回滚件 344 B 3AE03D0C09DB478C272C3B2F5540D4F7A2A1011ACDA8324504F684EDE3CE881B  与现役一致=True
+
+---- 3. 签名验证（启动器公钥，独立实现） ----
+  公钥 KeySize = 2048
+  现役 version.txt = '1.5.99'
+  payload 清单+签名: sha=7b2639660fc6f0a1a6ce3f35e2331e7e47730d9b49e474be29eeed2984523eda sig=256B ok=True sig含CR=False 含LF=False 文本=344B
+  现役 清单+签名:   sha=eb1b95fd958ab6d0e1d9b920ab22428c4feb7e1e727265ec43cb0268d7492885 sig=256B ok=True
+  篡改负例(翻1位): ok=False（必须 False）
+
+---- 4. 清单 ↔ 实体（1639 条，size→sha） ----
+  现役清单 vs 现役实体: 1639 条, 不一致 2
+     - data/local/xml/npcinfo.china.txt HASH reg=c9acbff1f304dc0bba4e5319f1f0c0b7682e22ce1a20f2d247d2e5ec9d746d59 act=06e8efec6dbeb44ed3c28737f31929d1b67b15d82299f9160b3ea498c73de3d0
+     - data/local/xml/SkillLevelDescription.china.txt SIZE 3602560->3602558
+  新清单 + 包内 npcinfo 实体（部署后模拟）: 1639 条, 不一致 0
+  新清单 + 现役实体（仅换清单）: 不一致 1
+     - data/local/xml/npcinfo.china.txt HASH reg=c9acbff1f304dc0bba4e5319f1f0c0b7682e22ce1a20f2d247d2e5ec9d746d59 act=06e8efec6dbeb44ed3c28737f31929d1b67b15d82299f9160b3ea498c73de3d0
+
+---- 5. files.txt 逐行差异（现役 vs payload） ----
+  行数 BEFORE=1642 AFTER=1642
+  L943
+    BEFORE: data/local/xml/SkillLevelDescription.china.txt|3602560|B26CFEC41200FCA34DB83BDAFE0DE440B54B92447B5B3D5EE8668E8B8372B415
+    AFTER : data/local/xml/SkillLevelDescription.china.txt|3602558|662EB0DBF425A9796A6ABAF2A41830DBAF771990393F767C4FE9478F65FCDB11
+  差异行数 = 1
+
+---- 6. npcinfo 两版内容差异（清单/母本 c9acbff1 vs 现役实体 06e8efec） ----
+  行数 new=3289 old=3289
+  L467
+    OLD: 469	村民
+    NEW: 469	莱恩
+  内容差异行数 = 1
+  包内 npcinfo 与客户端母本一致 = True
+
+---- 7. 三通道状态 ----
+  Launcher: 177797B 1642行 ver=1.5.99 mtime=2026-12-25 10:02:04
+     npcinfo : data/local/xml/npcinfo.china.txt|71648|c9acbff1f304dc0bba4e5319f1f0c0b7682e22ce1a20f2d247d2e5ec9d746d59
+     skilllvl: data/local/xml/SkillLevelDescription.china.txt|3602560|B26CFEC41200FCA34DB83BDAFE0DE440B54B92447B5B3D5EE8668E8B8372B415
+  Launcher_dev: 177901B 1643行 ver=1.5.97 mtime=2026-12-24 00:15:43
+     npcinfo : data/local/xml/npcinfo.china.txt|71648|06e8efec6dbeb44ed3c28737f31929d1b67b15d82299f9160b3ea498c73de3d0
+     skilllvl: data/local/xml/SkillLevelDescription.china.txt|3602560|B26CFEC41200FCA34DB83BDAFE0DE440B54B92447B5B3D5EE8668E8B8372B415
+  Launcher_pub: 177661B 1641行 ver=1.5.70 mtime=2026-12-07 23:17:22
+     npcinfo : data/local/xml/npcinfo.china.txt|71648|06e8efec6dbeb44ed3c28737f31929d1b67b15d82299f9160b3ea498c73de3d0
+     skilllvl: data/local/xml/SkillLevelDescription.china.txt|3602560|B26CFEC41200FCA34DB83BDAFE0DE440B54B92447B5B3D5EE8668E8B8372B415
+
+---- 8. 364 脚本（复核对象） ----
+  apply.ps1                  8874B ECF772843032DC5969D790F2C098EE040078EE0A74F31BC0EAC402B93D2D3FE0
+  rollback.ps1               6437B 704D7E6DDDDF220327BA81E5BB820C11D8B7F99B5CD2DFAF11666A9815BA7DF6
+  verify.ps1                 5192B 3B0AD4B11ED7A494A9657958ABB9BC367A3AD8500FCA3B3E66F34BE55DC75EF0
+  run_sandbox_tests.ps1     12172B E20CE8DFA7A1B8D773EC99EC2A4D83CEAD72117C9CD28FA5D88E84E1B52C12E3
+  work\check_manifest.ps1    1953B 32687682B0D46C9C6CE23D881DF2F683E22707870608204C1AA209C6D32717D2
