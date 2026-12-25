@@ -9,7 +9,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `G22-357F_部署脚本写入失败保护补强报告.md` | 主报告：改动逐项、退出码语义、写入时序、16 类模拟结论、边界与回滚方案 |
+| `G22-357F_部署脚本写入失败保护补强报告.md` | 主报告：改动逐项、退出码语义、写入时序、15 类模拟 + 6 份 DryRun 结论、边界与回滚方案 |
 | `REVIEW-INDEX.md` | GitHub 在线复核直达索引（逐份文件链接） |
 | `DIFF-apply.ps1.unified.diff` | apply 相对 357D 的完整 diff（+196/−36） |
 | `DIFF-rollback.ps1.unified.diff` | rollback 相对 357D 的完整 diff（+22/−1） |
@@ -17,7 +17,7 @@
 | `PARAM-SAFETY.md` | `-BaseDir`/`-Root`/`-AllowCustomPath` 定义、全部引用、误指定后果与三道防线 |
 | `TEST-EVIDENCE-INDEX.md` | 证据逐份说明与复跑方式 |
 | `scripts/` | apply / rollback / simF / simFR 四份全文（`.txt` 后缀保字节原样） |
-| `test-evidence/` | 30 份证据（DryRun 6、模拟 16、快照与汇总） |
+| `test-evidence/` | 30 份证据（DryRun 6、故障模拟 15、快照与汇总） |
 
 ## 关键哈希
 
