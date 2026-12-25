@@ -1,25 +1,33 @@
 G22-368 · 三方 HEAD 对照与镜像同步证据（定稿）
-生成时间: 2026-12-25 17:16:35
+生成时间: 2026-12-25 17:17:17
 
-[1] 三方 HEAD
-  本地  D:\G22_CENTER\04_Repository\g22-ops main = 944106e3c1c8c8c5cb14f65fe0f30f67e21e7b75  (9bc5b1b 提交 docs 16 文件 + 944106e 补记本文件)
-  Gitea wenwen/g22-ops main                    = 944106e3c1c8c8c5cb14f65fe0f30f67e21e7b75  (ls-remote 实测一致)
-  GitHub weiwei52o/g22-ops main                = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7  (落后 3 个提交：efcbd2e、9bc5b1b、944106e)
+[1] 提交链（本轮，全部普通提交、未 force、未改写历史）
+  9bc5b1bc0b89bdf311d5762116b181fef57ef024  [G22-368] docs 16 文件入库
+  944106e3c1c8c8c5cb14f65fe0f30f67e21e7b75  定稿三方 HEAD
+  4166ec9743b38bcf3bd914701363565b0928626f  补记最终 HEAD
+  说明：GIT_STATUS.txt 记录的是它自己所在的最后一次提交；本条提交之后 HEAD 会再前进 1 个（仅改本文件与 HASHES.txt），
+        审计请以仓库 git log 与 docs/G22-368/ 的实际提交为准，本文件不递归追平。
 
-[2] push mirror 配置与状态
+[2] 三方 HEAD（截至最后一次可核实查询）
+  本地  g22-ops main = 4166ec9743b38bcf3bd914701363565b0928626f（见 §1 说明）
+  Gitea wenwen/g22-ops main = 4166ec9743b38bcf3bd914701363565b0928626f（ls-remote 实测一致）
+  GitHub weiwei52o/g22-ops main = 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（落后 4 个提交：efcbd2e / 9bc5b1b / 944106e / 4166ec9）
+
+[3] push mirror 配置与状态
   remote_address = https://github.com/weiwei52o/g22-ops.git
-  interval       = 10m0s（每 10 分钟自动尝试，亦连续失败）
-  last_update    = 2026-12-25 17:16:16
+  interval       = 10m0s（每 10 分钟自动尝试，同样持续失败）
+  last_update    = 2026-12-25 17:16:52
   last_error     = performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
   最近一次成功   = 2026-12-25 16:50:36（对应 GitHub 27e2331）
 
-[3] 本轮同步尝试（全部 422，无一成功）
+[4] 本轮同步尝试（4 次，全部 422）
   17:10:44  POST /push_mirrors-sync -> 422
   17:11:22  POST /push_mirrors-sync -> 422
-  17:16:14  POST /push_mirrors-sync -> 422（提交 9bc5b1b 之后）
+  17:16:14  POST /push_mirrors-sync -> 422（9bc5b1b 之后）
+  17:16:51  POST /push_mirrors-sync -> 422（4166ec9 之前）
 
-[4] 判定
-  GitHub 公共只读镜像：BLOCKED，未同步到 efcbd2e / 9bc5b1b / 944106e。
-  根因：Gitea 出站地址策略过滤（remote address is not allowed），指向 NAS 侧 github.com 解析结果；
-        NAS 的 /etc/hosts、DNS、app.ini[migrations/security] 本轮无凭据不可读 → UNKNOWN（详见 REPORT.md §6）。
-  本次仅普通提交与普通 push，未 force、未改写历史；Gitea Private / GitHub Public 只读镜像分工未变。
+[5] 判定
+  GitHub 公共只读镜像：BLOCKED，未同步到 efcbd2e / 9bc5b1b / 944106e / 4166ec9。
+  根因：Gitea 出站地址策略过滤（remote address is not allowed），指向 NAS 侧 github.com 的解析结果；
+        NAS 的 /etc/hosts、DNS、app.ini[migrations]/[security] 本轮无凭据不可读 → UNKNOWN（详见 REPORT.md §6）。
+  Gitea Private / GitHub Public 只读镜像的分工未变；未强推、未改写历史。
