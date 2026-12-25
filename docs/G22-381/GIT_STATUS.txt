@@ -8,12 +8,13 @@ G22-381 Git 状态记录（提交后实测填回，三面分别如实记录）
   工作区                          = clean
 
 二、本轮提交（普通 push，无 force、无历史改写）
-  主题：[G22-381] 378 登录审计 E3 闭环证据 / 379 部署决策材料 / 379 清单重算
+  主题链：845d0d3  E3 闭环证据 / 379 决策材料 / 379 清单重算
+          bafc97d  补记最终 HEAD 与镜像 BLOCKED 实测
+          5fb9bd1  清单口径改为仅登记稳定交付件（6 项），排除 check 运行产物
+          （本条状态记录另有一次提交，最终以 git rev-parse HEAD 实测为准）
   内容：docs/G22-381（REPORT_381.md / DECISION_379.md / check_381.ps1 / CHECK_SELFCHECK.txt /
         SHA256SUMS.txt / GIT_STATUS.txt / EVIDENCE 三份）、docs/G22-379/SHA256SUMS.txt（重算 38 项）
-  本地 HEAD  = 845d0d39（前 8 位；完整值仅本地保留）
-  Gitea main = 845d0d39（前 8 位；完整值仅本地保留）（与本地一致，push 输出 a86662c..845d0d3）
-
+  推送实测：本地 = Gitea main，push 输出 a86662c..5fb9bd1（fast-forward）
 三、GitHub 只读镜像 = BLOCKED（如实记录，本轮未改任何镜像 / NAS / Gitea 配置）
   GitHub main 仍为 27e2331c（前 8 位；完整值仅本地保留）（未前进）
   push_mirrors：last_update = 2026-12-25 21:11:47
