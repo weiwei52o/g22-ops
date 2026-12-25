@@ -8,3 +8,28 @@ selfcheck  : PASS   Skill 版本 2.3.8 一致；封条一致（SKILL/config/mem.
 说明：本轮新增台账 CHG-20261225-055 / TEST-20261225-049 / D-20261225-016 / TODO-20261225-046；
       知识档案 2,169,276 B / SHA256 CED365AB…（已重登指纹）。
 EOF
+-----------------------------------------------------
+G22-385R 复核（2026-12-25 追加，CHG-20261225-056 / TEST-20261225-050）
+-----------------------------------------------------
+check     输出摘要：
+事件流可解析条目: 2765
+指纹一致: <CENTER>\03_Project_Memory\技术知识库\客户端\附件\G22-207\G22-207_启动器退出诊断功能构建报告.md
+指纹一致: <CENTER>\02_Client\Client\package\470_SQ.pack
+指纹一致: <CENTER>\03_Project_Memory\技术知识库\客户端\Renderer2D_关键方法体下钻_20261210.md
+
+selfcheck 输出摘要：
+---- 台账与目录 ----
+存在: 11_Skill版本与升级记录.md
+存在: 19_交接摘要.md
+存在目录: Skill历史版本
+存在模板: 模板_交接摘要.md
+Skill 版本一致: 2.3.8
+---- 调度器健康 ----
+---- 版本基线与镜像 ----
+当前版本 v2.3.8 有历史基线
+镜像与主副本一致: <USER>\.codebuddy\skills\g22-permanent-memory
+
+说明：385R 仅做文档勘误（GAPS/ISSUES 追加 blockquote）+ 复核，生产零写入、未部署。
+      改动后已重登知识档案指纹（2,171,422 B / CFCAB0D8…）。
+      新增文件：REPORT_385R.md、verify_385r.ps1、EVIDENCE\06-final-review-385r.txt、EVIDENCE\07-errata-384.txt。
+EOF

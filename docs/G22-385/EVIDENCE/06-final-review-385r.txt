@@ -1,0 +1,77 @@
+G22-385R 候选包最终复核  2026-12-25 23:26:37
+
+=== 1. 4 个候选文件 SHA256 与登记值 ===
+  [ch1] 780406_G22_Clue_Tracking_2.mint  318E44CD1A9FABCA2B0C5AB4617FFB5A836647CD05AA0A6DC69AE92C31651966  登记=318E44CD1A9FABCA2B0C5AB4617FFB5A836647CD05AA0A6DC69AE92C31651966  匹配=True
+  [house] 780406_G22_Clue_Tracking_2.mint  318E44CD1A9FABCA2B0C5AB4617FFB5A836647CD05AA0A6DC69AE92C31651966  登记=318E44CD1A9FABCA2B0C5AB4617FFB5A836647CD05AA0A6DC69AE92C31651966  匹配=True
+  [ch1] 794013_Final.mint  B75DC240663AFF74F889CF24BE4C0B661E735F11F9A927BE99A8AC0208995E6C  登记=B75DC240663AFF74F889CF24BE4C0B661E735F11F9A927BE99A8AC0208995E6C  匹配=True
+  [house] 794013_Final.mint  B75DC240663AFF74F889CF24BE4C0B661E735F11F9A927BE99A8AC0208995E6C  登记=B75DC240663AFF74F889CF24BE4C0B661E735F11F9A927BE99A8AC0208995E6C  匹配=True
+
+=== 2. 双频道逐字节一致性（ch1 vs house 候选件） ===
+  780406_G22_Clue_Tracking_2.mint: ch1=26060 B / house=26060 B  逐字节相同=True
+     备份件同样比对：原 ch1=26056 B / 原 house=26056 B  逐字节相同=True
+  794013_Final.mint: ch1=26004 B / house=26004 B  逐字节相同=True
+     备份件同样比对：原 ch1=26052 B / 原 house=26052 B  逐字节相同=True
+
+=== 3. 编码与 BOM（应为 UTF-16LE + FF FE 保持不变） ===
+  [ch1/backup] 780406_G22_Clue_Tracking_2.mint  BOM=True  高字节非零样本=91/1999  UTF-16LE=True  往返一致=True  大小=26056
+  [ch1/payload] 780406_G22_Clue_Tracking_2.mint  BOM=True  高字节非零样本=91/1999  UTF-16LE=True  往返一致=True  大小=26060
+  [house/backup] 780406_G22_Clue_Tracking_2.mint  BOM=True  高字节非零样本=91/1999  UTF-16LE=True  往返一致=True  大小=26056
+  [house/payload] 780406_G22_Clue_Tracking_2.mint  BOM=True  高字节非零样本=91/1999  UTF-16LE=True  往返一致=True  大小=26060
+  [ch1/backup] 794013_Final.mint  BOM=True  高字节非零样本=45/1999  UTF-16LE=True  往返一致=True  大小=26052
+  [ch1/payload] 794013_Final.mint  BOM=True  高字节非零样本=45/1999  UTF-16LE=True  往返一致=True  大小=26004
+  [house/backup] 794013_Final.mint  BOM=True  高字节非零样本=45/1999  UTF-16LE=True  往返一致=True  大小=26052
+  [house/payload] 794013_Final.mint  BOM=True  高字节非零样本=45/1999  UTF-16LE=True  往返一致=True  大小=26004
+
+=== 4. 10 处修改清单（逐行，来源=备份 vs 候选） ===
+  --- [ch1] 780406_G22_Clue_Tracking_2.mint  行数 375 -> 375
+     L275  精确等于同一替换=True  仅涉及批准引用名=True
+        - _puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+        + _puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+     L329  精确等于同一替换=True  仅涉及批准引用名=True
+        - _puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+        + _puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  --- [house] 780406_G22_Clue_Tracking_2.mint  行数 375 -> 375
+     L275  精确等于同一替换=True  仅涉及批准引用名=True
+        - _puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+        + _puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+     L329  精确等于同一替换=True  仅涉及批准引用名=True
+        - _puzzle.SetTimer(`Trace`, `data/script/dungeon2/80406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+        + _puzzle.SetTimer(`Trace`, `data/script/dungeon2/780406_G22_Clue_Tracking_2.mint::TracePlayer`, 500);
+  --- [ch1] 794013_Final.mint  行数 432 -> 432
+     L79  精确等于同一替换=True  仅涉及批准引用名=True
+        - monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnNpcDie`);
+        + monsterGroup.SetOnKillFunction(`794013_Final.mint::OnNpcDie`);
+     L125  精确等于同一替换=True  仅涉及批准引用名=True
+        - monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster`);
+        + monsterGroup.SetOnKillFunction(`794013_Final.mint::OnKillMonster`);
+     L129  精确等于同一替换=True  仅涉及批准引用名=True
+        - monsterGroup2.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster2`);
+        + monsterGroup2.SetOnKillFunction(`794013_Final.mint::OnKillMonster2`);
+  --- [house] 794013_Final.mint  行数 432 -> 432
+     L79  精确等于同一替换=True  仅涉及批准引用名=True
+        - monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnNpcDie`);
+        + monsterGroup.SetOnKillFunction(`794013_Final.mint::OnNpcDie`);
+     L125  精确等于同一替换=True  仅涉及批准引用名=True
+        - monsterGroup.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster`);
+        + monsterGroup.SetOnKillFunction(`794013_Final.mint::OnKillMonster`);
+     L129  精确等于同一替换=True  仅涉及批准引用名=True
+        - monsterGroup2.SetOnKillFunction(`794013_GhostAtCastle.mint::OnKillMonster2`);
+        + monsterGroup2.SetOnKillFunction(`794013_Final.mint::OnKillMonster2`);
+  合计变更行 = 10（期望 10 = (3+2) x 2 频道）  全部符合批准范围=True
+
+=== 5. 引用目标与函数定义匹配 ===
+  794013_Final.mint :: OnNpcDie -> 存在 L88
+  794013_Final.mint :: OnKillMonster -> 存在 L175
+  794013_Final.mint :: OnKillMonster2 -> 存在 L214
+  780406_G22_Clue_Tracking_2.mint :: TracePlayer -> 存在 L230
+  目标文件 794013_Final.mint: ch1=True  house=True
+  目标文件 780406_G22_Clue_Tracking_2.mint: ch1=True  house=True
+  候选内 794003 出现次数 = 0（应为 0，证明未按 384 旧结论改）
+
+=== 6. 生产文件零写入核对 ===
+  [ch1] 780406_G22_Clue_Tracking_2.mint  FA0FDA59A357AF24D70F63A2F8F09FAB7B3AA4E5F24E3045A8153B36FC52EDD2  mtime=2019/08/23 14:06:28  等于原值=True
+  [house] 780406_G22_Clue_Tracking_2.mint  FA0FDA59A357AF24D70F63A2F8F09FAB7B3AA4E5F24E3045A8153B36FC52EDD2  mtime=2019/08/23 14:06:28  等于原值=True
+  [ch1] 794013_Final.mint  AEC6C91DA2689A428A33EB1C13D5D54056C064FE164504798508613442CA6F95  mtime=2019/08/23 14:06:28  等于原值=True
+  [house] 794013_Final.mint  AEC6C91DA2689A428A33EB1C13D5D54056C064FE164504798508613442CA6F95  mtime=2019/08/23 14:06:28  等于原值=True
+
+结论：PASS    （哈希=True 双频道一致=True 编码=True 范围=True 目标函数=True 生产零写入=True 变更行=10）

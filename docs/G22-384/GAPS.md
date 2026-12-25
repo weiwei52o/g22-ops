@@ -57,6 +57,15 @@
 
 前两条**只改脚本里的引用字面**即可恢复，是全部缺口里风险最低、收益最直接的两处。
 
+> **⚠ 勘误（G22-385R，2026-12-25，用户批准）— 上表第 1 行结论作废，第 2 行仍有效**
+>
+> - **作废**：`794013_ghostatcastle.mint` 的"正确目标 = `794003_GhostAtCastle.mint`"这一判断**错误**，予以撤销。
+> - **正确目标**：引用应指向**本文件自身** `794013_Final.mint`。
+> - **依据（E1 静态取证，可复核）**：`794013_Final.mint` L88 `server void OnNpcDie`、L175 `OnKillMonster`、L214 `OnKillMonster2` 三个函数都在该文件内定义，且 L170 早已存在正确写法自引用 `794013_Final.mint::OnKillMonster`；而 `794003_GhostAtCastle.mint`（29,864 B，ch1/house 各一份）内部只做 `794003_GhostAtCastle.mint::…` 自我引用，**并不定义 `OnNpcDie`**，按其改会指向不存在的函数。
+> - **错误成因**：仅凭"文件名相近 + 数字 3→0 像截断"推目标，属按名猜测，违反"判定引用目标必须落到目标文件里有没有这个函数"。
+> - **修正落点**：G22-385 / 385R 候选包（4 文件 10 处，见 `07_Deploy\G22-385\REPORT_385.md` 与 `EVIDENCE\03-diff.txt`）。
+> - **本表原文与本节其余内容保留不改**，勘误只在原文旁追加；`SHA256SUMS.txt` 中的旧哈希仍对应勘误前版本，勘误后哈希见 `ERRATA_385R.md`。
+
 ## F. 其他单点（13 个）
 
 `storyhelper_ep7`、`onloginkorea`(2)、`750004_phantasmrabbie`、`g2_37_bangor_bari_gfmainstream2012part1`（DungeonDB 引用）、`790024_pryingintocamp8`、`townnpc`（GuildWar_townNPC 引用）、`799101_neid_and_merlin`、`701018_abbneaghtest`、`701019_skathatest`、`701020_belfasttest`、`731015_samhain_shipbattle`、`780320_g21_nightmare_of_llywelyn`（G21 主线，P2）、`794013`（见 E）
