@@ -1,0 +1,205 @@
+{
+ "\u0001db\\fieldquestclient.xml": [
+  "\u0001db\\fieldquestclient.xml",
+  0,
+  0,
+  1038,
+  "02563bfc51a3fe83e24abe49ad65d4fb57a492545cdbbf279e730b5b2f14fdac"
+ ],
+ "db\\itemdb.xml": [
+  "db\\itemdb.xml",
+  1038,
+  1038,
+  2022459,
+  "1fc4d40848a7433457b0375310f3140a59e46b42f18d96ae7541cd30eb846cbb"
+ ],
+ "db\\layout2\\login\\loginscene.xml": [
+  "db\\layout2\\login\\loginscene.xml",
+  2023497,
+  2023497,
+  688,
+  "f513025bf8a5a2e772bfb977713a8ca3d5f7d63988af1b48f0a98eede7dcb8fe"
+ ],
+ "db\\layout2\\smartcontent\\smartcategorylistrow.xml": [
+  "db\\layout2\\smartcontent\\smartcategorylistrow.xml",
+  2024185,
+  2024185,
+  668,
+  "ec239de294b40d88af15e4a461335b677944a61efb92649f364458c79e53ced9"
+ ],
+ "db\\layout2\\smartcontent\\smartcontentarbeitframe.xml": [
+  "db\\layout2\\smartcontent\\smartcontentarbeitframe.xml",
+  2024853,
+  2024853,
+  477,
+  "83031f13ce6471b3d14549019a17ccbc222e55427a3e079c9292ecab64fe5911"
+ ],
+ "db\\layout2\\smartcontent\\smartcontentboard.xml": [
+  "db\\layout2\\smartcontent\\smartcontentboard.xml",
+  2025330,
+  2025330,
+  709,
+  "c0d02ccd7b61a25bd4708f11826d1b9449ade08dacd88215289e3986d1deef78"
+ ],
+ "db\\layout2\\smartcontent\\smartcontentfieldquestframe.xml": [
+  "db\\layout2\\smartcontent\\smartcontentfieldquestframe.xml",
+  2026039,
+  2026039,
+  403,
+  "8747b0d71f19ad5fd638ef2af379322a414a62b3df05704c1d9064953cab6927"
+ ],
+ "db\\layout2\\smartcontent\\smartcontentlistrow.xml": [
+  "db\\layout2\\smartcontent\\smartcontentlistrow.xml",
+  2026442,
+  2026442,
+  800,
+  "f48aed92966e6dc741af26ce9133dfc7db25afbfca5e6eb00541c40a803f0828"
+ ],
+ "db\\layout2\\smartcontent\\smartcontentmain.xml": [
+  "db\\layout2\\smartcontent\\smartcontentmain.xml",
+  2027242,
+  2027242,
+  3722,
+  "5c326de457127dbb3fd7be927ffb9044ff870a66d9cf2b4d7255c4007d652371"
+ ],
+ "db\\layout2\\smartcontent\\smartcontenttodaycontentsframe.xml": [
+  "db\\layout2\\smartcontent\\smartcontenttodaycontentsframe.xml",
+  2030964,
+  2030964,
+  415,
+  "7fe95c39069aff55d0a46fe3554a922e3c9d086197e38c68de0368ec65be7e9f"
+ ],
+ "db\\layout2\\smartcontent\\smartgameinfoview.xml": [
+  "db\\layout2\\smartcontent\\smartgameinfoview.xml",
+  2031379,
+  2031379,
+  2877,
+  "06528f2cb6830c6b1a75a2016700e504ddb93f097db0c380f222b8bc9ce5e6f7"
+ ],
+ "db\\layout2\\smartcontent\\smartitemlistrow.xml": [
+  "db\\layout2\\smartcontent\\smartitemlistrow.xml",
+  2034256,
+  2034256,
+  371,
+  "3853a1afa2ea88ff9fc8e9f7502ead0c984b860351287c1ffe79b7b21a69fc7b"
+ ],
+ "db\\newattendance2017desc.xml": [
+  "db\\NewAttendance2017Desc.xml",
+  2034627,
+  2034627,
+  1402,
+  "6e9e6cca46995460205f3dabdd4583f4857737642fb4f9faf410c06474469c3c"
+ ],
+ "db\\npc.xml": [
+  "db\\NPC.xml",
+  2036029,
+  2036029,
+  303204,
+  "c6053ae73f18e0e9f35108d31ab267c96ff200398e5c8c21c9dbbcd201be5d50"
+ ],
+ "db\\race.xml": [
+  "db\\Race.xml",
+  2339233,
+  2339233,
+  948344,
+  "c4b568e986c0ddbc3987e17aeb4d8050bb36f2929edc9f1e06c9c20e6207bbf0"
+ ],
+ "db\\smartcontentarbeit_china.xml": [
+  "db\\smartcontentarbeit_china.xml",
+  3287577,
+  3287577,
+  860,
+  "92472f344b1a0c6ab1818d5593f0f6dfbc1a5baece6265e79dfd8595fdff3291"
+ ],
+ "db\\smartcontentcategory_china.xml": [
+  "db\\smartcontentcategory_china.xml",
+  3288437,
+  3288437,
+  272,
+  "dc24ab9a230497e2935bfdd9cc1fc8ccf3102e008cd87095ee472dcb13204b0d"
+ ],
+ "db\\smartcontentfieldquest_china.xml": [
+  "db\\smartcontentfieldquest_china.xml",
+  3288709,
+  3288709,
+  820,
+  "b03b86d9f8f12d929a0349d7339de9b4ac214956a85899e4b9b8ab49624ed0e7"
+ ],
+ "db\\smartcontentgroup_china.xml": [
+  "db\\smartcontentgroup_china.xml",
+  3289529,
+  3289529,
+  371,
+  "cedb92247ea59b00725d5421bf9875a96c73b309d917837e27608fae3794cb0b"
+ ],
+ "db\\smartcontents_china.xml": [
+  "db\\smartcontents_china.xml",
+  3289900,
+  3289900,
+  5507,
+  "0b79251bf2922695f39272bd3c27e1dc615e36953fbf052e3123c2981d3e94b8"
+ ],
+ "db\\urls.xml": [
+  "db\\urls.xml",
+  7365723,
+  7365926,
+  2555,
+  "98d5e866c6d7c55d2cd72190dfc6f6b986485af6659ab9842db7672f1ebd71a0"
+ ],
+ "features.xml.compiled": [
+  "features.xml.compiled",
+  3296131,
+  3296131,
+  14627,
+  "2fe772fb7cc57efc07cdf5bc3ff6b40f4eacf1aafa9faba4faffc41723dad4f9"
+ ],
+ "gfx\\image\\etc\\china\\202401_smart.jpg": [
+  "gfx\\image\\etc\\china\\202401_smart.jpg",
+  3310758,
+  3310758,
+  62113,
+  "a77f62d0ff25b80837484aac101ba8abe1882b4a3ec795a31bf00551d745ee37"
+ ],
+ "local\\code\\client.china.txt": [
+  "local\\code\\client.china.txt",
+  3372871,
+  3372871,
+  59680,
+  "f586993044f897788a4cdf4e82918cdc410a13609795ffb11ca14f76093de266"
+ ],
+ "local\\code\\interface.china.txt": [
+  "local\\code\\interface.china.txt",
+  3432551,
+  3432551,
+  134093,
+  "3d5ec2ce5e30132e23525ab7c5749525f1c1612babc847cc727de3c799484db4"
+ ],
+ "local\\itemdb.china.txt": [
+  "local\\ItemDB.china.txt",
+  14875361,
+  14875564,
+  1875940,
+  "a8b4c5609ba6da2cc550ffce713f6945194d00f9e0fa39d8d0ad1194c1b6906a"
+ ],
+ "local\\xml\\faction.china.txt": [
+  "local\\xml\\Faction.china.txt",
+  5454409,
+  5454409,
+  1664,
+  "0f836d88b5e5f778967751a293a27ce8b612510a583725e9d522526b70c9a9af"
+ ],
+ "local\\xml\\fieldquestclient.china.txt": [
+  "local\\xml\\fieldquestclient.china.txt",
+  5456073,
+  5456073,
+  1032,
+  "a7e3041705ae8499aa20ff8ebcc35a7fb1f9c1de4e68d2d892e23dcc858e0719"
+ ],
+ "local\\xml\\itemdb.china.txt": [
+  "local\\xml\\ItemDB.china.txt",
+  16752261,
+  16752464,
+  1876121,
+  "bd42f323b1f3ba1e96b42a45cd4d6a32788d27a397fb32906cb34ca922cd7e81"
+ ]
+}

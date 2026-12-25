@@ -1,0 +1,13 @@
+==== G22-360 R2 分发件状态 ====
+
+[main] D:\g22\_newshop\server\_master
+  Launcher\files.txt                         BEFORE（改前）             size=177797
+  Launcher\files.txt.sig                     BEFORE（改前）             size=344
+  updates\package\pack20250523.pack1         BEFORE（改前）             size=18633016
+  updates\package\pack20250523.pack1.chunks  BEFORE（改前）             size=883
+
+[mirror] D:\G22_CENTER\01_Server\Production\_master
+  Launcher\files.txt                         BEFORE（改前）             size=177797
+  Launcher\files.txt.sig                     BEFORE（改前）             size=344
+  updates\package\pack20250523.pack1         BEFORE（改前）             size=18633016
+  updates\package\pack20250523.pack1.chunks  BEFORE（改前）             size=883

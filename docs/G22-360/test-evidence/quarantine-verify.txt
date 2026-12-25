@@ -1,0 +1,16 @@
+清单行数= 53
+字段= ['Action', 'Bytes', 'SHA256', 'From', 'To']
+MOVE 项复核通过=51 失败=0 缺失=0 合计字节=1309424746 (1248.76 MB)
+隔离区实际文件(不含清单)=89  清单 MOVE 目标=51
+实际但未登记=38
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.bak_skill025_20261207_2345
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_1534_20261205_1751
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_banner_20261205_000609
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_filltables_20261206
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_freepack_20261206
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_night_20261204_215326
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_shop_20261205_103112
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_signoff_20261206
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_today_20261205_115223
+   + D:\G22_CENTER\08_Original_Backups\_quarantine\g22-359_client_cleanup_20261225\server_updates_bak\470_SQ.pack.chunks.bak_ui10_20261205_1705
+登记但缺失=0

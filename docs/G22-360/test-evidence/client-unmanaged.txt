@@ -1,0 +1,12 @@
+data\local\xml\ItemDB.china.txt.downloading	8593264
+data\local\xml\SkillLevelDescription.china.txt.downloading	3602558
+Mabinogi.dll	942592
+launcher.log	239785
+verify_cache.txt	204816
+sync_last.txt	74148
+features.xml.compiled	72599
+data\features.xml.compiled	72599
+launcher.ini	2851
+server.txt	332
+settings.dat	14
+version.dat	9

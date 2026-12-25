@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+# G22-360 R2 分发补丁 —— 只读状态核查（不改任何文件）
+#
+# 用途：判断主根/镜像根上四个分发件当前处于 before / after / 第三种哈希。
+# 用法：pwsh -NoProfile -File verify.ps1 [-Root <路径>] [-MirrorRoot <路径>]
+
+[CmdletBinding()]
+param(
+    [string]$Root       = 'D:\g22\_newshop\server\_master',
+    [string]$MirrorRoot = 'D:\G22_CENTER\01_Server\Production\_master',
+    [string]$Manifest   = (Join-Path $PSScriptRoot 'PRE-PUBLISH-MANIFEST.csv')
+)
+
+$ErrorActionPreference = 'Stop'
+function Get-Sha256([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
+    catch { return 'UNREADABLE' }
+}
+
+$rows = Import-Csv -LiteralPath $Manifest
+"==== G22-360 R2 分发件状态 ===="
+foreach ($b in @(@{ n = 'main'; p = $Root }, @{ n = 'mirror'; p = $MirrorRoot })) {
+    "`n[$($b.n)] $($b.p)"
+    foreach ($r in $rows) {
+        $t = Join-Path $b.p $r.rel_path
+        if (-not (Test-Path -LiteralPath $t)) { "  {0,-42} MISSING" -f $r.rel_path; continue }
+        $sh = Get-Sha256 $t; $sz = (Get-Item -LiteralPath $t).Length
+        $st =
+            if ($sh -eq $r.before_sha256.ToUpperInvariant()) { 'BEFORE（改前）' }
+            elseif ($sh -eq $r.after_sha256.ToUpperInvariant()) { 'AFTER（改后）' }
+            else { 'THIRD_STATE（人工调查）' }
+        "  {0,-42} {1,-22} size={2}" -f $r.rel_path, $st, $sz
+    }
+}

@@ -1,0 +1,33 @@
+分发 条目=29 dsize=18629336 | 补丁 条目=29 dsize=18629539
+name                                           off_off    off_cur    doff   cs        us        内容
+db\fieldquestclient.xml                       0          0              +0 1038      19708     相同
+db\itemdb.xml                                  1038       1038           +0 2022459   44077142  相同
+db\layout2\login\loginscene.xml                2023497    2023497        +0 688       4124      相同
+db\layout2\smartcontent\smartcategorylistrow.xml 2024185    2024185        +0 668       2216      相同
+db\layout2\smartcontent\smartcontentarbeitframe.xml 2024853    2024853        +0 477       2810      相同
+db\layout2\smartcontent\smartcontentboard.xml  2025330    2025330        +0 709       3408      相同
+db\layout2\smartcontent\smartcontentfieldquestframe.xml 2026039    2026039        +0 403       1146      相同
+db\layout2\smartcontent\smartcontentlistrow.xml 2026442    2026442        +0 800       4268      相同
+db\layout2\smartcontent\smartcontentmain.xml   2027242    2027242        +0 3722      55544     相同
+db\layout2\smartcontent\smartcontenttodaycontentsframe.xml 2030964    2030964        +0 415       1254      相同
+db\layout2\smartcontent\smartgameinfoview.xml  2031379    2031379        +0 2877      32676     相同
+db\layout2\smartcontent\smartitemlistrow.xml   2034256    2034256        +0 371       908       相同
+db\NewAttendance2017Desc.xml                   2034627    2034627        +0 1402      11422     相同
+db\NPC.xml                                     2036029    2036029        +0 303204    4307088   相同
+db\Race.xml                                    2339233    2339233        +0 948344    25368858  相同
+db\smartcontentarbeit_china.xml                3287577    3287577        +0 860       8128      相同
+db\smartcontentcategory_china.xml              3288437    3288437        +0 272       816       相同
+db\smartcontentfieldquest_china.xml            3288709    3288709        +0 820       9108      相同
+db\smartcontentgroup_china.xml                 3289529    3289529        +0 371       2272      相同
+db\smartcontents_china.xml                     3289900    3289900        +0 5507      35254     相同
+db\urls.xml                                    7365723    7365926      +203 2555      99490     相同
+features.xml.compiled                          3296131    3296131        +0 14627     72599     相同
+gfx\image\etc\china\202401_smart.jpg           3310758    3310758        +0 62113     74904     相同
+local\code\client.china.txt                    3372871    3372871        +0 59680     199885    相同
+local\code\interface.china.txt                 3432551    3432551        +0 134093    486209    相同
+local\ItemDB.china.txt                         14875361   14875564     +203 1875940   8318530   相同
+local\xml\Faction.china.txt                    5454409    5454409        +0 1664      10930     相同
+local\xml\fieldquestclient.china.txt           5456073    5456073        +0 1032      5620      相同
+local\xml\ItemDB.china.txt                     16752261   16752464     +203 1876121   8318876   相同
+
+相同=29 不同=0 单侧=0

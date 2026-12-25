@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+# G22-360 R2 客户端分发补丁 —— 回滚脚本（默认 DryRun）
+#
+# 回滚规则（继承 G22-357D 结论）：
+#   1) 只回滚备份目录里真实存在的文件，不因另一侧没有备份而判失败（单侧/双侧均可）。
+#   2) 回滚前先校验：备份文件 SHA256 == 清单 before_sha，目标当前 SHA256 == 清单 after_sha。
+#   3) 目标为第三种哈希（既非 before 也非 after）→ 拒绝覆盖，保留现场交人工。
+#   4) 回滚后逐文件复核 before_sha。
+#
+# 用法：
+#   pwsh -NoProfile -File rollback.ps1 -BackupDir <apply 输出的备份目录>
+#   pwsh -NoProfile -File rollback.ps1 -BackupDir <...> -Commit
+#   pwsh -NoProfile -File rollback.ps1 -BackupDir <...> -Root <路径> -SkipMirror -Commit
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true)][string]$BackupDir,
+    [string]$Root       = 'D:\g22\_newshop\server\_master',
+    [string]$MirrorRoot = 'D:\G22_CENTER\01_Server\Production\_master',
+    [string]$Manifest   = (Join-Path $PSScriptRoot 'PRE-PUBLISH-MANIFEST.csv'),
+    [switch]$Commit,
+    [switch]$SkipMirror
+)
+
+$ErrorActionPreference = 'Stop'
+
+function Get-Sha256([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
+    catch { return 'UNREADABLE' }   # 被独占占用/无权限：单独成态，禁止当成不匹配或不存在
+}
+
+if (-not (Test-Path -LiteralPath $BackupDir)) { throw "备份目录不存在: $BackupDir" }
+if (-not (Test-Path -LiteralPath $Manifest))  { throw "清单缺失: $Manifest" }
+$rows = Import-Csv -LiteralPath $Manifest
+if ($rows.Count -ne 4) { throw "清单条目数异常：期望 4，实得 $($rows.Count)" }
+
+"==== G22-360 R2 分发补丁 rollback ===="
+"  模式   : $(if ($Commit) { 'COMMIT（真回滚）' } else { 'DryRun（只读校验）' })"
+"  备份   : $BackupDir"
+"  主根   : $Root"
+"  镜像根 : $(if ($SkipMirror) { '(跳过)' } else { $MirrorRoot })"
+""
+
+$bases = @(@{ n = 'main'; p = $Root }) + $(if ($SkipMirror) { @() } else { @(@{ n = 'mirror'; p = $MirrorRoot }) })
+
+"---- 1) 完整性预校验 ----"
+$todo = @()
+$skipped = @()
+foreach ($b in $bases) {
+    foreach ($r in $rows) {
+        $bk    = Join-Path $BackupDir ("{0}__{1}" -f $b.n, ($r.rel_path -replace '[\\/]', '__'))
+        $target = Join-Path $b.p $r.rel_path
+        $bExists = Test-Path -LiteralPath $bk
+        $tState =
+            if (-not (Test-Path -LiteralPath $target)) { 'MISSING' }
+            elseif ((Get-Sha256 $target) -eq 'UNREADABLE') { 'UNREADABLE' }
+            elseif ((Get-Sha256 $target) -eq $r.after_sha256.ToUpperInvariant()) { 'AFTER' }
+            elseif ((Get-Sha256 $target) -eq $r.before_sha256.ToUpperInvariant()) { 'ALREADY_BEFORE' }
+            else { 'THIRD_STATE' }
+        # 拍平成一维，避免多发一条消息
+        if (-not $bExists) {
+            # 357D 口径：单侧部署/单侧备份时，该侧不参与回滚，不得因此判回滚失败
+            "  [skip] $($b.n) $($r.rel_path) 该侧无备份，跳过（目标当前=$tState）"
+            $skipped += "$($b.n):$($r.rel_path)=$tState"
+            continue
+        }
+        $bs = Get-Sha256 $bk
+        if ($bs -ne $r.before_sha256.ToUpperInvariant()) { throw "备份哈希与清单 before 不符，拒绝回滚：$bk" }
+        if ($tState -eq 'UNREADABLE') { throw "目标文件无法读取（被占用/无权限），不能回滚：$target" }
+        if ($tState -eq 'THIRD_STATE') {
+            throw "目标处于第三种哈希，拒绝覆盖，保留现场交人工调查：$target"
+        }
+        "  [ok] $($b.n) $($r.rel_path) 备份哈希一致，目标状态=$tState"
+        $todo += [pscustomobject]@{ base = $b.n; target = $target; bk = $bk; row = $r; state = $tState }
+    }
+}
+
+if (-not $Commit) {
+    "`nDryRun 完成：待回滚 $($todo.Count) 项，跳过 $($skipped.Count) 项，未写入任何文件。"
+    exit 0
+}
+
+"`n---- 2) 回滚并逐文件复核 ----"
+$done = @(); $fail = @()
+foreach ($t in $todo) {
+    try {
+        Copy-Item -LiteralPath $t.bk -Destination $t.target -Force
+    } catch {
+        $now = Get-Sha256 $t.target
+        if ($now -eq $t.row.before_sha256.ToUpperInvariant()) { $done += $t; "  [异常但已成] $($t.base) $($t.row.rel_path)"; continue }
+        $fail += $t; "  [失败] $($t.base) $($t.row.rel_path) : $($_.Exception.Message)"
+        continue
+    }
+    $now = Get-Sha256 $t.target
+    if ($now -eq $t.row.before_sha256.ToUpperInvariant()) { $done += $t; "  [已回滚] $($t.base) $($t.row.rel_path)" }
+    else { $fail += $t; "  [失败] $($t.base) $($t.row.rel_path) 回滚后哈希=$now 期望=$($t.row.before_sha256)" }
+}
+
+"`n---- 汇总 ----"
+"  已回滚 = $($done.Count) / 计划 $($todo.Count)"
+"  跳过   = $($skipped.Count)$(if ($skipped.Count -gt 0) { "  → " + ($skipped -join ", ") })"
+"  失败   = $($fail.Count)"
+if ($fail.Count -gt 0) { exit 2 }
+exit 0
+

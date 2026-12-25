@@ -1,0 +1,82 @@
+.chunked.tmp
+.chunks
+.downloading
+]: entry not found, skip
+/Launcher/files.txt
+/Launcher/version.txt
+<DownloadToChunked>b__0
+AddRange
+ApplyChunks
+atomic replace failed
+atomic version.dat write failed
+BLOCKED
+chunk outside file
+chunked applied -> downloaded
+chunked fail:
+chunksText
+CLEANUP-SKIP
+complete file hash mismatch
+complete hash check failed
+complete hash ok
+ComputeHash
+download
+download fail,
+download hash check failed
+download incomplete
+download oversized
+downloaded
+DownloadRange
+DownloadTo
+DownloadToChunked
+DownloadToCore
+empty chunk manifest
+expectedHash
+FAIL/ERR/size check failed
+fetchRange
+G20S2-MANIFEST
+get_Hash
+GetHashCode
+hash
+hash cached
+hash cached=
+hash check failed
+hash check ok
+HashAlgorithm
+HashFile
+HashPrefix
+HashSet`1
+langpack gate:
+langpack gate: ok  sha256=
+langpack gate: REPAIRED (
+LANGPACK_REL
+launch skipped:
+Launcher/files.txt
+Launcher/files.txt.sig
+Launcher/removed.txt
+Launcher/version.txt
+lblSkip
+lblSkip_Click
+LOCKED
+lpVerifiedHash
+MANIFEST REJECT:
+ManifestHashLength
+range incomplete
+range md5 mismatch
+removed.txt
+REPAIRED
+self-update skip: pending
+settings: skip save
+size check failed
+skip
+SKIP-INVALID-PATH
+SKIP-NOHASH
+SKIP-NOLIST
+SKIP-PATH
+sync summary: downloaded=
+version.dat
+version.dat WRITE FAILED:
+version.dat written:
+version.txt=
+wholeHash
+WriteVersionAtomic
+ySKIP

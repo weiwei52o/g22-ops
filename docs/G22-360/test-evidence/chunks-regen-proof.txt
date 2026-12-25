@@ -1,0 +1,26 @@
+=== chunks 生成器可复现性（对现役 5 包逐包复算并逐字节比对） ===
+### 470_SQ.pack
+size=433536262 chunks=414 eol=b'\n' tail=1
+last: 433061888 474374 e68cbb9809edf9e8e7bdc72275d8d18d
+MATCH: True
+
+### gfx1_SQ.pack
+size=3676964215 chunks=3507 eol=b'\n' tail=1
+last: 3676307456 656759 bf93c36bdbbd78f3a0d6b68d3a6b6561
+MATCH: True
+
+### gfx2_SQ.pack
+size=1397780876 chunks=1334 eol=b'\n' tail=1
+last: 1397751808 29068 ebb100491b92c5e6e0d8ef7af1dea5ca
+MATCH: True
+
+### material1_SQ.pack
+size=773728445 chunks=738 eol=b'\n' tail=1
+last: 772800512 927933 c2f48d5da79614144ede2161eb8a5e1f
+MATCH: True
+
+### pack20250523.pack1
+size=18633016 chunks=18 eol=b'\n' tail=1
+last: 17825792 807224 3e7eaef2195d92338c1a4b19866316ff
+MATCH: True
+
