@@ -7,6 +7,7 @@ B9EBA078（前 8 位；完整值仅本地保留）  probe_apppool_admin.ps1  (17
 E07F3BDF（前 8 位；完整值仅本地保留）  test_dlzip_382.ps1  (1716 B)
 17843549（前 8 位；完整值仅本地保留）  make_fix_copy.ps1  (3639 B)
 1D0F012C（前 8 位；完整值仅本地保留）  GIT_STATUS.txt  (2226 B)
+6C32228D（前 8 位；完整值仅本地保留）  CHECK_SELFCHECK.txt  (482 B)
 0546DEC3（前 8 位；完整值仅本地保留）  EVIDENCE\01-pre-deploy-snapshot_20261225_211807.txt  (2000 B)
 EAD8E386（前 8 位；完整值仅本地保留）  EVIDENCE\02-apppool-probe.txt  (1248 B)
 2078C3B5（前 8 位；完整值仅本地保留）  EVIDENCE\03-apply-fix-diff.txt  (2358 B)
