@@ -1,0 +1,154 @@
+# -*- coding: utf-8 -*-
+# G22-361 R2 客户端分发包 —— 回滚脚本（默认 DryRun）
+#
+# 回滚规则：
+#   1) 只回滚备份目录里真实存在的文件；另一侧无备份只跳过，不判失败。
+#   2) 回滚前校验：备份 SHA256 与字节数 == 清单 before；目标当前必须 == 清单 after。
+#   3) 目标为第三种哈希 / 不可读 / 缺失 → 拒绝覆盖，保留现场交人工。
+#   4) 回滚后逐文件复核 before（哈希 + 字节数）。
+#   5) 361 新增：任一文件回滚失败或状态不明 → **立即停止后续回滚**，并把剩余项单列为「未处理」，
+#      结果分类固定为 已回滚 / 未回滚（可判定）/ 状态不明 / 未处理。
+#
+# 用法：
+#   pwsh -NoProfile -File rollback.ps1 -BackupDir <apply 输出的备份目录>
+#   pwsh -NoProfile -File rollback.ps1 -BackupDir <...> -Commit
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true)][string]$BackupDir,
+    [string]$Root       = 'D:\g22\_newshop\server\_master',
+    [string]$MirrorRoot = 'D:\G22_CENTER\01_Server\Production\_master',
+    [string]$Manifest   = (Join-Path $PSScriptRoot 'PRE-PUBLISH-MANIFEST.csv'),
+    [switch]$Commit,
+    [switch]$SkipMirror,
+    [int]$FaultInjectPostCopy = 0   # 仅沙箱：第 N 次回滚复制后篡改目标（模拟落盘不一致）
+)
+
+$ErrorActionPreference = 'Stop'
+
+function Get-Sha256([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
+    catch { return 'UNREADABLE' }
+}
+function Get-Size([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return [int64]-1 }
+    try { return [int64](Get-Item -LiteralPath $Path).Length } catch { return [int64]-2 }
+}
+
+if (-not (Test-Path -LiteralPath $BackupDir)) { throw "备份目录不存在: $BackupDir" }
+if (-not (Test-Path -LiteralPath $Manifest))  { throw "清单缺失: $Manifest" }
+$rows = Import-Csv -LiteralPath $Manifest
+if ($rows.Count -ne 4) { throw "清单条目数异常：期望 4，实得 $($rows.Count)" }
+
+if ((-not ($Root -like '*_sandbox*')) -and $FaultInjectPostCopy) {
+    $FaultInjectPostCopy = 0
+    "  [守卫] -Root 不在沙箱路径，故障注入参数已强制关闭"
+}
+
+"==== G22-361 R2 分发包 rollback ===="
+"  模式   : $(if ($Commit) { 'COMMIT（真回滚）' } else { 'DryRun（只读校验）' })"
+"  备份   : $BackupDir"
+"  主根   : $Root"
+"  镜像根 : $(if ($SkipMirror) { '(跳过)' } else { $MirrorRoot })"
+""
+
+$bases = @(@{ n = 'main'; p = $Root })
+if (-not $SkipMirror) { $bases += @{ n = 'mirror'; p = $MirrorRoot } }
+
+"---- 1) 完整性预校验 ----"
+$todo = @(); $skipped = @()
+foreach ($b in $bases) {
+    foreach ($r in $rows) {
+        $bk     = Join-Path $BackupDir ("{0}__{1}" -f $b.n, ($r.rel_path -replace '[\\/]', '__'))
+        $target = Join-Path $b.p $r.rel_path
+        if (-not (Test-Path -LiteralPath $bk)) {
+            "  [skip] $($b.n) $($r.rel_path) 该侧无备份，跳过"
+            $skipped += "$($b.n):$($r.rel_path)"
+            continue
+        }
+        $bs  = Get-Sha256 $bk
+        $bsz = Get-Size   $bk
+        if ($bs -ne $r.before_sha256.ToUpperInvariant() -or $bsz -ne [int64]$r.before_bytes) {
+            throw "备份与清单 before 不符（哈希或字节数），拒绝回滚：$bk`n  备份=$bs/$bsz 期望=$($r.before_sha256)/$($r.before_bytes)"
+        }
+        $tsz = Get-Size $target
+        $tsh = Get-Sha256 $target
+        $tState =
+            if ($tsz -eq -1) { 'MISSING' }
+            elseif ($tsh -eq 'UNREADABLE' -or $tsz -eq -2) { 'UNREADABLE' }
+            elseif ($tsh -eq $r.after_sha256.ToUpperInvariant()) { 'AFTER' }
+            elseif ($tsh -eq $r.before_sha256.ToUpperInvariant()) { 'ALREADY_BEFORE' }
+            else { 'THIRD_STATE' }
+        if ($tState -eq 'UNREADABLE') { throw "目标文件无法读取（被占用/无权限），不能回滚：$target" }
+        if ($tState -eq 'THIRD_STATE') { throw "目标处于第三种状态，拒绝覆盖，保留现场交人工调查：$target`n  现=$tsh/$tsz" }
+        if ($tState -eq 'MISSING')    { throw "目标文件缺失，拒绝回滚（无法确认现场）：$target" }
+        "  [ok] $($b.n) $($r.rel_path) 备份一致（$bsz B），目标状态=$tState"
+        $todo += [pscustomobject]@{ base = $b.n; target = $target; bk = $bk; row = $r; state = $tState }
+    }
+}
+
+if (-not $Commit) {
+    "`nDryRun 完成：待回滚 $($todo.Count) 项，跳过 $($skipped.Count) 项，未写入任何文件。"
+    exit 0
+}
+
+"`n---- 2) 回滚并逐文件复核 ----"
+$done = @(); $failed = @(); $unknown = @(); $untouched = @()
+$stopReason = $null
+$idx = 0
+for ($i = 0; $i -lt $todo.Count; $i++) {
+    $t = $todo[$i]
+    $idx++
+    $ok = $true
+    try {
+        Copy-Item -LiteralPath $t.bk -Destination $t.target -Force
+    } catch {
+        $ok = $false
+        $now = Get-Sha256 $t.target; $nsz = Get-Size $t.target
+        $msg = $_.Exception.Message
+        if ($now -eq 'UNREADABLE' -or $nsz -eq -2) {
+            $unknown += $t; "  [状态不明] $($t.base) $($t.row.rel_path) 回滚异常且目标不可读：$msg"; $stopReason = '回滚异常 + 目标不可读'
+        } elseif ($now -eq $t.row.before_sha256.ToUpperInvariant() -and $nsz -eq [int64]$t.row.before_bytes) {
+            $done += $t;    "  [异常但已成] $($t.base) $($t.row.rel_path) 回滚抛错但目标已达 before"
+        } elseif ($now -eq $t.row.after_sha256.ToUpperInvariant() -and $nsz -eq [int64]$t.row.after_bytes) {
+            $failed += $t;  "  [未回滚] $($t.base) $($t.row.rel_path) 复制失败且目标仍为 after：$msg"; $stopReason = '回滚失败（目标仍 after）'
+        } else {
+            $unknown += $t; "  [状态不明] $($t.base) $($t.row.rel_path) 复制失败且目标为第三种状态（$now/$nsz）：$msg"; $stopReason = '回滚失败（目标第三种状态）'
+        }
+    }
+    if ($ok) {
+        if ($FaultInjectPostCopy -eq $idx) {
+            $bb = [IO.File]::ReadAllBytes($t.target); $bb[20] = $bb[20] -bxor 0xFF; [IO.File]::WriteAllBytes($t.target, $bb)
+            "  [注入] 第 $idx 次回滚后篡改目标字节"
+        }
+        $now = Get-Sha256 $t.target; $nsz = Get-Size $t.target
+        if ($now -eq $t.row.before_sha256.ToUpperInvariant() -and $nsz -eq [int64]$t.row.before_bytes) {
+            $done += $t; "  [已回滚] $($t.base) $($t.row.rel_path)"
+        } elseif ($now -eq 'UNREADABLE' -or $nsz -eq -2) {
+            $unknown += $t; "  [状态不明] $($t.base) $($t.row.rel_path) 回滚后无法读取"; $stopReason = '回滚后目标不可读'
+        } else {
+            $failed += $t; "  [未回滚] $($t.base) $($t.row.rel_path) 回滚后哈希/尺寸=$now/$nsz 期望=$($t.row.before_sha256)/$($t.row.before_bytes)"; $stopReason = '回滚后与 before 不符'
+        }
+    }
+    if ($stopReason) {
+        if ($i + 1 -lt $todo.Count) { $untouched = @($todo[($i + 1)..($todo.Count - 1)]) }
+        "`n!! 第 $idx 项出现「$stopReason」，立即停止后续回滚（剩余 $($untouched.Count) 项未处理）"
+        break
+    }
+}
+
+"`n---- 汇总 ----"
+"  计划回滚        = $($todo.Count)"
+"  已回滚          = $($done.Count)"
+"  未回滚          = $($failed.Count)"
+"  状态不明        = $($unknown.Count)"
+"  未处理（已停止） = $($untouched.Count)"
+foreach ($u in $untouched) { "      - $($u.base) $($u.row.rel_path) 未处理（因前项失败已停止，当前仍在 after）" }
+"  跳过（该侧无备份）= $($skipped.Count)"
+if ($stopReason) { "  停止原因        = $stopReason" }
+
+if ($unknown.Count -gt 0) { exit 2 }
+if ($failed.Count -gt 0) { exit 3 }
+if ($untouched.Count -gt 0) { exit 4 }
+exit 0

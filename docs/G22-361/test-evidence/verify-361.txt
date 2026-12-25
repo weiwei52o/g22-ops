@@ -1,0 +1,25 @@
+== 1) 待发布四件 vs 现役分发面 / 平行副本（字节级） ==
+   files.txt                              prod=EB1B95FD958AB6D0 payload=EB1B95FD958AB6D0 mirror=EB1B95FD958AB6D0 | 全同=True
+   files.txt.sig                          prod=3AE03D0C09DB478C payload=3AE03D0C09DB478C mirror=3AE03D0C09DB478C | 全同=True
+   pack20250523.pack1                     prod=E404AC1370386529 payload=E404AC1370386529 mirror=E404AC1370386529 | 全同=True
+   pack20250523.pack1.chunks              prod=BFADFF94C086001E payload=BFADFF94C086001E mirror=BFADFF94C086001E | 全同=True
+
+== 2) 清单自洽：pack1 条目 size/sha 必须等于实际 pack1 文件 ==
+   清单行 : package/pack20250523.pack1|18633016|e404ac137038652915845356051e24e20a2b47d64c37e087e66392016b6c6690|C
+   实际件 : size=18633016 sha=E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+   一致   : True
+   命中行数(应为1) = 1
+   清单总字节 = 177797  行数 = 1643
+
+== 3) 独立验签（Python 手工 PKCS#1 v1.5）+ 篡改负例 ==
+   canonical manifest sha256 = EB1B95FD958AB6D0E1D9B920AB22428C4FEB7E1E727265EC43CB0268D7492885
+   待发布 sig 验签 = True
+   负例(改1字节清单) 验签 = False
+   负例(改1字节 sig) 验签 = False
+   负例(改版本号)    验签 = False
+
+== 4) chunk Range 模拟（逐块 md5 + 拼装整包 sha256 vs 清单）==
+   chunks 行数=18 切片总字节=18633016 文件大小=18633016 一致=True md5失败=0
+   拼装 sha256 = E404AC137038652915845356051E24E20A2B47D64C37E087E66392016B6C6690
+   整包一致    = True
+   清单登记值  = e404ac137038652915845356051e24e20a2b47d64c37e087e66392016b6c6690

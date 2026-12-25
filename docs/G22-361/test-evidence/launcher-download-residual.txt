@@ -1,0 +1,23 @@
+---- launcher.log 中 2026-12-23 21:2x 附近与 .downloading 相关记录 ----
+21:26:23  chunked fail: InvalidDataException: complete file hash mismatch
+---- launcher.log 倒数第 3280 行附近（失败上下文，共 15 行）----
+21:26:22  hash cached NGClient.aes
+21:26:22  sync: NGClient.aes local=3281456 want=3281456 => skip
+21:26:22  hash cached nxgsm.dll
+21:26:22  sync: nxgsm.dll local=120080 want=120080 => skip
+21:26:23  hash check ok package/470_SQ.pack SHA256
+21:26:23  sync: package/470_SQ.pack local=433536262 want=433536262 => skip
+21:26:23  hash cached package/gfx1_SQ.pack
+21:26:23  sync: package/gfx1_SQ.pack local=3676964215 want=3676964215 => skip
+21:26:23  hash cached package/gfx2_SQ.pack
+21:26:23  sync: package/gfx2_SQ.pack local=1397780876 want=1397780876 => skip
+21:26:23  hash cached package/material1_SQ.pack
+21:26:23  sync: package/material1_SQ.pack local=773728445 want=773728445 => skip
+21:26:23  sync: package/pack20250523.pack1 local=18633219 want=18633016 => download
+21:26:23  BAK package/pack20250523.pack1
+21:26:23  chunked fail: InvalidDataException: complete file hash mismatch
+21:26:23  chunked fail: InvalidDataException: complete file hash mismatch
+21:26:23  retry 1 for package/pack20250523.pack1
+21:26:19  sync: data/local/xml/ItemDB.china.txt local=8593264 want=8593625 => download
+21:26:21  sync: data/local/xml/SkillLevelDescription.china.txt local=3602558 want=3602560 => download
+21:26:22  sync: data/local/xml/SubSkillLevelDescription.china.txt local=79094 want=79094 => skip

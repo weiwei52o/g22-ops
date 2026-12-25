@@ -1,0 +1,40 @@
+=== G22-361 C：Mabinogi.dll 归属取证（只读）===
+路径 = D:\G22_CENTER\02_Client\Client\Mabinogi.dll
+字节 = 942592
+SHA256 = 1D9C620F3AA2B085A496043AED599A6D97B4521BECBA23827979A06A8F2F6B84
+mtime = 12/04/2026 11:48:06
+
+---- PE 版本信息 ----
+
+FileVersion      : 1.0.0.1
+ProductVersion   : 1.0.0.1
+CompanyName      : MabinogiPatch
+FileDescription  : Fucker Mabinogi Patch
+OriginalFilename : dsound.dll
+LegalCopyright   : Copyright (C) 2023
+Language         : 中文(简体，中国)
+InternalName     : dsound.dll
+
+---- Authenticode ----
+Status = NotSigned  (NotSigned 表示无数字签名)
+
+---- 与分发清单 root/ 条目对照 ----
+root/G22Launcher.exe|4501504|93946419570a76c5746063357ab66f83568183026ba36d3236422fbd1f8b6167
+root/ijlxx.dat|185220|930c7dfa785bb5b81a91bbf371498b1963ffa091a3630d15f74ce3432e0c8edd
+root/launcher.ini|2851|7ef7033fa68729d04861816b4d463757ac7d1c97b938641701bc25b2b32b2517
+root/Mabinogi.dll|942592|1d9c620f3aa2b085a496043aed599a6d97b4521becba23827979a06a8f2f6b84
+
+---- 本地 root 类文件逐个对照（本地路径 / 字节 / SHA256 前16 / 清单是否有同值）----
+Mabinogi.dll           942592B 1D9C620F3AA2B085  清单=942592B / 1d9c620f3aa2b085  → 受管(root/)，字节与哈希一致
+launcher.ini             2851B 7EF7033FA68729D0  清单=2851B / 7ef7033fa68729d0  → 受管(root/)，字节与哈希一致
+ijlxx.dat              185220B 930C7DFA785BB5B8  清单=185220B / 930c7dfa785bb5b8  → 受管(root/)，字节与哈希一致
+G22Launcher.exe       4493312B 8E65B8B5A604202C  清单=4501504B / 93946419570a76c5  → 受管(root/)，但与清单值不同（本地旧/新版本）
+version.dat                 9B 4E88C63235D02B2F  清单=清单无此名  → 不受管
+server.txt                332B 7237E00C28C15935  清单=清单无此名  → 不受管
+settings.dat               14B 0F74B291090C9D3B  清单=清单无此名  → 不受管
+---- 两个 .downloading 残留 ----
+data\local\xml\ItemDB.china.txt.downloading  size=8593264  mtime=2026/12/23 21:26:20  sha=8BE071A5C54BC8D18F161F01EA5E19DED59443EDF4EF86F229033F100C1D375D
+data\local\xml\SkillLevelDescription.china.txt.downloading  size=3602558  mtime=2026/12/23 21:26:22  sha=662EB0DBF425A9796A6ABAF2A41830DBAF771990393F767C4FE9478F65FCDB11
+---- 清单期望值（同名正式件）----
+data/local/xml/ItemDB.china.txt|8593169|e2302bf5be9a18b51d4f1e7aea4d173a9aaeea16853e13498e8f25c504e9d625
+data/local/xml/SkillLevelDescription.china.txt|3602560|B26CFEC41200FCA34DB83BDAFE0DE440B54B92447B5B3D5EE8668E8B8372B415

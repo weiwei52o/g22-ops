@@ -1,0 +1,252 @@
+# -*- coding: utf-8 -*-
+# G22-361 沙箱测试台（只在 _sandbox 下操作）
+# 361 的 payload 与生产完全一致（after==before），因此逻辑测试用「合成测试配置」：
+#   _sandbox\cfg\payload = 生产四件各翻转 1 字节（保证 after != before）
+#   _sandbox\cfg\MANIFEST.csv = 由合成件真实计算 before/after
+# 生产路径只作为只读拷贝源，绝不写入。
+# 注意：PowerShell 变量大小写不敏感，循环变量不得与文件清单变量同名。
+
+$ErrorActionPreference = 'Stop'
+$pkg   = 'D:\G22_CENTER\07_Deploy\G22-361'
+$sb    = Join-Path $pkg '_sandbox'
+$keep  = Join-Path $sb '_keep'
+$log   = Join-Path $pkg '_sandbox_tests_full.log'
+$main  = Join-Path $sb 'main'
+$mir   = Join-Path $sb 'mirror'
+$bkroot= Join-Path $sb '_backups'
+$cfg   = Join-Path $sb 'cfg'
+$prod  = 'D:\g22\_newshop\server\_master'
+$apply = Join-Path $pkg 'apply.ps1'
+$roll  = Join-Path $pkg 'rollback.ps1'
+$FILES = @('Launcher\files.txt','Launcher\files.txt.sig','updates\package\pack20250523.pack1','updates\package\pack20250523.pack1.chunks')
+
+function Sha([string]$p) { if (Test-Path -LiteralPath $p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant() } else { 'MISSING' } }
+
+Remove-Item -LiteralPath $sb -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path (Join-Path $cfg 'payload') | Out-Null
+$rows = @()
+foreach ($rp in $FILES) {
+    $src  = Join-Path $prod $rp
+    $leaf = Split-Path -Leaf $rp
+    $bst  = [IO.File]::ReadAllBytes($src)
+    $row  = [ordered]@{ rel_path = $rp; before_bytes = $bst.Length; before_sha256 = (Sha $src) }
+    $mut  = [byte[]]$bst.Clone(); $mut[10] = $mut[10] -bxor 0xFF
+    $dst  = Join-Path (Join-Path $cfg 'payload') $leaf
+    [IO.File]::WriteAllBytes($dst, $mut)
+    $row.after_bytes = $mut.Length; $row.after_sha256 = (Sha $dst)
+    $rows += [pscustomobject]$row
+}
+$rows | Export-Csv -LiteralPath (Join-Path $cfg 'MANIFEST.csv') -NoTypeInformation -Encoding utf8
+$CSV = Join-Path $cfg 'MANIFEST.csv'
+$CSV_ROW = @{}
+foreach ($r in (Import-Csv -LiteralPath $CSV)) { $CSV_ROW[$r.rel_path] = $r }
+
+function Reset-Sandbox {
+    Remove-Item -LiteralPath $main, $mir -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ($b in @($main, $mir)) {
+        foreach ($rp in $FILES) {
+            $t = Join-Path $b $rp
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $t) | Out-Null
+            Copy-Item -LiteralPath (Join-Path $prod $rp) -Destination $t -Force
+        }
+    }
+}
+function Get-State([string]$path, [string]$relPath) {
+    $now = Sha $path
+    if ($now -eq 'MISSING') { return 'MISSING' }
+    $r = $CSV_ROW[$relPath]
+    if ($now -eq $r.after_sha256)  { return 'AFTER' }
+    if ($now -eq $r.before_sha256) { return 'BEFORE' }
+    return 'THIRD'
+}
+function Snapshot([string]$label) {
+    "--- 状态快照：$label ---"
+    foreach ($b in @($main, $mir)) {
+        foreach ($rp in $FILES) {
+            $st = Get-State (Join-Path $b $rp) $rp
+            "  {0,-6} {1,-40} {2,-7}" -f (Split-Path -Leaf $b), $rp, $st
+        }
+    }
+}
+function Run-Case([string]$id, [string]$title, [scriptblock]$body) {
+    "`n=========== $id  $title ==========="
+    & $body 2>&1 | ForEach-Object { "$_" }
+    "  (exit=$LASTEXITCODE)"
+}
+
+Start-Transcript -Path $log -Force | Out-Null
+"#### G22-361 沙箱测试开始 $(Get-Date -Format s) ####"
+"合成测试配置：payload 四件各翻转 1 字节（after != before），清单=$CSV"
+"文件清单：$($FILES -join ' | ')"
+
+# ---------------- T01 staged 缺失 ----------------
+Reset-Sandbox
+Run-Case 'T01' 'staged 文件缺失 → 整体中止、零写入' {
+    $tmp = Join-Path $sb 'p_missing'; Copy-Item (Join-Path $cfg 'payload') $tmp -Recurse -Force
+    Remove-Item (Join-Path $tmp 'files.txt.sig') -Force
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload $tmp -Manifest $CSV -BackupRoot $bkroot -Commit
+}
+Snapshot 'T01 后（应全 BEFORE）'
+
+# ---------------- T02 staged 哈希不符 ----------------
+Reset-Sandbox
+Run-Case 'T02' 'staged 哈希不符 → 整体中止、零写入' {
+    $tmp = Join-Path $sb 'p_badsha'; Copy-Item (Join-Path $cfg 'payload') $tmp -Recurse -Force
+    $f = Join-Path $tmp 'files.txt.sig'; $bb = [IO.File]::ReadAllBytes($f); $bb[10] = $bb[10] -bxor 0xFF; [IO.File]::WriteAllBytes($f, $bb)
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload $tmp -Manifest $CSV -BackupRoot $bkroot -Commit
+}
+Snapshot 'T02 后（应全 BEFORE）'
+
+# ---------------- T03 现役第三种状态 ----------------
+Reset-Sandbox
+Run-Case 'T03' '现役为第三种状态 → 拒绝覆盖、零写入' {
+    $t = Join-Path $mir 'Launcher\files.txt'
+    $bb = [IO.File]::ReadAllBytes($t); $bb[100] = $bb[100] -bxor 0xFF; [IO.File]::WriteAllBytes($t, $bb)
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit
+}
+Snapshot 'T03 后（main 全 BEFORE；mirror files.txt=THIRD）'
+
+# ---------------- T04 DryRun ----------------
+Reset-Sandbox
+Run-Case 'T04' 'DryRun 只读、零写入' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot
+}
+Snapshot 'T04 后（应全 BEFORE）'
+
+# ---------------- T05 正常 Commit ----------------
+Reset-Sandbox
+Run-Case 'T05' '正常 Commit（双根 8 件）' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit
+}
+Snapshot 'T05 后（应全 AFTER）'
+$bk05 = (Get-ChildItem $bkroot -Directory | Sort-Object Name | Select-Object -Last 1).FullName
+New-Item -ItemType Directory -Force -Path (Join-Path $keep 'bk05') | Out-Null
+Copy-Item (Join-Path $bk05 '*') -Destination (Join-Path $keep 'bk05') -Force
+"T05 备份留档: $keep\bk05"
+
+# ---------------- T06 幂等 ----------------
+Run-Case 'T06' '重复 Commit（已 AFTER）→ 无写入、exit 0' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit
+}
+
+# ---------------- T07 双侧回滚 ----------------
+Run-Case 'T07' '正常回滚（双根 8 件）' {
+    & pwsh -NoProfile -File $roll -BackupDir (Join-Path $keep 'bk05') -Root $main -MirrorRoot $mir -Manifest $CSV -Commit
+}
+Snapshot 'T07 后（应全 BEFORE）'
+
+# ---------------- T08 单侧部署后回滚 ----------------
+Reset-Sandbox
+& pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -SkipMirror -Commit | Out-Null
+$bkOnly = (Get-ChildItem $bkroot -Directory | Sort-Object Name | Select-Object -Last 1).FullName
+New-Item -ItemType Directory -Force -Path (Join-Path $keep 'bk_only_main') | Out-Null
+Copy-Item (Join-Path $bkOnly '*') -Destination (Join-Path $keep 'bk_only_main') -Force
+Run-Case 'T08' '单侧部署后只回滚 main（mirror 无备份不判失败）' {
+    & pwsh -NoProfile -File $roll -BackupDir (Join-Path $keep 'bk_only_main') -Root $main -MirrorRoot $mir -Manifest $CSV -Commit
+}
+Snapshot 'T08 后（main BEFORE；mirror BEFORE 且被跳过）'
+
+# ---------------- T09 回滚遇第三种状态 ----------------
+Reset-Sandbox
+& pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit | Out-Null
+Run-Case 'T09' '回滚时目标为第三种状态 → 拒绝覆盖、保留现场' {
+    $t = Join-Path $main 'Launcher\files.txt.sig'
+    $bb = [IO.File]::ReadAllBytes($t); $bb[5] = $bb[5] -bxor 0xFF; [IO.File]::WriteAllBytes($t, $bb)
+    & pwsh -NoProfile -File $roll -BackupDir (Join-Path $keep 'bk05') -Root $main -MirrorRoot $mir -Manifest $CSV -Commit
+}
+"  目标仍为第三态: $(Sha (Join-Path $main 'Launcher\files.txt.sig'))"
+
+# ---------------- T10 备份被篡改 ----------------
+Reset-Sandbox
+& pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit | Out-Null
+$bkT = Join-Path $keep 'bk_tampered'
+New-Item -ItemType Directory -Force -Path $bkT | Out-Null
+Copy-Item (Join-Path $keep 'bk05' '*') -Destination $bkT -Force
+$tf = Join-Path $bkT 'main__Launcher__files.txt'; $bb = [IO.File]::ReadAllBytes($tf); $bb[50] = $bb[50] -bxor 0xFF; [IO.File]::WriteAllBytes($tf, $bb)
+Run-Case 'T10' '备份哈希不符 → 拒绝回滚' {
+    & pwsh -NoProfile -File $roll -BackupDir $bkT -Root $main -MirrorRoot $mir -Manifest $CSV -Commit
+}
+Snapshot 'T10 后（应仍 AFTER）'
+
+# ---------------- T11 目标被独占占用 ----------------
+Reset-Sandbox
+Run-Case 'T11' '目标被独占占用（无法校验）→ 中止、零写入' {
+    $t = Join-Path $main 'updates\package\pack20250523.pack1'
+    $fs = [IO.File]::Open($t, 'Open', 'Read', 'None')
+    try { & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit } finally { $fs.Dispose() }
+}
+Snapshot 'T11 后（应全 BEFORE）'
+
+# ---------------- T12 清单条目数被改 ----------------
+Reset-Sandbox
+Run-Case 'T12' '清单被改成 3 条 → 拒绝执行' {
+    $bad = Join-Path $sb 'bad.csv'
+    (Get-Content $CSV | Select-Object -Skip 1) | Set-Content $bad -Encoding utf8
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $bad -BackupRoot $bkroot -Commit
+}
+
+# ---------------- T13 落盘后哈希不符（第 2 项） ----------------
+Reset-Sandbox
+Run-Case 'T13' '复制后目标哈希不符（第2项）→ 状态不明 + 停止后续' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -FaultInjectPostCopy 2 -Commit
+}
+Snapshot 'T13 后（第1项 AFTER、第2项 THIRD、第3-8项应 BEFORE）'
+
+# ---------------- T14 staged 预校验后被改（第 2 项） ----------------
+Reset-Sandbox
+$tmp14 = Join-Path $sb 'p_t14'; Copy-Item (Join-Path $cfg 'payload') $tmp14 -Recurse -Force
+Run-Case 'T14' 'staged 预校验后被修改（第2项）→ 拒绝复制 + 停止后续' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload $tmp14 -Manifest $CSV -BackupRoot $bkroot -FaultInjectStagedBeforeCopy 2 -Commit
+}
+Snapshot 'T14 后（第1项 AFTER、第2项起应 BEFORE）'
+
+# ---------------- T15 非沙箱下故障注入被守卫 ----------------
+Run-Case 'T15' '非沙箱 -Root + 故障注入 → 参数强制关闭（DryRun）' {
+    & pwsh -NoProfile -File $apply -Root 'D:\g22\_newshop\server\_master' -MirrorRoot 'D:\g22\_newshop\server\_master' -SkipMirror -Payload (Join-Path $cfg 'payload') -Manifest $CSV -FaultInjectPostCopy 2 -FaultInjectCopyThrow 1
+}
+
+# ---------------- T16 复制异常（第 2 项） ----------------
+Reset-Sandbox
+Run-Case 'T16' '复制抛异常（第2项）→ 判未写入 + 立即停止，第3项起绝不写入' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -FaultInjectCopyThrow 2 -Commit
+}
+Snapshot 'T16 后（第1项 AFTER、第2项起应全 BEFORE）'
+"  关键断言①第3项仍为 BEFORE = $((Get-State (Join-Path $main 'updates\package\pack20250523.pack1') 'updates\package\pack20250523.pack1') -eq 'BEFORE')"
+"  关键断言②第4项仍为 BEFORE = $((Get-State (Join-Path $main 'updates\package\pack20250523.pack1.chunks') 'updates\package\pack20250523.pack1.chunks') -eq 'BEFORE')"
+
+# ---------------- T17 复制异常（第 5 项 = main pack1） ----------------
+Reset-Sandbox
+Run-Case 'T17' '复制抛异常（第5项 = main pack1）→ 停止，第6-8项绝不写入' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -FaultInjectCopyThrow 5 -Commit
+}
+Snapshot 'T17 后（第1-4项 AFTER；第5项起应全 BEFORE）'
+"  关键断言③第6项(mirror pack1) 仍为 BEFORE = $((Get-State (Join-Path $mir 'updates\package\pack20250523.pack1') 'updates\package\pack20250523.pack1') -eq 'BEFORE')"
+"  关键断言④第8项(mirror chunks) 仍为 BEFORE = $((Get-State (Join-Path $mir 'updates\package\pack20250523.pack1.chunks') 'updates\package\pack20250523.pack1.chunks') -eq 'BEFORE')"
+
+# ---------------- T18 备份异常 ----------------
+Reset-Sandbox
+Run-Case 'T18' '备份阶段抛异常（第2次）→ 整体中止、生产零写入' {
+    & pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -FaultInjectBackupThrow 2 -Commit
+}
+Snapshot 'T18 后（应全 BEFORE，一次写入都没发生）'
+
+# ---------------- T19 回滚落盘不一致（第 2 项） ----------------
+Reset-Sandbox
+& pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit | Out-Null
+Run-Case 'T19' '回滚后目标哈希不符（第2项）→ 停止后续回滚并分类' {
+    & pwsh -NoProfile -File $roll -BackupDir (Join-Path $keep 'bk05') -Root $main -MirrorRoot $mir -Manifest $CSV -FaultInjectPostCopy 2 -Commit
+}
+Snapshot 'T19 后（第1项 BEFORE、第2项 THIRD、其余仍 AFTER 未处理）'
+
+# ---------------- T20 回滚时目标被占用 ----------------
+Reset-Sandbox
+& pwsh -NoProfile -File $apply -Root $main -MirrorRoot $mir -Payload (Join-Path $cfg 'payload') -Manifest $CSV -BackupRoot $bkroot -Commit | Out-Null
+Run-Case 'T20' '回滚时目标被占用（无法校验）→ 拒绝回滚、保留现场' {
+    $t = Join-Path $mir 'Launcher\files.txt'
+    $fs = [IO.File]::Open($t, 'Open', 'Read', 'None')
+    try { & pwsh -NoProfile -File $roll -BackupDir (Join-Path $keep 'bk05') -Root $main -MirrorRoot $mir -Manifest $CSV -Commit } finally { $fs.Dispose() }
+}
+Snapshot 'T20 后（应仍全 AFTER）'
+
+"`n#### 测试结束 $(Get-Date -Format s) ####"
+Stop-Transcript | Out-Null
