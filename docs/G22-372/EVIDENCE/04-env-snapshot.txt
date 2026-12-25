@@ -1,0 +1,81 @@
+G22-372 证据 04 —— 部署前置环境快照（全部只读）
+时间=2026-12-25 19:01:27
+
+[1] 当前会话身份
+  用户: DESKTOP-IAI62H7\youyou
+  IsAdmin: False
+
+[2] 应用池身份旁证（temporary ASP.NET files 属主）
+  guild              owner=IIS APPPOOL\G22Web  mtime=2026/11/30 14:34:19
+  guildlist          owner=IIS APPPOOL\G22Web  mtime=2026/11/26 1:05:56
+  register           owner=IIS APPPOOL\G22Web  mtime=2026/11/30 14:34:20
+  root               owner=IIS APPPOOL\DefaultAppPool  mtime=2026/11/26 1:04:36
+  webshop            owner=IIS APPPOOL\G22Web  mtime=2026/11/26 1:01:52
+  webshopvip         owner=IIS APPPOOL\G22Web  mtime=2026/11/26 1:05:54
+  root               owner=IIS APPPOOL\DefaultAppPool
+  guild              owner=IIS APPPOOL\G22Web
+  register           owner=IIS APPPOOL\G22Web
+  webshop            owner=IIS APPPOOL\G22Web
+  webshopvip         owner=IIS APPPOOL\G22Web
+
+[3] 池与组的 SID
+  IIS APPPOOL\DefaultAppPool       S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+  IIS APPPOOL\G22Web               S-1-5-82-1686744632-2586673776-3483063131-1882789892-1859878492
+  BUILTIN\IIS_IUSRS                S-1-5-32-568
+  IIS_IUSRS 成员（net localgroup）：
+    Alias name     IIS_IUSRS
+    Comment        Internet ��Ϣ����ʹ�õ������顣
+    
+    Members
+    
+    -------------------------------------------------------------------------------
+    The command completed successfully.
+    
+  Win32_GroupUser 总行数: 9
+
+[4] 密钥目录候选（当前是否存在）
+  D:\g22\_newshop\server\server_gmsecret               存在=False
+  D:\g22_newshop\server\server_gmsecret                存在=False
+  D:\g22\_newshop\server\_gmsecret                     存在=False
+  d:\g22_newshop 存在: False
+
+[5] 生产 gm 目录现状（ACL + 文件清单）
+  D:\G22_CENTER\01_Server\Production\wwwroot\web\gm BUILTIN\Administrators:(I)(F)
+                                                    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                                    NT AUTHORITY\SYSTEM:(I)(F)
+                                                    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                    NT AUTHORITY\Authenticated Users:(I)(M)
+                                                    NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                                    BUILTIN\Users:(I)(RX)
+                                                    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+  
+  Successfully processed 1 files; Failed processing 0 files
+  文件：
+    default.aspx                                    166978 B  2026/12/23 1:17:17
+    default.aspx.bak_pushlink_20261204              144294 B  2026/12/4 9:18:48
+    dl.aspx                                          25950 B  2026/12/23 1:17:17
+    dl.aspx.bak_fp_1204                               9736 B  2026/12/4 9:19:14
+    dl.aspx.bak_pushtoggle_20261204                  10640 B  2026/12/4 11:44:02
+    dlzip.aspx                                        6041 B  2026/12/23 1:17:17
+    dlzip.aspx.bak_fp_1204                            6001 B  2026/12/4 9:09:03
+    push.aspx.bak_moved_20261204                      5708 B  2026/12/4 15:29:20
+    RechargeAdmin.aspx                                1775 B  2026/12/2 19:54:06
+    RechargeAdmin.aspx.cs                            21191 B  2026/12/23 1:17:17
+  子目录/独立 web.config: False
+
+[6] IIS 服务与端口（只读）
+  W3SVC    Running    Automatic
+  WAS      Running    Manual
+  18085 监听: :: pid=4
+  w3wp 进程数: 1
+
+[7] 五个含旧口令 .bak_* 现状（未移动，仅记录）
+  default.aspx.bak_pushlink_20261204         144294 B  7F06A75BF84CC5FC91BF7499A7E99BA6BBD499A818B17432CAD4BD22861FB938
+  dl.aspx.bak_fp_1204                          9736 B  EF4BB3013CFAD71FF9EEEF1FF92CA2E03BB5F1FA5805806152CB0E5931DC9644
+  dl.aspx.bak_pushtoggle_20261204             10640 B  9C7579DEB5446FD3013B97A83DB755441807932180DDF89F3C7C553FEBFDEB46
+  dlzip.aspx.bak_fp_1204                       6001 B  97FF8384AB8725C9B61B9665DD2543778362DC527B897767F2E4B8BE27956BE7
+  push.aspx.bak_moved_20261204                 5708 B  BF8E9EC851C3C7054BD6B1681A16AA89CED47E24CC2620047F0A91B4E86EF784
+
+[8] 本任务写入范围声明
+  仅写入 D:\G22_CENTER\07_Deploy\G22-372\（含本 EVIDENCE 目录）与 D:\G22_CENTER\03_Project_Memory 台账、D:\g20s2 知识档案。
+  未写生产目录、未建/改密钥目录、未改 ACL、未移动 .bak_*、未连数据库、未启停任何服务。

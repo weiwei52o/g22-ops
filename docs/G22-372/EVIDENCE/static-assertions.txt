@@ -1,0 +1,125 @@
+G22-372 静态断言  时间=2026-12-25 18:59:59
+说明：口令只比对布尔结果，不输出明文。
+
+dl.aspx 不含旧口令                                            PASS  
+dl.aspx 不含新口令                                            PASS  
+dlzip.aspx 不含旧口令                                         PASS  
+dlzip.aspx 不含新口令                                         PASS  
+default.aspx 不含旧口令                                       PASS  
+default.aspx 不含新口令                                       PASS  
+RechargeAdmin.aspx.cs 不含旧口令                              PASS  
+RechargeAdmin.aspx.cs 不含新口令                              PASS  
+gm.pass = 24 字符                                          PASS  len=24
+gm.pass 与旧口令不同                                           PASS  
+gm.pass 无换行/空白                                           PASS  
+白名单含 127.0.0.1                                           PASS  
+白名单含 ::1                                                 PASS  
+白名单含 192.168.1.*                                         PASS  
+白名单已删除 10.*                                              PASS  
+dl.aspx 口令目录不含 wwwroot                                   PASS  
+dl.aspx 走 GmDir() 双路径回退                                  PASS  
+dl.aspx 无残留 server\_gmsecret 旧路径                         PASS  
+dlzip.aspx 口令目录不含 wwwroot                                PASS  
+dlzip.aspx 走 GmDir() 双路径回退                               PASS  
+dlzip.aspx 无残留 server\_gmsecret 旧路径                      PASS  
+default.aspx 口令目录不含 wwwroot                              PASS  
+default.aspx 走 GmDir() 双路径回退                             PASS  
+default.aspx 无残留 server\_gmsecret 旧路径                    PASS  
+RechargeAdmin.aspx.cs 口令目录不含 wwwroot                     PASS  
+RechargeAdmin.aspx.cs 走 GmDir() 双路径回退                    PASS  
+RechargeAdmin.aspx.cs 无残留 server\_gmsecret 旧路径           PASS  
+dl.aspx 白名单为空/读失败一律拒绝                                    PASS  
+dl.aspx 已删除 fail-open 分支                                 PASS  
+dl.aspx 保留精确/前缀匹配                                        PASS  
+dlzip.aspx 白名单为空/读失败一律拒绝                                 PASS  
+dlzip.aspx 已删除 fail-open 分支                              PASS  
+dlzip.aspx 保留精确/前缀匹配                                     PASS  
+default.aspx 白名单为空/读失败一律拒绝                               PASS  
+default.aspx 已删除 fail-open 分支                            PASS  
+default.aspx 保留精确/前缀匹配                                   PASS  
+RechargeAdmin.aspx.cs 白名单为空/读失败一律拒绝                      PASS  
+RechargeAdmin.aspx.cs 已删除 fail-open 分支                   PASS  
+RechargeAdmin.aspx.cs 保留精确/前缀匹配                          PASS  
+dl.aspx 有 AUTHLOG_ERR 状态位                                PASS  
+dl.aspx 审计二落点 = CodegenDir                               PASS  
+dl.aspx 双失败走 Trace 上报                                    PASS  
+dl.aspx 主审计写入失败走 catch(ex1) 而非空吞                         PASS  
+dlzip.aspx 有 AUTHLOG_ERR 状态位                             PASS  
+dlzip.aspx 审计二落点 = CodegenDir                            PASS  
+dlzip.aspx 双失败走 Trace 上报                                 PASS  
+dlzip.aspx 主审计写入失败走 catch(ex1) 而非空吞                      PASS  
+default.aspx 有 AUTHLOG_ERR 状态位                           PASS  
+default.aspx 审计二落点 = CodegenDir                          PASS  
+default.aspx 双失败走 Trace 上报                               PASS  
+default.aspx 主审计写入失败走 catch(ex1) 而非空吞                    PASS  
+RechargeAdmin.aspx.cs 有 AUTHLOG_ERR 状态位                  PASS  
+RechargeAdmin.aspx.cs 审计二落点 = CodegenDir                 PASS  
+RechargeAdmin.aspx.cs 双失败走 Trace 上报                      PASS  
+RechargeAdmin.aspx.cs 主审计写入失败走 catch(ex1) 而非空吞           PASS  
+default.aspx 审计异常横幅                                      PASS  
+dl.aspx 审计异常横幅                                           PASS  
+RechargeAdmin 审计异常横幅                                     PASS  
+dl.aspx 有 CSRF token 生成                                  PASS  
+dl.aspx 有 CsrfOk() 常量时间比对                                PASS  
+dl.aspx 门禁为 403                                          PASS  
+default.aspx 有 CSRF token 生成                             PASS  
+default.aspx 有 CsrfOk() 常量时间比对                           PASS  
+default.aspx 门禁为 403                                     PASS  
+RechargeAdmin.aspx.cs 有 CSRF token 生成                    PASS  
+RechargeAdmin.aspx.cs 有 CsrfOk() 常量时间比对                  PASS  
+RechargeAdmin.aspx.cs 门禁为 403                            PASS  
+dl.aspx 动作改 POST 表单（>=7 处）                               PASS  count=7
+dl.aspx 无 <a href="?a= 动作链接                              PASS  
+dl.aspx add 表单改 POST                                     PASS  
+dl.aspx 登录表单带 csrf                                       PASS  
+default.aspx 注入 JS 自动补 csrf                              PASS  
+default.aspx op 门禁                                       PASS  
+RechargeAdmin 已删 ?k= 入口                                  PASS  
+RechargeAdmin 无自指 GET 动作链接                               PASS  
+RechargeAdmin 动作改 PostBtn（>=6 处）                         PASS  count=6
+RechargeAdmin 四处表单带 csrf（>=4）                            PASS  count=4
+default.aspx gm_auth SameSite=Lax                        PASS  
+dl.aspx g22dl SameSite=Lax                               PASS  
+gm_csrf HttpOnly + Path=/gm                              PASS  
+default.aspx 中 </script> 恰好 1 次                          PASS  count=1
+dl.aspx 中 </script> 恰好 1 次                               PASS  count=1
+dlzip.aspx 中 </script> 恰好 1 次                            PASS  count=1
+dl.aspx 渲染块引号成对                                          PASS  不成对块=0
+dl.aspx 无 " 拼接错误残留                                       PASS  
+dlzip.aspx 渲染块引号成对                                       PASS  不成对块=0
+dlzip.aspx 无 " 拼接错误残留                                    PASS  
+default.aspx 渲染块引号成对                                     PASS  不成对块=0
+default.aspx 无 " 拼接错误残留                                  PASS  
+apply.ps1 授权对象为 IIS APPPOOL\<池>                          PASS  
+apply.ps1 授池 READ、保留 IIS_IUSRS 兜底                        PASS  
+apply.ps1 预创建 _gm_auth.log                               PASS  
+apply.ps1 审计日志只授池 (M)                                    PASS  
+apply.ps1 落地前核对应用池身份（exit 6）                             PASS  
+apply.ps1 按 SID 核对 ACE（exit 5）                           PASS  
+apply.ps1 拒白名单越界 10.*                                    PASS  
+verify.ps1 默认不发 POST                                     PASS  
+verify.ps1 POST 仅在 -AllowPost 下执行                        PASS  
+verify.ps1 动作 GET 默认不发                                   PASS  
+rollback.ps1 拒绝恢复 BEFORE（exit 5）                         PASS  
+rollback.ps1 不用 BEFORE 覆盖生产                              PASS  
+rollback.ps1 走停用桩 DISABLED                               PASS  
+apply.ps1 不写 web.config                                  PASS  
+apply.ps1 不写 Launcher*/updates*                          PASS  
+apply.ps1 不启停服务                                          PASS  
+rollback.ps1 不写 web.config                               PASS  
+rollback.ps1 不写 Launcher*/updates*                       PASS  
+rollback.ps1 不启停服务                                       PASS  
+停用桩存在 dl.aspx                                            PASS  
+停用桩 dl.aspx 无口令                                          PASS  
+停用桩 dl.aspx 无认证/凭据/数据库调用                                 PASS  
+停用桩存在 dlzip.aspx                                         PASS  
+停用桩 dlzip.aspx 无口令                                       PASS  
+停用桩 dlzip.aspx 无认证/凭据/数据库调用                              PASS  
+停用桩存在 default.aspx                                       PASS  
+停用桩 default.aspx 无口令                                     PASS  
+停用桩 default.aspx 无认证/凭据/数据库调用                            PASS  
+停用桩存在 RechargeAdmin.aspx.cs                              PASS  
+停用桩 RechargeAdmin.aspx.cs 无口令                            PASS  
+停用桩 RechargeAdmin.aspx.cs 无认证/凭据/数据库调用                   PASS  
+
+PASS=120  FAIL=0

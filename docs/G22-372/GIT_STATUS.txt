@@ -39,6 +39,6 @@ G22-372 三方 HEAD 与提交状态
 ---- 口径说明 ----
   · Gitea 保持 Private、GitHub 保持 Public 只读镜像的分工未变
   · GitHub 未同步成功 → 如实标 BLOCKED，不宣称完成
-  · 本文件不能自指自身提交号，故最终 HEAD 记录在提交链的下一格
+  · 本文件不能自指自身提交号；本任务提交链：77cedf7（材料首提交）→ a0fc140（GIT_STATUS 回填+SHA256SUMS 重算）→ 5d738cb（补 EVIDENCE 07 终检+SHA256SUMS 再算）→ 本次（EVIDENCE 全量入仓+本文件定稿）
   强推/改写历史: 无
   生产影响: 无（本轮生产零写入，服务启停 0，数据库连接 0）

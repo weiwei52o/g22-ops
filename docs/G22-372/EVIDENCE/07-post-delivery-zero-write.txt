@@ -1,0 +1,47 @@
+G22-372 证据 07 —— 交付前生产零写入终检
+时间=2026-12-25 19:05:59
+
+[1] 生产 4 件 vs 候选包 rollback\gm\*.BEFORE（逐字节）
+  dl.aspx                               25950 B  436BA03578155A454C2A026AE1E72125042F6648F8D65B72F0CD3C45E802448B  与BEFORE一致
+  dlzip.aspx                             6041 B  26E3E1C277009239885D55486B348A8B507647460144A0D46EE9804B0667012B  与BEFORE一致
+  default.aspx                         166978 B  4596909EB402C5FC0105F3643AFA67D5DF499D60B3CD985FAC4505010FBA8E55  与BEFORE一致
+  RechargeAdmin.aspx.cs                 21191 B  70962046AC9BFA931C1CBC8272DC17155337F3DF76F2233E0581E34978016E3B  与BEFORE一致
+  RechargeAdmin.aspx                     1775 B  54EBC6C27A7897DC3ACD53F80F5C5657533E4D68AC78A57299C3227F9980A992  与BEFORE一致
+  不一致件数 = 0
+
+[2] 密钥目录（必须仍不存在 = 未部署）
+  D:\g22\_newshop\server\server_gmsecret               存在=False
+  D:\g22_newshop\server\server_gmsecret                存在=False
+  D:\g22\_newshop\server\_gmsecret                     存在=False
+
+[3] /gm 目录 ACL（必须仍为全继承，未收紧）
+  D:\G22_CENTER\01_Server\Production\wwwroot\web\gm BUILTIN\Administrators:(I)(F)
+                                                    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                                    NT AUTHORITY\SYSTEM:(I)(F)
+                                                    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                    NT AUTHORITY\Authenticated Users:(I)(M)
+                                                    NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                                    BUILTIN\Users:(I)(RX)
+                                                    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+  
+  Successfully processed 1 files; Failed processing 0 files
+
+[4] 五个含旧口令 .bak_* 仍在原位（未移动）
+  default.aspx.bak_pushlink_20261204       存在=True  7F06A75BF84CC5FC91BF7499A7E99BA6BBD499A818B17432CAD4BD22861FB938
+  dl.aspx.bak_fp_1204                      存在=True  EF4BB3013CFAD71FF9EEEF1FF92CA2E03BB5F1FA5805806152CB0E5931DC9644
+  dl.aspx.bak_pushtoggle_20261204          存在=True  9C7579DEB5446FD3013B97A83DB755441807932180DDF89F3C7C553FEBFDEB46
+  dlzip.aspx.bak_fp_1204                   存在=True  97FF8384AB8725C9B61B9665DD2543778362DC527B897767F2E4B8BE27956BE7
+  push.aspx.bak_moved_20261204             存在=True  BF8E9EC851C3C7054BD6B1681A16AA89CED47E24CC2620047F0A91B4E86EF784
+
+[5] 隔离目标目录（必须不存在 = 未复制）
+  D:\G22_CENTER\08_Quarantine\G22-372-gm-bak 存在=False
+
+[6] 服务状态（必须与开工时相同：W3SVC Running / WAS Running / w3wp 1 个）
+  W3SVC    Running
+  WAS      Running
+  w3wp 进程数: 1
+
+[7] 结论
+  · 生产文件 0 变更、密钥目录 0 创建、ACL 0 修改、.bak_* 0 移动、隔离目录 0 创建
+  · 本轮服务启停次数 = 0；数据库连接次数 = 0
+  · 与本包 REPORT.md §六「生产零写入」一致

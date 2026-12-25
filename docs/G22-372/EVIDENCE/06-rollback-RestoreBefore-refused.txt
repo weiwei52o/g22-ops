@@ -1,0 +1,8 @@
+G22-372 rollback.ps1 -Mode RestoreBefore  退出码=5
+（拒绝执行，不写任何文件）
+
+G22-372 rollback.ps1  Mode=RestoreBefore  模式=DRY-RUN（零写入）  时间=2026-12-25 19:01:49
+
+拒绝执行（exit 5）：BEFORE 四件含硬编码旧口令，且该口令已在公开仓库历史中泄露。
+  回退到硬编码旧口令 = 重新启用已泄露凭据 + 恢复旧认证入口，属 G22-370/372 明确禁止项。
+  可用替代：-Mode Noop（前滚修复，不动代码）或 -Mode Disable（彻底停用 GM 入口）。

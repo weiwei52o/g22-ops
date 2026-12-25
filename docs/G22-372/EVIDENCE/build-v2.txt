@@ -1,0 +1,20 @@
+G22-372 build_v2  时间=2026-12-25 18:56:29
+
+  dl.aspx 白名单 fail-closed                        命中 1 次  OK
+  dl.aspx GmAuthLog 重写                           区间 448 字符  OK
+  dl.aspx 审计异常横幅                                 命中 1 次  OK
+  default.aspx 白名单 fail-closed                   命中 1 次  OK
+  default.aspx GmAuthLog 重写                      区间 448 字符  OK
+  default.aspx 审计异常横幅                            命中 1 次  OK
+  dlzip.aspx 白名单 fail-closed                     命中 1 次  OK
+  dlzip.aspx GmAuthLog 重写                        区间 448 字符  OK
+  RechargeAdmin 白名单 fail-closed                  命中 1 次  OK
+  RechargeAdmin GmAuthLog 重写                     区间 436 字符  OK
+  RechargeAdmin 审计异常横幅                           命中 1 次  OK
+
+dl.aspx                     32461 B  0DAC57C3369E67B02D40007EE2BDD6F90E62A15AA0D01BCE112A3448F163036A
+dlzip.aspx                   9602 B  0DAEC87DC5EA21D419617527F8389C6F35476B7EE9285F9662A800460F1D9223
+default.aspx               172690 B  38F17BBEA13A02135FA5E75F56263F16F363CD21A8A32EC542ACE6F6A840A034
+RechargeAdmin.aspx.cs       26812 B  B87EC5781DDC04117E358C1B9EFB04A09506E36D9ABE9FA4011CD138DDDBC097
+
+说明：本脚本只写 D:\G22_CENTER\07_Deploy\G22-372，不触碰生产目录、不连数据库、不启停服务。

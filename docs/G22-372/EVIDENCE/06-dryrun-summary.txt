@@ -1,0 +1,23 @@
+G22-372 证据 06 —— 本轮离线执行记录汇总（全部 DRY-RUN / 零写入）
+时间=2026-12-25 19:01:41
+
+执行顺序与结果：
+  1) build_v2.ps1              生成 v2 payload（370 派生 + 4 类文本修正，命中计数断言全 OK）
+  2) compile_check.ps1         AFTER/STUB 编译 PASS；RENDER 块编译 PASS（dl.aspx 58 块）
+  3) assert_static.ps1         120 项断言 PASS / 0 FAIL
+  4) apply.ps1（DRY-RUN）       退出码 0；身份核对 PASS；前置 17 项 PASS；零写入
+  5) rollback.ps1（Disable）    退出码 0；计划打印；零写入
+  6) rollback.ps1 -Mode RestoreBefore  退出码 5（拒绝恢复旧口令页面）
+  7) rollback.ps1 -Mode Noop    退出码 0（前滚修复说明）
+  8) quarantine_bak.ps1（DRY-RUN） 5 件哈希与 G22-371 登记值逐一相符；零写入
+
+各脚本原始输出：
+  - apply DRY-RUN 日志：apply_*.log（本目录）
+  - rollback DRY-RUN 日志：rollback_*.log（本目录）
+  - quarantine DRY-RUN 日志：quarantine_*.log（本目录）
+  - 静态断言：EVIDENCE\static-assertions.txt（120 PASS / 0 FAIL）
+  - 编译校验：EVIDENCE\compile-check.txt（FAIL 计数 0）
+  - 构建记录：EVIDENCE\build-v2.txt
+
+注意：build-v2.txt 记录的是「首次构建」的 payload 哈希；其后修正了审计横幅里的引号写法（"→''），
+      最终哈希以 SHA256SUMS.txt 与 EVIDENCE\03-prod-vs-before.txt 为准。

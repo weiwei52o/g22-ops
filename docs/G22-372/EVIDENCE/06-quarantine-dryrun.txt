@@ -1,0 +1,16 @@
+G22-372 quarantine_bak.ps1（DRY-RUN）  退出码=0
+
+G22-372 quarantine_bak.ps1  模式=DRY-RUN（零写入）  时间=2026-12-25 19:01:51
+源目录(保持不变): D:\G22_CENTER\01_Server\Production\wwwroot\web\gm
+隔离区: D:\G22_CENTER\08_Quarantine\G22-372-gm-bak
+
+default.aspx.bak_pushlink_20261204         144294 B  7F06A75BF84CC5FC  大小OK 哈希OK
+dl.aspx.bak_fp_1204                          9736 B  EF4BB3013CFAD71F  大小OK 哈希OK
+dl.aspx.bak_pushtoggle_20261204             10640 B  9C7579DEB5446FD3  大小OK 哈希OK
+dlzip.aspx.bak_fp_1204                       6001 B  97FF8384AB8725C9  大小OK 哈希OK
+push.aspx.bak_moved_20261204                 5708 B  BF8E9EC851C3C705  大小OK 哈希OK
+
+DRY-RUN 结束：零写入。计划：
+  ① 建 D:\G22_CENTER\08_Quarantine\G22-372-gm-bak
+  ② 逐件 Copy-Item 过去（源不动），复制后重算 SHA256 与登记值比对
+  ③ 生成 SHA256SUMS.txt（隔离区副本清单）与 MOVE_PLAN.txt（真正移出的步骤，需再次授权才执行）

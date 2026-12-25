@@ -1,0 +1,12 @@
+G22-372 证据 05 —— 七个脚本的 PowerShell 语法解析（Parser，不执行）
+时间=2026-12-25 19:01:35
+
+build_v2.ps1             PARSE OK  (10367 B)
+apply.ps1                PARSE OK  (12919 B)
+verify.ps1               PARSE OK  (8985 B)
+rollback.ps1             PARSE OK  (6093 B)
+assert_static.ps1        PARSE OK  (8678 B)
+compile_check.ps1        PARSE OK  (7564 B)
+quarantine_bak.ps1       PARSE OK  (4439 B)
+
+PARSE FAIL 计数 = 0

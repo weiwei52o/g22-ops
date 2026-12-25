@@ -1,0 +1,9 @@
+G22-372 rollback.ps1 -Mode Noop  退出码=0
+
+G22-372 rollback.ps1  Mode=Noop  模式=DRY-RUN（零写入）  时间=2026-12-25 19:01:50
+
+前滚修复模式：不对生产写任何文件。
+  ① 口令/白名单问题 → 检查密钥目录 ACL 是否含 IIS APPPOOL\DefaultAppPool 读权限（重跑 apply.ps1 -Commit 或手工 icacls）
+  ② 审计写不进去 → 确认 _gm_auth.log 存在且只给该身份 (M)；页面会把异常横幅显示在 /gm 顶部
+  ③ 页面 404 → 白名单 fail-closed 生效（gm.allow.txt 读不到/为空）；补文件后无需回收应用池
+  ④ 确认停用 GM → 改用 -Mode Disable -Commit
