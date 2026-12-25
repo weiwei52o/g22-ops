@@ -1,0 +1,30 @@
+=== _gm_auth.log 内容（管理员侧读取，仅结果列）
+2026-12-25 19:18:20 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:18:46 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:18:46 | dl | deny-ip | ip=127.0.0.1
+2026-12-25 19:18:46 | dlzip | deny-ip | ip=127.0.0.1
+2026-12-25 19:18:46 | deny-ip | ip=127.0.0.1
+2026-12-25 19:18:58 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:34 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:34 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:34 | dl | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:34 | dlzip | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:34 | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:34 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:43 | default | deny-ip | ip=127.0.0.1
+2026-12-25 19:19:43 | deny-ip | ip=127.0.0.1
+
+=== CodegenDir 兜底日志 g22_gm_auth.log
+
+=== 池身份能否读 gm.allow.txt（以 DefaultAppPool 令牌实测不便，改看文件本身与继承）
+gm.allow.txt   存在=True 243 B
+gm.pass        存在=True 24 B
+_gm_auth.log   存在=True 743 B
+
+=== 目录与文件 ACE（含继承标志）
+D:\g22\_newshop\server\server_gmsecret BUILTIN\IIS_IUSRS:(OI)(CI)(R)
+                                       IIS APPPOOL\DefaultAppPool:(OI)(CI)(R)
+                                       BUILTIN\Administrators:(OI)(CI)(F)
+                                       NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+
+已成功处理 1 个文件; 处理 0 个文件时失败

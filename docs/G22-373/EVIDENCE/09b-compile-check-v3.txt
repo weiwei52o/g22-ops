@@ -1,0 +1,25 @@
+G22-373 v3 编译级校验  csc=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe  时间=2026-12-25 19:22:01
+对象：生产现状(v2) 与 v3 候选包 3 件，各自编译 script 块与全部渲染块
+
+===== default.aspx =====
+  v2 生产 编译: PASS
+  v3 候选 编译: PASS
+  v2 渲染块(0): PASS
+  v3 渲染块(0): PASS
+
+===== dl.aspx =====
+  v2 生产 编译: PASS
+  v3 候选 编译: PASS
+  v2 渲染块(58): PASS
+  v3 渲染块(58): PASS
+
+===== dlzip.aspx =====
+  v2 生产 编译: PASS
+  v3 候选 编译: PASS
+  v2 渲染块(1): PASS
+  v3 渲染块(1): PASS
+
+===== AllowClean 语义实测 =====
+  测试程序编译: PASS  → 已生成 D:\G22_CENTER\07_Deploy\G22-373\_compile_tmp\AllowCleanTest.exe（需管理员运行以读取受 ACL 保护的白名单）
+
+FAIL 计数 = 0

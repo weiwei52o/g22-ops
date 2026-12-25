@@ -1,0 +1,39 @@
+G22-372 verify.ps1  时间=2026-12-25 19:18:45
+模式：NoPost=True AllowPost=False AllowActionProbes=False NoHttp=False
+
+站点根应用编译目录属主 = IIS APPPOOL\DefaultAppPool           PASS  IIS APPPOOL\DefaultAppPool
+DefaultAppPool SID 可解析                             PASS  S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+dl.aspx 与候选包一致                                     PASS  FCE29E1167D1899C
+dl.aspx 不含硬编码旧口令                                   PASS  (布尔比对，不输出明文)
+dlzip.aspx 与候选包一致                                  PASS  0DAEC87DC5EA21D4
+dlzip.aspx 不含硬编码旧口令                                PASS  (布尔比对，不输出明文)
+default.aspx 与候选包一致                                PASS  DD6C6532EFF2759E
+default.aspx 不含硬编码旧口令                              PASS  (布尔比对，不输出明文)
+RechargeAdmin.aspx.cs 与候选包一致                       PASS  B87EC5781DDC0411
+RechargeAdmin.aspx.cs 不含硬编码旧口令                     PASS  (布尔比对，不输出明文)
+密钥目录在 web 根之外                                      PASS  D:\g22\_newshop\server\server_gmsecret
+gm.pass 长度 24B（无换行）                                PASS  24 B
+gm.pass 与候选包一致                                     PASS  C754FC9ADA2DDE4A
+白名单 = 127.0.0.1,::1,192.168.1.*                    PASS  ok
+白名单未越界到 10.*                                       PASS  ok
+  icacls(dir): D:\g22\_newshop\server\server_gmsecret BUILTIN\IIS_IUSRS:(OI)(CI)(R) |                                        IIS APPPOOL\DefaultAppPool:(OI)(CI)(R) |                                        BUILTIN\Administrators:(OI)(CI)(F) |                                        NT AUTHORITY\SYSTEM:(OI)(CI)(F) |  | 已成功处理 1 个文件; 处理 0 个文件时失败
+目录 ACE 含 DefaultAppPool 且可读                        PASS  S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+目录 ACE 无 Authenticated Users                       PASS  S-1-5-11
+目录 ACE 无 Users                                     PASS  S-1-5-32-545
+  icacls(_gm_auth.log): D:\g22\_newshop\server\server_gmsecret\_gm_auth.log IIS APPPOOL\DefaultAppPool:(M) |                                                     BUILTIN\Administrators:(F) |                                                     NT AUTHORITY\SYSTEM:(F) |  | 已成功处理 1 个文件; 处理 0 个文件时失败
+_gm_auth.log 授予 DefaultAppPool 写权限                 PASS  S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+_gm_auth.log 无 Authenticated Users 写               PASS  S-1-5-11
+GET default.aspx 200（能读到白名单=白名单文件对工作进程可读）          FAIL  code=404
+登录页含 CSRF token 脚本                                 FAIL  
+gm_csrf Cookie HttpOnly                            FAIL  
+gm_csrf Cookie SameSite=Lax                        FAIL  
+GET dl.aspx 200（能读到白名单）                            FAIL  code=404
+dl.aspx 页面含 csrf 隐藏域                               FAIL  
+dl.aspx 无 GET 动作链接                                 PASS  
+未认证访问 dlzip.aspx 403                               FAIL  code=404
+RechargeAdmin 200（能读到白名单）                          FAIL  code=404
+RechargeAdmin 不再接受 ?k= 登录                          PASS  
+GET 动作负向探测                                         NOT RUN  需 -AllowActionProbes 且获授权；本次未执行
+POST 动作负向探测                                        NOT RUN  默认不发 POST；需 -AllowPost 且获授权
+
+PASS=22  FAIL=8  NOT RUN=2

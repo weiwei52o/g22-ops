@@ -1,0 +1,72 @@
+G22-373 证据 01 —— 部署前置检查
+时间=2026-12-25 19:17:42
+
+[0] 会话身份与管理权限
+  用户: <HOST>\<USER>
+  IsAdmin: False   <-- 任务书要求 True
+  进程令牌类型: 普通用户令牌（未提权）
+  本机 Administrators 组成员:
+    Alias name     Administrators
+    Comment        ����Ա�Լ����/���в������Ƶ���ȫ����Ȩ
+    
+    Members
+    
+    -------------------------------------------------------------------------------
+    Administrator
+    youyou
+    The command completed successfully.
+    
+  当前用户是否属于 Administrators（组令牌枚举）:
+    <HOST>\<USER> in BUILTIN\Administrators = False（False 表示 UAC 已过滤/非管理员账户）
+
+[1] 应用池身份（必须 = IIS APPPOOL\DefaultAppPool）
+  属主 = IIS APPPOOL\DefaultAppPool
+  DefaultAppPool SID = S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+
+[2] 部署包完整性（对 SHA256SUMS.txt 逐件复算）
+  复算结果：一致 50 件 / 不一致 0 件 / 缺失 0 件
+
+[3] 四个生产文件当前 SHA256（须与 BEFORE 一致）
+  dl.aspx                               25950 B  436BA03578155A454C2A026AE1E72125042F6648F8D65B72F0CD3C45E802448B  = BEFORE
+  dlzip.aspx                             6041 B  26E3E1C277009239885D55486B348A8B507647460144A0D46EE9804B0667012B  = BEFORE
+  default.aspx                         166978 B  4596909EB402C5FC0105F3643AFA67D5DF499D60B3CD985FAC4505010FBA8E55  = BEFORE
+  RechargeAdmin.aspx.cs                 21191 B  70962046AC9BFA931C1CBC8272DC17155337F3DF76F2233E0581E34978016E3B  = BEFORE
+  RechargeAdmin.aspx                     1775 B  54EBC6C27A7897DC3ACD53F80F5C5657533E4D68AC78A57299C3227F9980A992  = BEFORE
+  漂移件数 = 0
+
+[4] 备份完整性（BEFORE 5 件 + 停用桩 4 件）
+  dl.aspx.BEFORE                        25950 B  436BA03578155A454C2A026AE1E72125042F6648F8D65B72F0CD3C45E802448B
+  dlzip.aspx.BEFORE                      6041 B  26E3E1C277009239885D55486B348A8B507647460144A0D46EE9804B0667012B
+  default.aspx.BEFORE                  166978 B  4596909EB402C5FC0105F3643AFA67D5DF499D60B3CD985FAC4505010FBA8E55
+  RechargeAdmin.aspx.cs.BEFORE          21191 B  70962046AC9BFA931C1CBC8272DC17155337F3DF76F2233E0581E34978016E3B
+  RechargeAdmin.aspx.BEFORE              1775 B  54EBC6C27A7897DC3ACD53F80F5C5657533E4D68AC78A57299C3227F9980A992
+  停用桩 dl.aspx.DISABLED             存在 644 B
+  停用桩 dlzip.aspx.DISABLED          存在 500 B
+  停用桩 default.aspx.DISABLED        存在 499 B
+  停用桩 RechargeAdmin.aspx.cs.DISABLED 存在 678 B
+
+[5] 服务状态（部署前基线，不启停）
+  W3SVC    Running    Automatic
+  WAS      Running    Manual
+  w3wp 进程数: 1
+  18085 监听 :: pid=4
+
+[6] 关键路径现状
+  D:\g22\_newshop\server\server_gmsecret               存在=False
+  D:\g22_newshop\server\server_gmsecret                存在=False
+  icacls /gm 现状:
+    D:\G22_CENTER\01_Server\Production\wwwroot\web\gm BUILTIN\Administrators:(I)(F)
+                                                      BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                                      NT AUTHORITY\SYSTEM:(I)(F)
+                                                      NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                      NT AUTHORITY\Authenticated Users:(I)(M)
+                                                      NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                                      BUILTIN\Users:(I)(RX)
+                                                      BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    
+    Successfully processed 1 files; Failed processing 0 files
+
+[7] 前置结论
+  IsAdmin = False  → 不满足：任务书要求必须以管理员会话执行
+  包完整性：一致 50 / 不一致 0 / 缺失 0
+  生产漂移件数 = 0
