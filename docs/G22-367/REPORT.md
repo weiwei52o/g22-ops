@@ -17,6 +17,7 @@
 | C | G22-364 六件 + 五脚本 + 12 项行为断言 | **全 PASS**（与 G22-365 记录逐项一致） |
 | C-现状 | 生产分发面 1,639 条清单 ↔ 实体 | **2 条不一致**（npcinfo 哈希、SkillLevelDescription 体积）→ 正是 364 待修项 |
 | 建议 | 最终建议 | **prod：部署（待授权）；dev：退役（需单独授权）；pub：归档** |
+| Git | 三方 HEAD | 本地 = Gitea = `d759f6b`；**GitHub 仍 `27e2331`，镜像同步 BLOCKED**（见 §9） |
 
 生产分发面本轮**零写入**、服务器启停 **0 次**、未 apply / 未 rollback、未连库、未使用测试服。
 
@@ -356,9 +357,45 @@ pwsh -NoProfile -File D:\G22_CENTER\07_Deploy\G22-364\rollback.ps1 -Commit    # 
 | `CHANNEL-FILES.csv` | 3,215 | `C7D812512B88E96967A4FF784F06785AC7A70C545BE3F8D56B3A17DD1DD93C0E` |
 | `CHANNEL-DIFF.csv` | 444,913 | `470C176DB3177F4FAABEAC4CFA75C3E4E07F3374EB0BA5E74F74CB45B9F28737` |
 | `DEPLOY-PREFLIGHT.csv` | 2,074 | `AAEAD89457A05399C0877D2A940DA0CA7A397C7830A6E9A934C6BD84C8365B28` |
-| `REPORT.md` | 27,563 | `FAE0C62593190B153EBBBD847C37EE3C17EE7BCFB94564CFA407DC3C1DABC128`（本行写入前的版本） |
+| `REPORT.md` | 自指，无法自洽 | 以 `SHA256-TABLE.csv` 内的值 + 提交 blob 为准 |
 
-（同目录另有 `SHA256-TABLE.csv`，逐件列 bytes/sha256，作为独立复核锚点；它自指不入表。）
+（同目录另有 `SHA256-TABLE.csv`，逐件列 bytes/sha256，作为独立复核锚点；它自指不入表。`REPORT.md` 因自指不在此列固定值，核验方式：`git show <commit>:docs/G22-367/REPORT.md | sha256sum` 与 `SHA256-TABLE.csv` 对照。）
+
+---
+
+## 9 Git 三方状态与镜像同步异常（BLOCKED，非本任务可修）
+
+**三方 HEAD**
+
+| 位置 | HEAD | 状态 |
+|---|---|---|
+| 本地 `D:\G22_CENTER\04_Repository\g22-ops` | `d759f6b4ff52659cb023a1e7653b7da6daec7eec` | 已提交（14 文件，2,082 insertions） |
+| 内网 Gitea `192.168.1.2:3000/wenwen/g22-ops` | `d759f6b4ff52659cb023a1e7653b7da6daec7eec` | **已同步**（`27e2331..d759f6b  main -> main`） |
+| GitHub `weiwei52o/g22-ops` | `27e2331c8ca9a3124b42472c3e1726456e8c5aa7` | **滞后一轮，未同步** |
+
+**镜像同步失败证据（Gitea push mirror `remote_mirror_aL5UO68cXV`）**
+
+```
+GET  /api/v1/repos/wenwen/g22-ops/push_mirrors
+  last_update = 2026-12-25 16:52:32
+  last_error  = performPush(code) failed: remote address is not allowed:
+                migration/cloning from 'github.com' is not allowed.
+
+POST /api/v1/repos/wenwen/g22-ops/push_mirrors-sync   -> 422 Unprocessable Entity（重试 3 次，间隔 3s/45s，均同）
+```
+
+- 同日前一次同步在 `16:50:36` 成功（即 G22-366 的 `27e2331` 那次），说明**镜像通道本身没坏、token 没失效**，故障发生在这两分钟之间。
+- `GET /api/v1/user` → `wenwen` / `is_admin=true`；`GET /api/v1/settings/repository` → `mirrors_disabled=false`、`migrations_disabled=false`；Gitea 版本 `28.5.0`。**仓库级配置与全局开关均未关闭**，所以问题落在 Gitea 主机对目标地址的解析/白名单判定。
+- 本机侧旁证：`https://api.github.com/repos/weiwei52o/g22-ops/commits/main` 可通（200，sha=`27e2331…`），但 `git ls-remote https://github.com/...` 与本机直连 `github.com:443` 均 `Connection was reset` —— 本机网络到 github.com 的 git 端点不通，**不能作为备用推送路径**。
+- **UNKNOWN**：NAS 侧 `app.ini` 的 `[migrations] ALLOWED_DOMAINS` / `ALLOW_LOCAL_NETWORKS`、以及 NAS 上 `github.com` 的 DNS 解析结果（是否被 hosts 改到内网/被污染）。这些都在 Gitea 主机（192.168.1.2）上，本轮无权限、也不在本任务硬性边界内，**未做任何改动**。
+
+**结论与后续动作（需用户/幽幽在 NAS 侧执行，助手不代改）**
+
+1. 在 Gitea 主机确认 `github.com` 解析是否为公网地址（`nslookup github.com`、检查 `/etc/hosts`）；
+2. 若 `app.ini` 设了 `[migrations] ALLOWED_DOMAINS`，确认含 `github.com`；`ALLOW_LOCAL_NETWORKS` 保持默认；
+3. 修好后在 Gitea 页面点一次 "Sync"（或重跑 `POST push_mirrors-sync`），GitHub 应变为 `d759f6b`；
+4. 在同步恢复前，**GitHub 公共镜像落后一轮提交**，对外审查以 Gitea `d759f6b` 为准。
+
 
 ## 7 未完成项与 UNKNOWN
 
