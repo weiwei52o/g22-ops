@@ -1,0 +1,62 @@
+G22-370 静态断言  时间=2026-12-25 18:04:45
+说明：口令只比对布尔结果，不输出明文。
+
+dl.aspx 不含旧口令                                        PASS  
+dl.aspx 不含新口令                                        PASS  
+dlzip.aspx 不含旧口令                                     PASS  
+dlzip.aspx 不含新口令                                     PASS  
+default.aspx 不含旧口令                                   PASS  
+default.aspx 不含新口令                                   PASS  
+RechargeAdmin.aspx.cs 不含旧口令                          PASS  
+RechargeAdmin.aspx.cs 不含新口令                          PASS  
+gm.pass = 24 字符                                      PASS  len=24
+gm.pass 与旧口令不同                                       PASS  
+gm.pass 无换行/空白                                       PASS  
+白名单含 127.0.0.1                                       PASS  
+白名单含 ::1                                             PASS  
+白名单含 192.168.1.*                                     PASS  
+白名单已删除 10.*                                          PASS  
+dl.aspx 口令常量不含 wwwroot                               PASS  
+dl.aspx 走 GmDir() 双路径回退                              PASS  
+dl.aspx 无残留 server\_gmsecret 旧路径                     PASS  
+dlzip.aspx 口令常量不含 wwwroot                            PASS  
+dlzip.aspx 走 GmDir() 双路径回退                           PASS  
+dlzip.aspx 无残留 server\_gmsecret 旧路径                  PASS  
+default.aspx 口令常量不含 wwwroot                          PASS  
+default.aspx 走 GmDir() 双路径回退                         PASS  
+default.aspx 无残留 server\_gmsecret 旧路径                PASS  
+RechargeAdmin.aspx.cs 口令常量不含 wwwroot                 PASS  
+RechargeAdmin.aspx.cs 走 GmDir() 双路径回退                PASS  
+RechargeAdmin.aspx.cs 无残留 server\_gmsecret 旧路径       PASS  
+dl.aspx 有 CSRF token 生成                              PASS  
+dl.aspx 有 CsrfOk() 常量时间比对                            PASS  
+dl.aspx 门禁为 403                                      PASS  
+default.aspx 有 CSRF token 生成                         PASS  
+default.aspx 有 CsrfOk() 常量时间比对                       PASS  
+default.aspx 门禁为 403                                 PASS  
+RechargeAdmin.aspx.cs 有 CSRF token 生成                PASS  
+RechargeAdmin.aspx.cs 有 CsrfOk() 常量时间比对              PASS  
+RechargeAdmin.aspx.cs 门禁为 403                        PASS  
+dl.aspx 动作改 POST 表单（>=7 处）                           PASS  count=7
+dl.aspx 无 <a href="?a= 动作链接                          PASS  
+dl.aspx add 表单改 POST                                 PASS  
+dl.aspx 登录表单带 csrf                                   PASS  
+default.aspx 注入 JS 自动补 csrf                          PASS  
+default.aspx op 门禁                                   PASS  
+RechargeAdmin 已删 ?k= 入口                              PASS  
+RechargeAdmin 无自指 GET 动作链接                           PASS  
+RechargeAdmin 动作改 PostBtn（>=6 处）                     PASS  count=6
+RechargeAdmin 四处表单带 csrf（登录/PostBtn/批量/生成）           PASS  count=4
+default.aspx gm_auth SameSite=Lax                    PASS  
+dl.aspx g22dl SameSite=Lax                           PASS  
+gm_csrf HttpOnly + Path=/gm                          PASS  
+default.aspx 中 </script> 恰好 1 次                      PASS  count=1
+dl.aspx 中 </script> 恰好 1 次                           PASS  count=1
+dlzip.aspx 中 </script> 恰好 1 次                        PASS  count=1
+apply.ps1 不写 web.config                              PASS  
+apply.ps1 不写 Launcher*/updates*                      PASS  
+rollback.ps1 不写 web.config                           PASS  
+rollback.ps1 不写 Launcher*/updates*                   PASS  
+dlzip.aspx 无表单动作（CSRF 不适用）                           PASS  
+
+PASS=57  FAIL=0

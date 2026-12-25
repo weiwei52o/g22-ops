@@ -1,0 +1,24 @@
+G22-370 编译级语法校验（csc: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe）
+方法：抽出 <script runat=server> 代码块包成 System.Web.UI.Page 子类编译；BEFORE(生产现状)/AFTER(370候选) 同法各编一次，比较错误集合。
+
+===== dl.aspx =====
+BEFORE 编译: PASS（0 错误）
+AFTER  编译: PASS（0 错误）
+  结论：BEFORE/AFTER 均 0 错误通过
+
+===== dlzip.aspx =====
+BEFORE 编译: PASS（0 错误）
+AFTER  编译: PASS（0 错误）
+  结论：BEFORE/AFTER 均 0 错误通过
+
+===== default.aspx =====
+BEFORE 编译: PASS（0 错误）
+AFTER  编译: PASS（0 错误）
+  结论：BEFORE/AFTER 均 0 错误通过
+
+===== RechargeAdmin.aspx.cs =====
+BEFORE 编译: PASS（0 错误）
+AFTER  编译: PASS（0 错误）
+  结论：BEFORE/AFTER 均 0 错误通过
+
+FAIL 计数 = 0

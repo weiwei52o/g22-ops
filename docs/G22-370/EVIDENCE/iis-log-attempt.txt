@@ -1,0 +1,9 @@
+IIS 访问日志只读取证尝试  时间=2026-12-25 18:05:03
+当前会话管理员=False
+C:\inetpub\logs\LogFiles : 拒绝/不存在 -> UnauthorizedAccessException : Access to the path 'C:\inetpub\logs\LogFiles' is denied.
+C:\inetpub\logs : 拒绝/不存在 -> UnauthorizedAccessException : Access to the path 'C:\inetpub\logs' is denied.
+C:\Windows\System32\LogFiles\HTTPERR : 拒绝/不存在 -> UnauthorizedAccessException : Access to the path 'C:\Windows\System32\LogFiles\HTTPERR' is denied.
+
+结论：BLOCKED —— 非管理员会话无法读取 IIS/HTTPERR 日志，未取得任何访问记录；不推断『未被爆破』。
+替代证据：dbo.g22_dl.gm_ops_log 45 条（末条 2026-12-05 22:57:18）、_push_log.txt 末条 2026-12-04 23:15:20（见 G22-369/EVIDENCE）。
+待办：如需定性是否被外部访问，须以管理员身份导出 C:\inetpub\logs\LogFiles\W3SVC* 中 /gm 路径的请求行，另立任务。
