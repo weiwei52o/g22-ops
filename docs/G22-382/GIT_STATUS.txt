@@ -11,7 +11,9 @@ G22-382 Git 状态记录（三面分别如实记录）
   内容：docs/G22-382（REPORT_382.md / apply_379_fix382.ps1 / DIFF_FIX.txt / verify_382.ps1 /
         backup_382.ps1 / probe_apppool_admin.ps1 / test_dlzip_382.ps1 / make_fix_copy.ps1 /
         SHA256SUMS.txt / GIT_STATUS.txt / EVIDENCE 五份）
-  最终 HEAD：见提交后 git rev-parse 与 Gitea API 复核（下文三面一致即 PASS）
+  提交 1：03c74f6c（前 8 位；完整值仅本地保留）（docs/G22-382 全套）
+  推送实测：a86662c→c9aa0a0→03c74f6，本地 = Gitea main（fast-forward，无 force）
+  提交 2：本条状态记录 + 哈希清单回填（最终 HEAD 以推送后 git rev-parse 实测为准）
 
 三、GitHub 只读镜像 = BLOCKED（本轮同样未改任何镜像 / NAS / Gitea 配置）
   预期仍为：performPush(code) failed: remote address is not allowed:
