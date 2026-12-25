@@ -1,0 +1,22 @@
+G22 Git 三面状态（2026-12-25 20:52:34）
+
+---- 本地仓库 <REPO-ROOT> ----
+HEAD            = adab3de8（前 8 位；完整值仅本地保留）
+origin/main     = adab3de8（前 8 位；完整值仅本地保留）  （一致）
+工作区          = 干净（本文件所属的收尾提交除外）
+
+本轮两个提交：
+ 28d9167  [G22-377][G22-378] 合并部署报告与回滚/验证方案（9 files, +215）
+ adab3de  [G22-379] 防暴力锁定 A 方案候选包文档、脚本与证据（15 files, +205/-85）
+
+---- Gitea http://<GITEA-HOST>:3000/wenwen/g22-ops ----
+branches/main   = adab3de8（前 8 位；完整值仅本地保留）  （与本地一致，普通 push 完成，未 force）
+
+---- GitHub 只读镜像 weiwei52o/g22-ops ----
+main            = 27e2331c（前 8 位；完整值仅本地保留）  （未更新）
+镜像状态        = BLOCKED（Gitea 侧 push mirror 报错，本轮未改任何镜像/NAS 配置）
+last_error      = performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+last_update     = 2026-12-25 20:51:17（本次 push 触发的同步尝试，失败）
+
+---- 结论 ----
+本地 = Gitea = adab3de（同步）；GitHub 落后一个会话的三个提交，属环境策略限制（Gitea 出站禁 github.com），已登记 TODO-20261225-036，未擅自更改 NAS/Gitea/GitHub 配置，未强推、未改写历史。

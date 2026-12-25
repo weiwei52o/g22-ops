@@ -1,0 +1,13 @@
+G22-377+378 合并部署 / G22-379 候选包 —— 收尾双检记录
+生成时间: 2026-12-25 20:52:34
+
+---- mem.ps1 check ----
+完整性检查：PASS（退出码 0）
+（重登记了本轮实际改动的三处指纹：生产 gm\default.aspx 7895EE5C…、知识档案 BBBF040E…、07_Deploy\G22-379\REPORT.md 78F99531…）
+
+---- mem.ps1 selfcheck ----
+selfcheck: PASS（退出码 0）
+含：台账完整性 PASS、架构铁律段 PASS、空间条款段 PASS、封条一致 PASS、调度器健康段 PASS
+
+---- 说明 ----
+双检在本轮所有文档/台账/知识档案写入完成之后执行；CHECK_SELFCHECK.txt 自身在写入后重新登记指纹，因此下一次 check 不会因它变色。
