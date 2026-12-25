@@ -172,4 +172,6 @@
 
 ## 16. 三方 HEAD
 
-见下方「同步记录」（提交后回填）。
+- 本包入库提交（`docs/G22-364/` 16 个文件）：`4afa81c3b9a10e22899551bbdffeadb138eb15f8`（`[G22-364] R3 双项分发一致性修复包（待复核、未部署）`，父提交 `3e17389a…`）。
+- 推送后三方一致：本地 `HEAD` = Gitea `origin/main` = GitHub 镜像 `refs/heads/main` = `4afa81c3…15f8`；Gitea Push Mirror `last_error` 为空。
+- 之后仅追加了一次「回填本段」的文档提交（不改任何包内件与脚本），三方 HEAD 以该回填提交为准，哈希记在台账 `CHG-20261225-028` 的 `Evidence` 与答复中。
