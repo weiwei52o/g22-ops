@@ -1,0 +1,16 @@
+G22-381 生产零写入核对（只读）  时间=2026-12-25 22:10:52
+IsAdmin=True
+  default.aspx  183134 B  1FB1F854（前 8 位；完整值仅本地保留）  mtime=2026-12-25 20:46:37
+  dl.aspx  43010 B  6DC589E5（前 8 位；完整值仅本地保留）  mtime=2026-12-25 20:46:37
+  dlzip.aspx  20239 B  081C776F（前 8 位；完整值仅本地保留）  mtime=2026-12-25 20:46:37
+  state.tsv  0 B  mtime=2026-12-25 22:00:09  sha256=E3B0C442（前 8 位；完整值仅本地保留）
+  _gm_auth.log  1823 B  行数=34  mtime=2026-12-25 22:00:40
+  _gmfail ACL:
+    <SERVER-ROOT>\wwwroot\web\gm\..\..\..\..\..\..\..\g22\_newshop\server\server_gmsecret\_gmfail BUILTIN\IIS_IUSRS:(OI)(CI)(RX)
+                                                                                                                       IIS APPPOOL\DefaultAppPool:(OI)(CI)(M)
+                                                                                                                       BUILTIN\Administrators:(OI)(CI)(F)
+                                                                                                                       NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+    
+    已成功处理 1 个文件; 处理 0 个文件时失败
+  W3SVC=Running  WAS=Running
+  w3wp=5884

@@ -1,0 +1,33 @@
+G22-381 应用池断言回灌记录  时间=2026-12-25 22:10:06
+目标文件：<DEPLOY-ROOT>\G22-379\apply_379.ps1
+回灌前：1D07663F（前 8 位；完整值仅本地保留）  7362 B
+回灌后：37029A55（前 8 位；完整值仅本地保留）  8314 B
+原件备份：<DEPLOY-ROOT>\G22-381R\backup\apply_379.ps1.ORIG_1D07663F  1D07663F（前 8 位；完整值仅本地保留）（与回灌前逐字节一致）
+参照副本：<DEPLOY-ROOT>\G22-382\apply_379_fix382.ps1  DE0E0561（前 8 位；完整值仅本地保留）
+
+---- 替换掉的原文 ----
+-   $appcmd = Join-Path $env:windir 'system32\inetsrv\appcmd.exe'
+-   if (Test-Path -LiteralPath $appcmd) {
+-     $sp = & $appcmd list site "mabinogi-web" /text:applicationDefaults.applicationPool 2>&1
+-     $sp = ("$sp").Trim()
+-     Chk ($sp -eq $AppPool) "站点 mabinogi-web 的应用池 = $AppPool（实际 '$sp'）"
+-   } else { $rows.Add('  WARN 未找到 appcmd，应用池核对交由人工完成') }
+
+---- 写入的新文 ----
++   $appcmd = Join-Path $env:windir 'system32\inetsrv\appcmd.exe'
++   if (Test-Path -LiteralPath $appcmd) {
++     # G22-381 回灌（源自 G22-382 验证过的副本）：原写法取站点级 applicationDefaults.applicationPool，
++     # 该节点在 IIS 中不存在、恒为空，导致断言必然 FAIL 并阻断部署。改为查站点根应用节点，
++     # 并用 applicationHost.config 直读值作第二重印证；站点级空值降级为 INFO 记录。
++     $spSite = ("$(& $appcmd list site "mabinogi-web" /text:applicationDefaults.applicationPool 2>&1)").Trim()
++     $sp = ("$(& $appcmd list app "mabinogi-web/" /text:applicationPool 2>&1)").Trim()
++     $rows.Add("  INFO 站点级 applicationDefaults.applicationPool='" + $spSite + "'（IIS 无此节点，恒为空）")
++     Chk ($sp -eq $AppPool) ("站点根应用 mabinogi-web/ 的应用池 = " + $AppPool + "（实际 '" + $sp + "'）")
++     $cfgPath = Join-Path $env:windir 'system32\inetsrv\config\applicationHost.config'
++     $cfgTxt = [IO.File]::ReadAllText($cfgPath)
++     $m = [regex]::Match($cfgTxt, 'name="mabinogi-web"[^>]*>\s*<application path="/" applicationPool="([^"]+)"')
++     Chk ($m.Groups[1].Value -eq $AppPool) ("applicationHost.config 站点根 applicationPool = '" + $m.Groups[1].Value + "'")
++   } else { $rows.Add('  WARN 未找到 appcmd，应用池核对交由人工完成') }
+
+---- 全文行数 ----
+前 128 行 → 后 136 行（差异仅上述片段）

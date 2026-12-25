@@ -1,0 +1,30 @@
+G22-379 apply 模式=DRY-RUN 时间=2026-12-25 22:10:10  IsAdmin=True  目标=<SERVER-ROOT>\wwwroot\web\gm
+状态目录=<JUNCTION-SERVER>\server_gmsecret\_gmfail  应用池=DefaultAppPool  沙箱=False
+
+---- 1. 前置检查 ----
+  PASS  候选件存在 default.aspx
+  PASS  目标存在 default.aspx
+  PASS  候选哈希=登记值 default.aspx
+  NOTE default.aspx 已是候选件（重复执行）
+  PASS  候选件存在 dl.aspx
+  PASS  目标存在 dl.aspx
+  PASS  候选哈希=登记值 dl.aspx
+  NOTE dl.aspx 已是候选件（重复执行）
+  PASS  候选件存在 dlzip.aspx
+  PASS  目标存在 dlzip.aspx
+  PASS  候选哈希=登记值 dlzip.aspx
+  NOTE dlzip.aspx 已是候选件（重复执行）
+  PASS  正式路径 + 密钥目录操作要求管理员会话（IsAdmin=True）
+  INFO 站点级 applicationDefaults.applicationPool=''（IIS 无此节点，恒为空）
+  PASS  站点根应用 mabinogi-web/ 的应用池 = DefaultAppPool（实际 'DefaultAppPool'）
+  PASS  applicationHost.config 站点根 applicationPool = 'DefaultAppPool'
+  PASS  密钥目录存在 <JUNCTION-SERVER>\server_gmsecret
+  PASS  密钥目录 ACL 含 DefaultAppPool（读）
+
+---- 2. 计划 ----
+  ① 备份 3 个当前页到 <DEPLOY-ROOT>\G22-379\backup\20261225_221010\
+  ② 建 <JUNCTION-SERVER>\server_gmsecret\_gmfail\：SYSTEM/Administrators 完全控制、DefaultAppPool 修改、IIS_IUSRS 只读（只给这个子目录写权限，密钥目录本身不加写）
+  ③ 预建空 state.tsv（同 ACL，供 File.Replace 保留目标 ACL）
+  ④ 覆盖 3 个候选页并逐字节校验；不启停服务、不回收应用池、不碰 gm.pass / gm.allow.txt / .bak_* / web.config
+
+DRY-RUN 结束：未写入任何文件  FAIL=0

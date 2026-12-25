@@ -45,9 +45,17 @@ if (-not $Sandbox) {
   Chk $isAdmin '正式路径 + 密钥目录操作要求管理员会话（IsAdmin=True）'
   $appcmd = Join-Path $env:windir 'system32\inetsrv\appcmd.exe'
   if (Test-Path -LiteralPath $appcmd) {
-    $sp = & $appcmd list site "mabinogi-web" /text:applicationDefaults.applicationPool 2>&1
-    $sp = ("$sp").Trim()
-    Chk ($sp -eq $AppPool) "站点 mabinogi-web 的应用池 = $AppPool（实际 '$sp'）"
+    # G22-381 回灌（源自 G22-382 验证过的副本）：原写法取站点级 applicationDefaults.applicationPool，
+    # 该节点在 IIS 中不存在、恒为空，导致断言必然 FAIL 并阻断部署。改为查站点根应用节点，
+    # 并用 applicationHost.config 直读值作第二重印证；站点级空值降级为 INFO 记录。
+    $spSite = ("$(& $appcmd list site "mabinogi-web" /text:applicationDefaults.applicationPool 2>&1)").Trim()
+    $sp = ("$(& $appcmd list app "mabinogi-web/" /text:applicationPool 2>&1)").Trim()
+    $rows.Add("  INFO 站点级 applicationDefaults.applicationPool='" + $spSite + "'（IIS 无此节点，恒为空）")
+    Chk ($sp -eq $AppPool) ("站点根应用 mabinogi-web/ 的应用池 = " + $AppPool + "（实际 '" + $sp + "'）")
+    $cfgPath = Join-Path $env:windir 'system32\inetsrv\config\applicationHost.config'
+    $cfgTxt = [IO.File]::ReadAllText($cfgPath)
+    $m = [regex]::Match($cfgTxt, 'name="mabinogi-web"[^>]*>\s*<application path="/" applicationPool="([^"]+)"')
+    Chk ($m.Groups[1].Value -eq $AppPool) ("applicationHost.config 站点根 applicationPool = '" + $m.Groups[1].Value + "'")
   } else { $rows.Add('  WARN 未找到 appcmd，应用池核对交由人工完成') }
   Chk (Test-Path -LiteralPath $SecretDir) "密钥目录存在 $SecretDir"
   $sdAcl = & icacls $SecretDir 2>&1 | Out-String
