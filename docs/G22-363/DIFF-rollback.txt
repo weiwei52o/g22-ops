@@ -1,0 +1,66 @@
+warning: in the working copy of 'D:\G22_CENTER\07_Deploy\G22-362\rollback.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.\rollback.ps1', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-362\\rollback.ps1" "b/.\\rollback.ps1"
+index d1d1cc5..66a915e 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-362\\rollback.ps1"
++++ "b/.\\rollback.ps1"
+@@ -1,5 +1,5 @@
+ # -*- coding: utf-8 -*-
+-# G22-362 R2 客户端分发包 —— 回滚脚本（默认 DryRun）
++# G22-363 R2 客户端分发包 —— 回滚脚本（默认 DryRun）
+ #
+ # 回滚规则：
+ #   1) 支持 both / ch1 / house 等价的环境范围（main / mirror 双根；-SkipMirror 即单根）。
+@@ -34,6 +34,28 @@ param(
+ 
+ $ErrorActionPreference = 'Stop'
+ 
++function Replace-Atomic([string]$tmp, [string]$target) {
++    # 同目录原子替换：优先进程内 rename（.NET），不经 Move-Item 提供程序
++    if ([IO.File]::Exists($target)) {
++        try { [IO.File]::Replace($tmp, $target, $null); return }
++        catch { if (-not [IO.File]::Exists($tmp)) { throw } }
++    }
++    [IO.File]::Move($tmp, $target, $true)
++}
++
++# ---------- G8 正式路径保护（同 apply.ps1：任何读写之前，正式路径不得 -NoAtomic） ----------
++$sandboxMode = ($Root -like '*_sandbox*')
++if ($NoAtomic -and -not $sandboxMode) {
++    throw ("正式路径保护：-NoAtomic 只允许在沙箱根（路径含 _sandbox）使用；" +
++           "正式/生产路径必须走「临时文件 + 双达标校验 + 原子替换」，不得绕过。拒绝执行：$Root")
++}
++foreach ($pl in @('D:\g22\_newshop\server', 'D:\G22_CENTER\01_Server\Production')) {
++    if ($Root.StartsWith($pl, [StringComparison]::OrdinalIgnoreCase)) {
++        if ($NoAtomic) { throw "正式路径保护：检测到生产根 $pl，禁止 -NoAtomic。拒绝执行：$Root" }
++        "  [守卫] 检测到生产根（$pl）：仅允许原子替换路径$(if(-not $Commit){'；当前 DryRun 只读'})"
++    }
++}
++
+ function Get-Sha256([string]$Path) {
+     if (-not (Test-Path -LiteralPath $Path)) { return $null }
+     try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
+@@ -54,7 +76,7 @@ if ((-not ($Root -like '*_sandbox*')) -and ($FaultInjectPostCopy -or $FaultInjec
+     "  [守卫] -Root 不在沙箱路径，故障注入参数已强制关闭"
+ }
+ 
+-"==== G22-362 R2 分发包 rollback ===="
++"==== G22-363 R2 分发包 rollback ===="
+ "  模式     : $(if ($Commit) { 'COMMIT（真回滚）' } else { 'DryRun（只读校验）' })"
+ "  写入方式 : $(if ($NoAtomic) { '直写（-NoAtomic）' } else { '临时文件 + 校验 + 原子替换' })"
+ "  备份     : $BackupDir"
+@@ -131,7 +153,13 @@ for ($i = 0; $i -lt $todo.Count; $i++) {
+                 throw "临时件校验未达 before（$xSha/$xSz），拒绝替换目标（目标保持原样）"
+             }
+             $phase = '替换'
+-            Move-Item -LiteralPath $tmp -Destination $t.target -Force
++            # G9 替换重试（同 apply.ps1）：只重试同目录 rename 最多 3 次，不放宽任何校验
++            $movErr = $null
++            for ($tryN = 1; $tryN -le 3; $tryN++) {
++                try { Replace-Atomic $tmp $t.target; $movErr = $null; break }
++                catch { $movErr = $_; if ($tryN -lt 3) { Start-Sleep -Milliseconds 200 } }
++            }
++            if ($null -ne $movErr) { throw $movErr }
+         }
+         if ($FaultInjectRollbackThrowAfterWrite -eq $idx) { throw "合成回滚后异常（故障注入第 $idx 次，目标已成 before）" }
+     } catch {

@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+# G22-361 R2 分发包 —— 只读状态核查（绝不写入）
+# 用法：pwsh -NoProfile -File verify.ps1
+[CmdletBinding()]
+param(
+    [string]$Root       = 'D:\g22\_newshop\server\_master',
+    [string]$MirrorRoot = 'D:\G22_CENTER\01_Server\Production\_master',
+    [string]$Manifest   = (Join-Path $PSScriptRoot 'PRE-PUBLISH-MANIFEST.csv')
+)
+$ErrorActionPreference = 'Stop'
+function Get-Sha256([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return 'MISSING' }
+    try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() } catch { return 'UNREADABLE' }
+}
+function Get-Size([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return [int64]-1 }
+    try { return [int64](Get-Item -LiteralPath $Path).Length } catch { return [int64]-2 }
+}
+$rows = Import-Csv -LiteralPath $Manifest
+"==== G22-361 R2 分发件状态（只读） ===="
+foreach ($b in @(@{ n = 'main'; p = $Root }, @{ n = 'mirror'; p = $MirrorRoot })) {
+    "`n[$($b.n)] $($b.p)"
+    foreach ($r in $rows) {
+        $t = Join-Path $b.p $r.rel_path
+        $sz = Get-Size $t; $sh = Get-Sha256 $t
+        $st =
+            if ($sz -eq -1) { 'MISSING' }
+            elseif ($sh -eq 'UNREADABLE' -or $sz -eq -2) { 'UNREADABLE' }
+            elseif ($sh -eq $r.after_sha256.ToUpperInvariant() -and $sz -eq [int64]$r.after_bytes) { 'AFTER（目标）' }
+            elseif ($sh -eq $r.before_sha256.ToUpperInvariant() -and $sz -eq [int64]$r.before_bytes) { 'BEFORE（改前）' }
+            else { 'THIRD（第三种，需人工）' }
+        "  {0,-40} {1,-20} size={2}" -f $r.rel_path, $st, $sz
+    }
+}
+exit 0

@@ -1,0 +1,521 @@
+# -*- coding: utf-8 -*-
+# G22-363 沙箱测试台（自动判定版；只在 _sandbox 内写入）
+#
+# 相对 G22-362 的补强：
+#   1) 每个用例都带「预期退出码 + 预期最终状态（8 槽全覆盖）」，不再靠人看日志判断。
+#   2) 自动检查：目标状态、临时件残留数（*.__g22tmp）、异常后「第 N+1 项绝不写入」。
+#   3) 输出 PASS/FAIL 明细 + 失败总数；任一断言失败 → 本进程退出码 1。
+#   4) 负例自检 -NegativeSelfTest：故意写错退出码/状态/残留数/停止后状态，验证测试台确实报 FAIL。
+#   5) 全程生产分发面哈希前后快照，证明测试零写入（结果落 PROD-HASH.csv）。
+#   6) 正式路径保护负例：非沙箱根 + -NoAtomic 必须被 apply/rollback 拒绝（exit 1、零写入）。
+#
+# 用法：
+#   pwsh -NoProfile -File run_sandbox_tests.ps1                  # 正常跑全部用例
+#   pwsh -NoProfile -File run_sandbox_tests.ps1 -NegativeSelfTest # 负例自检
+# 退出码：0 全部 PASS（或负例全部按预期被抓到）/ 1 存在 FAIL 或负例漏抓 / 2 环境准备失败
+
+[CmdletBinding()]
+param(
+    [switch]$NegativeSelfTest
+)
+
+$ErrorActionPreference = 'Stop'
+
+$pkg    = $PSScriptRoot
+$sb     = Join-Path $pkg '_sandbox'
+$keep   = Join-Path $sb '_keep'
+$main   = Join-Path $sb 'main'
+$mir    = Join-Path $sb 'mirror'
+$bkroot = Join-Path $sb '_backups'
+$cfg    = Join-Path $sb 'cfg'
+$guard  = Join-Path $pkg '_guard_probe'          # 路径**不含** _sandbox，用于正式路径保护负例（仍在包目录内，不碰生产）
+$prod   = 'D:\g22\_newshop\server\_master'
+$apply  = Join-Path $pkg 'apply.ps1'
+$roll   = Join-Path $pkg 'rollback.ps1'
+$log    = Join-Path $pkg $(if ($NegativeSelfTest) { '_negative_selftest.log' } else { '_sandbox_tests_full.log' })
+
+$FILES = @('Launcher\files.txt', 'Launcher\files.txt.sig', 'updates\package\pack20250523.pack1', 'updates\package\pack20250523.pack1.chunks')
+
+# 8 个受检槽位（apply 计划顺序 = 按清单行、每行 main→mirror）
+$SLOTS = @(
+    'main|Launcher\files.txt',
+    'mirror|Launcher\files.txt',
+    'main|Launcher\files.txt.sig',
+    'mirror|Launcher\files.txt.sig',
+    'main|updates\package\pack20250523.pack1',
+    'mirror|updates\package\pack20250523.pack1',
+    'main|updates\package\pack20250523.pack1.chunks',
+    'mirror|updates\package\pack20250523.pack1.chunks'
+)
+
+$PROD_WATCH = @(
+    'Launcher\files.txt', 'Launcher\files.txt.sig', 'Launcher\version.txt',
+    'updates\package\pack20250523.pack1', 'updates\package\pack20250523.pack1.chunks',
+    'updates\data\local\xml\SkillLevelDescription.china.txt'
+)
+
+# ---------------------------------------------------------------- 基础工具
+function Sha([string]$p) {
+    if (-not (Test-Path -LiteralPath $p)) { return 'MISSING' }
+    try { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpperInvariant() } catch { 'UNREADABLE' }
+}
+function Base-Path([string]$b) { if ($b -eq 'main') { $main } elseif ($b -eq 'mirror') { $mir } else { $guard } }
+function Get-State([string]$base, [string]$rel) {
+    $p = Join-Path (Base-Path $base) $rel
+    $now = Sha $p
+    if ($now -eq 'MISSING') { return 'MISSING' }
+    if ($now -eq 'UNREADABLE') { return 'UNREADABLE' }
+    $r = $script:CSV_ROW[$rel]
+    if ($null -ne $r) {
+        if ($now -eq $r.after_sha256.ToUpperInvariant()) { return 'AFTER' }
+        if ($now -eq $r.before_sha256.ToUpperInvariant()) { return 'BEFORE' }
+        return 'THIRD'
+    }
+    if ($null -ne $script:GUARD_BEFORE -and $script:GUARD_BEFORE.ContainsKey($p)) {
+        if ($now -eq $script:GUARD_BEFORE[$p]) { return 'BEFORE' } else { return 'THIRD' }
+    }
+    return 'UNKNOWN'
+}
+function Get-TempResidue {
+    @(Get-ChildItem -LiteralPath $sb -Recurse -Filter '*.__g22tmp' -File -ErrorAction SilentlyContinue).Count
+}
+function Reset-Sandbox {
+    Remove-Item -LiteralPath $main, $mir -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ($b in @($main, $mir)) {
+        foreach ($rp in $FILES) {
+            $t = Join-Path $b $rp
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $t) | Out-Null
+            Copy-Item -LiteralPath (Join-Path $prod $rp) -Destination $t -Force
+        }
+    }
+}
+function Get-LatestBackupDir {
+    $d = Get-ChildItem -LiteralPath $bkroot -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
+    if (-not $d) { throw "沙箱里没有备份目录（前置部署未产生备份），无法继续" }
+    return $d.FullName
+}
+function Save-LatestBackup([string]$name) {
+    $bk = Get-LatestBackupDir
+    $to = Join-Path $keep $name
+    Remove-Item -LiteralPath $to -Recurse -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force -Path $to | Out-Null
+    Copy-Item (Join-Path $bk '*') -Destination $to -Force
+    $script:SAVED[$name] = $to
+    return $to
+}
+function Initialize-GuardRoot {
+    Remove-Item -LiteralPath $guard -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ($rp in $FILES) {
+        $t = Join-Path $guard $rp
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $t) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $prod $rp) -Destination $t -Force
+    }
+    $script:GUARD_BEFORE = @{}
+    foreach ($rp in $FILES) { $p = Join-Path $guard $rp; $script:GUARD_BEFORE[$p] = (Sha $p) }
+}
+function Assert-GuardRootUnchanged {
+    $bad = @()
+    if (-not $script:GUARD_BEFORE -or $script:GUARD_BEFORE.Count -eq 0) { return @('守卫根基线未建立，无法证明零写入') }
+    foreach ($p in $script:GUARD_BEFORE.Keys) {
+        $now = Sha $p
+        if ($now -ne $script:GUARD_BEFORE[$p]) { $bad += "守卫根文件被改动：$p（前=$($script:GUARD_BEFORE[$p]) 后=$now）" }
+    }
+    return $bad
+}
+function Invoke-Target([string]$Target, [string[]]$ArgList) {
+    $s = if ($Target -eq 'rollback') { $roll } else { $apply }
+    # 子进程输出必须走 Host（进 transcript），绝不能留在函数输出流里，否则会污染退出码
+    $out = & pwsh -NoProfile -File $s @ArgList 2>&1
+    $code = $LASTEXITCODE
+    foreach ($line in @($out)) { Write-Host ([string]$line) }
+    return [int]$code
+}
+function Get-ProdSnapshot {
+    $o = @{}
+    foreach ($rp in $PROD_WATCH) {
+        $p = Join-Path $prod $rp
+        $i = Get-Item -LiteralPath $p -ErrorAction SilentlyContinue
+        $o[$rp] = [pscustomobject]@{
+            sha   = (Sha $p)
+            bytes = if ($i) { $i.Length } else { -1 }
+            mtime = if ($i) { $i.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss') } else { '' }
+        }
+    }
+    return $o
+}
+
+# ---------------------------------------------------------------- 用例执行器（唯一入口）
+function Invoke-CaseSet {
+    param([array]$Defs)
+    $results = New-Object System.Collections.ArrayList
+
+    foreach ($c in $Defs) {
+        Write-Host "`n=========== $($c.Id)  $($c.Title) ==========="
+        $fails = New-Object System.Collections.ArrayList
+        $script:GLOBALLOCK = $null
+
+        if ($c.Setup) { & $c.Setup }
+        foreach ($pre in @($c.Pre)) {
+            if ($null -eq $pre) { continue }
+            $null = Invoke-Target $pre.Target $pre.Args
+        }
+        if ($c.AfterPre) { & $c.AfterPre }
+
+        for ($i = 0; $i -lt @($c.Run).Count; $i++) {
+            $r = @($c.Run)[$i]
+            $code = Invoke-Target $r.Target $r.Args
+            $want = @($c.ExpExit)[$i]
+            $okExit = ($code -eq $want)
+            Write-Host "  [run$($i+1)] 退出码 实际=$code 预期=$want  → $(if($okExit){'OK'}else{'不符'})"
+            if (-not $okExit) { [void]$fails.Add("退出码不符：run$($i+1) 实际=$code 预期=$want") }
+
+            if ($c.AfterRun -and $c.AfterRun.ContainsKey($i)) { & $c.AfterRun[$i] }
+
+            $mid = @($c.ExpMid)
+            if ($mid.Count -gt $i -and $mid[$i]) {
+                foreach ($k in $mid[$i].Keys) {
+                    $parts = $k.Split('|'); $got = Get-State $parts[0] $parts[1]; $exp = $mid[$i][$k]
+                    Write-Host "    中间状态 $k 实际=$got 预期=$exp $(if($got -eq $exp){'OK'}else{'不符'})"
+                    if ($got -ne $exp) { [void]$fails.Add("中间状态不符(run$($i+1))：$k 实际=$got 预期=$exp") }
+                }
+            }
+        }
+        if ($c.PostAction) { & $c.PostAction }
+
+        if ($null -ne $c.Exp) {
+            foreach ($slot in $SLOTS) {
+                $parts = $slot.Split('|')
+                $got = Get-State $parts[0] $parts[1]
+                $exp = if ($c.Exp.ContainsKey($slot)) { $c.Exp[$slot] } else { 'BEFORE' }
+                Write-Host ("    {0,-8} {1,-46} 实际={2,-8} 预期={3,-8} {4}" -f $parts[0], $parts[1], $got, $exp, $(if($got -eq $exp){'OK'}else{'不符'}))
+                if ($got -ne $exp) { [void]$fails.Add("最终状态不符：$slot 实际=$got 预期=$exp") }
+            }
+        }
+
+        $tmpCnt = Get-TempResidue
+        $expTmp = if ($null -ne $c.ExpTemps) { [int]$c.ExpTemps } else { 0 }
+        Write-Host "    [临时件残留] 实际=$tmpCnt 预期=$expTmp $(if($tmpCnt -eq $expTmp){'OK'}else{'不符'})"
+        if ($tmpCnt -ne $expTmp) { [void]$fails.Add("临时件残留不符：实际=$tmpCnt 预期=$expTmp") }
+
+        if ($c.Check) {
+            foreach ($m in @(& $c.Check)) { if ($m) { [void]$fails.Add([string]$m) } }
+        }
+
+        $pass = ($fails.Count -eq 0)
+        Write-Host "  >> $($c.Id) : $(if($pass){'PASS'}else{'FAIL'})"
+        foreach ($f in $fails) { Write-Host "       - $f" }
+        [void]$results.Add([pscustomobject]@{ Id = $c.Id; Title = $c.Title; Pass = $pass; Fails = @($fails) })
+    }
+
+    return [pscustomobject]@{
+        Total   = $results.Count
+        Fail    = @($results | Where-Object { -not $_.Pass }).Count
+        Results = $results
+    }
+}
+
+# ---------------------------------------------------------------- 环境准备
+Remove-Item -LiteralPath $sb -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $guard -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path (Join-Path $cfg 'payload') | Out-Null
+New-Item -ItemType Directory -Force -Path $keep | Out-Null
+$script:SAVED = @{}
+$script:GUARD_BEFORE = $null
+
+$script:rows = @()
+"---- 合成测试配置：payload 四件各翻转 1 字节（after != before）----"
+foreach ($rp in $FILES) {
+    $src = Join-Path $prod $rp
+    $leaf = Split-Path -Leaf $rp
+    $bst = [IO.File]::ReadAllBytes($src)
+    $mut = [byte[]]$bst.Clone(); $mut[10] = $mut[10] -bxor 0xFF
+    $dst = Join-Path (Join-Path $cfg 'payload') $leaf
+    [IO.File]::WriteAllBytes($dst, $mut)
+    $script:rows += [pscustomobject]@{
+        rel_path      = $rp
+        before_bytes  = $bst.Length
+        before_sha256 = (Sha $src)
+        after_bytes   = $mut.Length
+        after_sha256  = (Sha $dst)
+    }
+    "  {0,-46} before={1}/{2} after={3}/{4}" -f $rp, $bst.Length, (Sha $src).Substring(0,12), $mut.Length, (Sha $dst).Substring(0,12)
+}
+$script:CSV = Join-Path $cfg 'MANIFEST.csv'
+$script:rows | Export-Csv -LiteralPath $script:CSV -NoTypeInformation -Encoding utf8
+$script:CSV_ROW = @{}
+foreach ($r in (Import-Csv -LiteralPath $script:CSV)) { $script:CSV_ROW[$r.rel_path] = $r }
+$script:PAYLOAD = Join-Path $cfg 'payload'
+
+$script:PROD_BEFORE = Get-ProdSnapshot
+
+Start-Transcript -Path $log -Force | Out-Null
+"#### G22-363 沙箱测试 $(if($NegativeSelfTest){'负例自检'}else{'自动断言'}) 开始 $(Get-Date -Format s) ####"
+"测试台 : $PSCommandPath"
+"apply  : $apply"
+"rollback: $roll"
+"清单   : $script:CSV"
+"只读源 : $prod"
+"沙箱   : $sb"
+"守卫根 : $guard（路径不含 _sandbox）"
+
+$ADR = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', $script:PAYLOAD, '-Manifest', $script:CSV, '-BackupRoot', $bkroot)
+
+# ================================================================ 负例自检
+if ($NegativeSelfTest) {
+    "`n#### 负例自检：每条用例含一处故意写错的预期，测试台必须报 FAIL ####"
+    $after = @{}
+    foreach ($s in $SLOTS) { $after[$s] = 'AFTER' }
+    $negCases = @(
+        @{ Id = 'N1'; Title = '故意写错预期退出码（真实 0，预期 99）'
+            Setup = { Reset-Sandbox }
+            Run = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+            ExpExit = @(99); Exp = @{} }
+        @{ Id = 'N2'; Title = '故意写错最终状态（DryRun 真实全 BEFORE，预期全 AFTER）'
+            Setup = { Reset-Sandbox }
+            Run = @(@{ Target = 'apply'; Args = $ADR })
+            ExpExit = @(0); Exp = $after }
+        @{ Id = 'N3'; Title = '故意写错临时件残留数（真实 0，预期 2）'
+            Setup = { Reset-Sandbox }
+            Run = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+            ExpExit = @(0); Exp = $null; ExpTemps = 2 }
+        @{ Id = 'N4'; Title = '故意写错「失败后不应被写」状态（第5项异常，第6项真实 BEFORE，预期 AFTER）'
+            Setup = { Reset-Sandbox }
+            Run = @(@{ Target = 'apply'; Args = $ADR + @('-FaultInjectCopyThrow', '5', '-Commit') })
+            ExpExit = @(3)
+            Exp = @{ 'main|Launcher\files.txt' = 'AFTER'; 'mirror|Launcher\files.txt' = 'AFTER'
+                     'main|Launcher\files.txt.sig' = 'AFTER'; 'mirror|Launcher\files.txt.sig' = 'AFTER'
+                     'mirror|updates\package\pack20250523.pack1' = 'AFTER' } }
+    )
+    $nr = Invoke-CaseSet $negCases
+    "`n---- 负例自检结果 ----"
+    $caught = 0
+    foreach ($r in $nr.Results) {
+        if (-not $r.Pass) { $caught++ }
+        "  {0}  断言命中={1}  失败条数={2}  说明：{3}" -f $r.Id, $(if($r.Pass){'否（漏抓）'}else{'是（正确）'}), $r.Fails.Count, $r.Title
+        foreach ($f in $r.Fails) { "       - $f" }
+    }
+    $negOk = ($caught -eq $negCases.Count -and $nr.Total -eq $negCases.Count)
+    "  应报 FAIL 用例 = $($negCases.Count) / 实际报 FAIL = $caught"
+    "  负例自检结论 = $(if($negOk){'NEGATIVE-PASS（测试台确实能抓错）'}else{'NEGATIVE-FAIL（测试台漏抓，不可信）'})"
+    Stop-Transcript | Out-Null
+    if ($negOk) { exit 0 } else { exit 1 }
+}
+
+# ================================================================ 正式用例
+$A = { param([string[]]$extra) , ($ADR + $extra) }
+$allAfter = @{}; foreach ($s in $SLOTS) { $allAfter[$s] = 'AFTER' }
+function New-After([hashtable]$over = @{}) { $h = @{}; foreach ($s in $SLOTS) { $h[$s] = 'AFTER' }; foreach ($k in $over.Keys) { $h[$k] = $over[$k] }; return $h }
+
+$CASES = @(
+    @{ Id = 'T01'; Title = 'staged 文件缺失 → 抛错整体中止、零写入'
+        Setup = { Reset-Sandbox; $t = Join-Path $sb 'p_missing'; Copy-Item (Join-Path $cfg 'payload') $t -Recurse -Force; Remove-Item (Join-Path $t 'files.txt.sig') -Force; $script:P01 = $t }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', (Join-Path $sb 'p_missing'), '-Manifest', $script:CSV, '-BackupRoot', $bkroot, '-Commit') })
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T02'; Title = 'staged 哈希不符 → 抛错整体中止、零写入'
+        Setup = { Reset-Sandbox; $t = Join-Path $sb 'p_badsha'; Copy-Item (Join-Path $cfg 'payload') $t -Recurse -Force; $f = Join-Path $t 'files.txt.sig'; $b = [IO.File]::ReadAllBytes($f); $b[10] = $b[10] -bxor 0xFF; [IO.File]::WriteAllBytes($f, $b); $script:P02 = $t }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', (Join-Path $sb 'p_badsha'), '-Manifest', $script:CSV, '-BackupRoot', $bkroot, '-Commit') })
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T03'; Title = '现役为第三种状态（mirror files.txt）→ 拒绝覆盖、零写入'
+        Setup = { Reset-Sandbox; $t = Join-Path $mir 'Launcher\files.txt'; $b = [IO.File]::ReadAllBytes($t); $b[100] = $b[100] -bxor 0xFF; [IO.File]::WriteAllBytes($t, $b) }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        ExpExit = @(1); Exp = @{ 'mirror|Launcher\files.txt' = 'THIRD' } }
+
+    @{ Id = 'T04'; Title = 'DryRun 只读、零写入'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR })
+        ExpExit = @(0); Exp = @{} }
+
+    @{ Id = 'T05'; Title = '正常 Commit（双根 8 件，原子替换）→ 全 AFTER'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        ExpExit = @(0); Exp = $allAfter
+        AfterRun = @{ 0 = { $null = Save-LatestBackup 'bk05' } } }
+
+    @{ Id = 'T06'; Title = '重复 Commit（已 ALREADY_AFTER）→ 幂等无写入、仍全 AFTER'
+        Setup = { }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        ExpExit = @(0); Exp = $allAfter }
+
+    @{ Id = 'T07'; Title = '正常回滚（双根 8 件）→ 全 BEFORE'
+        Setup = { }
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk05'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-Commit') })
+        ExpExit = @(0); Exp = @{} }
+
+    @{ Id = 'T08'; Title = '单侧部署（SkipMirror）后只回滚 main → 全 BEFORE，mirror 无备份不判失败'
+        Setup = { Reset-Sandbox }
+        Pre = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', $script:PAYLOAD, '-Manifest', $script:CSV, '-BackupRoot', $bkroot, '-SkipMirror', '-Commit') })
+        AfterPre = { $null = Save-LatestBackup 'bk_only_main' }
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk_only_main'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-Commit') })
+        ExpExit = @(0); Exp = @{} }
+
+    @{ Id = 'T09'; Title = '回滚时目标为第三种状态（main files.txt.sig）→ 拒绝、保留现场'
+        Setup = { Reset-Sandbox }
+        Pre = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        AfterPre = { $t = Join-Path $main 'Launcher\files.txt.sig'; $b = [IO.File]::ReadAllBytes($t); $b[5] = $b[5] -bxor 0xFF; [IO.File]::WriteAllBytes($t, $b) }
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk05'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-Commit') })
+        ExpExit = @(1); Exp = New-After @{ 'main|Launcher\files.txt.sig' = 'THIRD' } }
+
+    @{ Id = 'T10'; Title = '备份被篡改 → 拒绝回滚、现场不动（仍全 AFTER）'
+        Setup = { Reset-Sandbox; $bk = Join-Path $keep 'bk_tampered'; Remove-Item $bk -Recurse -Force -ErrorAction SilentlyContinue
+                   New-Item -ItemType Directory -Force -Path $bk | Out-Null; Copy-Item (Join-Path $keep 'bk05' '*') -Destination $bk -Force
+                   $tf = Join-Path $bk 'main__Launcher__files.txt'; $b = [IO.File]::ReadAllBytes($tf); $b[50] = $b[50] -bxor 0xFF; [IO.File]::WriteAllBytes($tf, $b); $script:BKT = $bk }
+        Pre = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk_tampered'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-Commit') })
+        ExpExit = @(1); Exp = $allAfter }
+
+    @{ Id = 'T11'; Title = '目标被独占占用（main pack1 不可读）→ 中止、零写入'
+        Setup = { Reset-Sandbox }
+        AfterPre = { $script:GLOBALLOCK = [IO.File]::Open((Join-Path $main 'updates\package\pack20250523.pack1'), 'Open', 'Read', 'None') }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        PostAction = { if ($script:GLOBALLOCK) { $script:GLOBALLOCK.Dispose(); $script:GLOBALLOCK = $null } }
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T12'; Title = '清单被截成 3 条 → 拒绝执行、零写入'
+        Setup = { Reset-Sandbox; $bad = Join-Path $sb 'bad.csv'; (Get-Content -LiteralPath $script:CSV | Select-Object -Skip 1) | Set-Content -LiteralPath $bad -Encoding utf8; $script:BAD = $bad }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', $script:PAYLOAD, '-Manifest', (Join-Path $sb 'bad.csv'), '-BackupRoot', $bkroot, '-Commit') })
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T13'; Title = '复制后目标哈希不符（第2项 mirror files.txt）→ 状态不明 exit 2 + 停后续'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-FaultInjectPostCopy', '2', '-Commit') })
+        ExpExit = @(2); Exp = @{ 'main|Launcher\files.txt' = 'AFTER'; 'mirror|Launcher\files.txt' = 'THIRD' } }
+
+    @{ Id = 'T14'; Title = 'staged 预校验后被改（第2次）→ 拒绝复制 exit 3 + 停后续'
+        Setup = { Reset-Sandbox; $t = Join-Path $sb 'p_t14'; Copy-Item (Join-Path $cfg 'payload') $t -Recurse -Force; $script:P14 = $t }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', (Join-Path $sb 'p_t14'), '-Manifest', $script:CSV, '-BackupRoot', $bkroot, '-FaultInjectStagedBeforeCopy', '2', '-Commit') })
+        ExpExit = @(3); Exp = @{ 'main|Launcher\files.txt' = 'AFTER' } }
+
+    @{ Id = 'T15'; Title = '非沙箱根 + 故障注入 → 注入被守卫归零（DryRun exit 0、零写入）'
+        Setup = { Initialize-GuardRoot }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $guard, '-SkipMirror', '-Payload', $script:PAYLOAD, '-Manifest', $script:CSV, '-BackupRoot', $bkroot, '-FaultInjectPostCopy', '2', '-FaultInjectCopyThrow', '1', '-FaultInjectCopyThrowAfterWrite', '1', '-FaultInjectStagedBeforeCopy', '1', '-FaultInjectBackupThrow', '1') })
+        ExpExit = @(0); Exp = $null
+        Check = { Assert-GuardRootUnchanged } }
+
+    @{ Id = 'T16'; Title = '复制抛异常（第2次，复制前）→ exit 3，第3项起绝不写入'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-FaultInjectCopyThrow', '2', '-Commit') })
+        ExpExit = @(3); Exp = @{ 'main|Launcher\files.txt' = 'AFTER' } }
+
+    @{ Id = 'T17'; Title = '复制抛异常（第5次 = main pack1）→ exit 3，第6–8项保持 BEFORE'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-FaultInjectCopyThrow', '5', '-Commit') })
+        ExpExit = @(3); Exp = New-After @{
+            'main|updates\package\pack20250523.pack1' = 'BEFORE'
+            'mirror|updates\package\pack20250523.pack1' = 'BEFORE'
+            'main|updates\package\pack20250523.pack1.chunks' = 'BEFORE'
+            'mirror|updates\package\pack20250523.pack1.chunks' = 'BEFORE' } }
+
+    @{ Id = 'T18'; Title = '备份阶段抛异常（第2次）→ 整体中止、零写入'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-FaultInjectBackupThrow', '2', '-Commit') })
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T19'; Title = '回滚后目标哈希不符（第2项 main sig）→ 状态不明 exit 2 + 停后续'
+        Setup = { Reset-Sandbox }
+        Pre = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk05'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-FaultInjectPostCopy', '2', '-Commit') })
+        ExpExit = @(2); Exp = New-After @{ 'main|Launcher\files.txt' = 'BEFORE'; 'main|Launcher\files.txt.sig' = 'THIRD' } }
+
+    @{ Id = 'T20'; Title = '回滚时目标被占用（mirror files.txt）→ 拒绝回滚、现场不动（仍全 AFTER）'
+        Setup = { Reset-Sandbox }
+        Pre = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        AfterPre = { $script:GLOBALLOCK = [IO.File]::Open((Join-Path $mir 'Launcher\files.txt'), 'Open', 'Read', 'None') }
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk05'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-Commit') })
+        PostAction = { if ($script:GLOBALLOCK) { $script:GLOBALLOCK.Dispose(); $script:GLOBALLOCK = $null } }
+        ExpExit = @(1); Exp = $allAfter }
+
+    @{ Id = 'T21'; Title = '复制异常但目标已达 AFTER（第2次）→ exit 5 + 第3项起绝不写入'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-FaultInjectCopyThrowAfterWrite', '2', '-Commit') })
+        ExpExit = @(5); Exp = @{ 'main|Launcher\files.txt' = 'AFTER'; 'mirror|Launcher\files.txt' = 'AFTER' } }
+
+    @{ Id = 'T22'; Title = '回滚异常但目标已达 BEFORE（第2次）→ exit 5 + 第3项起仍 AFTER'
+        Setup = { Reset-Sandbox }
+        Pre = @(@{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk05'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-FaultInjectRollbackThrowAfterWrite', '2', '-Commit') })
+        ExpExit = @(5); Exp = New-After @{ 'main|Launcher\files.txt' = 'BEFORE'; 'main|Launcher\files.txt.sig' = 'BEFORE' } }
+
+    @{ Id = 'T23'; Title = '清单 before_bytes 被改（哈希=before 但字节数不符）→ THIRD_STATE、零写入'
+        Setup = { Reset-Sandbox; $f = Join-Path $sb 'bad_before_bytes.csv'; $rr = Import-Csv -LiteralPath $script:CSV
+                   foreach ($x in $rr) { if ($x.rel_path -eq 'Launcher\files.txt') { $x.before_bytes = [string]([int64]$x.before_bytes - 1) } }
+                   $rr | Export-Csv -LiteralPath $f -NoTypeInformation -Encoding utf8; $script:BAD2 = $f }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', $script:PAYLOAD, '-Manifest', (Join-Path $sb 'bad_before_bytes.csv'), '-BackupRoot', $bkroot, '-Commit') })
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T23b'; Title = '清单 after_bytes 与 staged 不符 → staged 预校验即拒绝、零写入'
+        Setup = { Reset-Sandbox; $f = Join-Path $sb 'bad_after_bytes.csv'; $rr = Import-Csv -LiteralPath $script:CSV
+                   foreach ($x in $rr) { if ($x.rel_path -eq 'Launcher\files.txt.sig') { $x.after_bytes = [string]([int64]$x.after_bytes + 1) } }
+                   $rr | Export-Csv -LiteralPath $f -NoTypeInformation -Encoding utf8; $script:BAD3 = $f }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $main, '-MirrorRoot', $mir, '-Payload', $script:PAYLOAD, '-Manifest', (Join-Path $sb 'bad_after_bytes.csv'), '-BackupRoot', $bkroot, '-Commit') })
+        ExpExit = @(1); Exp = @{} }
+
+    @{ Id = 'T24'; Title = '现役缺失 → DryRun 提示 MISSING、Commit 正常新建（两次 exit 0）'
+        Setup = { Reset-Sandbox; Remove-Item -LiteralPath (Join-Path $mir 'Launcher\files.txt.sig') -Force }
+        Run = @(@{ Target = 'apply'; Args = $ADR },
+                @{ Target = 'apply'; Args = $ADR + @('-Commit') })
+        ExpExit = @(0, 0)
+        ExpMid = @(@{ 'mirror|Launcher\files.txt.sig' = 'MISSING' }, $null)
+        Exp = $allAfter }
+
+    @{ Id = 'T25'; Title = '沙箱内 -NoAtomic 直写仍可用：Commit→回滚结果与原子路径一致'
+        Setup = { Reset-Sandbox }
+        Run = @(@{ Target = 'apply'; Args = $ADR + @('-NoAtomic', '-Commit') },
+                @{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk25'), '-Root', $main, '-MirrorRoot', $mir, '-Manifest', $script:CSV, '-NoAtomic', '-Commit') })
+        ExpExit = @(0, 0)
+        AfterRun = @{ 0 = { $null = Save-LatestBackup 'bk25' } }
+        Exp = @{} }
+
+    @{ Id = 'T26'; Title = '正式路径保护：非沙箱根 + -NoAtomic + Commit → 拒绝执行（exit 1、零写入）'
+        Setup = { Initialize-GuardRoot }
+        Run = @(@{ Target = 'apply'; Args = @('-Root', $guard, '-SkipMirror', '-Payload', $script:PAYLOAD, '-Manifest', $script:CSV, '-BackupRoot', $bkroot, '-NoAtomic', '-Commit') })
+        ExpExit = @(1); Exp = $null
+        Check = { Assert-GuardRootUnchanged } }
+
+    @{ Id = 'T27'; Title = '正式路径保护：非沙箱根 + -NoAtomic 回滚 → 拒绝执行（exit 1、零写入）'
+        Setup = { Initialize-GuardRoot }
+        Run = @(@{ Target = 'rollback'; Args = @('-BackupDir', (Join-Path $keep 'bk05'), '-Root', $guard, '-SkipMirror', '-Manifest', $script:CSV, '-NoAtomic', '-Commit') })
+        ExpExit = @(1); Exp = $null
+        Check = { Assert-GuardRootUnchanged } }
+)
+
+$res = Invoke-CaseSet $CASES
+
+# ================================================================ 汇总
+"`n#### 汇总 ####"
+$total = $res.Total; $failCnt = $res.Fail
+"  用例总数 = $total"
+"  通过     = $($total - $failCnt)"
+"  失败     = $failCnt"
+if ($failCnt -gt 0) {
+    "  失败清单："
+    foreach ($r in ($res.Results | Where-Object { -not $_.Pass })) { "    - $($r.Id)  $($r.Title)  （$($r.Fails.Count) 条断言失败）" }
+}
+
+# 生产哈希前后对照
+$prodAfter = Get-ProdSnapshot
+$prodDiff = 0
+$outRows = @()
+"`n---- 生产分发面哈希前后对照（证明测试零写入）----"
+foreach ($rp in $PROD_WATCH) {
+    $b = $script:PROD_BEFORE[$rp]; $a = $prodAfter[$rp]
+    $same = ($b.sha -eq $a.sha) -and ($b.bytes -eq $a.bytes) -and ($b.mtime -eq $a.mtime)
+    if (-not $same) { $prodDiff++ }
+    "  {0,-52} {1}  sha 前={2} 后={3}  bytes 前={4} 后={5}" -f $rp, $(if($same){'一致'}else{'变化!'}), $b.sha.Substring(0,12), $a.sha.Substring(0,12), $b.bytes, $a.bytes
+    $outRows += [pscustomobject]@{
+        path = $rp
+        before_sha = $b.sha; before_bytes = $b.bytes; before_mtime = $b.mtime
+        after_sha = $a.sha;  after_bytes = $a.bytes;  after_mtime = $a.mtime
+        same = ($b.sha -eq $a.sha -and $b.bytes -eq $a.bytes)
+    }
+}
+$outRows | Export-Csv -LiteralPath (Join-Path $pkg 'PROD-HASH.csv') -NoTypeInformation -Encoding utf8
+"  生产变化条目 = $prodDiff"
+
+$verdict = ($failCnt -eq 0 -and $prodDiff -eq 0)
+"`n总判定 = $(if($verdict){'PASS'}else{'FAIL'})   （失败用例=$failCnt，生产变化=$prodDiff）"
+"#### 测试结束 $(Get-Date -Format s) ####"
+Stop-Transcript | Out-Null
+
+if ($verdict) { exit 0 } else { exit 1 }

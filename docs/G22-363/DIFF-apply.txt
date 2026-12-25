@@ -1,0 +1,109 @@
+warning: in the working copy of 'D:\G22_CENTER\07_Deploy\G22-362\apply.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.\apply.ps1', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-362\\apply.ps1" "b/.\\apply.ps1"
+index 45e7cdf..d429d8d 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-362\\apply.ps1"
++++ "b/.\\apply.ps1"
+@@ -1,5 +1,11 @@
+ # -*- coding: utf-8 -*-
+-# G22-362 R2 客户端分发包 —— 应用脚本（默认 DryRun，绝不自动落生产）
++# G22-363 R2 客户端分发包 —— 应用脚本（默认 DryRun，绝不自动落生产）
++#
++# 363 相对 362 的唯一改动（G22-363 §三「正式路径保护」）：
++#   G8 **正式路径不得用 -NoAtomic 绕过原子替换**：-NoAtomic 仅在 -Root 含 `_sandbox` 时允许；
++#      非沙箱根（含正式生产路径）带 -NoAtomic 一律拒绝执行（throw，退出码 1），零写入。
++#      沙箱测试所需的直写对比能力（T25）保留，不受影响。
++#   其余 G1–G7 逻辑与 362 逐条相同。
+ #
+ # 只处理 4 个分发件：
+ #   Launcher\files.txt
+@@ -19,6 +25,7 @@
+ #      与 -FaultInjectCopyThrow / -FaultInjectBackupThrow / -FaultInjectStagedBeforeCopy / -FaultInjectPostCopy 一样仅沙箱生效。
+ #   G6 汇总与退出码：0 全部完成 / 2 状态不明 / 3 未写入 / 4 未处理（已停止）/ 5 异常但已成（后续已停止）。
+ #   G7 全脚本已逐条自查，除「本行已 ALREADY_AFTER 跳过」外无任何 continue。
++#   G9（363）替换动作增加 3 次重试：仅重试同目录 rename，不重做复制、不放宽校验（3 次仍失败即按异常停止）。
+ #
+ # 用法：
+ #   pwsh -NoProfile -File apply.ps1                       # DryRun
+@@ -45,8 +52,31 @@ param(
+ )
+ 
+ $ErrorActionPreference = 'Stop'
++
++function Replace-Atomic([string]$tmp, [string]$target) {
++    # 同目录原子替换：优先进程内 rename（.NET），不经 Move-Item 提供程序
++    if ([IO.File]::Exists($target)) {
++        try { [IO.File]::Replace($tmp, $target, $null); return }
++        catch { if (-not [IO.File]::Exists($tmp)) { throw } }
++    }
++    [IO.File]::Move($tmp, $target, $true)
++}
+ $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+ 
++# ---------- G8 正式路径保护（最先执行，任何读写之前） ----------
++$sandboxMode = ($Root -like '*_sandbox*')
++if ($NoAtomic -and -not $sandboxMode) {
++    throw ("正式路径保护：-NoAtomic 只允许在沙箱根（路径含 _sandbox）使用；" +
++           "正式/生产路径必须走「临时文件 + 双达标校验 + 原子替换」，不得绕过。拒绝执行：$Root")
++}
++$prodLike = @('D:\g22\_newshop\server', 'D:\G22_CENTER\01_Server\Production')
++foreach ($pl in $prodLike) {
++    if ($Root.StartsWith($pl, [StringComparison]::OrdinalIgnoreCase)) {
++        if ($NoAtomic) { throw "正式路径保护：检测到生产根 $pl，禁止 -NoAtomic。拒绝执行：$Root" }
++        "  [守卫] 检测到生产根（$pl）：仅允许原子替换路径$(if(-not $Commit){'；当前 DryRun 只读'})"
++    }
++}
++
+ function Get-Sha256([string]$Path) {
+     if (-not (Test-Path -LiteralPath $Path)) { return $null }
+     try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
+@@ -72,7 +102,6 @@ $gotKey = (($gotRel | Sort-Object) -join ';')
+ $expKey = (($expectRel | Sort-Object) -join ';')
+ if ($gotKey -ne $expKey) { throw "清单相对路径集合与本次四文件范围不符：$($gotRel -join ', ')" }
+ 
+-$sandboxMode = ($Root -like '*_sandbox*')
+ $injectUsed = $FaultInjectStagedBeforeCopy -or $FaultInjectPostCopy -or $FaultInjectCopyThrow -or $FaultInjectCopyThrowAfterWrite -or $FaultInjectBackupThrow
+ if ((-not $sandboxMode) -and $injectUsed) {
+     $FaultInjectStagedBeforeCopy = 0; $FaultInjectPostCopy = 0; $FaultInjectCopyThrow = 0
+@@ -83,13 +112,13 @@ if ($injectUsed -and $sandboxMode) {
+     "  [故障注入] stagedBeforeCopy=$FaultInjectStagedBeforeCopy postCopy=$FaultInjectPostCopy copyThrow=$FaultInjectCopyThrow copyThrowAfterWrite=$FaultInjectCopyThrowAfterWrite backupThrow=$FaultInjectBackupThrow（仅沙箱）"
+ }
+ 
+-"==== G22-362 R2 分发包 apply ===="
++"==== G22-363 R2 分发包 apply ===="
+ "  模式      : $(if ($Commit) { 'COMMIT（真写）' } else { 'DryRun（只读校验）' })"
+ "  写入方式  : $(if ($NoAtomic) { '直写（-NoAtomic，窗口较大）' } else { '临时文件 + 校验 + 原子替换' })"
+ "  主根      : $Root"
+ "  镜像根    : $(if ($SkipMirror) { '(跳过)' } else { $MirrorRoot })"
+ "  payload   : $Payload"
+-"  备份根    : $BackupRoot\$stamp`_G22-362-R2"
++"  备份根    : $BackupRoot\$stamp`_G22-363-R2"
+ ""
+ 
+ # ---------- 1. staged 预校验（存在 + 尺寸 + 哈希） ----------
+@@ -149,7 +178,7 @@ if (-not $Commit) {
+ }
+ 
+ # ---------- 3. 备份（任何异常 → 中止，此时生产零写入） ----------
+-$bkDir = Join-Path $BackupRoot "$stamp`_G22-362-R2"
++$bkDir = Join-Path $BackupRoot "$stamp`_G22-363-R2"
+ New-Item -ItemType Directory -Force -Path $bkDir | Out-Null
+ "`n---- 3) 备份现役文件 → $bkDir ----"
+ $bIdx = 0
+@@ -209,7 +238,15 @@ for ($i = 0; $i -lt $plan.Count; $i++) {
+                     throw "临时件校验未达 after（$tSha/$tSz），拒绝替换目标（目标保持原样）"
+                 }
+                 $phase = '替换'
+-                Move-Item -LiteralPath $tmp -Destination $p.target -Force
++                # G9 替换重试：Move-Item 覆盖偶尔会因外部扫描/短时占用返回 ERROR_ALREADY_EXISTS，
++                # 只重试「同目录 rename」这一原子动作（最多 3 次、间隔 200ms），不重做复制；
++                # 3 次仍失败 → 按原异常路径 throw，后续停止，绝不带病继续。
++                $movErr = $null
++                for ($tryN = 1; $tryN -le 3; $tryN++) {
++                    try { Replace-Atomic $tmp $p.target; $movErr = $null; break }
++                    catch { $movErr = $_; if ($tryN -lt 3) { Start-Sleep -Milliseconds 200 } }
++                }
++                if ($null -ne $movErr) { throw $movErr }
+             }
+             # 注入点 1：写入已完成但落盘内容被合成地改坏（模拟「复制成功、哈希不符」）
+             if ($FaultInjectPostCopy -eq $copyIdx) {
