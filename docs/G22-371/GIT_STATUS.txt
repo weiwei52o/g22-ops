@@ -18,3 +18,13 @@ G22-371 三方 HEAD 与提交状态
 
 ---- 提交后补记 ----
   （提交完成后由第二次提交写入最终 SHA）
+
+---- 提交后补记（2026-12-25 18:41 实测）----
+  本地 main : ff6bd49bbab64ebf13e633a5f6753b05e7598a8a（G22-371 材料首提交，14 文件 575 行新增）
+  Gitea main: ff6bd49bbab64ebf13e633a5f6753b05e7598a8a（push 27dcecc..ff6bd49 成功；ls-remote 一致）
+  GitHub    : 27e2331c8ca9a3124b42472c3e1726456e8c5aa7（仍落后，BLOCKED）
+  镜像自动尝试: last_update=2026/12/25 18:41:27（push 后自动触发）；手动 POST push_mirrors-sync → HTTP 422
+  镜像错误原文: performPush(code) failed: remote address is not allowed: migration/cloning from github.com is not allowed.
+  处置: 未改 NAS 配置（/etc/hosts、app.ini 均未触碰），沿用 368 的 N1/N2 方案待授权
+  本文件定稿为第二轮提交（HEAD 会再前移一格；本文件不能自指自身提交号）
+  强推/改写历史: 无
