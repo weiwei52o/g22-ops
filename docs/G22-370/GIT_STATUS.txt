@@ -27,3 +27,8 @@ G22-370 三方 HEAD 对照
 [5] 纪律确认
     - 未 force push、未改写历史、未删除任何提交/分支。
     - Gitea 保持 Private，GitHub 保持 Public 只读镜像，分工不变。
+
+[6] 本文件提交说明
+    材料提交 = 6818f4c（15 文件）；补 HASHES/GIT_STATUS = a6c6f49；GIT_STATUS 定稿为纯文档补提交（本条内容）。
+    因此"最终 main HEAD"= 本文件所在提交；本地与 Gitea 始终同值，GitHub 仍停在 27e2331（BLOCKED）。
+    纯文档提交不改变任何验收结论，也不改变生产状态。
