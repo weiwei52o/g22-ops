@@ -1,10 +1,10 @@
-# G22-383 SHA256 清单  生成 2026-12-25 22:41:03
+# G22-383 SHA256 清单  生成 2026-12-25 22:47:16
 # 路径相对 <DEPLOY-ROOT>\G22-383\
 0CB7FBBD（前 8 位；完整值仅本地保留）        7706 B  REPORT_383.md
 7010E176（前 8 位；完整值仅本地保留）        6352 B  TEST_REPORT.md
 24119F48（前 8 位；完整值仅本地保留）        3606 B  ROLLBACK_PLAN.md
 1654ADA4（前 8 位；完整值仅本地保留）       34962 B  DIFF.txt
-02BCB4B4（前 8 位；完整值仅本地保留）        2748 B  CHECK_383.txt
+6532D3EC（前 8 位；完整值仅本地保留）        2748 B  CHECK_383.txt
 FA5C6A5E（前 8 位；完整值仅本地保留）        8894 B  src\guard_block_382.txt
 CC4C64C9（前 8 位；完整值仅本地保留）       13962 B  src\guard_block_v2.txt
 51EB4DCD（前 8 位；完整值仅本地保留）       11955 B  make_v2_core.ps1
@@ -31,7 +31,18 @@ F2E532EA（前 8 位；完整值仅本地保留）       21504 B  work\bin\guard
 2C8E0444（前 8 位；完整值仅本地保留）        2581 B  EVIDENCE\03-guardtest-v1.txt
 D34B01B9（前 8 位；完整值仅本地保留）        2676 B  EVIDENCE\03-guardtest-v2.txt
 BFC218F1（前 8 位；完整值仅本地保留）        1276 B  EVIDENCE\04-d2-acl.txt
-02BCB4B4（前 8 位；完整值仅本地保留）        2748 B  EVIDENCE\05-check383.txt
+6532D3EC（前 8 位；完整值仅本地保留）        2748 B  EVIDENCE\05-check383.txt
 1F0B1571（前 8 位；完整值仅本地保留）        3689 B  EVIDENCE\06-sandbox-apply-rollback.txt
+BD5EF97A（前 8 位；完整值仅本地保留）        8525 B  REPORT_383_DEPLOY.md
+01406DC5（前 8 位；完整值仅本地保留）        6012 B  deploy_run_383.ps1
+94549F6E（前 8 位；完整值仅本地保留）        3208 B  postcheck_383.ps1
+0A700C62（前 8 位；完整值仅本地保留）        1904 B  EVIDENCE\07-apply383-dryrun_20261225_224454.txt
+3EF9390F（前 8 位；完整值仅本地保留）        2410 B  EVIDENCE\07-apply383-commit_20261225_224454.txt
+CEC5253D（前 8 位；完整值仅本地保留）        7322 B  EVIDENCE\09-deploy-run-20261225_224454.txt
+F5187FFA（前 8 位；完整值仅本地保留）        2001 B  EVIDENCE\10-post-deploy-readonly_20261225_224516.txt
+B0695CB6（前 8 位；完整值仅本地保留）        6102 B  EVIDENCE\11-post-deploy-regression.txt
+1FB1F854（前 8 位；完整值仅本地保留）      183134 B  backup\20261225_224454\default.aspx.BAK
+6DC589E5（前 8 位；完整值仅本地保留）       43010 B  backup\20261225_224454\dl.aspx.BAK
+081C776F（前 8 位；完整值仅本地保留）       20239 B  backup\20261225_224454\dlzip.aspx.BAK
 
-# 条目=33  缺失=0
+# 条目=44  缺失=0

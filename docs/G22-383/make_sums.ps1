@@ -11,8 +11,16 @@ $list = @(
   'work\bin\guardtest_383_v1.exe', 'work\bin\guardtest_383_v2.exe',
   'EVIDENCE\00-core-v2.txt', 'EVIDENCE\01-build.txt', 'EVIDENCE\02-compile.txt',
   'EVIDENCE\03-guardtest-v1.txt', 'EVIDENCE\03-guardtest-v2.txt', 'EVIDENCE\04-d2-acl.txt',
-  'EVIDENCE\05-check383.txt', 'EVIDENCE\06-sandbox-apply-rollback.txt'
+  'EVIDENCE\05-check383.txt', 'EVIDENCE\06-sandbox-apply-rollback.txt',
+  # ---- 部署阶段（2026-12-25 22:44）新增 ----
+  'REPORT_383_DEPLOY.md', 'deploy_run_383.ps1', 'postcheck_383.ps1',
+  'EVIDENCE\07-apply383-dryrun_20261225_224454.txt', 'EVIDENCE\07-apply383-commit_20261225_224454.txt',
+  'EVIDENCE\09-deploy-run-20261225_224454.txt',
+  'EVIDENCE\10-post-deploy-readonly_20261225_224516.txt',
+  'EVIDENCE\11-post-deploy-regression.txt',
+  'backup\20261225_224454\default.aspx.BAK', 'backup\20261225_224454\dl.aspx.BAK', 'backup\20261225_224454\dlzip.aspx.BAK'
 )
+# 注意：CHECK_SELFCHECK.txt / GIT_STATUS.txt 为每次重写型证据，不纳入清单
 $rows = New-Object System.Collections.Generic.List[string]
 $rows.Add("# G22-383 SHA256 清单  生成 $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')")
 $rows.Add('# 路径相对 <DEPLOY-ROOT>\G22-383\')

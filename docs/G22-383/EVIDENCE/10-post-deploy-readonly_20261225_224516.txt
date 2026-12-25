@@ -1,0 +1,50 @@
+G22-383 部署后只读证据  2026-12-25 22:45:16
+
+==== _gm_auth.log ====
+  大小=1935 B  行数=36  SHA256=B9E298E0（前 8 位；完整值仅本地保留）
+  --- 末 6 行 ---
+    2026-12-25 22:00:22 | dlzip | no-cookie | ip=<LOOPBACK>
+    2026-12-25 22:00:40 | dlzip | no-cookie | ip=<LOOPBACK>
+    2026-12-25 22:00:40 | dlzip | bad-cookie | ip=<LOOPBACK>
+    2026-12-25 22:00:40 | dlzip | no-cookie | ip=<LOOPBACK>
+    2026-12-25 22:44:54 | dlzip | no-cookie | ip=<LOOPBACK>
+    2026-12-25 22:44:55 | dlzip | no-cookie | ip=<LOOPBACK>
+  --- 敏感字段扫描 ---
+    'pass' 出现 0 次
+    'Pass' 出现 0 次
+    'cookie' 出现 15 次
+    'Cookie' 出现 0 次
+    'token' 出现 0 次
+    'Token' 出现 0 次
+    'pwd' 出现 0 次
+    'pwd=' 出现 0 次
+    'Wangxin' 出现 0 次
+  --- 每行字段结构（应为 时间|tag|事件|ip=…）---
+    不含 ip= 或格式异常行数=36
+
+==== state.tsv ====
+  存在 0 B  行数=0  SHA256=E3B0C442（前 8 位；完整值仅本地保留）
+  状态目录内容：
+    state.tsv  0 B
+
+==== ACL（部署后终态）====
+  <JUNCTION-SERVER>\server_gmsecret\_gmfail BUILTIN\IIS_IUSRS:(OI)(CI)(RX)
+                                                 IIS APPPOOL\DefaultAppPool:(OI)(CI)(M)
+                                                 BUILTIN\Administrators:(OI)(CI)(F)
+                                                 NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+  
+  已成功处理 1 个文件; 处理 0 个文件时失败
+
+==== 站点配置中 dlzip 相关（解释 403 是否既有）====
+  web.config 6439 B
+    含 'authorization' = False
+    含 'deny' = False
+    含 'dlzip' = False
+    含 '<location' = True
+    含 'requestFiltering' = True
+    含 'hiddenSegments' = False
+  dlzip.aspx 内出现 403/Forbidden = True / False
+
+==== 服务与应用池（只读）====
+  W3SVC=Running
+  ERROR ( hresult:80004001, message:未能生成项目输出。  尚未实现   )

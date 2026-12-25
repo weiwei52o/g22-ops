@@ -1,0 +1,98 @@
+G22-383 部署后回归复跑 + 生产页核心块提取校验  2026-12-25 22:45:46
+
+==== 1. check_383.ps1 ====
+G22-383 候选包自检  2026-12-25 22:45:46  根=<DEPLOY-ROOT>\G22-383
+
+---- A. 候选件与基线（1-12）----
+   1. PASS  候选件存在 payload\gm\default.aspx
+   2. PASS  候选哈希=登记值 default.aspx
+   3. PASS  构建基线副本=382 现役哈希 default.aspx
+   4. PASS  候选体积大于基线 default.aspx（183134 -> 188202）
+   5. PASS  候选件存在 payload\gm\dl.aspx
+   6. PASS  候选哈希=登记值 dl.aspx
+   7. PASS  构建基线副本=382 现役哈希 dl.aspx
+   8. PASS  候选体积大于基线 dl.aspx（43010 -> 48078）
+   9. PASS  候选件存在 payload\gm\dlzip.aspx
+  10. PASS  候选哈希=登记值 dlzip.aspx
+  11. PASS  构建基线副本=382 现役哈希 dlzip.aspx
+  12. PASS  候选体积大于基线 dlzip.aspx（20239 -> 25307）
+---- B. 编码与结构（13-24）----
+  13. PASS  候选页未新增 CRLF default.aspx（候选=3 基线=3）
+  14. PASS  BOM 与基线一致 default.aspx（候选=False 基线=False）
+  15. PASS  v2 核心整块就位且唯一 default.aspx（命中 1 次）
+  16. PASS  379 旧核心已不存在 default.aspx（命中 0 次）
+  17. PASS  候选页未新增 CRLF dl.aspx（候选=4 基线=4）
+  18. PASS  BOM 与基线一致 dl.aspx（候选=False 基线=False）
+  19. PASS  v2 核心整块就位且唯一 dl.aspx（命中 1 次）
+  20. PASS  379 旧核心已不存在 dl.aspx（命中 0 次）
+  21. PASS  候选页未新增 CRLF dlzip.aspx（候选=2 基线=2）
+  22. PASS  BOM 与基线一致 dlzip.aspx（候选=False 基线=False）
+  23. PASS  v2 核心整块就位且唯一 dlzip.aspx（命中 1 次）
+  24. PASS  379 旧核心已不存在 dlzip.aspx（命中 0 次）
+---- C. 补丁内容与语义（25-33）----
+  25. PASS  v2 核心字符数与哈希=登记值（12608 字符）
+  26. PASS  state.tsv 仍为 tab 分隔四字段、行以 LF 结尾（Append('\t')×3 + Append('\n')×1）
+  27. PASS  D1 签名 = GmFailWrite(map, keepKey)（仍为 private static）
+  28. PASS  D1 满额判定使用 GMFAIL_MAX_ENTRIES（200）
+  29. PASS  D1 淘汰时跳过本次变更项（keepKey 出现 >=3 处且带 continue 保护）
+  30. PASS  D2 常量与 gate 字段就位
+  31. PASS  D2 可写性探测函数就位
+  32. PASS  D2 失败标记函数就位
+  33. PASS  D2 读成功后再做可写性探测（fail-state-ro）
+---- D. 测试与证据（34-38）----
+  34. PASS  v1/v2 两个测试程序均已编译（csc 4.8）
+  35. PASS  v2 测试全通过（SUMMARY pass=35 fail=0）
+  36. PASS  v1 未打补丁时确有多项失败（对照证据）
+  37. PASS  T18 目录权限拒绝实测 PASS
+  38. PASS  DIFF.txt 存在且核心删除行=10（实际 10）
+
+CHECK 383 结论：FAIL=0  通过=38/38
+exit=0
+
+==== 2. guardtest_383_v2.exe 部署后复跑 ====
+==== T1–T11：G22-379 原 18 项回归 ====
+PASS  T1 连错 4 次不锁定（计数=4）
+PASS  T1 第 5 次触发锁定，剩余 300 秒
+PASS  T1 触发后计数归零、锁定级别=1
+PASS  T2 退避序列 5/10/20/30/30 分钟（实测 299/600/1200/1800/1799 秒）
+PASS  T3 认证成功清空该 IP 记录与锁定
+PASS  T4 状态文件损坏 => fail-closed（fail-corrupt:badfields:line1）
+PASS  T4 损坏时本机回环仍放行（管理员恢复通道）
+PASS  T5 12 线程并发失败无丢失（锁定级别=2 余数=2，期望 2/2）
+PASS  T5 并发后无临时文件残留（0 个）
+PASS  T6 IPv4-mapped 归一
+PASS  T6 <LOOPBACK-V6> 归一为 <LOOPBACK>
+PASS  T6 IPv6 zone-id 剥离并小写
+PASS  T6 仅回环豁免
+PASS  T7 回环 10 次失败不计数、不落盘
+PASS  T8 条目上限生效（实际 200 行 ≤ 200）
+PASS  T9 过期锁定记录被回收、正常计数保留
+PASS  T10 空文件视为空状态，不误判损坏
+PASS  T11 状态目录缺失 => fail-closed（fail-corrupt:nodir）
+==== T12–T15：D1 条目上限 200 / 201 / 淘汰优先级 / 并发混合 ====
+PASS  T12 前置：种子 200 条已落盘（200）
+PASS  T12 满额 200 后新增第 201 个 IP 仍被持久化（在库=True）
+PASS  T12 写入后行数仍 ≤ 200（200）
+PASS  T13 满额下新 IP 连错 5 次仍触发锁定（级别=1 余数=0）
+PASS  T14 淘汰先丢空闲记录、保留有效计数（空闲在库=False 新增在库=True 行数=200）
+PASS  T15 IPv4/IPv6 混合 10 线程并发新增无丢失（缺失=0 行数=200）
+PASS  T15 并发后无临时文件残留（0 个）
+==== T16–T20：D2 写失败 fail-closed / 权限拒绝 / 损坏恢复 / 审计区分 ====
+PASS  T16 文件被占用时写盘失败有审计标记（persist-write:IOException）
+PASS  T16 写失败即按锁定处理（lockSec=300 秒）
+PASS  T16 写失败后该来源被拒（why=fail-persist:persist-write:IOException 剩 300 秒）
+PASS  T16 写失败时回环仍可进（管理员恢复通道）
+PASS  T17 只读状态文件写失败按锁定处理（persist-write:UnauthorizedAccessException / 300s）
+PASS  T17 只读状态文件导致其他来源同样 fail-closed（why=fail-persist:persist-write:UnauthorizedAccessException）
+NOTE  T18 目录不可写场景由 run_d2_acl.ps1（提权 deny ACL）单独执行
+PASS  T19 损坏 => fail-closed，修复为空状态后立即恢复（前=True 后=False）
+PASS  T19 修复后计数恢复正常（fails=1）
+PASS  T20 状态损坏走 corrupt: 前缀且按锁定处理（corrupt:badfields:line1 / 1800s）
+PASS  T20 两类失败在审计中可区分（persist- vs corrupt:）
+SUMMARY pass=35 fail=0
+exit=0
+
+==== 3. 生产页核心块提取校验 ====
+  default.aspx: 起始索引=10894  提取块SHA256=CC4C64C9（前 8 位；完整值仅本地保留）  PASS 与受测核心逐字一致
+  dl.aspx: 起始索引=6060  提取块SHA256=CC4C64C9（前 8 位；完整值仅本地保留）  PASS 与受测核心逐字一致
+  dlzip.aspx: 起始索引=4730  提取块SHA256=CC4C64C9（前 8 位；完整值仅本地保留）  PASS 与受测核心逐字一致
