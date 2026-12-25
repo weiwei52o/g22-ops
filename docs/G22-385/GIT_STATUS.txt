@@ -1,0 +1,13 @@
+G22-385 Git 三端状态（2026-12-25 23:3x）
+==========================================
+本地 HEAD    : 881201fc12053a8c02dc3ff91999aa702c531e1b  [G22-385] 两条引用断链最小修正候选包（缺失 mint 目标 76->74），未部署
+Gitea main   : 881201fc12053a8c02dc3ff91999aa702c531e1b  （已 push，5c9c446..881201f，普通推送，无 force）
+GitHub main  : fe05849eb3d93cf926b0126eaa69d7d03956d626  BLOCKED —— 镜像同步失败
+   mirror: https://github.com/weiwei52o/g22-ops.git  sync_on_commit=True  interval=10m
+   last_update=2026-12-25 23:04:23
+   last_error=performPush(code) failed: PushToExternal failed: push failed: fatal: Authentication failed for 'https://github.com/weiwei52o/g22-ops.git/'
+   归因：GitHub 侧 PAT 鉴权失效（凭据由用户维护，助手不读取、不导出、不记录）
+   影响范围：fe05849、5c9c446（384 补记）与 881201f（本轮）均未同步到 GitHub；Gitea 主仓内容完整
+提交内容：docs/G22-385/ 12 文件（REPORT_385.md、5 个脚本、SHA256SUMS.txt、EVIDENCE\01–05），入库前脱敏自检 0 命中
+红线遵守：普通 push、未 force、未改写历史、未改 Gitea/GitHub 侧镜像配置
+EOF
