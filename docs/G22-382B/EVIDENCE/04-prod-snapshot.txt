@@ -1,0 +1,29 @@
+G22-382 生产中三页与安全资产只读快照  2026-12-25 22:20:46
+  default.aspx  183134 B  1FB1F854（前 8 位；完整值仅本地保留）  mtime=2026-12-25 20:46:37
+  dl.aspx  43010 B  6DC589E5（前 8 位；完整值仅本地保留）  mtime=2026-12-25 20:46:37
+  dlzip.aspx  20239 B  081C776F（前 8 位；完整值仅本地保留）  mtime=2026-12-25 20:46:37
+  IsAdmin=True
+  W3SVC=Running  WAS=Running  w3wp=5884
+  --- appcmd 站点/应用池（只读）
+  site:   SITE "mabinogi-web" (id:2,bindings:http/*:18085:,state:Started)
+  app:    APP "mabinogi-web/" (applicationPool:DefaultAppPool)
+  siteLevel applicationDefaults.applicationPool = ""（IIS 无此节点，恒为空——即 379 原断言缺陷根因）
+  --- 页面 ACL（只读）
+  [<SERVER-ROOT>\wwwroot\web\gm]
+    <SERVER-ROOT>\wwwroot\web\gm BUILTIN\Administrators:(I)(F)
+                                                      BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                                                      NT AUTHORITY\SYSTEM:(I)(F)
+                                                      NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                      NT AUTHORITY\Authenticated Users:(I)(M)
+                                                      NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+                                                      BUILTIN\Users:(I)(RX)
+                                                      BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    
+    已成功处理 1 个文件; 处理 0 个文件时失败
+  [<SERVER-ROOT>\wwwroot\web\gm\default.aspx]
+    <SERVER-ROOT>\wwwroot\web\gm\default.aspx BUILTIN\Administrators:(I)(F)
+                                                                   NT AUTHORITY\SYSTEM:(I)(F)
+                                                                   NT AUTHORITY\Authenticated Users:(I)(M)
+                                                                   BUILTIN\Users:(I)(RX)
+    
+    已成功处理 1 个文件; 处理 0 个文件时失败

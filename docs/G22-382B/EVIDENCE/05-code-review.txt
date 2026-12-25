@@ -1,0 +1,330 @@
+G22-382 GM 登录安全模块代码审查取证  2026-12-25 22:20:45
+说明：以下为生产页原文按行号抽取，仅用于审计定位；不含口令、Cookie、Token 明文。
+
+======== default.aspx （共 2786 行） ========
+---- AllowClean/IpAllowed（白名单解析 + fail-closed）  [61-93] ----
+   61:     // 20261225 G22-373：gm.allow.txt 含 # 注释行；整串按逗号切分会把注释文字粘到首个 IP 上（<LOOPBACK> 永远匹配不到）
+   62:     // 先按行去注释/去空行再拼成纯 CSV，语义不变（空文件/全注释 => 空串 => fail-closed 拒绝）
+   63:     static string AllowClean(string s)
+   64:     {
+   65:         if (string.IsNullOrEmpty(s)) return "";
+   66:         StringBuilder b = new StringBuilder();
+   67:         string[] lines = s.Replace("\r", "").Split('\n');
+   68:         foreach (string ln in lines)
+   69:         {
+   70:             string t = ln.Trim();
+   71:             if (t.Length == 0) continue;
+   72:             if (t.StartsWith("#")) continue;
+   73:             if (b.Length > 0) b.Append(',');
+   74:             b.Append(t);
+   75:         }
+   76:         return b.ToString();
+   77:     }
+   78:     static bool IpAllowed()
+   79:     {
+   80:         string allow = AllowClean(GmSecret("gm.allow.txt"));
+   81:         if (allow.Length == 0) { GmAuthLog("deny-noallow", "default"); return false; }   // 20261225 G22-372：fail-closed，白名单缺失/为空/读取失败一律拒绝（原为 fail-open）
+   82:         string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
+   83:         if (ip == "<LOOPBACK-V6>") ip = "<LOOPBACK>";
+   84:         if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
+   85:         foreach (string s in allow.Split(','))
+   86:         {
+   87:             string t = s.Trim();
+   88:             if (t.Length == 0) continue;
+   89:             if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
+   90:             else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
+   91:         }
+   92:         return false;
+   93:     }
+---- LogSafe/GmAuthLog（审计字段清洗 + 双落点）  [103-134] ----
+  103:     // 20261225 G22-372：审计写入失败不再静默吞掉 —— 主落点失败退到 ASP.NET 编译目录(必可写)，再失败留 AUTHLOG_ERR 并通过 Trace 暴露
+  104:     static string AUTHLOG_ERR = "";
+  105:     // 20261225 G22-378：审计字段清洗 —— 去掉 CR/LF/竖线（防止换行伪造日志记录、防竖线破坏字段分隔），并限长（防超长输入撑爆单行/文件）
+  106:     static string LogSafe(string s, int max)
+  107:     {
+  108:         if (s == null) return "";
+  109:         s = s.Replace("\r", "").Replace("\n", "").Replace("|", "/");
+  110:         if (s.Length > max) s = s.Substring(0, max) + "~";
+  111:         return s;
+  112:     }
+  113:     static void GmAuthLog(string result, string tag)
+  114:     {
+  115:         string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + LogSafe(tag, 32) + " | " + LogSafe(result, 64) + " | ip=" + LogSafe(Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress), 64) + "\r\n";   // 20261225 G22-378：全部字段先清洗再落盘
+  116:         try
+  117:         {
+  118:             System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"), line, Encoding.UTF8);
+  119:             return;
+  120:         }
+  121:         catch (Exception ex1)
+  122:         {
+  123:             try
+  124:             {
+  125:                 System.IO.File.AppendAllText(System.IO.Path.Combine(System.Web.HttpRuntime.CodegenDir, "g22_gm_auth.log"), line, Encoding.UTF8);
+  126:                 AUTHLOG_ERR = "主审计目录不可写，已退到 CodegenDir（" + ex1.GetType().Name + "）";
+  127:             }
+  128:             catch (Exception ex2)
+  129:             {
+  130:                 AUTHLOG_ERR = "审计双落点均失败（" + ex1.GetType().Name + " / " + ex2.GetType().Name + "）";
+  131:                 System.Diagnostics.Trace.TraceError("G22-372 GM 审计写入失败: " + AUTHLOG_ERR);
+  132:             }
+  133:         }
+  134:     }    string Token()
+---- Same/Token/Authed（口令比较与会话凭据）  [94-102] ----
+   94:     static bool Same(string a, string b)
+   95:     {
+   96:         if (a == null) a = "";
+   97:         if (b == null) b = "";
+   98:         if (a.Length != b.Length) return false;
+   99:         int diff = 0;
+  100:         for (int i = 0; i < a.Length; i++) diff |= (a[i] ^ b[i]);
+  101:         return diff == 0;
+  102:     }
+---- 锁核心：常量与路径  [245-262] ----
+  245:     // ===== 20261225 G22-379：GM 失败锁定统一核心（落盘持久化 + 原子替换 + fail-closed）=====
+  246:     // 设计要点（三页逐字相同，便于核对；不用 App_Code 是为了避免一次改动触发全站重编译）：
+  247:     // 1) 状态落盘 server_gmsecret\_gmfail\state.tsv，应用池回收/站点重启后锁定状态保留；
+  248:     // 2) 读改写全程在命名互斥体 G22_GM_FAIL_MUTEX 内，临时文件 + File.Replace 原子替换（并发不丢计数、不会读到半截文件）；
+  249:     // 3) 文件在但解析失败、或状态目录不存在 => fail-closed（本机回环 <LOOPBACK> 除外），不能靠"删半行/改一行"绕过；
+  250:     // 4) 连错 5 次触发锁定，首次 5 分钟，之后 5/10/20/30 分钟指数退避，上限 30 分钟 —— 不会永久锁死；
+  251:     // 5) <LOOPBACK> 永远豁免计数与锁定：这是管理员恢复通道（配套 clear_gm_fail.ps1）。
+  252:     const int GMFAIL_THRESHOLD = 5;
+  253:     const int GMFAIL_BASE_MIN = 5;
+  254:     const int GMFAIL_MAX_MIN = 30;
+  255:     const int GMFAIL_MAX_ENTRIES = 200;
+  256:     const int GMFAIL_STALE_HOURS = 24;
+  257:     static readonly object GMFAIL_LOCK = new object();
+  258:     static System.Threading.Mutex gmFailMutex = null;
+  259: 
+  260:     class GmFailRec { public int Fails; public int LockCount; public long Until; }
+  261: 
+  262:     static string GmFailPath() { return System.IO.Path.Combine(System.IO.Path.Combine(GmDir(), "_gmfail"), "state.tsv"); }
+---- 锁核心：IP 归一与回环豁免  [264-275] ----
+  264:     static string GmIpNorm(string ip)
+  265:     {
+  266:         if (ip == null) return "";
+  267:         ip = ip.Trim();
+  268:         if (ip.Length == 0) return "";
+  269:         if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
+  270:         int z = ip.IndexOf('%');
+  271:         if (z > 0) ip = ip.Substring(0, z);
+  272:         if (ip == "<LOOPBACK-V6>") ip = "<LOOPBACK>";
+  273:         return ip.ToLowerInvariant();
+  274:     }
+  275:     static bool GmIpExempt(string nip) { return nip == "<LOOPBACK>"; }
+---- 锁核心：读（损坏判定）  [284-313] ----
+  284:     static bool GmFailRead(System.Collections.Generic.Dictionary<string, GmFailRec> map, out string err)
+  285:     {
+  286:         map.Clear(); err = "";
+  287:         string p = GmFailPath();
+  288:         string dir = System.IO.Path.GetDirectoryName(p);
+  289:         try { if (!System.IO.Directory.Exists(dir)) { err = "nodir"; return false; } }
+  290:         catch (Exception ex) { err = "statdir:" + ex.GetType().Name; return false; }
+  291:         try { if (!System.IO.File.Exists(p)) return true; }
+  292:         catch (Exception ex) { err = "stat:" + ex.GetType().Name; return false; }
+  293:         try
+  294:         {
+  295:             string all = System.IO.File.ReadAllText(p, new System.Text.UTF8Encoding(false));
+  296:             string[] lines = all.Replace("\r", "").Split('\n');
+  297:             for (int i = 0; i < lines.Length; i++)
+  298:             {
+  299:                 string ln = lines[i];
+  300:                 if (ln.Length == 0) continue;
+  301:                 string[] f = ln.Split('\t');
+  302:                 if (f.Length != 4 || f[0].Length == 0) { err = "badfields:line" + (i + 1); return false; }
+  303:                 int fails; int lc; long until;
+  304:                 if (!int.TryParse(f[1], out fails) || fails < 0) { err = "badfails:line" + (i + 1); return false; }
+  305:                 if (!int.TryParse(f[2], out lc) || lc < 0) { err = "badlockcount:line" + (i + 1); return false; }
+  306:                 if (!long.TryParse(f[3], out until) || until < 0) { err = "baduntil:line" + (i + 1); return false; }
+  307:                 GmFailRec r = new GmFailRec(); r.Fails = fails; r.LockCount = lc; r.Until = until;
+  308:                 map[f[0]] = r;
+  309:             }
+  310:             return true;
+  311:         }
+  312:         catch (Exception ex) { err = "read:" + ex.GetType().Name; return false; }
+  313:     }
+---- 锁核心：写（原子替换 + 200 条上限）  [316-343] ----
+  316:     static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map)
+  317:     {
+  318:         string p = GmFailPath();
+  319:         long stale = DateTime.UtcNow.AddHours(-GMFAIL_STALE_HOURS).Ticks;
+  320:         System.Text.StringBuilder b = new System.Text.StringBuilder();
+  321:         int n = 0;
+  322:         foreach (System.Collections.Generic.KeyValuePair<string, GmFailRec> kv in map)
+  323:         {
+  324:             GmFailRec r = kv.Value;
+  325:             if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期记录顺手回收
+  326:             if (n >= GMFAIL_MAX_ENTRIES) break;
+  327:             b.Append(kv.Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+  328:             n++;
+  329:         }
+  330:         string tmp = p + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
+  331:         try
+  332:         {
+  333:             System.IO.File.WriteAllText(tmp, b.ToString(), new System.Text.UTF8Encoding(false));
+  334:             if (System.IO.File.Exists(p)) System.IO.File.Replace(tmp, p, null);   // 同目录同卷，替换保留目标 ACL
+  335:             else System.IO.File.Move(tmp, p);
+  336:             return "";
+  337:         }
+  338:         catch (Exception ex)
+  339:         {
+  340:             try { if (System.IO.File.Exists(tmp)) System.IO.File.Delete(tmp); } catch (Exception) { }
+  341:             return "write:" + ex.GetType().Name;
+  342:         }
+  343:     }
+---- 锁核心：查锁 / 记失败 / 清零  [346-418] ----
+  346:     static bool GmFailLocked(string nip, out int remainSec, out string why)
+  347:     {
+  348:         remainSec = 0; why = "";
+  349:         if (GmIpExempt(nip)) return false;
+  350:         System.Threading.Mutex m = GmFailMutex();
+  351:         bool got = false;
+  352:         try { got = m.WaitOne(3000); } catch (Exception) { got = false; }
+  353:         try
+  354:         {
+  355:             System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+  356:             string err;
+  357:             if (!GmFailRead(map, out err)) { why = "fail-corrupt:" + err; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+  358:             GmFailRec r;
+  359:             if (map.TryGetValue(nip, out r) && r.Until > DateTime.UtcNow.Ticks)
+  360:             {
+  361:                 long left = (r.Until - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
+  362:                 remainSec = (int)(left < 1 ? 1 : left);
+  363:                 why = "locked";
+  364:                 return true;
+  365:             }
+  366:             return false;
+  367:         }
+  368:         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+  369:     }
+  370: 
+  371:     // 记一次失败：lockSec>0 表示刚刚触发（或继续处于）锁定；err 非空表示落盘异常
+  372:     static void GmFailRegister(string nip, out int lockSec, out string err)
+  373:     {
+  374:         lockSec = 0; err = "";
+  375:         if (GmIpExempt(nip)) return;
+  376:         System.Threading.Mutex m = GmFailMutex();
+  377:         bool got = false;
+  378:         try { got = m.WaitOne(5000); } catch (Exception) { got = false; }
+  379:         try
+  380:         {
+  381:             System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+  382:             string rerr;
+  383:             if (!GmFailRead(map, out rerr)) { err = "corrupt:" + rerr; lockSec = GMFAIL_MAX_MIN * 60; return; }
+  384:             GmFailRec r;
+  385:             if (!map.TryGetValue(nip, out r)) { r = new GmFailRec(); map[nip] = r; }
+  386:             r.Fails = r.Fails + 1;
+  387:             if (r.Fails >= GMFAIL_THRESHOLD)
+  388:             {
+  389:                 r.Fails = 0;
+  390:                 r.LockCount = r.LockCount + 1;
+  391:                 int min = GMFAIL_BASE_MIN;
+  392:                 for (int i = 1; i < r.LockCount && min < GMFAIL_MAX_MIN; i++) min = min * 2;
+  393:                 if (min > GMFAIL_MAX_MIN) min = GMFAIL_MAX_MIN;
+  394:                 r.Until = DateTime.UtcNow.AddMinutes(min).Ticks;
+  395:                 lockSec = min * 60;
+  396:             }
+  397:             err = GmFailWrite(map);
+  398:             if (err.Length > 0) { err = "persist-" + err; }
+  399:         }
+  400:         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+  401:     }
+  402: 
+  403:     // 认证成功：清掉该 IP 的计数与锁定（同时把 lockCount 归零，避免历史放大）
+  404:     static void GmFailClear(string nip)
+  405:     {
+  406:         if (GmIpExempt(nip)) return;
+  407:         System.Threading.Mutex m = GmFailMutex();
+  408:         bool got = false;
+  409:         try { got = m.WaitOne(5000); } catch (Exception) { got = false; }
+  410:         try
+  411:         {
+  412:             System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+  413:             string rerr;
+  414:             if (!GmFailRead(map, out rerr)) return;   // 损坏时不清（保持 fail-closed），由 clear_gm_fail.ps1 人工处理
+  415:             if (map.Remove(nip)) GmFailWrite(map);
+  416:         }
+  417:         finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+  418:     }
+---- 登录处理（锁定→比对→清零/计数→审计）  [436-459] ----
+  436:         if (op == "login")
+  437:         {
+  438:             string ip = GmIpNorm(Convert.ToString(Request.UserHostAddress));
+  439:             int lockRemain = 0; string lockWhy = "";
+  440:             if (GmFailLocked(ip, out lockRemain, out lockWhy))   // 20261225 G22-379：锁定状态改为落盘读取（应用池回收/站点重启后仍生效）
+  441:             {
+  442:                 GmAuthLog("login-locked:" + lockWhy + ":" + (lockRemain / 60 + 1) + "min", "default");
+  443:                 Response.Write(LoginHtml(lockWhy.StartsWith("fail-corrupt") ? "登录状态文件异常，已按安全策略临时拒绝（请用本机 <LOOPBACK> 进入并清理 _gm_fail）" : ("密码连错太多次，已锁定，约 " + (lockRemain / 60 + 1) + " 分钟后再试")));
+  444:                 return;
+  445:             }
+  446:             if (GMPASS.Length > 0 && Same(F("pw"), GMPASS))
+  447:             {
+  448:                 GmFailClear(ip);   // 20261225 G22-379：登录成功清零计数与锁定
+  449:                 GmAuthLog("login-ok", "default");   // 20261225 G22-378：登录成功留审计（只记结果/IP，不记口令、Cookie、Token）
+  450:                 HttpCookie c = new HttpCookie(COOKIE, Token());
+  451:                 c.Expires = DateTime.Now.AddHours(12); c.HttpOnly = true; c.Path = "/gm"; c.SameSite = System.Web.SameSiteMode.Lax;
+  452:                 Response.Cookies.Add(c);
+  453:                 Response.Redirect("default.aspx"); return;
+  454:             }
+  455:             int lockSec = 0; string perr = "";
+  456:             GmFailRegister(ip, out lockSec, out perr);   // 20261225 G22-379：失败计数落盘（5 次触发，5/10/20/30 分钟指数退避）
+  457:             GmAuthLog("login-bad" + (lockSec > 0 ? ":locked" + (lockSec / 60) + "min" : "") + (perr.Length > 0 ? ":" + perr : ""), "default");
+  458:             Response.Write(LoginHtml(lockSec > 0 ? ("密码不对，本 IP 已锁定 " + (lockSec / 60) + " 分钟") : ("密码不对（同一 IP 连错 " + GMFAIL_THRESHOLD + " 次开始锁定）"))); return;
+  459:         }
+
+======== dl.aspx （共 828 行） ========
+---- dl 登录处理（同源锁定 + Cookie 7 天）  [512-539] ----
+  512:     if (Request.Form["pw"] != null)
+  513:     {
+  514:         string dlip = GmIpNorm(Convert.ToString(Request.UserHostAddress));
+  515:         int dlRemain = 0; string dlWhy = "";
+  516:         if (GmFailLocked(dlip, out dlRemain, out dlWhy))   // 20261225 G22-379：与 default 同源锁定
+  517:         {
+  518:             GmAuthLog("login-locked:" + dlWhy, "dl");
+  519:             Response.StatusCode = 403;
+  520:             Response.Write(dlWhy.StartsWith("fail-corrupt") ? "登录状态文件异常，已临时拒绝（请用本机 <LOOPBACK> 进入并清理 _gm_fail）" : ("已锁定，约 " + (dlRemain / 60 + 1) + " 分钟后再试"));
+  521:             return;
+  522:         }
+  523:         if (GMPASS.Length > 0 && Same(Request.Form["pw"], GMPASS))
+  524:         {
+  525:             HttpCookie ck = new HttpCookie(COOKIE, Token());
+  526:             ck.Expires = DateTime.Now.AddDays(7);
+  527:             ck.Path = "/gm";
+  528:             ck.HttpOnly = true;
+  529:             ck.SameSite = System.Web.SameSiteMode.Lax;
+  530:             Response.Cookies.Add(ck);
+  531:             GmFailClear(dlip);   // 20261225 G22-379：成功清零
+  532:             GmAuthLog("login-ok", "dl");
+  533:             Response.Redirect("/gm/dl.aspx");
+  534:             return;
+  535:         }
+  536:         int dlLock = 0; string dlErr = "";
+  537:         GmFailRegister(dlip, out dlLock, out dlErr);   // 20261225 G22-379：失败计数落盘
+  538:         GmAuthLog("login-fail" + (dlLock > 0 ? ":locked" + (dlLock / 60) + "min" : "") + (dlErr.Length > 0 ? ":" + dlErr : ""), "dl");
+  539:     }
+
+======== dlzip.aspx （共 414 行） ========
+---- dlzip 三态（无 Cookie 不计数 / 错 Cookie 计数 / 通过清零）  [349-372] ----
+  349:     if (!IpAllowed()) { GmAuthLog("deny-ip", "dlzip"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
+  350:     string zipip = GmIpNorm(Convert.ToString(Request.UserHostAddress));
+  351:     int zipRemain = 0; string zipWhy = "";
+  352:     if (GmFailLocked(zipip, out zipRemain, out zipWhy))   // 20261225 G22-379：与 default/dl 同源锁定
+  353:     {
+  354:         GmAuthLog("login-locked:" + zipWhy, "dlzip");
+  355:         Response.StatusCode = 403; Response.Write(zipWhy.StartsWith("fail-corrupt") ? "state-file-bad" : "locked"); return;
+  356:     }
+  357:     if (!Authed())
+  358:     {
+  359:         HttpCookie zc = Request.Cookies[COOKIE];
+  360:         if (zc != null && zc.Value != null && zc.Value.Length > 0)
+  361:         {
+  362:             int zLock = 0; string zErr = "";
+  363:             GmFailRegister(zipip, out zLock, out zErr);   // 20261225 G22-379：带了错 Cookie 才算无效凭据尝试；无 Cookie 属未登录，不计数
+  364:             GmAuthLog("bad-cookie" + (zLock > 0 ? ":locked" : "") + (zErr.Length > 0 ? ":" + zErr : ""), "dlzip");
+  365:         }
+  366:         else GmAuthLog("no-cookie", "dlzip");
+  367:         Response.StatusCode = 403; Response.Write("no auth"); return;
+  368:     }
+  369:     GmFailClear(zipip);   // 20261225 G22-379：有效 Cookie 通过即清零
+  370:     string code = (Request["c"] ?? "").Trim();
+  371:     if (code.Length < 8 || code.Length > 32) { Response.StatusCode = 400; Response.Write("bad code"); return; }
+  372:     bool ok = false;

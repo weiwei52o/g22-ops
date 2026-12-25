@@ -1,0 +1,6 @@
+G22-382 三端 HEAD 核对（提交前基线）  2026-12-25 22:20:55
+  本地 HEAD      = 425b0634（前 8 位；完整值仅本地保留）
+  本地 状态      = 
+  Gitea main     = 425b0634（前 8 位；完整值仅本地保留）
+  push_mirror    = remote=https://github.com/weiwei52o/g22-ops.git last_update=12/25/2026 22:15:57 last_error=
+  GitHub main    = 425b0634（前 8 位；完整值仅本地保留）  ([G22-381] 报告补收尾实测（HEAD 8b9f966 / GitHub 镜像已同步）+ 清单重算)
