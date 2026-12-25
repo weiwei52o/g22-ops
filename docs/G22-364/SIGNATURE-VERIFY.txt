@@ -1,0 +1,14 @@
+== G22-364 verify ==
+  [PASS] payload files.txt  177797 B  7B2639660FC6F0A1A6CE3F35E2331E7E47730D9B49E474BE29EEED2984523EDA
+  [PASS] payload files.txt.sig  344 B  4DD3B44F0AC081013C03790419FCD50C8D0603B31F79DA55C6AA6F434972CAA9
+  [PASS] payload npcinfo.china.txt  71648 B  C9ACBFF1F304DC0BBA4E5319F1F0C0B7682E22CE1A20F2D247D2E5EC9D746D59
+  [PASS] 签名有效（launcher 公钥，version=1.5.99，manifest sha256=7b2639660fc6f0a1a6ce3f35e2331e7e47730d9b49e474be29eeed2984523eda）
+  [PASS] 篡改负例：改 1 字节后验签 False（预期）
+  entries=1639  mismatches=0
+  [PASS] 清单 ↔ 实体 1639 条一致（含 R3-b 实体覆盖模拟）
+  [状态] npcinfo updates\data\local\xml\npcinfo.china.txt       BEFORE
+  [状态] files   Launcher\files.txt                             BEFORE
+  [状态] sig     Launcher\files.txt.sig                         BEFORE
+  [PASS] version.txt = 1.5.99（本包不升版本，符合预期）
+失败项 = 0
+verify PASS

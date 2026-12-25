@@ -1,0 +1,220 @@
+=== G22-364 沙箱测试 ===
+time   : 2026-12-25 12:07:24
+pkg    : D:\G22_CENTER\07_Deploy\G22-364
+sandbox: C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox
+[PASS] T01 apply DryRun 预检通过且零写入
+      exit=0 (期望 0)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T01\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T01\staged
+      | mode    : DRYRUN
+      | sandbox : True   version.txt 期望 1.5.99
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       BEFORE
+      |   [files  ] Launcher\files.txt                             BEFORE
+      |   [sig    ] Launcher\files.txt.sig                         BEFORE
+      | [DRYRUN] 预检通过；未写入任何项。退出码 0
+[PASS] T02 apply -Commit 三项写入并达 AFTER
+      exit=0 (期望 0)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       BEFORE
+      |   [files  ] Launcher\files.txt                             BEFORE
+      |   [sig    ] Launcher\files.txt.sig                         BEFORE
+      | backup  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\root\_backups\20261225_120724_G22-364
+      |   [写入] updates\data\local\xml\npcinfo.china.txt
+      |   [写入] Launcher\files.txt
+      |   [写入] Launcher\files.txt.sig
+      | --- 结果 ---
+      |   [npcinfo] DONE
+      |   [files  ] DONE
+      |   [sig    ] DONE
+      | 退出码 0（全部达到 AFTER）
+[PASS] T03 重复 apply -Commit 幂等（ALREADY_AFTER）
+      exit=0 (期望 0)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       ALREADY_AFTER
+      |   [files  ] Launcher\files.txt                             ALREADY_AFTER
+      |   [sig    ] Launcher\files.txt.sig                         ALREADY_AFTER
+      | backup  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\root\_backups\20261225_120725_G22-364
+      |   [跳过] updates\data\local\xml\npcinfo.china.txt 已是 AFTER
+      |   [跳过] Launcher\files.txt 已是 AFTER
+      |   [跳过] Launcher\files.txt.sig 已是 AFTER
+      | --- 结果 ---
+      |   [npcinfo] ALREADY_AFTER
+      |   [files  ] ALREADY_AFTER
+      |   [sig    ] ALREADY_AFTER
+      | 退出码 0（全部达到 AFTER）
+[PASS] T04 rollback -Commit 三项回 BEFORE
+      exit=0 (期望 0)
+      | == G22-364 rollback ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\root
+      | source  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\rollback
+      | mode    : COMMIT
+      |   [sig    ] Launcher\files.txt.sig                         AFTER
+      |   [files  ] Launcher\files.txt                             AFTER
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       AFTER
+      |   [回滚] Launcher\files.txt.sig
+      |   [回滚] Launcher\files.txt
+      |   [回滚] updates\data\local\xml\npcinfo.china.txt
+      | --- 结果 ---
+      |   [sig    ] DONE
+      |   [files  ] DONE
+      |   [npcinfo] DONE
+      | 退出码 0（全部回到 BEFORE）
+[PASS] T05 重复 rollback 幂等（ALREADY_BEFORE）
+      exit=0 (期望 0)
+      | == G22-364 rollback ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\root
+      | source  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T02\rollback
+      | mode    : COMMIT
+      |   [sig    ] Launcher\files.txt.sig                         ALREADY_BEFORE
+      |   [files  ] Launcher\files.txt                             ALREADY_BEFORE
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       ALREADY_BEFORE
+      |   [跳过] Launcher\files.txt.sig 已是 BEFORE
+      |   [跳过] Launcher\files.txt 已是 BEFORE
+      |   [跳过] updates\data\local\xml\npcinfo.china.txt 已是 BEFORE
+      | --- 结果 ---
+      |   [sig    ] ALREADY_BEFORE
+      |   [files  ] ALREADY_BEFORE
+      |   [npcinfo] ALREADY_BEFORE
+      | 退出码 0（全部回到 BEFORE）
+[PASS] T06 暂存缺件 → 预检失败退出 1，零写入
+      exit=1 (期望 1)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T06\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T06\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      | [预检失败] 暂存缺失: npcinfo.china.txt
+      | [COMMIT] 预检失败，未写入任何项，退出码 1
+[PASS] T07 暂存哈希不符 → 预检失败退出 1，零写入
+      exit=1 (期望 1)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T07\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T07\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      | [预检失败] 暂存哈希不符[files.txt] 期望 7B2639660FC6F0A1A6CE3F35E2331E7E47730D9B49E474BE29EEED2984523EDA 实际 B374363358F5E0B2DA0AB826C7B4415CE725C16138E380CB2077FB762F1295C8
+      | [COMMIT] 预检失败，未写入任何项，退出码 1
+[PASS] T08 目标第三种哈希 → 预检失败退出 1，零写入
+      exit=1 (期望 1)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T08\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T08\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      | [预检失败] 目标哈希为第三种状态[Launcher\files.txt] 43ECD567A78DCF7ADDC71759B341BEB81323BAEDA981810EDBF5D4CF6FCB86E1
+      | [COMMIT] 预检失败，未写入任何项，退出码 1
+[PASS] T09 version.txt 不符 → 预检失败退出 1
+      exit=1 (期望 1)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T09\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T09\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      | [预检失败] version.txt=1.5.98 与预期 1.5.99 不符（本包不升版本，预检必须相同）
+      | [COMMIT] 预检失败，未写入任何项，退出码 1
+[PASS] T10 第2项复制异常 → 立即停止，第3项未写入
+      exit=5 (期望 5)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T10\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T10\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       BEFORE
+      |   [files  ] Launcher\files.txt                             BEFORE
+      |   [sig    ] Launcher\files.txt.sig                         BEFORE
+      | backup  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T10\root\_backups\20261225_120727_G22-364
+      |   [写入] updates\data\local\xml\npcinfo.china.txt
+      |   [异常] Launcher\files.txt: Exception calling "Replace" with "3" argument(s): "The process cannot access the file because it is being used by another process."
+      |   [停止] 后续项不再处理
+      | --- 结果 ---
+      |   [npcinfo] DONE
+      |   [files  ] NOT_WRITTEN
+      |   [sig    ] UNTOUCHED
+      | 退出码 5（部分已写入后停止）
+[PASS] T11 第1项异常 → 退出 3，第2/3项未写入
+      exit=3 (期望 3)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T11\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T11\staged
+      | mode    : COMMIT
+      | sandbox : True   version.txt 期望 1.5.99
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       BEFORE
+      |   [files  ] Launcher\files.txt                             BEFORE
+      |   [sig    ] Launcher\files.txt.sig                         BEFORE
+      | backup  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T11\root\_backups\20261225_120728_G22-364
+      |   [异常] updates\data\local\xml\npcinfo.china.txt: Exception calling "Replace" with "3" argument(s): "The process cannot access the file because it is being used by another process."
+      |   [停止] 后续项不再处理
+      | --- 结果 ---
+      |   [npcinfo] NOT_WRITTEN
+      |   [files  ] UNTOUCHED
+      |   [sig    ] UNTOUCHED
+      | 退出码 3（异常后未写入任何项）
+[PASS] T12 回滚第2项异常 → 停止，npcinfo 保持 AFTER
+      exit=5 (期望 5)
+      | == G22-364 rollback ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T12\root
+      | source  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T12\rollback
+      | mode    : COMMIT
+      |   [sig    ] Launcher\files.txt.sig                         AFTER
+      |   [files  ] Launcher\files.txt                             AFTER
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       AFTER
+      |   [回滚] Launcher\files.txt.sig
+      |   [异常] Launcher\files.txt: Exception calling "Replace" with "3" argument(s): "The process cannot access the file because it is being used by another process."
+      |   [停止] 后续项不再处理
+      | --- 结果 ---
+      |   [sig    ] DONE
+      |   [files  ] NOT_WRITTEN
+      |   [npcinfo] UNTOUCHED
+      | 退出码 5（部分已回滚后停止）
+[PASS] T13 回滚件哈希不符 → 退出 1，三项保持 AFTER
+      exit=1 (期望 1)
+      | == G22-364 rollback ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T13\root
+      | source  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T13\rollback
+      | mode    : COMMIT
+      | [预检失败] 回滚件哈希不符: files.txt.BEFORE
+      | 未写入任何项，退出码 1
+[PASS] T14 正式前缀路径 -NoAtomic 被拒绝（exit=1）
+      | [守卫] 目标根位于正式分发面：D:\G22_CENTER\01_Server\Production
+      | [31;1mException: [0mD:\G22_CENTER\07_Deploy\G22-364\apply.ps1:46[0m
+      | [31;1m[0m[36;1mLine |[0m
+      | [31;1m[0m[36;1m[36;1m  46 | [0m     [36;1mthrow "正式路径不允许 -NoAtomic（原子替换必须保留）：$Root"[0m
+      | [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+      | [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1m正式路径不允许 -NoAtomic（原子替换必须保留）：D:\G22_CENTER\01_Server\Production\_master_g22-364_guardtest[0m
+[PASS] T15 正式前缀路径 DryRun 打印 [守卫] 并预检失败退出 1（exit=1）
+      | [守卫] 目标根位于正式分发面：D:\G22_CENTER\01_Server\Production
+      | == G22-364 apply ==
+      | root    : D:\G22_CENTER\01_Server\Production\_master_g22-364_guardtest
+      | staged  : D:\G22_CENTER\07_Deploy\G22-364\payload
+      | mode    : DRYRUN
+      | sandbox : False   version.txt 期望 1.5.99
+      | [预检失败] root 不存在: D:\G22_CENTER\01_Server\Production\_master_g22-364_guardtest
+      | [预检失败] 目标缺失: updates\data\local\xml\npcinfo.china.txt
+      | [预检失败] 目标缺失: Launcher\files.txt
+      | [预检失败] 目标缺失: Launcher\files.txt.sig
+      | [DRYRUN] 预检失败，未写入任何项，退出码 1
+[FAIL] NEG-01 故意错误期望（exit 期望 9）应被判 FAIL
+      exit=0 (期望 9)
+      | == G22-364 apply ==
+      | root    : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T16\root
+      | staged  : C:\Users\youyou\AppData\Local\Temp\g22-364_sandbox\T16\staged
+      | mode    : DRYRUN
+      | sandbox : True   version.txt 期望 1.5.99
+      |   [npcinfo] updates\data\local\xml\npcinfo.china.txt       BEFORE
+      |   [files  ] Launcher\files.txt                             BEFORE
+      |   [sig    ] Launcher\files.txt.sig                         BEFORE
+      | [DRYRUN] 预检通过；未写入任何项。退出码 0
+      !! 退出码 0 != 期望 9
+[PASS] T16 负例自检：断言确实能报 FAIL
+--- 汇总 ---
+用例数 = 16   PASS = 16   FAIL = 0
+LOG: D:\G22_CENTER\07_Deploy\G22-364\SANDBOX-TESTS.log
