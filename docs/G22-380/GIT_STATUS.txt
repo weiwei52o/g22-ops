@@ -1,0 +1,21 @@
+G22-380 Git 状态记录
+时间：2026-12-25 21:10（本地 UTC+8）
+
+一、本轮起点（开工时实测）
+  本地 HEAD                        = 567e6d95（前 8 位；完整值仅本地保留）
+  Gitea main                       = 567e6d95（前 8 位；完整值仅本地保留）（一致）
+  GitHub（weiwei52o/g22-ops）main   = 27e2331c（前 8 位；完整值仅本地保留）
+  工作区                          = clean（git status --porcelain 无输出）
+
+二、GitHub 只读镜像
+  状态      = BLOCKED（非本轮操作导致，本轮未改任何镜像/NAS/Gitea 配置）
+  last_update = 2026-12-25 20:53:21
+  last_error  = performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+  结论      = Gitea 出站策略禁止 clone/push github.com，镜像推送无法完成；本地与 Gitea 不受影响。
+
+三、本轮生产侧改动
+  无。生产 6 个 GM 文件 + 5 个 .bak_* 哈希与上一轮部署后基线完全一致（见 EVIDENCE\04-secretdir-acl.txt）。
+  本轮只有 07_Deploy 下的复核脚本与文档改动（rollback_379.ps1 新增 -RemoveState；新增 verify_380.ps1 等）。
+
+四、本轮提交（见下方“提交后”段落）
+  提交主题：[G22-380] 379 候选包最终复核（FAIL=0）与 378 登录审计取证工具

@@ -1,0 +1,26 @@
+G22-380 应用池身份取证（文本行定位） 时间=2026-12-25 21:02:19
+总行数=922
+---- 含 DefaultAppPool 的行 ----
+    132: <add name="DefaultAppPool" />
+    173: <application path="/" applicationPool="DefaultAppPool">
+    193: <applicationDefaults applicationPool="DefaultAppPool" />
+---- applicationPools 段（前后各 3 行） ----
+    131: <applicationPools>
+    132: <add name="DefaultAppPool" />
+    133: <add name="G22Web" />
+    134: <add name="G22Ranking" managedRuntimeVersion="" />
+    135: <applicationPoolDefaults managedRuntimeVersion="v4.0">
+    136: <processModel identityType="ApplicationPoolIdentity" loadUserProfile="true" setProfileEnvironment="false" />
+    137: </applicationPoolDefaults>
+    138: </applicationPools>
+    139: 
+---- 站点 mabinogi-web 段 ----
+    170: </bindings>
+    171: </site>
+    172: <site name="mabinogi-web" id="2" serverAutoStart="true">
+    173: <application path="/" applicationPool="DefaultAppPool">
+    174: <virtualDirectory path="/" physicalPath="<WEB-ROOT-PARENT>\web" />
+    175: </application>
+    176: <application path="/guild" applicationPool="G22Web">
+    177: <virtualDirectory path="/" physicalPath="<JUNCTION-SERVER>\wwwroot\web\guild" />
+    178: </application>

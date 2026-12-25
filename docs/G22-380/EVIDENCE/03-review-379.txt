@@ -1,0 +1,94 @@
+G22-380 复核 时间=2026-12-25 21:01:46 模式=READ-ONLY
+
+---- A. 生产三页基线 / 候选哈希 ----
+  PASS  生产 dl.aspx = 基线（33226 B，4F7A2D3D53D84F5B…）
+  PASS  候选 dl.aspx = 登记候选值（43010 B，6DC589E50992F3EE…）
+  PASS  生产 dl.aspx 尚未被候选覆盖（未部署）
+  PASS  生产 dlzip.aspx = 基线（10369 B，589DB609AEC79D4D…）
+  PASS  候选 dlzip.aspx = 登记候选值（20239 B，081C776FA2855030…）
+  PASS  生产 dlzip.aspx 尚未被候选覆盖（未部署）
+  PASS  生产 default.aspx = 基线（174339 B，7895EE5CA6B5F7F7…）
+  PASS  候选 default.aspx = 登记候选值（183134 B，1FB1F85421579032…）
+  PASS  生产 default.aspx 尚未被候选覆盖（未部署）
+
+---- B. 复跑 G22-379 check_379.ps1 ----
+  PASS  check_379.ps1 exit=0（编译 + 18 单测 + 静态断言）
+
+---- C. 跨进程持久化（新进程读旧进程写的状态 = 应用池回收后仍锁定） ----
+  PASS  跨进程测试宿主编译通过
+    进程1 write x5 -> LOCKED remain=299 why=locked err=
+  PASS  进程1：连错 5 次在进程内触发锁定
+    进程2 read（全新进程）-> LOCKED remain=299 why=locked
+  PASS  进程2（新进程）仍读到锁定状态 => 应用池回收后状态保留
+  PASS  新进程里回环仍放行（OPEN remain=0 why=）
+  PASS  新进程遇到损坏状态 => fail-closed（LOCKED remain=1800 why=fail-corrupt:badfields:line1）
+  PASS  损坏状态下回环依旧放行（恢复通道可用）
+
+---- D. IPv4 / IPv6 / IPv4-mapped 归一化 ----
+  PASS  '<LOOPBACK>' -> <LOOPBACK> / EXEMPT
+  PASS  '::1' -> <LOOPBACK> / EXEMPT
+  PASS  '::ffff:<LOOPBACK>' -> <LOOPBACK> / EXEMPT
+  PASS  '::FFFF:<LOOPBACK>' -> <LOOPBACK> / EXEMPT
+  PASS  '::ffff:<LAN-HOST-B>' -> <LAN-HOST-B> / COUNTED
+  PASS  '<LAN-HOST-B>' -> <LAN-HOST-B> / COUNTED
+  PASS  '  <LAN-HOST-B>  ' -> <LAN-HOST-B> / COUNTED
+  PASS  '2001:DB8::1' -> 2001:db8::1 / COUNTED
+  PASS  '2001:db8::1%eth0' -> 2001:db8::1 / COUNTED
+  PASS  '8.8.8.8' -> 8.8.8.8 / COUNTED
+
+---- E. 回环不可伪造 / dlzip 计数口径（静态断言，E1） ----
+  PASS  dl.aspx 不读取任何客户端可伪造的转发头（命中 0）
+  PASS  dl.aspx 使用 Request.UserHostAddress（服务端给出的连接地址，共 2 处）
+  PASS  dlzip.aspx 不读取任何客户端可伪造的转发头（命中 0）
+  PASS  dlzip.aspx 使用 Request.UserHostAddress（服务端给出的连接地址，共 2 处）
+  PASS  default.aspx 不读取任何客户端可伪造的转发头（命中 0）
+  PASS  default.aspx 使用 Request.UserHostAddress（服务端给出的连接地址，共 3 处）
+  PASS  dlzip：检查/计数/清零各 1 处调用（含定义各计 2 次，实测 2/2/2）
+  PASS  dlzip：凭据 Cookie 名为 g22dl
+  PASS  dlzip：GmFailRegister 位于 Authed() 判定之后（先看是否已登录）
+  PASS  dlzip：计数分支要求存在 g22dl Cookie（无 Cookie 走 no-cookie，不计数）
+  PASS  dlzip：Cookie 为空时明确走 no-cookie 分支（不计数）
+  PASS  dlzip：登录通过（过了 !Authed 分支）后立即 GmFailClear 清零
+  PASS  dl.aspx：锁定检查 / 计数 / 清零三处齐备
+  PASS  default.aspx：锁定检查 / 计数 / 清零三处齐备
+  PASS  default.aspx 旧的进程内 LOGIN_FAIL 字典已移除
+
+---- F. _gmfail ACL 规格演练（临时目录，与 apply_379 同参数） ----
+  PASS  icacls 设置 state.tsv ACL 成功（文件级 M 给应用池）
+  PASS  icacls 设置状态目录 ACL 成功（继承断开 + 最小权限）
+  PASS  非授权主体（当前登录用户）读写 state.tsv 被拒 => 最小权限实际生效
+    -- 目录 --
+    <DEPLOY-ROOT>\G22-380\work\acl_test\_gmfail BUILTIN\IIS_IUSRS:(OI)(CI)(RX)
+    IIS APPPOOL\DefaultAppPool:(OI)(CI)(M)
+    BUILTIN\Administrators:(OI)(CI)(F)
+    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+    Successfully processed 1 files; Failed processing 0 files
+    -- state.tsv --
+    <DEPLOY-ROOT>\G22-380\work\acl_test\_gmfail\state.tsv BUILTIN\IIS_IUSRS:(R)
+    IIS APPPOOL\DefaultAppPool:(M)
+    BUILTIN\Administrators:(F)
+    NT AUTHORITY\SYSTEM:(F)
+    Successfully processed 1 files; Failed processing 0 files
+  PASS  目录 ACL：DefaultAppPool 仅 (OI)(CI)M（无 F）
+  PASS  目录 ACL：SYSTEM 完全控制
+  PASS  目录 ACL：Administrators 完全控制
+  PASS  目录 ACL：IIS_IUSRS 仅 RX
+  PASS  目录 ACL：已断开继承，无 Authenticated Users
+  PASS  state.tsv ACL：DefaultAppPool 仅 M
+  PASS  ACL 演练目录已清理
+
+---- G. 回滚能力（沙箱 + 临时状态目录，不碰生产） ----
+  PASS  沙箱 apply -Commit exit=0（造备份集与候选态）
+  NOTE  备份集 20261225_210148
+  PASS  rollback -Last -Commit -RemoveState exit=0
+  PASS  回滚恢复 dl.aspx 到基线
+  PASS  回滚恢复 dlzip.aspx 到基线
+  PASS  回滚恢复 default.aspx 到基线
+  PASS  rollback -RemoveState 已清理状态目录（含 ACL 载体）
+  PASS  清理前自动备份了 state.tsv
+  PASS  生产 dl.aspx 全程未被动过
+  PASS  生产 dlzip.aspx 全程未被动过
+  PASS  生产 default.aspx 全程未被动过
+  NOTE  沙箱备份集已移入 work\sandbox_backup（不在生产 backup 根）
+
+SUMMARY FAIL=0

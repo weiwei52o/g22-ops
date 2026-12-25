@@ -5,7 +5,10 @@ param(
   [switch]$Restore,
   [switch]$Commit,
   [string]$Stamp,
-  [string]$TargetRoot = '<SERVER-ROOT>\wwwroot\web\gm'
+  [string]$TargetRoot = '<SERVER-ROOT>\wwwroot\web\gm',
+  # G22-380 新增：回滚时可选清掉状态目录（默认保留）。只允许作用于名称为 _gmfail 的目录。
+  [switch]$RemoveState,
+  [string]$StateDir = '<JUNCTION-SERVER>\server_gmsecret\_gmfail'
 )
 $ErrorActionPreference = 'Stop'
 $Out = '<DEPLOY-ROOT>\G22-379'
@@ -64,6 +67,23 @@ foreach ($k in $BASE.Keys) {
   Chk (((Get-FileHash -LiteralPath (Join-Path $TargetRoot $k) -Algorithm SHA256).Hash) -eq $BASE[$k]) "已恢复 $k"
 }
 $rows.Add('  状态目录 _gmfail 保留未删（回滚后三页不再读它；确认无引用后可人工清理）')
+if ($RemoveState) {
+  # 只有确认三页都已回到基线才允许清状态目录，且只清末尾名为 _gmfail 的目录
+  $leaf = Split-Path -Leaf $StateDir.TrimEnd('\')
+  if ($leaf -ne '_gmfail') { Chk $false "状态目录名不是 _gmfail（实际 $leaf）——拒绝清理" }
+  elseif ($fail -gt 0) { Chk $false '三页未全部回到基线——拒绝清理状态目录' }
+  elseif (-not (Test-Path -LiteralPath $StateDir)) { $rows.Add("  NOTE 状态目录不存在，无需清理: $StateDir") }
+  else {
+    $stFile = Join-Path $StateDir 'state.tsv'
+    if (Test-Path -LiteralPath $stFile) {
+      $bk = Join-Path $StateDir ('state.tsv.bak_' + (Get-Date -Format 'yyyyMMdd_HHmmss'))
+      Copy-Item -LiteralPath $stFile -Destination $bk -Force
+      $rows.Add("  已备份状态文件: $bk")
+    }
+    Remove-Item -LiteralPath $StateDir -Recurse -Force
+    Chk (-not (Test-Path -LiteralPath $StateDir)) "已清理状态目录（连同 ACL）: $StateDir"
+  }
+}
 $txt = $rows -join "`r`n"
 $txt | Set-Content -LiteralPath (Join-Path $EvDir ("05-rollback-commit_$Stamp.txt")) -Encoding utf8
 $txt

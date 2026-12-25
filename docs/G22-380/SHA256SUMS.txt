@@ -1,0 +1,15 @@
+5C7C9A74（前 8 位；完整值仅本地保留）  DEPLOY_READINESS.md  4626 B
+21B8A7AF（前 8 位；完整值仅本地保留）  EVIDENCE\02-check379-rerun.txt  2694 B
+78D9AD26（前 8 位；完整值仅本地保留）  EVIDENCE\03-review-379.txt  5299 B
+7917C2D9（前 8 位；完整值仅本地保留）  EVIDENCE\04-secretdir-acl.txt  4413 B
+0DD45738（前 8 位；完整值仅本地保留）  EVIDENCE\04b-apppool-identity.txt  1264 B
+9480E334（前 8 位；完整值仅本地保留）  EVIDENCE\06-rollback-removestate.txt  1040 B
+8986C1B8（前 8 位；完整值仅本地保留）  EVIDENCE\07-authlog-baseline.txt  1770 B
+4FEF0721（前 8 位；完整值仅本地保留）  probe_380_admin.ps1  4181 B
+3B377F84（前 8 位；完整值仅本地保留）  probe_apppool_id.ps1  1238 B
+97377099（前 8 位；完整值仅本地保留）  read_authlog_admin.ps1  2366 B
+66E8DA5C（前 8 位；完整值仅本地保留）  REPORT.md  6789 B
+E543F428（前 8 位；完整值仅本地保留）  REVIEW_379.md  5604 B
+D07BF51D（前 8 位；完整值仅本地保留）  ROLLBACK_PLAN.md  3344 B
+A2342142（前 8 位；完整值仅本地保留）  verify_380.ps1  16209 B
+22079BB8（前 8 位；完整值仅本地保留）  VERIFY_PLAN.md  3881 B
