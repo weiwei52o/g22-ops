@@ -1,0 +1,29 @@
+G22-370 三方 HEAD 对照
+生成时间: 2026-12-25 18:07 (UTC+8)
+仓库: wenwen/g22-ops   分支: main
+
+[1] 本地 D:\G22_CENTER\04_Repository\g22-ops
+    6818f4cd8686a737ca2b7e7367003ee66aa8d364  G22-370: GM凭据外置v2候选包（CSRF双提交/移除?k=/ACL方案），生产零写入待复核
+    上一提交 a8a70d5 (G22-369 GIT_STATUS)
+
+[2] 内网 Gitea http://192.168.1.2:3000/wenwen/g22-ops.git  (Private)
+    git ls-remote refs/heads/main => 6818f4cd8686a737ca2b7e7367003ee66aa8d364
+    push 结果: a8a70d5..6818f4c  main -> main   （普通推送，未 force）
+
+[3] GitHub 公开只读镜像 https://github.com/weiwei52o/g22-ops  (Public)
+    api.github.com commits/main => 27e2331c8ca9a3124b42472c3e1726456e8c5aa7 (2026-12-25 04:47:43)
+    状态: **BLOCKED（未同步）**
+    Gitea push_mirror: remote=https://github.com/weiwei52o/g22-ops.git
+      last_update = 2026-12-25 18:05:48
+      last_error  = performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+
+[4] 结论
+    本地 = Gitea  → 一致（6818f4c）
+    Gitea ≠ GitHub → 不一致（差 27e2331..6818f4c），原因在 NAS 侧 Gitea 的 [migrations] ALLOWED_DOMAINS 未放行 github.com，
+                     属 G22-368「N1/N2」同一故障，本轮未改 NAS 配置（任务书禁止）。
+    因此：**GitHub 侧未见 G22-370 材料**；同时公开镜像上 gm 三页仍是含旧口令的历史版本，
+    口令轮换部署后旧值失效，但镜像同步修复仍需单独授权。
+
+[5] 纪律确认
+    - 未 force push、未改写历史、未删除任何提交/分支。
+    - Gitea 保持 Private，GitHub 保持 Public 只读镜像，分工不变。
