@@ -21,7 +21,8 @@
 
 ## 1. 独立复核方法（不复用 364 结论）
 
-- 自写 `audit.ps1`（只读）：现算三件哈希/字节数/BOM/CRLF/行数；现算生产现役三处哈希；逐条重算 1,639 行清单（size→sha 两段）；自写 canonical 做签名验证与篡改负例；逐行比对 `files.txt`；逐行比对 `npcinfo` 两版；抓三通道快照。
+- 自写 `audit.ps1`（只读）：现算三件哈希/字节数/编码/行数；现算生产现役三处哈希；逐条重算 1,639 行清单（size→sha 两段）；自写 canonical 做签名验证与篡改负例；逐行比对 `files.txt`；逐行比对 `npcinfo` 两版；抓三通道快照。
+- **编码/行数检测口径（G22-366 修订）**：先按 BOM 分型（UTF-8 `EF BB BF` / UTF-16LE `FF FE` / UTF-16BE `FE FF` / UTF-32 / 无 BOM 且严格 UTF-8 校验），再用**探测到的真实编码解码**，统计 `CRLF|CR|LF` 换行序列得行数；字节级 `0x0A/0x0D` 只作原始标记展示，**不再用字节级 LF 数量冒充行数**（旧版错误见 §14）。
 - 独立实现签名验证，**不调用** G22-364 的 `verify.ps1`；两者结果一致才写 PASS。
 - HTTP 层只读探针（匿名）：`GET /dl.ashx/<token>/Launcher/version.txt` 与 `Launcher/files.txt`、`updates/...`。
 - 全程未写任何生产文件；产出证据：`AUDIT.txt`（本报告 §2–§6 全部数值均取自它）。
@@ -34,7 +35,9 @@
 | `payload\files.txt.sig` | `_master\Launcher\files.txt.sig` | 344 | `4DD3B44F0AC081013C03790419FCD50C8D0603B31F79DA55C6AA6F434972CAA9` | 单行 Base64，无 CR/LF；解码 256B |
 | `payload\npcinfo.china.txt` | `_master\updates\data\local\xml\npcinfo.china.txt` | 71,648 | `C9ACBFF1F304DC0BBA4E5319F1F0C0B7682E22CE1A20F2D247D2E5EC9D746D59` | **UTF-16LE + BOM（FF FE）**，与客户端母本逐字节一致 |
 
-> 编码说明（本轮新取证）：`npcinfo.china.txt` 头两字节 `FF FE`，是 UTF-16LE 带 BOM 的文本（3,289 行 / 71,648 B）。部署是**字节级整件覆盖**，不做转码，因此编码不会漂移；但任何"另存为 UTF-8"的操作都会破坏哈希，部署流程必须只用脚本复制。
+> 编码说明（G22-366 修订后的正确口径）：`npcinfo.china.txt` 头两字节 `FF FE` → **UTF-16LE 带 BOM**；解码后 35,823 字符、换行序列 CRLF×3,288 → **3,289 行**。部署是**字节级整件覆盖**，不做转码，因此编码不会漂移；但任何"另存为 UTF-8"的操作都会破坏哈希，部署流程必须只用脚本复制。
+>
+> ⚠ 与本报告初版（G22-365）的差异：初版把该文件记为 `BOM=False / lines=3344`，那是**字节级 0x0A 计数冒充行数**导致的错误，检测方法已于 G22-366 修正，详见 §14；**字节数与 SHA256 不受影响，全部原值。**
 
 ## 3. 正式目标的 BEFORE 状态（现算，且与回滚件逐字节相等）
 
@@ -211,3 +214,50 @@ G22-364 侧证据（同一批已入库）：`docs/G22-364/`（REPORT、PRE-PUBLI
 - 本地 HEAD = `origin/main` = GitHub `main`（三方一致，`git ls-remote` 实值见本轮汇报与 `19_交接摘要.md` 顶部条目）
 - 提交方式：普通 `push`，无 `--force`、无历史改写
 - 生产目录未 `git init`、未 checkout/reset；仓库仅为受控副本
+
+## 14. G22-366 修订记录（编码/行数检测口径修正，不掩盖旧错误）
+
+**14.1 旧检测错在哪（G22-365 初版 `audit.ps1` 第 23–28 行）**
+
+```powershell
+$bom = ($b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF)   # 只判 UTF-8 BOM
+... 字节级统计 0x0A / 0x0D ...
+$lines = $lf; if ($b[$b.Length-1] -ne 0x0A) { $lines++ }                                # 用字节级 LF 数冒充行数
+```
+
+三处错误：
+1. **BOM 只认 UTF-8**：`npcinfo.china.txt` 是 `FF FE`（UTF-16LE），旧逻辑返回 `BOM=False` —— 错。
+2. **行数用字节级 `0x0A` 计数**：UTF-16LE 下每个字符占 2 字节，`0x0A` 既可能是换行符低字节，也可能是别的汉字低字节（如 `U+310A`），实测该文件字节级 `0x0A`=3,343 → 旧输出 `lines=3344` —— 错。
+3. **同一份输出自相矛盾**：初版 `AUDIT.txt` 第 6 行写 `lines=3344`，第 42 行（`ReadAllLines` 自动识别 BOM）写 `行数 new=3289 old=3289` —— 同一文件两个行数，未做交叉校验即发布，属方法论缺陷。
+
+**14.2 影响范围（已逐项界定，不扩大也不缩小）**
+
+| 受影响 | 不受影响 |
+|---|---|
+| `AUDIT.txt` 第 1/2/6/7 段的 `BOM=`、`lines=` 展示值；本报告 §2 的编码注 | 全部字节数与 SHA256、清单 1,639 条比对、签名验证、逐行 diff、三通道、脚本哈希 |
+| 修正前 `lines=3344`（npcinfo） | 修正前后**九件哈希逐项一致**（见 14.4）→ §0 结论、§3–§6 数值、§7–§10 方案**均不变** |
+
+**14.3 修正后的检测方法**
+
+1. BOM 分型：`EF BB BF`→UTF-8、`FF FE`→UTF-16LE、`FE FF`→UTF-16BE、`FF FE 00 00`/`00 00 FE FF`→UTF-32；无 BOM 时用**严格 UTF-8 试解码**（非法则标 `NOT_VALID_UTF8` 交人工），UTF-16 长度奇数标 `ODD_BYTE_LENGTH`。
+2. 用探测到的真实编码解码，统计 `CRLF | 单独CR | 单独LF` 换行序列 → 行数；末字符非换行则 +1。
+3. 字节级 `0x0A`/`0x0D` 仍打印，但显式标注为「原始字节标记、非行数」。
+
+修正后 `npcinfo.china.txt` 实测：`BOM=UTF-16LE(FF FE)`、解码后 **35,823 字符**、`CRLF=3,288`、**3,289 行**；字节级 `0x0A=3,343`、`0x0D=3,334`（仅标记）。文件**未转码、未另存**，哈希不变。
+
+**14.4 九件重新现算对账（`AUDIT.txt` §9，机器判定）**
+
+| 组 | 文件 | 字节 | SHA256 一致性 |
+|---|---|---|---|
+| payload | files.txt / files.txt.sig / npcinfo.china.txt | 177,797 / 344 / 71,648 | 3/3 `bytes一致=True sha一致=True` |
+| BEFORE | files.txt.BEFORE / sig.BEFORE / npcinfo.china.txt.BEFORE | 177,797 / 344 / 71,648 | 3/3 一致 |
+| 生产现役 | Launcher\files.txt / files.txt.sig / updates\...npcinfo | 177,797 / 344 / 71,648 | 3/3 一致 |
+
+**14.5 文件修订哈希（旧 → 新，完整表见 `SHA256-REVISION.csv`）**
+
+| 文件 | 修订前 | 修订后 |
+|---|---|---|
+| `audit.ps1` | 9,089 B `C5D4059B120F1C4FDF16A7C93763BD8A44B8CF14FD813FE8AF1A8C226655AB54` | 15,968 B `433E4425C2CF88023660F19FF595950854CA860C0C7832FC7262DD27FE280F7B` |
+| `AUDIT.txt` | 4,925 B `E426D6607036D9F4F89E487C4EE970983C064CCF47BD1E8DA9DB3872A1F03297` | 7,862 B `D7CE3A48BF29C4F4A8EC14C440B985CDC6DDB8525C0AF40625DCC0B177AF002A` |
+
+**14.6 边界**：本轮只改 G22-365 审计材料（`audit.ps1` / `AUDIT.txt` / `REPORT.md` / 本表）。未改 G22-364 发布包任何文件（三件哈希仍与 14.4 一致）、未执行 apply/rollback Commit、未写生产、未启停服务、未连库、未动 `Launcher_dev`/`Launcher_pub`、未 force push。结论仍为**待复核、生产零写入**。
