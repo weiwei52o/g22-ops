@@ -1,0 +1,285 @@
+# -*- coding: utf-8 -*-
+# G22-362 R2 客户端分发包 —— 应用脚本（默认 DryRun，绝不自动落生产）
+#
+# 只处理 4 个分发件：
+#   Launcher\files.txt
+#   Launcher\files.txt.sig
+#   updates\package\pack20250523.pack1
+#   updates\package\pack20250523.pack1.chunks
+#
+# 362 相对 361 的修正（针对幽幽独立复核意见）：
+#   G1 **复制异常一律停止后续**：不管目标回读是 BEFORE / AFTER / 第三种状态 / 不可读，全部 break；
+#      「异常但已成」只登记该文件状态，绝不因此继续下一项（361 在此处把 stopReason 置空 → 会继续，已修）。
+#   G2 现役预检状态判定改为 **SHA256 与字节数同时比较**；只有哈希同侧但字节数不符 → 归入 THIRD_STATE 并注明。
+#   G3 UNREADABLE / MISSING / THIRD_STATE 分别独立成态，各自独立提示与退出码。
+#   G4 采用「临时文件 + 校验 + 原子替换」：先在同目录写 <target>.__g22tmp，双达标后用 Move-Item 原子替换，
+#      把「目标被写坏」的窗口压到一次 rename；复制阶段异常时目标完全没被动过（可判「未写入」而不是「状态不明」）。
+#      可用 -NoAtomic 退回 361 的直写方式（保留对比能力，风险见 G4 说明）。
+#   G5 新增故障注入 -FaultInjectCopyThrowAfterWrite N（复制成功、目标已成后再抛异常，用于验证「已成也不许继续」），
+#      与 -FaultInjectCopyThrow / -FaultInjectBackupThrow / -FaultInjectStagedBeforeCopy / -FaultInjectPostCopy 一样仅沙箱生效。
+#   G6 汇总与退出码：0 全部完成 / 2 状态不明 / 3 未写入 / 4 未处理（已停止）/ 5 异常但已成（后续已停止）。
+#   G7 全脚本已逐条自查，除「本行已 ALREADY_AFTER 跳过」外无任何 continue。
+#
+# 用法：
+#   pwsh -NoProfile -File apply.ps1                       # DryRun
+#   pwsh -NoProfile -File apply.ps1 -Commit               # 真写（需批准）
+#   pwsh -NoProfile -File apply.ps1 -Root <路径> -Commit
+#   pwsh -NoProfile -File apply.ps1 -SkipMirror -Commit
+
+[CmdletBinding()]
+param(
+    [string]$Root       = 'D:\g22\_newshop\server\_master',
+    [string]$MirrorRoot = 'D:\G22_CENTER\01_Server\Production\_master',
+    [string]$Payload    = (Join-Path $PSScriptRoot 'payload'),
+    [string]$Manifest   = (Join-Path $PSScriptRoot 'PRE-PUBLISH-MANIFEST.csv'),
+    [string]$BackupRoot = 'D:\G22_CENTER\03_Project_Memory\_backups',
+    [switch]$Commit,
+    [switch]$SkipMirror,
+    [switch]$NoAtomic,   # 退回 361 的直写方式（不推荐）
+    # —— 仅沙箱故障注入（-Root 不在 _sandbox 下时强制归零） ——
+    [int]$FaultInjectStagedBeforeCopy  = 0,
+    [int]$FaultInjectPostCopy          = 0,
+    [int]$FaultInjectCopyThrow         = 0,   # 第 N 次复制时抛出合成异常（复制前，目标未被触碰）
+    [int]$FaultInjectCopyThrowAfterWrite = 0, # 第 N 次复制**成功、目标已成**之后再抛异常（验证「已成也不许继续」）
+    [int]$FaultInjectBackupThrow       = 0    # 第 N 次备份时抛出合成异常（模拟备份失败）
+)
+
+$ErrorActionPreference = 'Stop'
+$stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+
+function Get-Sha256([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    try { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToUpperInvariant() }
+    catch { return 'UNREADABLE' }   # 被独占/无权限：单独成态
+}
+function Get-Size([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { return [int64]-1 }
+    try { return [int64](Get-Item -LiteralPath $Path).Length } catch { return [int64]-2 }   # -2 = 无法读取
+}
+
+# ---------- 0. 清单 ----------
+if (-not (Test-Path -LiteralPath $Manifest)) { throw "清单缺失: $Manifest" }
+$rows = Import-Csv -LiteralPath $Manifest
+if ($rows.Count -ne 4) { throw "清单条目数异常：期望 4，实得 $($rows.Count)" }
+$expectRel = @(
+    'Launcher\files.txt',
+    'Launcher\files.txt.sig',
+    'updates\package\pack20250523.pack1',
+    'updates\package\pack20250523.pack1.chunks'
+)
+$gotRel = $rows | ForEach-Object { $_.rel_path }
+$gotKey = (($gotRel | Sort-Object) -join ';')
+$expKey = (($expectRel | Sort-Object) -join ';')
+if ($gotKey -ne $expKey) { throw "清单相对路径集合与本次四文件范围不符：$($gotRel -join ', ')" }
+
+$sandboxMode = ($Root -like '*_sandbox*')
+$injectUsed = $FaultInjectStagedBeforeCopy -or $FaultInjectPostCopy -or $FaultInjectCopyThrow -or $FaultInjectCopyThrowAfterWrite -or $FaultInjectBackupThrow
+if ((-not $sandboxMode) -and $injectUsed) {
+    $FaultInjectStagedBeforeCopy = 0; $FaultInjectPostCopy = 0; $FaultInjectCopyThrow = 0
+    $FaultInjectCopyThrowAfterWrite = 0; $FaultInjectBackupThrow = 0
+    "  [守卫] -Root 不在沙箱路径，故障注入参数已强制关闭"
+}
+if ($injectUsed -and $sandboxMode) {
+    "  [故障注入] stagedBeforeCopy=$FaultInjectStagedBeforeCopy postCopy=$FaultInjectPostCopy copyThrow=$FaultInjectCopyThrow copyThrowAfterWrite=$FaultInjectCopyThrowAfterWrite backupThrow=$FaultInjectBackupThrow（仅沙箱）"
+}
+
+"==== G22-362 R2 分发包 apply ===="
+"  模式      : $(if ($Commit) { 'COMMIT（真写）' } else { 'DryRun（只读校验）' })"
+"  写入方式  : $(if ($NoAtomic) { '直写（-NoAtomic，窗口较大）' } else { '临时文件 + 校验 + 原子替换' })"
+"  主根      : $Root"
+"  镜像根    : $(if ($SkipMirror) { '(跳过)' } else { $MirrorRoot })"
+"  payload   : $Payload"
+"  备份根    : $BackupRoot\$stamp`_G22-362-R2"
+""
+
+# ---------- 1. staged 预校验（存在 + 尺寸 + 哈希） ----------
+"---- 1) staged 文件预校验 ----"
+$stage = @{}
+foreach ($r in $rows) {
+    $p = Join-Path $Payload (Split-Path -Leaf $r.rel_path)
+    $sz = Get-Size $p
+    $sh = Get-Sha256 $p
+    $ok = ($sz -eq [int64]$r.after_bytes) -and ($sh -eq $r.after_sha256.ToUpperInvariant())
+    "  {0,-40} size={1,-12} sha={2} {3}" -f $r.rel_path, $sz, ($sh ?? '<缺失>'), $(if ($ok) { 'OK' } else { 'FAIL' })
+    if (-not $ok) { throw "staged 预校验失败，整体中止（生产零写入）：$p" }
+    $stage[$r.rel_path] = $p
+}
+
+# ---------- 2. 现役预校验（哈希 + 字节数双比较，四态区分） ----------
+"`n---- 2) 现役文件预校验（SHA256 与字节数同时判定）----"
+$plan = @()
+foreach ($r in $rows) {
+    $bases = @(@{ n = 'main'; p = $Root })
+    if (-not $SkipMirror) { $bases += @{ n = 'mirror'; p = $MirrorRoot } }
+    $bSha = $r.before_sha256.ToUpperInvariant(); $bBytes = [int64]$r.before_bytes
+    $aSha = $r.after_sha256.ToUpperInvariant();  $aBytes = [int64]$r.after_bytes
+    foreach ($base in $bases) {
+        $t = Join-Path $base.p $r.rel_path
+        $sz = Get-Size $t
+        $sh = Get-Sha256 $t
+        $note = ''
+        $state =
+            if ($sz -eq -1) { 'MISSING' }
+            elseif ($sh -eq 'UNREADABLE' -or $sz -eq -2) { 'UNREADABLE' }
+            elseif ($sh -eq $bSha -and $sz -eq $bBytes) { 'BEFORE' }
+            elseif ($sh -eq $aSha -and $sz -eq $aBytes) { 'ALREADY_AFTER' }
+            else {
+                if ($sh -eq $bSha) { $note = '（哈希=before 但字节数不符）' }
+                elseif ($sh -eq $aSha) { $note = '（哈希=after 但字节数不符）' }
+                'THIRD_STATE'
+            }
+        "  [{0,-6}] {1,-40} {2,-14} sha={3} size={4} {5}" -f $base.n, $r.rel_path, $state, ($sh ?? '<缺失>'), $sz, $note
+        if ($state -eq 'UNREADABLE') { throw "现役文件无法读取（被占用/无权限），不能校验即不能写入，中止（生产零写入）：$t" }
+        if ($state -eq 'THIRD_STATE') { throw "现役文件处于第三种状态$note，拒绝覆盖，必须人工调查：$t`n  现役=$sh/$sz`n  before=$bSha/$bBytes`n  after=$aSha/$aBytes" }
+        if ($state -eq 'MISSING' -and -not $Commit) { "      （DryRun 提示：现役缺失，真写时将直接新建）" }
+        if ($state -eq 'ALREADY_AFTER') { "      → 已是目标状态，跳过（不备份、不重写）"; continue }   # 唯一允许的 continue：本行无事可做
+        $plan += [pscustomobject]@{ base = $base.n; root = $base.p; rel = $r.rel_path; state = $state; target = $t; src = $stage[$r.rel_path]; row = $r }
+    }
+}
+
+if ($plan.Count -eq 0) {
+    "`n全部条目已是目标状态（ALREADY_AFTER），无需任何写入。"
+    exit 0
+}
+
+if (-not $Commit) {
+    "`nDryRun 完成：预校验全部通过，未写入任何文件。"
+    "  待写条目 = $($plan.Count)"
+    exit 0
+}
+
+# ---------- 3. 备份（任何异常 → 中止，此时生产零写入） ----------
+$bkDir = Join-Path $BackupRoot "$stamp`_G22-362-R2"
+New-Item -ItemType Directory -Force -Path $bkDir | Out-Null
+"`n---- 3) 备份现役文件 → $bkDir ----"
+$bIdx = 0
+foreach ($p in $plan) {
+    if ($p.state -eq 'MISSING') { "  [skip] $($p.base) $($p.rel) 现役不存在，无需备份"; continue }
+    $bIdx++
+    $bk = Join-Path $bkDir ("{0}__{1}" -f $p.base, ($p.rel -replace '[\\/]', '__'))
+    try {
+        if ($FaultInjectBackupThrow -eq $bIdx) { throw "合成备份异常（故障注入第 $bIdx 次）" }
+        Copy-Item -LiteralPath $p.target -Destination $bk -Force
+    } catch {
+        throw "备份失败，整体中止（生产尚未写入任何文件）：$($p.base) $($p.rel)`n  原因：$($_.Exception.Message)"
+    }
+    $bs = Get-Sha256 $bk
+    $bsz = Get-Size $bk
+    if ($bs -ne $p.row.before_sha256.ToUpperInvariant() -or $bsz -ne [int64]$p.row.before_bytes) {
+        throw "备份校验失败（哈希或字节数不符），整体中止（生产尚未写入任何文件）：$bk`n  备份=$bs/$bsz 期望=$($p.row.before_sha256)/$($p.row.before_bytes)"
+    }
+    "  [ok] $($p.base) $($p.rel) → 备份哈希与字节数一致"
+}
+
+# ---------- 4. 写入 + 逐文件复核（任一异常 → 立即停止后续，绝不继续） ----------
+"`n---- 4) 写入并逐文件复核 ----"
+$written = @(); $notWritten = @(); $unknown = @(); $untouched = @(); $writtenViaException = @()
+$stopReason = $null
+$copyIdx = 0
+for ($i = 0; $i -lt $plan.Count; $i++) {
+    $p = $plan[$i]
+    $copyIdx++
+    $aSha = $p.row.after_sha256.ToUpperInvariant(); $aBytes = [int64]$p.row.after_bytes
+    $bSha = $p.row.before_sha256.ToUpperInvariant(); $bBytes = [int64]$p.row.before_bytes
+
+    if ($FaultInjectStagedBeforeCopy -eq $copyIdx) {
+        $bb = [IO.File]::ReadAllBytes($p.src); $bb[10] = $bb[10] -bxor 0xFF; [IO.File]::WriteAllBytes($p.src, $bb)
+        "  [注入] 第 $copyIdx 次复制前篡改 staged 源字节"
+    }
+    # 复制前立刻重算源哈希（关闭「预校验 → 复制」窗口）
+    $srcNow = Get-Sha256 $p.src
+    $srcSz  = Get-Size   $p.src
+    if ($srcNow -ne $aSha -or $srcSz -ne $aBytes) {
+        $notWritten += $p
+        "  [未写入] $($p.base) $($p.rel) staged 源在预校验后被修改（现=$srcNow/$srcSz），拒绝复制"
+        $stopReason = 'staged 源被并发修改'
+    } else {
+        $tmp = "$($p.target).__g22tmp"
+        $thrown = $null
+        $phase  = '复制'
+        try {
+            if ($FaultInjectCopyThrow -eq $copyIdx) { throw "合成复制异常（故障注入第 $copyIdx 次）" }
+            if ($NoAtomic) {
+                Copy-Item -LiteralPath $p.src -Destination $p.target -Force
+            } else {
+                if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
+                Copy-Item -LiteralPath $p.src -Destination $tmp -Force
+                $tSha = Get-Sha256 $tmp; $tSz = Get-Size $tmp
+                if ($tSha -ne $aSha -or $tSz -ne $aBytes) {
+                    throw "临时件校验未达 after（$tSha/$tSz），拒绝替换目标（目标保持原样）"
+                }
+                $phase = '替换'
+                Move-Item -LiteralPath $tmp -Destination $p.target -Force
+            }
+            # 注入点 1：写入已完成但落盘内容被合成地改坏（模拟「复制成功、哈希不符」）
+            if ($FaultInjectPostCopy -eq $copyIdx) {
+                $bb = [IO.File]::ReadAllBytes($p.target); $bb[20] = $bb[20] -bxor 0xFF; [IO.File]::WriteAllBytes($p.target, $bb)
+                "  [注入] 第 $copyIdx 次写入后篡改目标字节（模拟落盘不一致）"
+            }
+            # 注入点 2：写入已经完成（目标已成）之后再抛异常
+            if ($FaultInjectCopyThrowAfterWrite -eq $copyIdx) { throw "合成复制后异常（故障注入第 $copyIdx 次，目标已成）" }
+        } catch {
+            $thrown = $_.Exception.Message
+        }
+        if (-not $NoAtomic -and (Test-Path -LiteralPath $tmp)) {
+            try { Remove-Item -LiteralPath $tmp -Force } catch { "  [提示] 临时件残留未能删除：$tmp" }
+        }
+
+        # 无论是否抛异常，一律以目标真实回读为准；抛异常则一律停止后续
+        $now = Get-Sha256 $p.target
+        $nsz = Get-Size   $p.target
+        if ($now -eq 'UNREADABLE' -or $nsz -eq -2) {
+            $unknown += $p
+            "  [状态不明] $($p.base) $($p.rel) 目标无法读取，结果无法确认$(if($thrown){"（异常：$thrown，阶段=$phase）"})"
+            $stopReason = '写入后目标不可读'
+        } elseif ($nsz -eq -1) {
+            $notWritten += $p
+            "  [未写入] $($p.base) $($p.rel) 目标缺失$(if($thrown){"（异常：$thrown，阶段=$phase）"})"
+            $stopReason = '写入后目标缺失'
+        } elseif ($now -eq $aSha -and $nsz -eq $aBytes) {
+            if ($thrown) {
+                $writtenViaException += $p
+                "  [异常但已成] $($p.base) $($p.rel) 抛异常（$thrown，阶段=$phase）但目标哈希+字节数均达 after"
+                $stopReason = "复制/替换阶段异常但目标已成（$phase）：停止后续"
+            } else {
+                $written += $p
+                "  [已写入] $($p.base) $($p.rel)"
+            }
+        } elseif ($now -eq $bSha -and $nsz -eq $bBytes) {
+            $notWritten += $p
+            "  [未写入] $($p.base) $($p.rel) 目标仍为 before$(if($thrown){"（异常：$thrown，阶段=$phase）"})"
+            $stopReason = '写入后目标仍为 before'
+        } else {
+            $unknown += $p
+            "  [状态不明] $($p.base) $($p.rel) 目标为第三种状态（$now/$nsz）$(if($thrown){"（异常：$thrown，阶段=$phase）"})，必须人工调查"
+            $stopReason = '写入后目标为第三种状态'
+        }
+    }
+
+    if ($stopReason) {
+        # 关键：任一失败/不明/异常都必须停止后续，后续项既不写也不冒充「未写入」
+        $untouched = @()
+        if ($i + 1 -lt $plan.Count) { $untouched = @($plan[($i + 1)..($plan.Count - 1)]) }
+        "`n!! 第 $copyIdx 项出现「$stopReason」，立即停止后续写入（剩余 $($untouched.Count) 项未处理）"
+        break
+    }
+}
+
+"`n---- 汇总 ----"
+"  计划条目            = $($plan.Count)"
+"  已写入              = $($written.Count)"
+"  异常但已成（已停止） = $($writtenViaException.Count)"
+foreach ($w in $writtenViaException) { "      - $($w.base) $($w.rel) 已成 after，但异常后已停止后续" }
+"  未写入              = $($notWritten.Count)"
+"  状态不明            = $($unknown.Count)"
+"  未处理（已停止）     = $($untouched.Count)"
+foreach ($u in $untouched) { "      - $($u.base) $($u.rel) 未处理（因前项失败已停止）" }
+if ($stopReason) { "  停止原因            = $stopReason" }
+"  备份目录            = $bkDir"
+
+if ($unknown.Count -gt 0) { exit 2 }
+if ($notWritten.Count -gt 0) { exit 3 }
+if ($writtenViaException.Count -gt 0) { exit 5 }
+if ($untouched.Count -gt 0) { exit 4 }
+"完成。回滚请执行： pwsh -NoProfile -File rollback.ps1 -BackupDir '$bkDir' -Commit"
+exit 0

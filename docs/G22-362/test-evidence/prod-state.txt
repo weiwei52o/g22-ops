@@ -1,0 +1,13 @@
+==== G22-361 R2 分发件状态（只读） ====
+
+[main] D:\g22\_newshop\server\_master
+  Launcher\files.txt                       AFTER（目标）            size=177797
+  Launcher\files.txt.sig                   AFTER（目标）            size=344
+  updates\package\pack20250523.pack1       AFTER（目标）            size=18633016
+  updates\package\pack20250523.pack1.chunks AFTER（目标）            size=883
+
+[mirror] D:\G22_CENTER\01_Server\Production\_master
+  Launcher\files.txt                       AFTER（目标）            size=177797
+  Launcher\files.txt.sig                   AFTER（目标）            size=344
+  updates\package\pack20250523.pack1       AFTER（目标）            size=18633016
+  updates\package\pack20250523.pack1.chunks AFTER（目标）            size=883

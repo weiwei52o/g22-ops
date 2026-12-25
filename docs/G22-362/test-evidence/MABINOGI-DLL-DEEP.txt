@@ -1,0 +1,82 @@
+G22-362 D 补充静态取证（2026-12-25，只读、未执行、未上传任何在线服务）
+目标件：D:\G22_CENTER\02_Client\Client\Mabinogi.dll
+942,592 B / SHA256 1D9C620F3AA2B085A496043AED599A6D97B4521BECBA23827979A06A8F2F6B84
+
+[1] 嵌入 PE 扫描（找子文件 MZ + e_lfanew 处 'PE\0\0'）
+  候选 MZ+PE 偏移：无
+  说明：未发现可直接映射的嵌入 PE（但 .rdata 高熵见 [3]，不排除加密/压缩后不可直读）
+
+[2] 关键 API 字符串是否存在于文件（ASCII 检索，命中代表可被动态解析）
+  LoadLibraryA       True
+  LoadLibraryW       True
+  GetProcAddress     True
+  VirtualAlloc       True
+  VirtualProtect     True
+  CreateThread       True
+  WinExec            False
+  ShellExecute       False
+  URLDownload        False
+  InternetOpen       False
+  WinHttpOpen        False
+  CreateProcess      False
+  WriteProcessDump   False
+  SetWindowsHookEx   True
+  CallNextHookEx     True
+
+[3] 压缩/加密特征（全文件逐字节匹配）
+  zlib 78 9C      13
+  zlib 78 DA      13
+  gzip 1F 8B      17
+  LZMA 5D 00 00   6
+  RAR / 7z        0
+  说明：.text 熵 7.99（VSize 81,920 / Raw 33,280）、.rdata 熵 7.64（Raw 900,096）→ 代码与数据区高度压缩或加密
+
+[4] 导入表逐条（静态导入仅 15 个函数，其余靠 LoadLibrary/GetProcAddress 动态解析）
+  KERNEL32.dll                     DisableThreadLibraryCalls
+  USER32.dll                       UnhookWindowsHookEx
+  SHELL32.dll                      CommandLineToArgvW
+  MSVCP140.dll                     ?_Xout_of_range@std@@YAXPBD@Z
+  VCRUNTIME140.dll                 _except_handler4_common
+  api-ms-win-crt-stdio-l1-1-0.dll  __stdio_common_vswprintf_s
+  api-ms-win-crt-string-l1-1-0.dll wcscat_s
+  api-ms-win-crt-runtime-l1-1-0.dll _cexit
+  api-ms-win-crt-math-l1-1-0.dll   ceil
+  api-ms-win-crt-convert-l1-1-0.dll wcstoul
+  api-ms-win-crt-heap-l1-1-0.dll   free
+  MSVCRT.dll                       strncpy
+  IPHLPAPI.DLL                     GetInterfaceInfo
+  PSAPI.DLL                        GetMappedFileNameW
+  ADVAPI32.dll                     RegDeleteKeyA
+
+[5] 导出（12 个具名导出，模块名 dsound.dll）
+  DirectSoundCreate / DirectSoundCreate8
+  DirectSoundCaptureCreate / DirectSoundCaptureCreate8
+  DirectSoundEnumerateA / DirectSoundEnumerateW
+  DirectSoundCaptureEnumerateA / DirectSoundCaptureEnumerateW
+  DirectSoundFullDuplexCreate
+  DllCanUnloadNow / DllGetClassObject
+  GetDeviceID
+
+[6] 版本资源 / 调试信息（字符串）
+  CompanyName      = MabinogiPatch
+  FileDescription  = Fucker Mabinogi Patch
+  OriginalFilename = dsound.dll
+  FileVersion      = 1.0.0.1
+  PDB 路径         = E:\MabinogiCode\MabinogiPath\Release\dsound.pdb
+  Authenticode     = 无（未签名）
+  CLR/.NET         = 无（原生 x86 PE32）
+  manifest         = asInvoker（不要求管理员）
+
+[7] 与客户端其他件的关系
+  客户端目录 *.dll 共 30 个，其中：
+    Mabinogi.dll       942,592  ← 本件
+    MabinogiPath.dll     8,704  FA9BB0455A8D35EEBF261B5D308972E97DFF35A9764D75364F4941B635B5C158
+    目录内没有 dsound.dll（说明本件按自身导出/改名机制提供 DirectSound 入口，实际加载名由启动器/客户端决定）
+  Client.exe（19,628,592 B）静态导入仅 kernel32.dll / comctl32.dll；
+    ASCII 与 UTF-16 中均不含 'Mabinogi.dll' / 'dsound.dll' / 'MabinogiPath' 字符串
+    → Client.exe 自身被打包/保护，无法用字符串直接证明加载链（加载链推断见报告 §4）
+
+[8] 分发清单归属
+  D:\g22\_newshop\server\_master\Launcher\files.txt：
+    root/Mabinogi.dll|942592|1d9c620f3aa2b085a496043aed599a6d97b4521becba23827979a06a8f2f6b84   ← 受管件
+    MabinogiPath.dll|8704|fa9bb0455a8d35eebf261b5d308972e97dff35a9764d75364f4941b635b5c158    ← 受管件

@@ -1,0 +1,185 @@
+# -*- coding: utf-8 -*-
+# G22-362 D：Mabinogi.dll 只读静态分析（自包含 PE 解析，无第三方依赖，不执行、不上传）
+# 输出：标准输出（由调用方重定向到文本证据文件）
+param([string]$Path = 'D:\G22_CENTER\02_Client\Client\Mabinogi.dll')
+
+$ErrorActionPreference = 'Stop'
+$fi = Get-Item -LiteralPath $Path
+"==== Mabinogi.dll 只读静态分析 ===="
+"文件      : $($fi.FullName)"
+"字节数    : $($fi.Length)"
+"SHA256    : $((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash)"
+"创建时间  : $($fi.CreationTime)"
+"修改时间  : $($fi.LastWriteTime)"
+"只读属性  : $($fi.IsReadOnly)"
+""
+
+$b = [IO.File]::ReadAllBytes($Path)
+function U16([int]$o) { [BitConverter]::ToUInt16($b, $o) }
+function U32([int]$o) { [BitConverter]::ToUInt32($b, $o) }
+function U64([int]$o) { [BitConverter]::ToUInt64($b, $o) }
+
+$peOff = [int](U32 0x3C)
+$sig = [Text.Encoding]::ASCII.GetString($b, $peOff, 4)
+"---- 1) PE 头 ----"
+"e_lfanew  : 0x{0:X}" -f $peOff
+"签名      : $sig"
+if ($sig -ne "PE`0`0") { throw "不是有效 PE 文件" }
+$machine = U16 ($peOff + 4)
+$nSec    = U16 ($peOff + 6)
+$tds     = U32 ($peOff + 8)
+$optSz   = U16 ($peOff + 20)
+$chars   = U16 ($peOff + 22)
+$machineName = switch ($machine) { 0x14c { 'x86 (i386)' } 0x8664 { 'x64 (AMD64)' } 0xAA64 { 'ARM64' } default { "0x{0:X}" -f $machine } }
+"Machine   : $machineName"
+"节数      : $nSec"
+$ts = [DateTimeOffset]::FromUnixTimeSeconds($tds).ToLocalTime()
+"链接时间  : $ts"
+"特征      : 0x{0:X4} (DLL=$([bool]($chars -band 0x2000)), 可执行=$([bool]($chars -band 0x0002)))" -f $chars
+
+$opt = $peOff + 24
+$magic = U16 $opt
+$is64 = ($magic -eq 0x20b)
+"可选头    : $(if($is64){'PE32+ (64 位)'}else{'PE32 (32 位)'})"
+$entry = if ($is64) { [int](U32 ($opt + 16)) } else { [int](U32 ($opt + 16)) }
+$imageBase = if ($is64) { U64 ($opt + 24) } else { [uint64](U32 ($opt + 28)) }
+"入口 RVA  : 0x{0:X}" -f $entry
+"ImageBase : 0x{0:X}" -f $imageBase
+$ddOff = if ($is64) { $opt + 112 } else { $opt + 96 }
+$nDD = [int](U32 ($opt + $(if ($is64) { 108 } else { 92 })))
+$dd = @()
+for ($i = 0; $i -lt [Math]::Min($nDD, 16); $i++) {
+    $dd += [pscustomobject]@{ rva = [uint32](U32 ($ddOff + $i * 8)); size = [uint32](U32 ($ddOff + $i * 8 + 4)) }
+}
+$ddNames = @('Export','Import','Resource','Exception','Security(签名)','Reloc','Debug','Arch','GlobalPtr','TLS','LoadConfig','BoundImport','IAT','DelayImport','CLR(.NET)','Reserved')
+"数据目录  :"
+for ($i = 0; $i -lt $dd.Count; $i++) {
+    if ($dd[$i].rva -ne 0) { "  {0,-16} RVA=0x{1:X8} size={2}" -f $ddNames[$i], $dd[$i].rva, $dd[$i].size }
+}
+"  → Authenticode 签名目录: $(if($dd[4].rva -ne 0){"存在（size=$($dd[4].size)）"}else{'无（未签名）'})"
+"  → CLR/.NET 头        : $(if($dd[14].rva -ne 0){'存在（是 .NET 程序集）'}else{'无（原生 PE）'})"
+""
+
+"---- 2) 节表 ----"
+$secOff = $opt + $optSz
+$secs = @()
+for ($i = 0; $i -lt $nSec; $i++) {
+    $o = $secOff + $i * 40
+    $name = [Text.Encoding]::ASCII.GetString($b, $o, 8).TrimEnd([char]0)
+    $vs = [int](U32 ($o + 8)); $va = [int](U32 ($o + 12)); $rs = [int](U32 ($o + 16)); $pr = [int](U32 ($o + 20)); $sc = [uint32](U32 ($o + 36))
+    $secs += [pscustomobject]@{ name = $name; va = $va; vs = $vs; raw = $rs; ptr = $pr; chars = $sc }
+    $ent = 0.0
+    if ($rs -gt 0 -and $pr + $rs -le $b.Length) {
+        $cnt = New-Object 'int[]' 256
+        for ($k = 0; $k -lt $rs; $k++) { $cnt[$b[$pr + $k]]++ }
+        foreach ($x in $cnt) { if ($x -gt 0) { $p = $x / $rs; $ent -= $p * [Math]::Log($p, 2) } }
+    }
+    "  {0,-8} VA=0x{1:X6} VSize={2,-9} Raw={3,-9} 熵={4:N2} {5}" -f $name, $va, $vs, $rs, $ent, $(if ($ent -gt 7.2) { '<- 高熵（可能加壳/压缩/加密）' } else { '' })
+}
+function Rva2Off([int]$rva) {
+    foreach ($s in $secs) { if ($rva -ge $s.va -and $rva -lt $s.va + [Math]::Max($s.vs, $s.raw)) { return $s.ptr + ($rva - $s.va) } }
+    return -1
+}
+function ReadAsciiZ([int]$off) {
+    $e = $off; while ($e -lt $b.Length -and $b[$e] -ne 0) { $e++ }
+    return [Text.Encoding]::ASCII.GetString($b, $off, $e - $off)
+}
+""
+
+"---- 3) 导入表（依赖与调用面）----"
+$impRva = [int]$dd[1].rva
+$imports = [ordered]@{}
+$totalFuncs = 0
+if ($impRva -ne 0) {
+    $off = Rva2Off $impRva
+    while ($true) {
+        $oft = [int](U32 $off); $ts = [int](U32 ($off + 4)); $fc = [int](U32 ($off + 8)); $nameRva = [int](U32 ($off + 12)); $ft = [int](U32 ($off + 16))
+        if ($oft -eq 0 -and $nameRva -eq 0 -and $ft -eq 0) { break }
+        $dll = ReadAsciiZ (Rva2Off $nameRva)
+        $thunkRva = if ($oft -ne 0) { $oft } else { $ft }
+        $toff = Rva2Off $thunkRva
+        $fs = @()
+        $step = if ($is64) { 8 } else { 4 }
+        $k = 0
+        while ($true) {
+            $v = if ($is64) { U64 ($toff + $k * $step) } else { [uint64](U32 ($toff + $k * $step)) }
+            if ($v -eq 0) { break }
+            $flag = if ($is64) { 0x8000000000000000 } else { 0x80000000 }
+            if (($v -band $flag) -ne 0) { $fs += "Ordinal#$($v -band 0xFFFF)" }
+            else { $fs += (ReadAsciiZ ((Rva2Off ([int]($v -band 0x7FFFFFFF))) + 2)) }
+            $k++
+            if ($k -gt 4000) { break }
+        }
+        $imports[$dll] = $fs
+        $totalFuncs += $fs.Count
+        $off += 20
+    }
+    foreach ($d in $imports.Keys) { "  {0,-28} {1,3} 个函数" -f $d, $imports[$d].Count }
+    "  合计 DLL = $($imports.Keys.Count)，函数 = $totalFuncs"
+} else { "  （无导入表）" }
+""
+
+"---- 4) 敏感 API 命中（按类别）----"
+$rules = [ordered]@{
+    '进程注入/远程线程' = 'CreateRemoteThread|WriteProcessMemory|VirtualAllocEx|NtUnmapViewOfSection|QueueUserAPC|SetThreadContext|NtCreateThreadEx|RtlCreateUserThread'
+    '动态加载/反射'     = '^LoadLibrary|^GetProcAddress|LdrLoadDll|LdrGetProcedureAddress|ManualMap'
+    '内存可执行'        = 'VirtualProtect|VirtualAlloc|HeapCreate|NtAllocateVirtualMemory|VirtualProtectEx'
+    '键盘/输入钩子'     = 'SetWindowsHookEx|GetAsyncKeyState|GetKeyState|RegisterRawInputDevices|GetKeyboardState|MapVirtualKey'
+    '屏幕/截屏'         = 'BitBlt|GetDC|GetWindowDC|CreateCompatibleDC|PrintWindow|GetDIBits'
+    '网络'              = 'WSAStartup|socket|connect|send|recv|InternetOpen|HttpSendRequest|WinHttp|URLDownloadToFile|WS2_32'
+    '文件写/删除'       = 'CreateFileW|CreateFileA|WriteFile|DeleteFile|MoveFile|CopyFile|SetFileAttributes|CreateDirectory'
+    '注册表'            = 'RegOpenKey|RegSetValue|RegCreateKey|RegDeleteKey|RegQueryValue'
+    '服务/驱动/提权'    = 'CreateService|OpenSCManager|StartService|AdjustTokenPrivileges|OpenProcessToken|DeviceIoControl|NtLoadDriver'
+    '反调试/反虚拟机'   = 'IsDebuggerPresent|CheckRemoteDebuggerPresent|NtQueryInformationProcess|OutputDebugString|GetTickCount64|QueryPerformanceCounter'
+    '加密/哈希'         = 'Crypt|BCrypt|MD5|SHA1|SHA256|RtlEncrypt'
+    '异常/崩溃处理'     = 'SetUnhandledExceptionFilter|AddVectoredExceptionHandler|MiniDumpWriteDump|UnhandledExceptionFilter'
+}
+$all = @()
+foreach ($d in $imports.Keys) { foreach ($f in $imports[$d]) { $all += [pscustomobject]@{ dll = $d; fn = $f } } }
+foreach ($cat in $rules.Keys) {
+    $rx = $rules[$cat]
+    $hit = $all | Where-Object { $_.fn -match $rx }
+    if ($hit) {
+        "  [{0}]" -f $cat
+        foreach ($h in $hit) { "     - {0}!{1}" -f $h.dart, $h.fn }
+    }
+}
+""
+
+"---- 5) 导出表 ----"
+$expRva = [int]$dd[0].rva
+if ($expRva -ne 0) {
+    $eo = Rva2Off $expRva
+    $dllName = ReadAsciiZ (Rva2Off ([int](U32 ($eo + 12))))
+    $nNames = [int](U32 ($eo + 24)); $namesRva = [int](U32 ($eo + 32))
+    "  模块导出名: $dllName，具名导出 $nNames 个"
+    $no = Rva2Off $namesRva
+    for ($i = 0; $i -lt [Math]::Min($nNames, 40); $i++) {
+        "     - " + (ReadAsciiZ (Rva2Off ([int](U32 ($no + $i * 4)))))
+    }
+} else { "  （无导出表）" }
+""
+
+"---- 6) 版本资源 / 字符串线索 ----"
+$resRva = [int]$dd[2].rva
+"  资源目录: $(if($resRva -ne 0){"存在 RVA=0x$('{0:X}' -f $resRva)"}else{'无'})"
+$ascii = [regex]::Matches([Text.Encoding]::ASCII.GetString($b), '[\x20-\x7E]{6,}') | ForEach-Object { $_.Value }
+$uni = [regex]::Matches([Text.Encoding]::Unicode.GetString($b), '[\u0020-\u007E\u4e00-\u9fff]{4,}') | ForEach-Object { $_.Value }
+"  ASCII 字符串总数: $($ascii.Count)；UTF-16 字符串总数: $($uni.Count)"
+$keys = 'dsound|dinput|d3d|Mabinogi|Patch|inject|hook|http|https|\.dll|\.exe|\.ini|\.log|\.dat|token|key|license|auth|update|version'
+"  关键线索（命中关键字的字符串，最多 60 条）："
+$clue = @()
+$clue += $ascii | Where-Object { $_ -match $keys }
+$clue += $uni  | Where-Object { $_ -match $keys -and $_.Length -lt 120 }
+$clue = $clue | Select-Object -Unique | Select-Object -First 60
+foreach ($s in $clue) { "     · $s" }
+""
+
+"---- 7) 结论要素（机器可读）----"
+"  is_dotnet        = $([bool]($dd[14].rva -ne 0))"
+"  authenticode     = $(if($dd[4].rva -ne 0){'signed'}else{'unsigned'})"
+"  import_dll_count = $($imports.Keys.Count)"
+"  import_fn_count  = $totalFuncs"
+"  has_export       = $([bool]($expRva -ne 0))"
+"  dll_names        = $($imports.Keys -join ',')"
+"分析结束 $(Get-Date -Format s)"
