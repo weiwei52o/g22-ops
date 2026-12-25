@@ -1,0 +1,59 @@
+# G22-377/378/379 GIT_STATUS
+
+生成时间：2026-12-25 20:32:52
+
+## 本地仓库
+- 路径：<REPO-ROOT>
+- 分支：main
+- HEAD：d56c9872（前 8 位；完整值仅本地保留）
+- 工作区：干净（除本轮已提交的 docs 目录外无残留）
+
+## 最近三次提交
+```
+d56c987 docs(G22-377/378/379): 充值页白名单同源缺陷修复候选包、登录审计补丁候选包、失败锁定调查与方案（均未部署）
+2a429cd [G22-376] 收尾：REPORT 追加台账/双检/Git 收尾小节，GIT_STATUS 回填 01f2417
+01f2417 [G22-376] 补 GIT_STATUS（脱敏副本）：本地=Gitea ce3649b，GitHub 镜像 BLOCKED 原文留痕
+```
+
+## 本次提交内容
+```
+d56c987 docs(G22-377/378/379): 充值页白名单同源缺陷修复候选包、登录审计补丁候选包、失败锁定调查与方案（均未部署）
+ docs/G22-377/CHANGE_LIST.md                |  39 ++++++++++
+ docs/G22-377/DIFF.txt                      | Bin 0 -> 5910 bytes
+ docs/G22-377/HASHES.txt                    | Bin 0 -> 1215 bytes
+ docs/G22-377/REPORT.md                     | 108 ++++++++++++++++++++++++++++
+ docs/G22-377/ROLLBACK_PLAN.md              |  47 ++++++++++++
+ docs/G22-378/CHANGE_LIST.md                |  39 ++++++++++
+ docs/G22-378/DIFF.txt                      | Bin 0 -> 3668 bytes
+ docs/G22-378/HASHES.txt                    | Bin 0 -> 1049 bytes
+ docs/G22-378/REPORT.md                     |  99 +++++++++++++++++++++++++
+ docs/G22-378/ROLLBACK_PLAN.md              |  38 ++++++++++
+ docs/G22-379/HASHES.txt                    | Bin 0 -> 1637 bytes
+ docs/G22-379/PASS_ROTATE/PLAN.md           |  54 ++++++++++++++
+ docs/G22-379/PASS_ROTATE/rotate_random.ps1 | Bin 0 -> 6365 bytes
+ docs/G22-379/REPORT.md                     | 111 +++++++++++++++++++++++++++++
+ docs/G22-379/dump_apppool.ps1              | Bin 0 -> 1499 bytes
+ 15 files changed, 535 insertions(+)
+```
+
+## Gitea（私有主仓）
+- 远端：<GITEA-HOST>:3000/wenwen/g22-ops.git（普通 push，非 force）
+- push 结果：2a429cd..d56c987  main -> main，退出码 0
+- 只读核对 ranches/main：d56c9872（前 8 位；完整值仅本地保留）
+
+## GitHub（公开只读镜像）
+- 期望跟随：d56c9872（前 8 位；完整值仅本地保留）
+- **实测仍为**：27e2331c（前 8 位；完整值仅本地保留）（旧提交，[G22-366] …）
+- 镜像状态（只读查询 push_mirrors）：
+  - remote：https://github.com/weiwei52o/g22-ops.git
+  - interval：10m0s，sync_on_commit：True
+  - last_update：2026-12-25 20:32:44
+  - last_error：performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.
+- 结论：**GitHub 镜像仍被 Gitea 侧策略拦截（出站到 github.com 不允许），本轮未改 NAS / Gitea / GitHub 任何配置，不强推、不绕行。**
+
+## 状态口径
+| 面 | 状态 |
+|---|---|
+| 本地仓库 | 已提交 d56c9872（前 8 位；完整值仅本地保留） |
+| Gitea 私有主仓 | 已同步 d56c9872（前 8 位；完整值仅本地保留） |
+| GitHub 公开镜像 | 未同步（BLOCKED，策略层拦截，如实记录） |
