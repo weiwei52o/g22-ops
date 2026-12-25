@@ -9,7 +9,8 @@ using System.Collections.Generic;
 
 public partial class RechargeAdmin : System.Web.UI.Page
 {
-    private const string AdminPw = "Wangxin2";
+    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件
+    private static string AdminPw { get { return GmSecret("gm.pass"); } }
     public string MsgHtml = "";
     public string BodyHtml = "";
 
@@ -23,9 +24,13 @@ public partial class RechargeAdmin : System.Web.UI.Page
     protected void Page_Load(object sender, EventArgs e)
     {
         string act = (Request["act"] ?? "").Trim();
+        // G22-370：任何动作都必须带 CSRF token，否则拒绝（GET 链接不再能改数据）
+        if (act.Length > 0 && !CsrfOk()) { Response.StatusCode = 403; Response.Write("CSRF 校验失败：请刷新页面后重试"); return; }
 
-        // 本机一键进入：http://127.0.0.1:18085/gm/RechargeAdmin.aspx?k=口令 （仅本机请求生效，外网仍需输口令）
-        if (!Logged && Request.IsLocal && (Request["k"] ?? "") == AdminPw) { Session["RC_ADMIN"] = "1"; }
+        if (!GmIpAllowed()) { GmAuthLog("deny-ip"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
+        if (AdminPw.Length == 0) { Response.StatusCode = 503; Response.Write("admin password not configured"); return; }
+
+        // 20261225 G22-370：原先的「本机 query 带口令一键进入」入口已整段移除（口令进 URL 会被 IIS 日志、浏览器历史、Referer 记录），一律走表单登录
 
         if (act == "login")
         {
@@ -41,6 +46,7 @@ public partial class RechargeAdmin : System.Web.UI.Page
         if (act == "logout") { Session.Remove("RC_ADMIN"); Response.Redirect("RechargeAdmin.aspx", false); Context.ApplicationInstance.CompleteRequest(); return; }
 
         if (!Logged) { BodyHtml = LoginForm(); return; }
+        if (AUTHLOG_ERR.Length > 0) Msg("err", "审计日志异常：" + AUTHLOG_ERR);
 
         if (act == "confirm") { DoConfirm(); return; }
         if (act == "reject") { DoReject(); return; }
@@ -52,6 +58,115 @@ public partial class RechargeAdmin : System.Web.UI.Page
         Render();
     }
 
+    // ===== 20261225 G22-369：/gm 安全加固（口令外置 + IP 白名单 + 认证留痕）=====
+    private static readonly string[] GmSecDirs = new string[] { @"D:\g22\_newshop\server\server_gmsecret", @"D:\g22_newshop\server\server_gmsecret" };
+    private static string GmDir()
+    {
+        foreach (string d in GmSecDirs) { try { if (System.IO.Directory.Exists(d)) return d; } catch (Exception) { } }
+        return GmSecDirs[0];
+    }
+    private static string GmSecret(string file)
+    {
+        try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GmDir(), file), System.Text.Encoding.UTF8).Trim(); }
+        catch (Exception) { return ""; }
+    }
+    // 20261225 G22-377：与 default.aspx / dl.aspx / dlzip.aspx 逐字一致的注释过滤
+    // 原缺陷：整串按逗号切分会把 `#` 注释行里的文字与逗号粘到首个 IP 上，使 127.0.0.1 / ::1 永远匹配不到（同 G22-373 F2 同源）
+    // 语义保持：空文件 / 全注释 / 读取失败 => 返回空串 => GmIpAllowed 仍 fail-closed 拒绝
+    private static string AllowClean(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return "";
+        StringBuilder b = new StringBuilder();
+        string[] lines = s.Replace("\r", "").Split('\n');
+        foreach (string ln in lines)
+        {
+            string t = ln.Trim();
+            if (t.Length == 0) continue;
+            if (t.StartsWith("#")) continue;
+            if (b.Length > 0) b.Append(',');
+            b.Append(t);
+        }
+        return b.ToString();
+    }
+    private static bool GmIpAllowed()
+    {
+        string allow = AllowClean(GmSecret("gm.allow.txt"));   // 20261225 G22-377：先过滤 # 注释行再按逗号切分
+        if (allow.Length == 0) { GmAuthLog("deny-noallow"); return false; }   // 20261225 G22-372：fail-closed，白名单缺失/为空/读取失败一律拒绝（原为 fail-open）
+        string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
+        if (ip == "::1") ip = "127.0.0.1";
+        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
+        foreach (string s in allow.Split(','))
+        {
+            string t = s.Trim();
+            if (t.Length == 0) continue;
+            if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
+            else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+    // 20261225 G22-372：审计写入失败不再静默吞掉 —— 主落点失败退到 ASP.NET 编译目录(必可写)，再失败留 AUTHLOG_ERR 并通过 Trace 暴露
+    private static string AUTHLOG_ERR = "";
+    private static void GmAuthLog(string tag)
+    {
+        string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + tag + " | ip=" + Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress) + "\r\n";
+        try
+        {
+            System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"), line, System.Text.Encoding.UTF8);
+            return;
+        }
+        catch (Exception ex1)
+        {
+            try
+            {
+                System.IO.File.AppendAllText(System.IO.Path.Combine(System.Web.HttpRuntime.CodegenDir, "g22_gm_auth.log"), line, System.Text.Encoding.UTF8);
+                AUTHLOG_ERR = "主审计目录不可写，已退到 CodegenDir（" + ex1.GetType().Name + "）";
+            }
+            catch (Exception ex2)
+            {
+                AUTHLOG_ERR = "审计双落点均失败（" + ex1.GetType().Name + " / " + ex2.GetType().Name + "）";
+                System.Diagnostics.Trace.TraceError("G22-372 GM 审计写入失败: " + AUTHLOG_ERR);
+            }
+        }
+    }
+// ===== 20261225 G22-370：CSRF 双提交（页面内 token <-> HttpOnly Cookie，常量时间比对）=====
+    private const string CSRF_CK = "gm_csrf";
+    private string Csrf()
+    {
+        HttpCookie c = Request.Cookies[CSRF_CK];
+        if (c != null && c.Value != null && c.Value.Length == 32) return c.Value;
+        byte[] b = new byte[16];
+        using (System.Security.Cryptography.RNGCryptoServiceProvider rng = new System.Security.Cryptography.RNGCryptoServiceProvider()) rng.GetBytes(b);
+        StringBuilder sb = new StringBuilder();
+        foreach (byte x in b) sb.Append(x.ToString("x2"));
+        string t = sb.ToString();
+        HttpCookie n = new HttpCookie(CSRF_CK, t);
+        n.Path = "/gm"; n.HttpOnly = true; n.SameSite = System.Web.SameSiteMode.Lax;
+        Response.Cookies.Add(n);
+        return t;
+    }
+    private bool CsrfOk()
+    {
+        HttpCookie c = Request.Cookies[CSRF_CK];
+        if (c == null || c.Value == null) return false;
+        string f = Request.Form["csrf"];
+        if (f == null || f.Length == 0) f = Request["csrf"];
+        if (f == null) f = "";
+        string y = c.Value;
+        if (f.Length != y.Length) return false;
+        int d = 0;
+        for (int i = 0; i < f.Length; i++) d |= (f[i] ^ y[i]);
+        return d == 0;
+    }
+// ===== 20261225 G22-370：动作改 POST 表单（GET 不再能改数据），带 CSRF token =====
+    private string PostBtn(string act, string pname, string pval, string label, bool red)
+    {
+        string extra = (pname == null || pname.Length == 0) ? "" :
+            "<input type='hidden' name='" + pname + "' value='" + HttpUtility.HtmlEncode(pval) + "' />";
+        return "<form method='post' action='RechargeAdmin.aspx' style='display:inline'>" +
+               "<input type='hidden' name='csrf' value='" + Csrf() + "' />" +
+               "<input type='hidden' name='act' value='" + act + "' />" + extra +
+               "<button class='btn" + (red ? " red" : "") + "' type='submit'>" + label + "</button></form>";
+    }
     private void Msg(string kind, string text) { MsgHtml = "<div class='msg " + kind + "'>" + HttpUtility.HtmlEncode(text) + "</div>"; }
 
     private void GoSelf(string m)
@@ -64,7 +179,7 @@ public partial class RechargeAdmin : System.Web.UI.Page
     private string LoginForm()
     {
         return "<div class='card'><h2>输入管理口令</h2><form method='post' action='RechargeAdmin.aspx'>" +
-               "<input type='hidden' name='act' value='login' />" +
+               "<input type='hidden' name='csrf' value='" + Csrf() + "' />" + "<input type='hidden' name='act' value='login' />" +
                "<input type='password' name='pw' placeholder='口令' /> " +
                "<button type='submit'>进入</button></form></div>";
     }
@@ -320,9 +435,7 @@ public partial class RechargeAdmin : System.Web.UI.Page
                       .Append("</td><td>").Append(r.GetInt32(5))
                       .Append("</td><td class='mono'>").Append(HttpUtility.HtmlEncode(r.IsDBNull(6) ? "" : r.GetString(6)))
                       .Append("</td><td>").Append(HttpUtility.HtmlEncode(r.IsDBNull(7) ? "" : r.GetString(7)))
-                      .Append("</td><td><a class='btn' href='RechargeAdmin.aspx?act=confirm&id=").Append(id)
-                      .Append("'>确认到账</a><a class='btn red' href='RechargeAdmin.aspx?act=reject&id=").Append(id)
-                      .Append("'>驳回</a></td></tr>");
+                      .Append("</td><td>").Append(PostBtn("confirm", "id", id.ToString(), "确认到账", false)).Append(PostBtn("reject", "id", id.ToString(), "驳回", true)).Append("</td></tr>");
                 }
             }
         }
@@ -331,12 +444,12 @@ public partial class RechargeAdmin : System.Web.UI.Page
 
         // 批量对账
         sb.Append("<div class='card'><h2>批量对账（粘贴微信账单自动到账）</h2><form method='post' action='RechargeAdmin.aspx'>");
-        sb.Append("<input type='hidden' name='act' value='batch' />");
+        sb.Append("<input type='hidden' name='csrf' value='" + Csrf() + "' />"); sb.Append("<input type='hidden' name='act' value='batch' />");
         sb.Append("<textarea name='text' rows='5' style='width:100%;padding:8px;border:1px solid #ccd3e0;border-radius:6px;font-size:13px;font-family:Consolas,monospace' placeholder='把微信「账单详情」里的整段文字复制进来，一条或多条都行'></textarea>");
         sb.Append("<div style='margin-top:10px'><button type='submit'>自动匹配并到账</button> <span class='tip'>只认单号：文本里出现哪个待处理订单的转账单号，就确认哪一笔；对不上的不动。</span></div></form></div>");
         // 生成卡密
         sb.Append("<div class='card'><h2>生成卡密</h2><form method='post' action='RechargeAdmin.aspx'>");
-        sb.Append("<input type='hidden' name='act' value='gen' />");
+        sb.Append("<input type='hidden' name='csrf' value='" + Csrf() + "' />"); sb.Append("<input type='hidden' name='act' value='gen' />");
         sb.Append("面额(元) <input type='text' name='amount' value='10' style='width:90px' /> ");
         sb.Append("数量 <input type='text' name='count' value='10' style='width:70px' /> ");
         sb.Append("<button type='submit'>生成</button>");
@@ -359,14 +472,13 @@ public partial class RechargeAdmin : System.Web.UI.Page
                       .Append("</td><td>").Append(r.GetInt32(3))
                       .Append("</td><td class='mono'>").Append(r.IsDBNull(4) ? "" : r.GetString(4))
                       .Append("</td><td>").Append(r.GetDateTime(5).ToString("MM-dd HH:mm"))
-                      .Append("</td><td><a class='btn red' href='RechargeAdmin.aspx?act=void&cardid=").Append(r.GetInt32(0))
-                      .Append("'>作废</a></td></tr>");
+                      .Append("</td><td>").Append(PostBtn("void", "cardid", r.GetInt32(0).ToString(), "作废", true)).Append("</td></tr>");
                 }
                 if (!any) { sb.Append("<tr><td colspan='6' style='color:#98a0b0'>还没有卡密</td></tr>"); }
             }
         }
         sb.Append("</table>");
-        sb.Append("<div style='margin-top:12px'><a class='btn' href='RechargeAdmin.aspx?act=csv'>导出全部未使用卡密 CSV</a></div></div>");
+        sb.Append("<div style='margin-top:12px'>").Append(PostBtn("csv", "", "", "导出全部未使用卡密 CSV", false)).Append("</div></div>");
 
         // 已处理记录
         sb.Append("<div class='card'><h2>最近处理的记录</h2><table><tr><th>时间</th><th>账号</th><th>方式</th><th>金额</th><th>点券</th><th>状态</th><th>处理人</th></tr>");
@@ -392,7 +504,7 @@ public partial class RechargeAdmin : System.Web.UI.Page
         }
         sb.Append("</table></div>");
         sb.Append("<script>var rf=setTimeout(function(){var e=document.activeElement;if(e&&(e.tagName=='TEXTAREA'||e.tagName=='INPUT')){rf=setTimeout(arguments.callee,10000);return;}location.reload();},30000);function rfToggle(){if(rf){clearTimeout(rf);rf=null;document.getElementById('rf').innerText='关';}else{location.reload();}}</script>");
-        sb.Append("<div class='card'><a class='btn' href='RechargeAdmin.aspx?act=logout'>退出口令</a> ");
+        sb.Append("<div class='card'>").Append(PostBtn("logout", "", "", "退出口令", false)).Append(" ");
         sb.Append("<span class='tip'>玩家充值页：http://rd.343499.xyz:18085/webshop/recharge/Recharge.aspx</span></div>");
 
         BodyHtml = sb.ToString();

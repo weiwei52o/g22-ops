@@ -15,7 +15,8 @@
 <script runat="server">
 
     // ===== 可改配置 =====
-    const string GMPASS = "Wangxin2";                // 登录密码
+    // 20261225 G22-369：口令不再硬编码，改为逐次读服务器本地文件（改文件即生效，不必回收应用池）
+    static string GMPASS { get { return GmSecret("gm.pass"); } }
     static readonly string SECRET = System.Configuration.ConfigurationManager.AppSettings["GmSignSalt"];   // 签名盐（改这里所有旧 Cookie 失效）
     const string COOKIE = "gm_auth";
 
@@ -44,7 +45,93 @@
     string ShopConnString() { return ConnString().Replace("database=mabinogi", "database=mabi_shop"); }
     string GuildConnString() { return ConnString().Replace("database=mabinogi", "database=mabi_guild"); }
 
-    string Token()
+    // ===== 20261225 G22-369：/gm 安全加固（口令外置 + IP 白名单 + 认证留痕）=====
+    static readonly string[] GMSECS = new string[] { @"D:\g22\_newshop\server\server_gmsecret", @"D:\g22_newshop\server\server_gmsecret" };
+    // 依次找第一个存在的目录；都不存在时返回首选路径（写入失败即 fail-closed，口令读空 => 拒绝登录）
+    static string GmDir()
+    {
+        foreach (string d in GMSECS) { try { if (System.IO.Directory.Exists(d)) return d; } catch (Exception) { } }
+        return GMSECS[0];
+    }
+    static string GmSecret(string file)
+    {
+        try { return System.IO.File.ReadAllText(System.IO.Path.Combine(GmDir(), file), Encoding.UTF8).Trim(); }
+        catch (Exception) { return ""; }
+    }
+    // 20261225 G22-373：gm.allow.txt 含 # 注释行；整串按逗号切分会把注释文字粘到首个 IP 上（127.0.0.1 永远匹配不到）
+    // 先按行去注释/去空行再拼成纯 CSV，语义不变（空文件/全注释 => 空串 => fail-closed 拒绝）
+    static string AllowClean(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return "";
+        StringBuilder b = new StringBuilder();
+        string[] lines = s.Replace("\r", "").Split('\n');
+        foreach (string ln in lines)
+        {
+            string t = ln.Trim();
+            if (t.Length == 0) continue;
+            if (t.StartsWith("#")) continue;
+            if (b.Length > 0) b.Append(',');
+            b.Append(t);
+        }
+        return b.ToString();
+    }
+    static bool IpAllowed()
+    {
+        string allow = AllowClean(GmSecret("gm.allow.txt"));
+        if (allow.Length == 0) { GmAuthLog("deny-noallow", "default"); return false; }   // 20261225 G22-372：fail-closed，白名单缺失/为空/读取失败一律拒绝（原为 fail-open）
+        string ip = Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress).Trim();
+        if (ip == "::1") ip = "127.0.0.1";
+        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
+        foreach (string s in allow.Split(','))
+        {
+            string t = s.Trim();
+            if (t.Length == 0) continue;
+            if (t.EndsWith("*")) { if (ip.StartsWith(t.Substring(0, t.Length - 1), StringComparison.OrdinalIgnoreCase)) return true; }
+            else if (string.Equals(ip, t, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+    static bool Same(string a, string b)
+    {
+        if (a == null) a = "";
+        if (b == null) b = "";
+        if (a.Length != b.Length) return false;
+        int diff = 0;
+        for (int i = 0; i < a.Length; i++) diff |= (a[i] ^ b[i]);
+        return diff == 0;
+    }
+    // 20261225 G22-372：审计写入失败不再静默吞掉 —— 主落点失败退到 ASP.NET 编译目录(必可写)，再失败留 AUTHLOG_ERR 并通过 Trace 暴露
+    static string AUTHLOG_ERR = "";
+    // 20261225 G22-378：审计字段清洗 —— 去掉 CR/LF/竖线（防止换行伪造日志记录、防竖线破坏字段分隔），并限长（防超长输入撑爆单行/文件）
+    static string LogSafe(string s, int max)
+    {
+        if (s == null) return "";
+        s = s.Replace("\r", "").Replace("\n", "").Replace("|", "/");
+        if (s.Length > max) s = s.Substring(0, max) + "~";
+        return s;
+    }
+    static void GmAuthLog(string result, string tag)
+    {
+        string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + LogSafe(tag, 32) + " | " + LogSafe(result, 64) + " | ip=" + LogSafe(Convert.ToString(System.Web.HttpContext.Current.Request.UserHostAddress), 64) + "\r\n";   // 20261225 G22-378：全部字段先清洗再落盘
+        try
+        {
+            System.IO.File.AppendAllText(System.IO.Path.Combine(GmDir(), "_gm_auth.log"), line, Encoding.UTF8);
+            return;
+        }
+        catch (Exception ex1)
+        {
+            try
+            {
+                System.IO.File.AppendAllText(System.IO.Path.Combine(System.Web.HttpRuntime.CodegenDir, "g22_gm_auth.log"), line, Encoding.UTF8);
+                AUTHLOG_ERR = "主审计目录不可写，已退到 CodegenDir（" + ex1.GetType().Name + "）";
+            }
+            catch (Exception ex2)
+            {
+                AUTHLOG_ERR = "审计双落点均失败（" + ex1.GetType().Name + " / " + ex2.GetType().Name + "）";
+                System.Diagnostics.Trace.TraceError("G22-372 GM 审计写入失败: " + AUTHLOG_ERR);
+            }
+        }
+    }    string Token()
     {
         SHA256 sha = SHA256.Create();
         byte[] h = sha.ComputeHash(Encoding.UTF8.GetBytes(SECRET + "|" + GMPASS));
@@ -74,7 +161,7 @@
     }
     // 参数直读：/gm 已在 web.config 单独设 requestEncoding=utf-8，浏览器提交的就是 UTF-8，不能再做二次转换
     // （曾经用 GBK→UTF8 还原，但「染色」「美容」这类词的 GBK 字节恰好是合法 UTF-8，会被转成 Ⱦɫ 之类的乱码）
-    string F(string k) { return Request.Form[k]; }
+    string F(string k) { return Request.Form[k] ?? ""; }
     string Q(string k) { return Request.QueryString[k]; }
     string Qa(string k) { return Request.QueryString[k]; }   // 纯 ASCII 参数（tab 名）
 
@@ -155,49 +242,311 @@
         return set;
     }
 
+    // ===== 20261225 G22-379：GM 失败锁定统一核心（落盘持久化 + 原子替换 + fail-closed）=====
+    // 设计要点（三页逐字相同，便于核对；不用 App_Code 是为了避免一次改动触发全站重编译）：
+    // 1) 状态落盘 server_gmsecret\_gmfail\state.tsv，应用池回收/站点重启后锁定状态保留；
+    // 2) 读改写全程在命名互斥体 G22_GM_FAIL_MUTEX 内，临时文件 + File.Replace 原子替换（并发不丢计数、不会读到半截文件）；
+    // 3) 文件在但解析失败、或状态目录不存在 => fail-closed（本机回环 127.0.0.1 除外），不能靠"删半行/改一行"绕过；
+    // 4) 连错 5 次触发锁定，首次 5 分钟，之后 5/10/20/30 分钟指数退避，上限 30 分钟 —— 不会永久锁死；
+    // 5) 127.0.0.1 永远豁免计数与锁定：这是管理员恢复通道（配套 clear_gm_fail.ps1）。
+    const int GMFAIL_THRESHOLD = 5;
+    const int GMFAIL_BASE_MIN = 5;
+    const int GMFAIL_MAX_MIN = 30;
+    const int GMFAIL_MAX_ENTRIES = 200;
+    const int GMFAIL_STALE_HOURS = 24;
+    // 20261225 G22-383（D2）：状态无法可靠写盘时的临时拒绝窗口 + 可写性探测缓存，避免保护静默降级
+    const int GMFAIL_PERSIST_MIN = 5;
+    static long gmFailPersistBadUntil = 0;
+    static string gmFailPersistBadWhy = "";
+    static long gmFailProbeUntil = 0;
+    static bool gmFailProbeOk = true;
+    static readonly object GMFAIL_LOCK = new object();
+    static System.Threading.Mutex gmFailMutex = null;
+
+    class GmFailRec { public int Fails; public int LockCount; public long Until; }
+
+    static string GmFailPath() { return System.IO.Path.Combine(System.IO.Path.Combine(GmDir(), "_gmfail"), "state.tsv"); }
+
+    static string GmIpNorm(string ip)
+    {
+        if (ip == null) return "";
+        ip = ip.Trim();
+        if (ip.Length == 0) return "";
+        if (ip.StartsWith("::ffff:", StringComparison.OrdinalIgnoreCase)) ip = ip.Substring(7);
+        int z = ip.IndexOf('%');
+        if (z > 0) ip = ip.Substring(0, z);
+        if (ip == "::1") ip = "127.0.0.1";
+        return ip.ToLowerInvariant();
+    }
+    static bool GmIpExempt(string nip) { return nip == "127.0.0.1"; }
+
+    static System.Threading.Mutex GmFailMutex()
+    {
+        lock (GMFAIL_LOCK) { if (gmFailMutex == null) gmFailMutex = new System.Threading.Mutex(false, "G22_GM_FAIL_MUTEX"); }
+        return gmFailMutex;
+    }
+
+    // 读：ok=true 表示状态可用（含"文件不存在=空状态"）；ok=false 表示损坏/不可用，调用方必须 fail-closed
+    static bool GmFailRead(System.Collections.Generic.Dictionary<string, GmFailRec> map, out string err)
+    {
+        map.Clear(); err = "";
+        string p = GmFailPath();
+        string dir = System.IO.Path.GetDirectoryName(p);
+        try { if (!System.IO.Directory.Exists(dir)) { err = "nodir"; return false; } }
+        catch (Exception ex) { err = "statdir:" + ex.GetType().Name; return false; }
+        try { if (!System.IO.File.Exists(p)) return true; }
+        catch (Exception ex) { err = "stat:" + ex.GetType().Name; return false; }
+        try
+        {
+            string all = System.IO.File.ReadAllText(p, new System.Text.UTF8Encoding(false));
+            string[] lines = all.Replace("\r", "").Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string ln = lines[i];
+                if (ln.Length == 0) continue;
+                string[] f = ln.Split('\t');
+                if (f.Length != 4 || f[0].Length == 0) { err = "badfields:line" + (i + 1); return false; }
+                int fails; int lc; long until;
+                if (!int.TryParse(f[1], out fails) || fails < 0) { err = "badfails:line" + (i + 1); return false; }
+                if (!int.TryParse(f[2], out lc) || lc < 0) { err = "badlockcount:line" + (i + 1); return false; }
+                if (!long.TryParse(f[3], out until) || until < 0) { err = "baduntil:line" + (i + 1); return false; }
+                GmFailRec r = new GmFailRec(); r.Fails = fails; r.LockCount = lc; r.Until = until;
+                map[f[0]] = r;
+            }
+            return true;
+        }
+        catch (Exception ex) { err = "read:" + ex.GetType().Name; return false; }
+    }
+
+    // 写：成功返回空串；失败返回错误标记（调用方写入审计，不静默）
+    // 20261225 G22-383（D1）：超 200 条不再按字典枚举序中途 break（新 IP 可能永远写不进），
+    // 改为先按"淘汰顺序"排序再裁剪，并强制保留本次变更的 IP（keepKey）；state.tsv 字段不变。
+    // 淘汰顺序：①既无失败计数也无锁定(空闲) ②锁定时间更旧 ③失败计数更少 —— 优先丢保护价值最低的记录。
+    static string GmFailWrite(System.Collections.Generic.Dictionary<string, GmFailRec> map, string keepKey)
+    {
+        string p = GmFailPath();
+        long stale = DateTime.UtcNow.AddHours(-GMFAIL_STALE_HOURS).Ticks;
+        System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> keep =
+            new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>();
+        foreach (System.Collections.Generic.KeyValuePair<string, GmFailRec> kv in map)
+        {
+            GmFailRec r = kv.Value;
+            if (r.Fails == 0 && r.Until > 0 && r.Until < stale) continue;   // 过期锁定记录顺手回收（原语义不变）
+            keep.Add(kv);
+        }
+        if (keep.Count > GMFAIL_MAX_ENTRIES)
+        {
+            keep.Sort(delegate(System.Collections.Generic.KeyValuePair<string, GmFailRec> x, System.Collections.Generic.KeyValuePair<string, GmFailRec> y)
+            {
+                int vx = (x.Value.Fails > 0 || x.Value.Until > 0) ? 1 : 0;
+                int vy = (y.Value.Fails > 0 || y.Value.Until > 0) ? 1 : 0;
+                if (vx != vy) return vx - vy;
+                if (x.Value.Until != y.Value.Until) return x.Value.Until < y.Value.Until ? -1 : 1;
+                return x.Value.Fails - y.Value.Fails;
+            });
+            int over = keep.Count - GMFAIL_MAX_ENTRIES;
+            System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>> cut =
+                new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, GmFailRec>>(keep.Count);
+            for (int i = 0; i < keep.Count; i++)
+            {
+                if (over > 0 && keep[i].Key != keepKey) { over--; continue; }   // 按淘汰顺序裁剪，但不裁掉本次变更项
+                cut.Add(keep[i]);
+            }
+            keep = cut;
+        }
+        System.Text.StringBuilder b = new System.Text.StringBuilder();
+        for (int i = 0; i < keep.Count; i++)
+        {
+            GmFailRec r = keep[i].Value;
+            b.Append(keep[i].Key).Append('\t').Append(r.Fails).Append('\t').Append(r.LockCount).Append('\t').Append(r.Until).Append('\n');
+        }
+        string tmp = p + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
+        try
+        {
+            System.IO.File.WriteAllText(tmp, b.ToString(), new System.Text.UTF8Encoding(false));
+            if (System.IO.File.Exists(p)) System.IO.File.Replace(tmp, p, null);   // 同目录同卷，替换保留目标 ACL
+            else System.IO.File.Move(tmp, p);
+            return "";
+        }
+        catch (Exception ex)
+        {
+            try { if (System.IO.File.Exists(tmp)) System.IO.File.Delete(tmp); } catch (Exception) { }
+            return "write:" + ex.GetType().Name;
+        }
+    }
+
+    // 是否被锁：locked=true 时 remainSec>0（或 why=fail-corrupt 表示状态损坏的 fail-closed）
+    static bool GmFailLocked(string nip, out int remainSec, out string why)
+    {
+        remainSec = 0; why = "";
+        if (GmIpExempt(nip)) return false;
+        // 20261225 G22-383（D2）：状态写入失败后的窗口内，对所有非回环来源 fail-closed，不静默放行
+        long pbad = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
+        if (pbad > DateTime.UtcNow.Ticks)
+        {
+            long pLeft = (pbad - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
+            remainSec = (int)(pLeft < 1 ? 1 : pLeft);
+            why = "fail-persist:" + gmFailPersistBadWhy;
+            return true;
+        }
+        System.Threading.Mutex m = GmFailMutex();
+        bool got = false;
+        try { got = m.WaitOne(3000); } catch (Exception) { got = false; }
+        try
+        {
+            System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+            string err;
+            if (!GmFailRead(map, out err)) { why = "fail-corrupt:" + err; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+            if (!GmFailWritable()) { why = "fail-state-ro:" + gmFailPersistBadWhy; remainSec = GMFAIL_MAX_MIN * 60; return true; }
+            GmFailRec r;
+            if (map.TryGetValue(nip, out r) && r.Until > DateTime.UtcNow.Ticks)
+            {
+                long left = (r.Until - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond;
+                remainSec = (int)(left < 1 ? 1 : left);
+                why = "locked";
+                return true;
+            }
+            return false;
+        }
+        finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+    }
+
+    // 记一次失败：lockSec>0 表示刚刚触发（或继续处于）锁定；err 非空表示落盘异常
+    static void GmFailRegister(string nip, out int lockSec, out string err)
+    {
+        lockSec = 0; err = "";
+        if (GmIpExempt(nip)) return;
+        System.Threading.Mutex m = GmFailMutex();
+        bool got = false;
+        try { got = m.WaitOne(5000); } catch (Exception) { got = false; }
+        try
+        {
+            System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+            string rerr;
+            if (!GmFailRead(map, out rerr)) { err = "corrupt:" + rerr; lockSec = GMFAIL_MAX_MIN * 60; return; }
+            GmFailRec r;
+            if (!map.TryGetValue(nip, out r)) { r = new GmFailRec(); map[nip] = r; }
+            r.Fails = r.Fails + 1;
+            if (r.Fails >= GMFAIL_THRESHOLD)
+            {
+                r.Fails = 0;
+                r.LockCount = r.LockCount + 1;
+                int min = GMFAIL_BASE_MIN;
+                for (int i = 1; i < r.LockCount && min < GMFAIL_MAX_MIN; i++) min = min * 2;
+                if (min > GMFAIL_MAX_MIN) min = GMFAIL_MAX_MIN;
+                r.Until = DateTime.UtcNow.AddMinutes(min).Ticks;
+                lockSec = min * 60;
+            }
+            err = GmFailWrite(map, nip);
+            if (err.Length > 0)
+            {
+                // 20261225 G22-383（D2）：状态无法可靠保存 => 本次及随后 5 分钟按锁定处理（fail-closed），并留审计标记
+                err = "persist-" + err;
+                GmFailMarkPersistBad(err);
+                if (lockSec < GMFAIL_PERSIST_MIN * 60) lockSec = GMFAIL_PERSIST_MIN * 60;
+            }
+        }
+        finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+    }
+
+    // 认证成功：清掉该 IP 的计数与锁定（同时把 lockCount 归零，避免历史放大）
+    static void GmFailClear(string nip)
+    {
+        if (GmIpExempt(nip)) return;
+        System.Threading.Mutex m = GmFailMutex();
+        bool got = false;
+        try { got = m.WaitOne(5000); } catch (Exception) { got = false; }
+        try
+        {
+            System.Collections.Generic.Dictionary<string, GmFailRec> map = new System.Collections.Generic.Dictionary<string, GmFailRec>();
+            string rerr;
+            if (!GmFailRead(map, out rerr)) return;   // 损坏时不清（保持 fail-closed），由 clear_gm_fail.ps1 人工处理
+            if (map.Remove(nip)) GmFailWrite(map, "");
+        }
+        finally { if (got) { try { m.ReleaseMutex(); } catch (Exception) { } } }
+    }
+
+    // 20261225 G22-383（D2）：置"状态不可写"临时拒绝窗口（取较晚者，避免被更短窗口覆盖）
+    static void GmFailMarkPersistBad(string why)
+    {
+        gmFailPersistBadWhy = why;
+        long until = DateTime.UtcNow.AddMinutes(GMFAIL_PERSIST_MIN).Ticks;
+        long cur = System.Threading.Interlocked.Read(ref gmFailPersistBadUntil);
+        while (until > cur)
+        {
+            long prev = System.Threading.Interlocked.CompareExchange(ref gmFailPersistBadUntil, until, cur);
+            if (prev == cur) break;
+            cur = prev;
+        }
+    }
+
+    // 20261225 G22-383（D2）：状态文件（或状态目录）是否可写；60 秒缓存，避免每次请求都探测
+    static bool GmFailWritable()
+    {
+        long now = DateTime.UtcNow.Ticks;
+        if (now < System.Threading.Interlocked.Read(ref gmFailProbeUntil)) return gmFailProbeOk;
+        bool ok = true; string why = "";
+        try
+        {
+            string p = GmFailPath();
+            if (System.IO.File.Exists(p))
+            {
+                using (System.IO.FileStream fs = new System.IO.FileStream(p, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite, System.IO.FileShare.ReadWrite)) { }
+            }
+            else
+            {
+                string dir = System.IO.Path.GetDirectoryName(p);
+                string tmp = System.IO.Path.Combine(dir, ".g22wtest." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp");
+                System.IO.File.WriteAllText(tmp, "", new System.Text.UTF8Encoding(false));
+                System.IO.File.Delete(tmp);
+            }
+        }
+        catch (Exception ex) { ok = false; why = "probe:" + ex.GetType().Name; }
+        gmFailProbeOk = ok;
+        System.Threading.Interlocked.Exchange(ref gmFailProbeUntil, now + 60L * TimeSpan.TicksPerSecond);
+        if (!ok) GmFailMarkPersistBad(why);
+        return ok;
+    }
     // ================= 主入口 =================
     protected void Page_Load(object sender, EventArgs e)
     {
         Response.ContentEncoding = Encoding.UTF8;
         Response.Charset = "utf-8";
         Response.Cache.SetCacheability(HttpCacheability.NoCache);
+        if (!IpAllowed()) { GmAuthLog("deny-ip", "default"); Response.StatusCode = 404; Response.Write("Not Found"); return; }
 
         string op = F("op");
+        // G22-370：POST 动作必须带 CSRF token（页面脚本自动填充），否则拒绝
+        if (op.Length > 0 && !CsrfOk())
+        {
+            Response.StatusCode = 403;
+            Response.Write("CSRF 校验失败：请刷新页面后重试");
+            return;
+        }
 
         if (op == "login")
         {
-            string ip = Convert.ToString(Request.UserHostAddress);
-            bool locked = false; string lockMsg = "";
-            lock (LOGIN_LOCK)
+            string ip = GmIpNorm(Convert.ToString(Request.UserHostAddress));
+            int lockRemain = 0; string lockWhy = "";
+            if (GmFailLocked(ip, out lockRemain, out lockWhy))   // 20261225 G22-379：锁定状态改为落盘读取（应用池回收/站点重启后仍生效）
             {
-                string st;
-                if (LOGIN_FAIL.TryGetValue(ip, out st))
-                {
-                    string[] pp = st.Split('|');
-                    long tk = 0;
-                    if (pp.Length > 1) long.TryParse(pp[1], out tk);
-                    if (tk > DateTime.Now.Ticks) { locked = true; lockMsg = new DateTime(tk).ToString("HH:mm:ss"); }
-                }
+                GmAuthLog("login-locked:" + lockWhy + ":" + (lockRemain / 60 + 1) + "min", "default");
+                Response.Write(LoginHtml(lockWhy.StartsWith("fail-corrupt") ? "登录状态文件异常，已按安全策略临时拒绝（请用本机 127.0.0.1 进入并清理 _gm_fail）" : ("密码连错太多次，已锁定，约 " + (lockRemain / 60 + 1) + " 分钟后再试")));
+                return;
             }
-            if (locked) { Response.Write(LoginHtml("密码连错太多次，已锁定到 " + lockMsg + "，稍后再试")); return; }
-            if (F("pw") == GMPASS)
+            if (GMPASS.Length > 0 && Same(F("pw"), GMPASS))
             {
-                lock (LOGIN_LOCK) { LOGIN_FAIL.Remove(ip); }
+                GmFailClear(ip);   // 20261225 G22-379：登录成功清零计数与锁定
+                GmAuthLog("login-ok", "default");   // 20261225 G22-378：登录成功留审计（只记结果/IP，不记口令、Cookie、Token）
                 HttpCookie c = new HttpCookie(COOKIE, Token());
-                c.Expires = DateTime.Now.AddHours(12); c.HttpOnly = true; c.Path = "/gm";
+                c.Expires = DateTime.Now.AddHours(12); c.HttpOnly = true; c.Path = "/gm"; c.SameSite = System.Web.SameSiteMode.Lax;
                 Response.Cookies.Add(c);
                 Response.Redirect("default.aspx"); return;
             }
-            lock (LOGIN_LOCK)
-            {
-                string st; int cnt = 0;
-                if (LOGIN_FAIL.TryGetValue(ip, out st)) { string[] pp = st.Split('|'); int.TryParse(pp[0], out cnt); }
-                cnt++;
-                long tk = 0;
-                if (cnt >= 5) { tk = DateTime.Now.AddMinutes(5).Ticks; cnt = 0; }
-                LOGIN_FAIL[ip] = cnt + "|" + tk;
-            }
-            Response.Write(LoginHtml("密码不对（同一 IP 连错 5 次锁 5 分钟）")); return;
+            int lockSec = 0; string perr = "";
+            GmFailRegister(ip, out lockSec, out perr);   // 20261225 G22-379：失败计数落盘（5 次触发，5/10/20/30 分钟指数退避）
+            GmAuthLog("login-bad" + (lockSec > 0 ? ":locked" + (lockSec / 60) + "min" : "") + (perr.Length > 0 ? ":" + perr : ""), "default");
+            Response.Write(LoginHtml(lockSec > 0 ? ("密码不对，本 IP 已锁定 " + (lockSec / 60) + " 分钟") : ("密码不对（同一 IP 连错 " + GMFAIL_THRESHOLD + " 次开始锁定）"))); return;
         }
         if (op == "logout")
         {
@@ -206,6 +555,7 @@
             Response.Redirect("default.aspx"); return;
         }
         if (!Authed()) { Response.Write(LoginHtml("")); return; }
+        if (AUTHLOG_ERR.Length > 0) Response.Write("<div style='background:#fdecec;border:1px solid #f3c2c2;color:#a12f2f;padding:9px 13px;border-radius:6px;margin-bottom:14px'>审计日志异常：" + E(AUTHLOG_ERR) + "</div>");
 
         string tab = F("t");
         if (string.IsNullOrEmpty(tab)) tab = Qa("t");
@@ -336,7 +686,7 @@
         catch (Exception ex) { sb.Append("<div class='msg bad'>页面出错：" + E(ex.Message) + "</div>"); }
         finally { if (conn != null) { try { conn.Close(); } catch (Exception) { } } }
 
-        sb.Append("<div class='hint' style='margin-top:14px'>http://rd.343499.xyz:18085/gm/default.aspx ｜ 登录密码见源码 GMPASS ｜ 改金币/发物品/删角色前先让角色下线</div>");
+        sb.Append("<div class='hint' style='margin-top:14px'>http://rd.343499.xyz:18085/gm/default.aspx ｜ 登录口令见服务器 server_gmsecret\\gm.pass ｜ 改金币/发物品/删角色前先让角色下线</div>");
         sb.Append("</div></body></html>");
         Response.Write(sb.ToString());
     }
@@ -2422,9 +2772,38 @@
     }
 
     // ============ 骨架 ============
+// ===== 20261225 G22-370：CSRF 双提交（页面内 token <-> HttpOnly Cookie，常量时间比对）=====
+    const string CSRF_CK = "gm_csrf";
+    string Csrf()
+    {
+        HttpCookie c = Request.Cookies[CSRF_CK];
+        if (c != null && c.Value != null && c.Value.Length == 32) return c.Value;
+        byte[] b = new byte[16];
+        using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider()) rng.GetBytes(b);
+        StringBuilder sb = new StringBuilder();
+        foreach (byte x in b) sb.Append(x.ToString("x2"));
+        string t = sb.ToString();
+        HttpCookie n = new HttpCookie(CSRF_CK, t);
+        n.Path = "/gm"; n.HttpOnly = true; n.SameSite = System.Web.SameSiteMode.Lax;
+        Response.Cookies.Add(n);
+        return t;
+    }
+    bool CsrfOk()
+    {
+        HttpCookie c = Request.Cookies[CSRF_CK];
+        if (c == null || c.Value == null) return false;
+        string f = Request.Form["csrf"];
+        if (f == null || f.Length == 0) f = Request["csrf"];
+        if (f == null) f = "";
+        string y = c.Value;
+        if (f.Length != y.Length) return false;
+        int d = 0;
+        for (int i = 0; i < f.Length; i++) d |= (f[i] ^ y[i]);
+        return d == 0;
+    }
     string Head()
     {
-        return "<!DOCTYPE html><html><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'/><title>幽幽服 GM 后台</title><style>" +
+        return "<!DOCTYPE html><html><head><meta charset='utf-8'/><script>var GM_CSRF='" + Csrf() + "';(function(){document.addEventListener('submit',function(e){var f=e.target;if(!f||f.tagName!=='FORM')return;var m=(f.getAttribute('method')||'get').toLowerCase();if(m!=='post')return;if(!f.querySelector('input[name=csrf]')){var i=document.createElement('input');i.type='hidden';i.name='csrf';i.value=GM_CSRF;f.appendChild(i);}},true);})();" + "</scr" + "ipt>" + "<meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'/><title>幽幽服 GM 后台</title><style>" +
             "body{margin:0;background:#0b0f14;color:#dfe6ee;font:14px/1.65 -apple-system,'Segoe UI','Microsoft YaHei',sans-serif;-webkit-text-size-adjust:100%}" +
             ".wrap{max-width:1080px;margin:0 auto;padding:16px 16px 44px}" +
             ".bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;margin:0 -16px 14px;background:rgba(18,24,33,.94);border-bottom:1px solid #222f3e;backdrop-filter:blur(10px)}" +
