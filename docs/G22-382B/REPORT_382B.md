@@ -40,6 +40,7 @@
 - `W3SVC=Running`、`WAS=Running`、`w3wp` PID **5884**（与部署时同一进程 → 未被回收，也未因本轮读取重启）。
 - `appcmd list site mabinogi-web` = `SITE "mabinogi-web" (id:2, bindings:http/*:18085:, state:Started)`。
 - `appcmd list app "mabinogi-web/"` = `APP "mabinogi-web/" (applicationPool:DefaultAppPool)`；根应用池**已实测取到**（`applicationDefaults.applicationPool` 恒为空，仅证明该属性节点不存在，不是缺陷）。
+> **补记（22:29 终检）**：终检时发现 w3wp 进程已自然回收（原 PID 5884 不存在），一次本机只读 `GET http://<HOST>:<PORT>/gm/default.aspx` 返回 **200** 并拉起新工作进程 PID **19940** —— 属 IIS 默认空闲超时回收，非本轮任何操作导致（本轮未启停、未回收）。这同时证明：回收后站点与 `/gm` 页面仍正常服务；但当前 `state.tsv` 为 0 行，无法据此证明「锁定状态跨回收保留」（仍为 NOT TESTED）。
 
 ### 2.3 安全资产与 ACL（提权只读，`EVIDENCE\01-gm-secret-state.txt`）
 
