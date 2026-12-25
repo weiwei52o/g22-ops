@@ -1,24 +1,30 @@
-G22-381 Git 状态记录（三面分别如实记录）
-时间：2026-12-25 21:13（本地 UTC+8）
+G22-381 Git 状态记录（提交后实测填回，三面分别如实记录）
+时间：2026-12-25 21:14（本地 UTC+8）
 
-一、开工时（实测）
+一、开工时
   本地 HEAD                        = a86662c5（前 8 位；完整值仅本地保留）
   Gitea main                       = a86662c5（前 8 位；完整值仅本地保留）（一致）
   GitHub（weiwei52o/g22-ops）main   = 27e2331c（前 8 位；完整值仅本地保留）
   工作区                          = clean
 
-二、本轮提交（提交后由 git rev-parse 与 Gitea API 复核，见下）
+二、本轮提交（普通 push，无 force、无历史改写）
   主题：[G22-381] 378 登录审计 E3 闭环证据 / 379 部署决策材料 / 379 清单重算
-  内容：docs/G22-381（7 文件）、docs/G22-379/SHA256SUMS.txt（重算 38 项）
-  方式：普通 push，无 force、无历史改写
+  内容：docs/G22-381（REPORT_381.md / DECISION_379.md / check_381.ps1 / CHECK_SELFCHECK.txt /
+        SHA256SUMS.txt / GIT_STATUS.txt / EVIDENCE 三份）、docs/G22-379/SHA256SUMS.txt（重算 38 项）
+  本地 HEAD  = 845d0d39（前 8 位；完整值仅本地保留）
+  Gitea main = 845d0d39（前 8 位；完整值仅本地保留）（与本地一致，push 输出 a86662c..845d0d3）
 
-三、GitHub 只读镜像
-  状态        = BLOCKED（本轮未改任何镜像/NAS/Gitea 配置）
-  last_update / last_error 见提交后复核（历史错误：
-  performPush(code) failed: remote address is not allowed: migration/cloning from 'github.com' is not allowed.）
-  结论        = 出站策略问题在 NAS 侧，需用户决定是否处理。
+三、GitHub 只读镜像 = BLOCKED（如实记录，本轮未改任何镜像 / NAS / Gitea 配置）
+  GitHub main 仍为 27e2331c（前 8 位；完整值仅本地保留）（未前进）
+  push_mirrors：last_update = 2026-12-25 21:11:47
+                last_error  = performPush(code) failed: remote address is not allowed:
+                              migration/cloning from 'github.com' is not allowed.
+  成因在 NAS 侧出站策略（禁 github.com），不属豆包权限范围，处理与否待幽幽决定。
 
 四、本轮生产侧改动
-  无。三页、RechargeAdmin、五个 .bak_*、ACL、白名单、状态目录、数据库均未改动；
-  `gm.pass` 保持 当前在用口令（不记录明文），未读内容、未改、未轮换。
-  唯一的生产写入是**幽幽本人登录产生的审计日志追加**（26→28 行），非豆包操作。
+  无。三页、RechargeAdmin(.aspx/.cs)、五个 .bak_*、ACL、白名单、状态目录、数据库均未改动；
+  gm.pass 保持当前在用口令（不记录明文），未读内容、未改、未轮换。
+  唯一生产写入是幽幽本人登录造成的审计日志追加（26→28 行），非豆包操作。
+
+五、入仓脱敏
+  make_repo_copy_381.ps1 自检命中数 = 0（主机名/用户名/局域网IP/回环/各层路径/长哈希/口令均无残留）。
