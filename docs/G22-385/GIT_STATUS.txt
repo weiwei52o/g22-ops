@@ -1,18 +1,23 @@
-G22-385 Git 三端状态（2026-12-25 23:4x，最终版）
+G22-385R Git 三端状态（2026-12-25 23:5x，最终版）
 ==========================================
 本轮提交序列（普通 git push，无 force，未改写历史）
-  881201f  [G22-385] 交付 12 文件（REPORT/5 脚本/SHA256SUMS/EVIDENCE 01-05）
-  4239828  [G22-385] 补记 check/selfcheck 与三端状态
-  本条提交  仅更新本状态文件（其后 HEAD = 本条提交）
+  42b42ef  [G22-385R] 入库 385R 复核报告/脚本/证据 + 384 GAPS/ISSUES 勘误与 ERRATA（8 文件）
+  本条提交  仅更新本状态文件与 SHA256SUMS.txt（父提交 42b42ef）
 
-本地 HEAD    : 见本条提交（父提交 4239828）
-Gitea main   : 与本地同（每次 push 后已 fetch 核对 origin/main == HEAD）
-GitHub main  : fe05849eb3d93cf926b0126eaa69d7d03956d626  BLOCKED —— 镜像同步失败
+本地 HEAD    : 见本条提交
+Gitea main   : 与本地同（push 后 fetch 核对 origin/main == HEAD，42b42ef 已确认）
+GitHub main  : 42398281358fd09b9c4cb52e5735e539382f17fc  LAGGING —— 镜像自 23:20:31 起再未成功
    mirror: https://github.com/weiwei52o/g22-ops.git  sync_on_commit=True  interval=10m
-   last_update=2026-12-25 23:04:23
+   last_update=2026-12-25 23:20:31（该次同步成功，GitHub 由 fe05849 前进到 4239828）
    last_error=performPush(code) failed: PushToExternal failed: push failed: fatal: Authentication failed for 'https://github.com/weiwei52o/g22-ops.git/'
-   归因：GitHub 侧 PAT 鉴权失效（凭据由用户维护，助手不读取、不导出、不记录）
-   影响：fe05849（384 交付）、5c9c446（384 补记）、881201f / 4239828（385）均未同步到 GitHub；Gitea 主仓内容完整
-入库内容：docs/G22-385/ 14 文件（REPORT_385.md、build/verify/diff/apply/rollback 五脚本、SHA256SUMS.txt、
-          CHECK_385.txt、GIT_STATUS.txt、EVIDENCE\01–05），入库前脱敏自检 0 命中
-红线遵守：普通 push、未 force、未改 Gitea/GitHub 侧镜像配置、未改生产文件
+   未同步提交：785ea06（385 状态更新）、42b42ef（385R 入库）及本条提交
+   归因：GitHub 侧 PAT 鉴权失效（凭据由用户维护，助手不读取、不导出、不记录、不改动）
+   结论：**Gitea 主仓完整，GitHub 镜像滞后 2–3 个提交，待 PAT 恢复后由镜像自动补推**；不描述为同步成功
+
+入库内容（本轮）
+  docs/G22-385/：REPORT_385R.md、verify_385r.ps1、CHECK_385.txt（追加 385R 双检）、
+                 EVIDENCE/06-final-review-385r.txt、EVIDENCE/07-errata-384.txt
+  docs/G22-384/：GAPS.md、ISSUES.md（各追加 blockquote 勘误段）、ERRATA_385R.md（新建）
+  入库前按 <CENTER>/<G20S2>/<GITEA>/<HOST>/<USER> 占位符脱敏，本轮 8 文件自检 0 命中
+
+红线遵守：普通 push、未 force、未改写历史、未改镜像配置、未改生产文件、未部署、未读写 gm.pass、未碰数据库与 1111
