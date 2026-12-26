@@ -19,6 +19,13 @@ param(
 #   3) The script is staged for placement at
 #      D:\G22_CENTER\05_Tools\Scripts\_tools\watch_ch01.ps1. The 10_ progress
 #      watcher bat still points at D:\g22\_tools\watch_ch01.ps1.
+#
+# [G22-429A] READY is no longer triggered by "any listener on the port".
+#   After selecting CH1, the script reads the Listen records and their
+#   OwningProcess values. LISTENING - READY is printed only when the listening
+#   PID set matches the selected CH1 PID. If HOUSE or any other PID owns the
+#   port, the state stays NOT READY and polling continues; HOUSE is never
+#   promoted to CH1. The three G22-429 fixes above are preserved.
 
 $DefaultCh1Dir = 'D:\G22_CENTER\01_Server\Production\GameServer64_ch1'
 
@@ -57,7 +64,12 @@ function Select-GameServerProcess {
     if ($ch1.Count -gt 0) { return $ch1[0] }
     if ($PortOwnerPid -gt 0) {
         $byPid = @($gs | Where-Object {
-            ([int]$_.Id -eq $PortOwnerPid) -and (-not (Test-HousePathText ([string]$_.Path))) -and (-not (Test-HousePathText ([string]$_.CommandLine)))
+            $p = [string]$_.Path
+            $c = [string]$_.CommandLine
+            $isHouse = (Test-HousePathText $p) -or (Test-HousePathText $c)
+            $isCh1Text = (Test-Ch1PathText $p) -or (Test-Ch1PathText $c)
+            $hasAnyText = (-not [string]::IsNullOrWhiteSpace($p)) -or (-not [string]::IsNullOrWhiteSpace($c))
+            ([int]$_.Id -eq $PortOwnerPid) -and (-not $isHouse) -and ((-not $hasAnyText) -or $isCh1Text)
         })
         if ($byPid.Count -gt 0) { return $byPid[0] }
     }
@@ -99,6 +111,97 @@ function Get-Ch1Process {
     return (Select-GameServerProcess -Processes $items -PortOwnerPid $ownerPid)
 }
 
+function Get-PortListenRecords {
+    param([int]$Port = 21020)
+    $records = @()
+    try {
+        $conns = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
+        foreach ($c in $conns) {
+            $op = 0
+            try { $op = [int]$c.OwningProcess } catch { $op = 0 }
+            if ($op -gt 0) {
+                $records += [pscustomobject]@{
+                    LocalAddress  = [string]$c.LocalAddress
+                    LocalPort     = [int]$c.LocalPort
+                    OwningProcess = $op
+                    State         = [string]$c.State
+                }
+            }
+        }
+    } catch { }
+    return @($records)
+}
+
+function Get-ListenerPids {
+    param($ListenerRecords)
+    $pids = @()
+    foreach ($r in @($ListenerRecords)) {
+        if ($null -eq $r) { continue }
+        $op = 0
+        try { $op = [int]$r.OwningProcess } catch { $op = 0 }
+        if ($op -gt 0 -and $pids -notcontains $op) { $pids += $op }
+    }
+    return @($pids)
+}
+
+function Resolve-Ch1MonitorState {
+    param($Ch1Process, $ListenerRecords, [int]$Port = 21020)
+    $pids = @(Get-ListenerPids -ListenerRecords $ListenerRecords)
+    $ownerText = if ($pids.Count -gt 0) { ($pids -join ',') } else { 'none' }
+    if ($null -eq $Ch1Process) {
+        return [pscustomobject]@{
+            Code      = 'WAITING'
+            State     = 'WAITING - CH1 process not found'
+            IsReady   = $false
+            Ch1Pid    = 0
+            OwnerPids = $pids
+        }
+    }
+    $ch1Pid = [int]$Ch1Process.Id
+    if ($pids.Count -eq 0) {
+        return [pscustomobject]@{
+            Code      = 'NOT_LISTENING'
+            State     = ("NOT READY - port " + $Port + " not listening (CH1 PID " + $ch1Pid + ")")
+            IsReady   = $false
+            Ch1Pid    = $ch1Pid
+            OwnerPids = $pids
+        }
+    }
+    $other = @($pids | Where-Object { $_ -ne $ch1Pid })
+    if ($other.Count -eq 0) {
+        return [pscustomobject]@{
+            Code      = 'READY'
+            State     = 'LISTENING - READY'
+            IsReady   = $true
+            Ch1Pid    = $ch1Pid
+            OwnerPids = $pids
+        }
+    }
+    return [pscustomobject]@{
+        Code      = 'NOT_READY'
+        State     = ("NOT READY - port " + $Port + " owned by PID " + $ownerText + " (CH1 PID " + $ch1Pid + ")")
+        IsReady   = $false
+        Ch1Pid    = $ch1Pid
+        OwnerPids = $pids
+    }
+}
+
+function Get-Ch1MonitorSnapshot {
+    param([int]$Port = 21020)
+    $item = Get-Ch1Process -Port $Port
+    $records = @(Get-PortListenRecords -Port $Port)
+    $st = Resolve-Ch1MonitorState -Ch1Process $item -ListenerRecords $records -Port $Port
+    return [pscustomobject]@{
+        Process         = $item
+        ListenerRecords = $records
+        State           = $st.State
+        Code            = $st.Code
+        IsReady         = $st.IsReady
+        Ch1Pid          = $st.Ch1Pid
+        OwnerPids       = $st.OwnerPids
+    }
+}
+
 function Get-NewestLog {
     param([string]$Path)
     if ([string]::IsNullOrWhiteSpace($Path)) { return $null }
@@ -122,7 +225,8 @@ if (-not $NoRun -and $MyInvocation.InvocationName -ne '.') {
     $start = $null
     $n = 0
     while ($true) {
-        $item = Get-Ch1Process -Port $Port
+        $snap = Get-Ch1MonitorSnapshot -Port $Port
+        $item = $snap.Process
         if ($null -eq $item) {
             Write-Host "  [waiting] CH1 (GameServer64_ch1) process not found; HOUSE is ignored"
             $n++
@@ -141,14 +245,9 @@ if (-not $NoRun -and $MyInvocation.InvocationName -ne '.') {
         $thr = $p.Threads.Count
         $cpu = [int]$p.TotalProcessorTime.TotalSeconds
 
-        $logDirOk = Test-Path -LiteralPath $Log -PathType Container
         $nl = Get-NewestLog -Path $Log
         $logKb = if ($nl) { [int]($nl.Length / 1KB) } else { 0 }
-        $state = "self-check"
-        if (-not $logDirOk) { $state = "self-check (log dir missing)" }
-        if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
-            $state = "LISTENING - READY"
-        }
+        $state = [string]$snap.State
 
         Write-Host ("  {0,-8} {1,-8} {2,-5} {3,-8} {4,-6} {5}" -f $elS,$ws,$thr,$cpu,$logKb,$state)
         if ($nl -and $nl.Length -gt 0) {
@@ -159,9 +258,9 @@ if (-not $NoRun -and $MyInvocation.InvocationName -ne '.') {
             }
         }
 
-        if ($state -eq "LISTENING - READY") {
+        if ($snap.IsReady) {
             Write-Host ""
-            Write-Host ("  CH01 is up. Port " + $Port + " is listening.")
+            Write-Host ("  CH01 is up. Port " + $Port + " is listening (PID " + $snap.Ch1Pid + ").")
             break
         }
         $n++
