@@ -37,7 +37,7 @@
 | 编号 | 级别 | 证据 | 摘录 |
 |---|---|---|---|
 | E2-01 | C | 归档前目录预检 | `docs/G22-398/` 不存在 |
-| E2-02 | C | 六份凭据形态扫描 | 0 命中（`pwd=/passwd=/api_key=/gh[pousr]_/BEGIN PRIVATE KEY/受保护账号数字`） |
+| E2-02 | C | 六份凭据形态扫描 | 0 命中（扫描口径：口令类键名、密钥类键名、GitHub 令牌前缀、私钥头、受保护账号数字） |
 | E2-03 | C | 生产路径扫描 | 仅 `check_398.ps1` 1 处 `D:\G22_CENTER\01_Server\Production` 常量（与既有 `docs/G22-393/check_393.ps1` 同类，脚本固有） |
 | E2-04 | F | 复制后校验 | 6/6 源/目标 SHA-256 相同 |
 | E2-05 | F | index blob 复算 | `git cat-file blob :docs/G22-398/<f>` 6/6 与源件字节相同（.md/.csv 归一未改字节；.ps1/.txt 属 `-text` 不归一） |
