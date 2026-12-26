@@ -1,6 +1,6 @@
 # PROJECT_STATUS ｜ G22 当前状态
 
-> 快照时点：**2026-12-25 11:2x**（UTC+8）。最后三方核验：G22-359（本地 / Gitea / GitHub `main` 同一提交，见 `docs/G22-359/`）。本文件是"当下的照片"，历史演变看 `CHANGELOG.md` 与台账。
+> 快照时点：**2026-12-26 19:4x**（UTC+8）。最后三方核验：G22-425（本地 / Gitea / GitHub `main` 同一提交，见 `D:\G22_CENTER\07_Deploy\G22-425\`；上一轮 G22-424 的 Skill 同步与双检见 `07_Deploy\G22-424\`）。本文件是"当下的照片"，历史演变看 `CHANGELOG.md` 与台账。
 
 ## 一句话
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | 生产根 | `D:\G22_CENTER\01_Server\Production`（唯一服务端；`D:\g22\_newshop\server` 仅是 Junction 兜底） |
 | 记忆/台账 | `D:\G22_CENTER\03_Project_Memory`（唯一事实源） |
-| 仓库 | `D:\G22_CENTER\04_Repository\g22-ops` ↔ `http://<内网地址>:3000/wenwen/g22-ops.git`（main，**private 主仓，唯一可写**）；公开镜像 `https://github.com/weiwei52o/g22-ops`（**public 只读**，由 Gitea Push Mirror 单向自动同步） |
+| 仓库 | `D:\G22_CENTER\04_Repository\g22-ops` ↔ `http://<内网地址>:3000/wenwen/g22-ops.git`（main，**private 主仓，唯一可写**）；公开镜像 `https://github.com/weiwei52o/g22-ops`（**public 只读**，由 Gitea Push Mirror 单向自动同步）。**公开镜像内容范围（2026-12-26 起）**：运维代码、发布工具、项目文档 **+ 完整 G22 Skill v2.3.8（`skills/`，4 件）**；**不含** `g22-memory` 项目记忆库、内部知识档案、台账摘要与版本登记等私有记忆资料 |
 | 服务器 | QEMU 虚拟机、无独显 → **不跑客户端、不做画面测试**（客户端实测由用户另一台机器承担） |
 | 数据库 | SQL Server，数据文件固定在 `D:\g22\_db`，不移动、不入库 |
 
@@ -54,6 +54,7 @@
 3. 8 个 >1 MB 的 `deploy/**/*.xml` 在库里（4 MB 级整份副本），历史保留、以后不再入库。
 4. 实机验收积压：322B（6 项）、295（9 项）、300、315（远古银币到账）、286（G23 入口）等，均需用户上线配合。
 5. **镜像单向、只能由 Gitea 推**：GitHub 侧出现任何手工提交都会让后续同步失败，因此禁止在 GitHub 直接编辑/合并；若同步再次失败，先看 Gitea 镜像记录的 `last_error` 原文，不要反复重建镜像。
+6. **公开镜像装有完整 Skill（含保护账号编号）**：G22-424 起 `skills/g22-permanent-memory/` 4 件已随镜像公开（`5b61310`）。其中两个账号编号属"操作保护标识"，不是口令/Token（口径见 `SECURITY.md` §6/§7）；真正的凭据仍只在本机 DPAPI 里。`g22-memory` 及各内部记忆资料**未**进入镜像（2026-12-26 复核：`memory`、`knowledge`、`MANIFEST_SHA256.csv`、`脱敏清单.csv`、`skills/G22-SKILL-VERSION-REGISTRY.md` 在 GitHub 上全部 404）。
 
 ## 6. 维护约定
 

@@ -1,6 +1,6 @@
 # g22-ops ｜ G22 私服运维与发布代码仓库
 
-G22（幽幽洛奇 / 新商城端）**运维脚本、发布链路、服务端网页代码与现役配置快照**的统一版本管理仓库。
+G22（幽幽洛奇 / 新商城端）**运维脚本、发布链路、服务端网页代码、现役配置快照与 G22 执行 Skill**的统一版本管理仓库。
 
 - 本仓库是**受控副本**，不是生产目录；生产目录（`D:\G22_CENTER\01_Server\Production`）**永不执行 `git init`**。
 - 只收"文本与脚本"：不收二进制资源、数据库、运行数据、备份与大型 pack。
@@ -19,6 +19,7 @@ G22（幽幽洛奇 / 新商城端）**运维脚本、发布链路、服务端网
 | `deploy/` | `07_Deploy\`（现役仅 G22-310/315/317/322/322B） | 各任务补丁包与 `apply/verify/rollback` 脚本（历史包已从生产清理，仓库保留发布史） |
 | `docs/` | `06_Documentation\`（部分目录仅仓库留存） | 任务报告（`docs/<任务号>/`）+ `MANIFEST.csv`（及其口径说明 `MANIFEST-NOTES.md`）、`EXCLUDED.md`、`CREDENTIALS.md`、魔改台账 |
 | `templates/` | 无（脱敏副本） | `dl.ashx`、根 `web.config` 的 `<REDACTED>` 版本，仅供读懂结构，**不可部署** |
+| `skills/` | 无（Skill 权威副本在私有仓 `g22-memory`） | **G22 执行 Skill v2.3.8 完整副本**：`skills/g22-permanent-memory/`（`SKILL.md`、`config.json`、`scripts/mem.ps1`、`scripts/Restore-G22FullPack.ps1`，4 件，逐字节等于 Gitea 侧权威副本）。由 Gitea 纳管后随本仓库同步至 GitHub 公开镜像 |
 
 ### 仓库 vs 生产：一致性与"缺失"的正确读法
 
@@ -52,7 +53,9 @@ G22-342 全量核对（1,989 个受控文件，逐文件 SHA256）：
 
 - 认证走 Windows 凭据管理器（GCM），**Token 与口令不进仓库、不进日志**。
 - **可见性实况（2026-12-24 23:40 实测）**：Gitea 仓库当前 `private=true`，匿名访问仓库页与 API 均返回 **404**；对外只读入口实际是 **GitHub 镜像**（`private=false`、匿名可读）。Gitea 是否改回 public 由用户决定，仓库文档不代为设定，详见 `SECURITY.md` 第 3 节。
-- 镜像关系：**Gitea 是唯一主仓**，GitHub 是只读落点。同步方式为 Gitea 侧 Push Mirror（`sync_on_commit=true`，间隔 10 分钟），**禁止**在本地向 GitHub 直接 push，**禁止**对镜像 `--force`。镜像基线：`15a9dc7`（117 提交，2026-12-25 00:02 普通推送后自动同步一致，见 `docs/G22-345/`）；此前 2026-12-24 23:32 一次自动同步曾因 TLS 中断失败（`GnuTLS recv error (-110)`，网络层，非权限），当时两端 HEAD 一致故无内容缺失，后续同步已恢复正常（`last_error` 为空）。
+- 镜像关系：**Gitea 是唯一主仓**，GitHub 是只读落点。同步方式为 Gitea 侧 Push Mirror（`sync_on_commit=true`，间隔 10 分钟），**禁止**在本地向 GitHub 直接 push，**禁止**对镜像 `--force`。镜像基线：`5b61310`（213 提交，G22-424 于 2026-12-26 19:2x 实测 Gitea / GitHub `main` 同一提交、4 个 Skill 文件逐字节一致，见 `D:\G22_CENTER\07_Deploy\G22-424\`）；此前 2026-12-24 23:32 一次自动同步曾因 TLS 中断失败（`GnuTLS recv error (-110)`，网络层，非权限），当时两端 HEAD 一致故无内容缺失，后续同步已恢复正常（`last_error` 为空）。
+- **公开面包含什么（2026-12-26 起）**：GitHub 镜像含完整 G22 Skill v2.3.8（`skills/`）；Skill 里出现的**保护账号编号是"永不用于实验/改名/复制/绕库直改"的操作保护标识，不是登录口令、Token 或任何认证凭据**（口径见 `SECURITY.md` §1/§6/§7）。
+- **公开面不包含什么**：项目记忆库 `g22-memory`（私有仓，内含内部知识档案、台账摘要、版本登记等）**永不进入 GitHub 镜像**；凭据与玩家数据照旧一律不入库（`SECURITY.md` §1）。
 
 ## 与台账的关系
 
