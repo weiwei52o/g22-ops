@@ -37,7 +37,10 @@ A 'D-files' ($miss.Count -eq 0) ('缺失=' + $miss.Count + ' ' + ($miss -join ',
 # ---------- G Git 提交口径 ----------
 $head = (& $git -C $G rev-parse HEAD).Trim()
 $par = ((& $git -C $G rev-list --parents -n 1 HEAD).Trim() -split '\s+')
-A 'G-head-parent' ($par[1] -eq $PREV) ('HEAD=' + $head + ' 父=' + $par[1])
+& $git -C $G merge-base --is-ancestor $PREV HEAD 2>$null | Out-Null
+$anc = ($LASTEXITCODE -eq 0)
+$rng = @((& $git -C $G diff --name-only ($PREV + '..HEAD')) | Where-Object { $_ -and ($_ -notlike 'docs/G22-399/*') })
+A 'G-399-chain' ($anc -and $rng.Count -eq 0) ('HEAD=' + $head + ' 能追溯到' + $PREV.Substring(0,7) + '=' + $anc + ' 越界文件=' + ($rng -join ','))
 $st = ((& $git -C $G status --porcelain) -join '')
 A 'G-clean' ([string]::IsNullOrWhiteSpace($st)) ('porcelain=[' + $st + ']')
 $remoteHead = ((& $git -C $G ls-remote origin refs/heads/main) -split '\s+')[0]

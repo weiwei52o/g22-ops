@@ -73,6 +73,8 @@
 | E5-03 | N | `GET commits/main` | 与 Gitea HEAD 逐轮比对（见 §E5-04） |
 | E5-04 | N | `GET contents/docs/G22-398`、`docs/G22-399` | 目录文件数分别 6、7 |
 | E5-05 | N+F | raw 抽查 | `REPORT_398.md`、`F397_02_MISSING40_ASSESSMENT.md`、`check_398.ps1` 三份 SHA-256 与登记一致 |
+| E5-06 | N | 推送后最终同步 | 手动触发一次 HTTP 200 后：`last_update=2026-12-26 09:14:29`、`last_error` 长度 0；`GET commits/main` = `a68fd757a90229fde0812a64ca4dd98c1776595a`，与当时 Gitea HEAD 同值 |
+| E5-07 | N | 并发竞态如实登记 | 首次触发时自动任务同时推进，`last_error` 曾出现一次 `cannot lock ref 'refs/heads/main': is at a68fd75 but expected e97e3db`；结果 GitHub 已到 `a68fd75`，属竞态非故障，未 force、未删历史 |
 
 ## E6 未取证项（如实登记）
 
@@ -81,4 +83,4 @@
 | E6-01 | 未取得新的 `git clone` 工作副本；GitHub 侧仍为 raw/Contents 公开读取（等价字节比对） |
 | E6-02 | 本机 `github.com` DNS 仍不可用；未改 hosts/DNS、未建常驻代理 |
 | E6-03 | 40 项未并入 `07_Archives`（未授权），本轮只登记索引与权限说明 |
-| E6-04 | 报告内不含本次 399 提交哈希（自指不可能），精确值见台账 `CHG-20261226-015` 与 `19_交接摘要.md` |
+| E6-04 | 报告内不含末次提交（即本报告所在提交）自身的哈希（自指不可能）；前序 `a68fd75`、`871d994` 已写入报告第 6 节，末次精确值见台账 `CHG-20261226-016` 与 `19_交接摘要.md` |

@@ -159,14 +159,16 @@
 
 ---
 
-## 6. Git 提交记录（本轮两次）
+## 6. Git 提交记录（本轮四次）
 
 | 序 | 提交 | 父 | 内容 | 推送 |
 |---|---|---|---|---|
 | 1 | `e97e3db` | `5cfa2a3` | `docs/G22-398/` 六份新增 | `5cfa2a3..e97e3db` |
-| 2 | 本次 399 提交（信息 `[G22-399] 归档治理收尾：F-397-02 作用域说明、40 项内部索引、CRLF/LF 规范`） | `e97e3db` | `docs/G22-399/` 七份新增 | 紧随 `e97e3db..<399>` |
+| 2 | `a68fd75` | `e97e3db` | `docs/G22-399/` 七份新增 | `e97e3db..a68fd75` |
+| 3 | `871d994` | `a68fd75` | 修正 `EVIDENCE.md` 自持措辞（原括号内直写扫描模式字面串，被 `S-scan-cred` 自匹配记为 1 命中）+ 同步清单 | `a68fd75..871d994` |
+| 4 | 末次（本报告定稿、检查链断言收紧、清单同步） | `871d994` | 补记提交链与镜像实测、把 `G-head-parent` 改为 `G-399-chain`（祖先判定 + `e97e3db..HEAD` 范围判定） | `871d994..HEAD` |
 
-> 因报告与提交同一批入库，报告内无法自指本次提交哈希；精确值以 `git log -1 --pretty=%H`、台账 `CHG-20261226-015` 与 `19_交接摘要.md` 为准。
+> 第 4 号为本次提交本身，哈希无法自指；精确值以 `git log -1 --pretty=%H`、台账 `CHG-20261226-016` 与 `19_交接摘要.md` 为准。
 
 ---
 
@@ -176,7 +178,10 @@
 |---|---|
 | 机制 | Gitea push mirror `remote_mirror_aL5UO68cXV`，`interval=10m`，`sync_on_commit=true` |
 | 本轮首次观察 | `last_update=2026-12-26 09:12:38`，`last_error` 空（成功一次） |
-| 处置 | 若推送后 GitHub 未及时跟随，用既有端点 `POST /api/v1/repos/wenwen/g22-ops/push_mirrors-sync` 触发；**不改配置、不改 interval、不建代理** |
+| 手动触发 | `POST /api/v1/repos/wenwen/g22-ops/push_mirrors-sync` → HTTP 200（第一次触发与自动任务并发，产生一次 `PushRejected ... is at a68fd75 but expected e97e3db`；结果为 GitHub 已到 `a68fd75`，属并发竞态，非仓库故障） |
+| 最终状态 | `last_update=2026-12-26 09:14:29`，`last_error` 长度 0；GitHub `commits/main` = `a68fd757a90229fde0812a64ca4dd98c1776595a`，与当时 Gitea HEAD 完全一致 |
+| 目录核验 | `GET contents/docs/G22-398` = 6 个文件；`GET contents/docs/G22-399` = 7 个文件（`EVIDENCE.md, INTERNAL_ARCHIVE_393.csv, LINE_ENDING_POLICY.md, REPORT_399.md, SCOPE_393_SHA256SUMS.md, SHA256SUMS.txt, check_399.ps1`） |
+| 处置原则 | 只在 GitHub 未跟随既有 `sync_on_commit`/10 分钟周期时用既有端点触发；**不改配置、不改 interval、不建代理、不改 hosts/DNS** |
 | 校验 | `GET commits/main` 取 HEAD；`GET contents/docs/G22-398` 与 `docs/G22-399` 目录清单；raw 固定 ref 逐件比对哈希 |
 
 ---
@@ -189,7 +194,7 @@
 | 服务未启停 | 游戏类进程 0；端口 21020/11022/11031/11033/11110 无监听 |
 | 数据库/现役脚本 | 未触碰 |
 | 受保护账号 | 未使用、未写入公开文档（扫描 0 命中） |
-| force push / 历史改写 | 未使用，两次均为普通快进 |
+| force push / 历史改写 | 未使用，全部为普通快进（`5cfa2a3..e97e3db..a68fd75..871d994`） |
 | 未审核内部材料 | 40 件一件未推（`docs/G22-393/` 仍 6 文件） |
 | G22-393 既有归档 | 未改（清单 `9A132544…`、目录 6 文件） |
 | 冻结项 | 85028 / 331 / 86086 / G22-392 均未解冻、未改动 |
