@@ -1,0 +1,257 @@
+{
+  "project_name": "G22",
+  "project_root": "D:\\G22_CENTER",
+  "server_root": "D:\\G22_CENTER\\01_Server\\Production",
+  "server_root_status": "CONFIRMED-2026-12-23（G22-278 统一中心：唯一服务端= D:\\G22_CENTER\\01_Server\\Production；server_yd 已删除；旧 D:\\g22\\_newshop\\server 为 junction 兼容层）",
+  "client_root": "D:\\G22_CENTER\\02_Client\\Client",
+  "memory_root": "D:\\G22_CENTER\\03_Project_Memory",
+  "skill_root": "C:\\Users\\youyou\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.user_skills\\g22-permanent-memory",
+  "legacy_skill_roots": [
+    "C:\\Users\\youyou\\.codebuddy\\skills\\g22-permanent-memory"
+  ],
+  "rules_file": "D:\\G22_CENTER\\06_Documentation\\AGENTS.md",
+  "architecture": {
+    "authority": "SKILL.md §46.9（唯一权威，其他文件只指向本节）",
+    "confirmed": "2026-12-22 用户任务书 G22-SKILL-002 第二部分",
+    "server_host": "QEMU/i440FX 虚拟机：6 vCPU、20–24 GB 内存、SATA 300 GB、e1000；显示侧仅 GameViewer Virtual Display Adapter + Microsoft 基本显示适配器（VMware SVGA II，VRAM 0）",
+    "server_no_gpu": true,
+    "server_gpu_evidence": "E0：2026-12-06 本机起 Client.exe 约 20s 弹「显卡不支持运行游戏所必需的功能 errorCode:(18)」换回旧包同样报错（BUG-20261206-004）；E1：2026-12-18 Blender OpenGL/vulkan 均弹 OpenGL 4.3 required（G22-159）",
+    "server_duties": [
+      "G22 正式服务端运行",
+      "游戏数据库及必要配套服务",
+      "服务端日志、监控、备份与维护",
+      "必要的服务端资源部署与管理"
+    ],
+    "server_forbidden": [
+      "运行游戏客户端",
+      "客户端画面与操作测试",
+      "充当实机测试电脑",
+      "为测试搭建测试服/隔离服/重复环境"
+    ],
+    "client_root_note": "D:\\G22_CENTER\\02_Client\\Client 是客户端资源母本（改包/打包/校验），不等于可在服务器运行客户端",
+    "client_test_machine": "用户另一台有独立显卡的电脑（非本机）",
+    "client_test_delivery": "测试启动器推送（等长原地补丁，禁包尾追加；未经授权不覆盖在用客户端）",
+    "client_test_flow": [
+      "AI 备料",
+      "校验资源/完整性/版本 V1",
+      "准备测试启动器推送",
+      "推送到用户指定电脑",
+      "用户启动",
+      "用户实测 V3/V4",
+      "AI 读客户端+服务端日志定位",
+      "最小修复方案"
+    ]
+  },
+  "git_repos": {
+    "authority": "SKILL.md §51（V2.3.6，G22-251 用户任务书；唯一登记处）",
+    "confirmed": "2026-12-23 G22-250 收尾 + G22-251 任务书",
+    "primary_repo": "g22-ops",
+    "local_root": "D:\\G22_CENTER\\04_Repository\\g22-ops",
+    "remote_url": "http://192.168.1.2:3000/wenwen/g22-ops.git",
+    "gitea_host": "http://192.168.1.2:3000（飞牛 NAS，Gitea 28.5.0，私有）",
+    "default_branch": "main",
+    "git_exe": "C:\\Program Files\\Git\\cmd\\git.exe（2.56.1.windows.2，不在 PATH，调用须全路径）",
+    "credential": "Gitea 账号 wenwen；Token 存 Windows 凭据管理器 LegacyGeneric:target=git:http://wenwen@192.168.1.2:3000，不写 .git/config、不入库",
+    "status": "IN-USE：main 已推送；G22-278 迁移到 D:\\G22_CENTER\\04_Repository\\g22-ops，HEAD 与 origin/main 一致",
+    "production_never_init": "D:\\G22_CENTER\\01_Server\\Production（及 D:\\g22 SQL 数据目录）永不 git init；仓库是受控副本，落回生产须走部署流程并获授权",
+    "pending_repos": [
+      "g22-memory",
+      "g22-client",
+      "g22-skill"
+    ],
+    "sealed_rules": [
+      "开工先读 baseline 与日志再到仓库同步",
+      "改前 fetch/pull、改后 commit/push",
+      "重要修改独立提交，提交信息以 [G22-xxx] 开头",
+      "冲突先分析，禁止 push --force 与 reset --hard 覆盖历史",
+      "Git 不替代 _backups / SHA256 / 记忆目录",
+      "真实凭据、密文、secrets、priv.xml、*.pack、数据库与大资源不入库",
+      "单文件 >5MB 不准入，>2MB 须单独审核",
+      "排除项必须登记 docs/EXCLUDED.md，不得静默排除"
+    ]
+  },
+  "forbidden_retry": {
+    "authority": "SKILL.md §0.0 铁律 2/8/11 + §46.9；G22-SKILL-006 F1 修复（2026-12-22）",
+    "rule": "已否决事项必须查 06 全表与 05 实机失败记录，不能只读最近几行；下面五条为固定红线，任何方案与之冲突即为违规，除非用户最新明确指令覆盖并留 decision 记录",
+    "items": [
+      {
+        "id": "D-20261217-005",
+        "title": "EventLab 隔离测试体系停用，不擅自恢复",
+        "source": "06 决策全表"
+      },
+      {
+        "id": "§46.9 / 铁律11",
+        "title": "服务器不得承担客户端运行、画面测试与 GPU/图形工作",
+        "source": "SKILL §46.9 + AGENTS §28"
+      },
+      {
+        "id": "§46.8 / D-20261217-005",
+        "title": "不得建立测试服、隔离服或第二套环境",
+        "source": "SKILL §46.8"
+      },
+      {
+        "id": "D-20261221-024",
+        "title": "不得跨城盲目迁移 NPC，不做第二次静态盲迁",
+        "source": "06 决策全表"
+      },
+      {
+        "id": "FAIL-20261222-001",
+        "title": "不得直接抬高技能档位（跳过 ChangeLevel 致修炼次数残留，已被实机否定）",
+        "source": "05 实机失败记录"
+      }
+    ]
+  },
+  "timezone": "Asia/Shanghai",
+  "created": "2026-11-25",
+  "skill_version": "2.3.8",
+  "skill_version_date": "2026-12-23",
+  "skill_supplement": "2026-12-14 V2.3.1→V2.3.3 自检盲点整改：①selfcheck 新增调度器健康段（任务缺失或最近一次结果非 0 即 FAIL，自指任务与 selfcheck_ignore_tasks 除外）与版本基线/镜像一致性段（无 v<当前版本> 历史备份、legacy 镜像 SKILL.md 哈希漂移均 FAIL）；②log -Files 登记时自动重整已登记指纹（unhash 归档旧值 + 写入新值），不再产生“改完必失信”的噪音；③脚本自写的 00–21 台账、_registry 事件流、每日工作日志统一不进指纹（Test-NoFingerprint），V2.3.2 只排除 0?_ 导致写 11_ 即 FAIL，V2.3.3 扩围到全部自写文件。V2.1/V2.2/V2.3/V2.3.1/V2.3.2 全部规则与历史保留。2026-12-22 V2.3.3→V2.3.4 深度审计整改：①handoff 插入点修正（原来插到第一个 --- 之后，导致 19 顶部永久是 2026-12-18 旧节），历史 615 节一次性归位；②新增 baseline 接手基线卡（版本封条/最近交接/已否决方案/最近变更/失败教训/未完成待办，一条命令）；③新增 skillseal 版本封条 + selfcheck 漂移即 FAIL，堵住“改规则文件不记版本”；④selfcheck 新增交接顺序硬检查与体量提示；⑤统一接手读取顺序为 SKILL §0.0 六步，00/AGENTS 同步。2026-12-22 V2.3.4→V2.3.5 复核整改（G22-SKILL-002）：①新增 §46.9 服务器与客户端分离架构（唯一权威）——正式服务器为无独立显卡的 QEMU 虚拟机，只跑服务端/数据库/备份，不跑客户端、不做画面与操作测试、不建测试服；客户端实机由用户另一台独显电脑承担，经测试启动器推送，AI 只备料/校验/读双端日志；②§0.0 增第 11 条铁律与「架构一屏」，H1 与 §0.0 版本号统一为 V2.3.5；③config 新增 architecture 机器可读块；④baseline 增架构段；⑤selfcheck 增架构铁律段（SKILL 关键词 + AGENTS 指向 + config 字段，缺一即 FAIL）；⑥§16 命令速查补 baseline/skillseal。2026-12-22 G22-SKILL-006 同版补丁（v2.3.5 不变）：F1 负向记忆——config 新增 forbidden_retry 五条红线 + baseline 固定打印「禁止重提清单」+ 06 段标注为摘录、要求查 06 全表与 05 实机否定；F2 改前改后联动——AGENTS §3.1 与 SKILL §2/§5 统一「改动八件事」一条链（①备份②原始SHA256③最小改④回滚依据⑤改后复核⑥check⑦selfcheck⑧新SHA256+台账），四步缺一不得写已完成；P1 search 隔离——过滤 G22-SKILL-0*、_s3_*、S3 卡/材料，防判分口径污染盲测；selfcheck 增 F1/F2 机器检查段；S3 验收卡修订为 v2（Q7/Q8/Q10/反作弊 B 方案）。2026-12-23 V2.3.5→V2.3.6（G22-251）：Git/Gitea 版本管理入规——新增 §51（本地 D:\\G22_REPO\\g22-ops 对应飞牛 Gitea http://192.168.1.2:3000/wenwen/g22-ops.git，分支 main；开工先读再同步、改后提交推送、重要修改独立提交、冲突不强制覆盖、Git 不替代备份与 SHA256、凭据与大资源不入库、生产目录永不 init）；§0.0 增「版本管理一屏」；config 增 git_repos 机器可读块；selfcheck 增 Git 登记项检查（config.git_repos 三字段 + SKILL/AGENTS 关键词）。2026-12-23 V2.3.6→V2.3.7（G22-278）：统一中心路径归一——全部规范路径改为 D:\\G22_CENTER（01_Server/Production、02_Client/Client、03_Project_Memory、04_Repository/g22-ops、05_Tools、06_Documentation、07_Archives、08_Original_Backups）；新增 §52 与 unified_center 机器可读块；D:\\g22 仅保留 SQL 实例数据 _db/_attach（INV-20261223-006）；旧路径 junction 按“改引用→复核→逐条退役”处理，禁止批量删除；本条同时更新 AGENTS.md 与自动化脚本（计划任务、凭据、备份、维护链）的硬编码路径。2026-12-23 V2.3.7→V2.3.8（G22-SKILL-001）：空间生命周期管理入规——新增 §53（新增文件五分类 现役资产/原版母本/必要备份/历史归档/临时产物；防重复备份；临时产物五类收尾必查；历史归档四要素；任务结束空间增量五字段；与 space_maint.ps1／G22_SPACE_MAINT 规则-执行-调度三层分工；禁止为了凑容量删除结构性重复与唯一回滚点）；§0.0 增第 12 条铁律「新增文件必分类、任务结束必记账」；§16 补 space_maint 用法；config 新增 space_lifecycle 机器可读块；本轮不顺带清理或迁移 07_Archives 约 24GB 历史归档（留待人工裁定）。",
+  "migration_package": "D:\\G22_CENTER\\03_Project_Memory\\技术知识库\\G22-Permanent-Memory-v2.3.8-Full.txt",
+  "space_lifecycle": {
+    "section": "SKILL §53",
+    "task": "G22-SKILL-001",
+    "since_version": "2.3.8",
+    "date": "2026-12-23",
+    "file_classes": ["现役资产", "原版母本", "必要备份", "历史归档", "临时产物"],
+    "unclassified_policy": "登记为 D 类：保留 + 待人工裁定，不默认删除也不默认永久保留",
+    "space_record_required_for": ["文件新增", "复制", "解包", "构建", "备份"],
+    "space_record_fields": ["新增文件数与占用", "临时文件是否清理", "是否产生重复副本", "是否替换旧版本", "最终空间变化"],
+    "no_full_scan_scenarios": ["普通代码分析", "只读检索", "纯文档任务"],
+    "temp_sweep_categories": ["临时解包目录", "构建与中间产物", "重复崩溃转储", "临时数据库与导出", "过期日志与诊断"],
+    "maint_script": "D:\\G22_CENTER\\05_Tools\\Scripts\\_tools\\space_maint.ps1",
+    "maint_script_default_mode": "DryRun，-Apply 才删除",
+    "maint_script_encoding": "UTF-8 BOM",
+    "maint_task": "G22_SPACE_MAINT",
+    "maint_task_schedule": "每日 04:30 -Apply",
+    "never_delete": ["结构性重复（更新母本/客户端实读、三分服 data_0000x、隔离区回滚件）", "原版母本", "唯一回滚点", "SQL 在用文件", "_db", "_attach", "_dist", "_dump", "_quarantine", "_secrets", "junction 目标"],
+    "rules_doc": "D:\\G22_CENTER\\06_Documentation\\G22-280\\空间维护规则.md",
+    "baseline_audit": "G22-280（2026-12-23）：90.53→88.65 GiB，实删 14 项约 2.04 GB，结构性重复约 11.6 GB 保留"
+  },
+  "automation": {
+    "daily_time": "22:00",
+    "daily_check_time": "22:10",
+    "weekly_time": "Sunday 22:00",
+    "task_names": [
+      "G22_V2_每日整理",
+      "G22_V2_完整性检查",
+      "G22_V2_每周复盘"
+    ],
+    "selfcheck_ignore_tasks": [],
+    "watch_tasks": [
+      "G22_数据库每日备份",
+      "G22_每日维护",
+      "G22_数据库索引维护"
+    ],
+    "runner_dir": "D:\\G22_CENTER\\03_Project_Memory\\自动化脚本",
+    "log_file": "D:\\G22_CENTER\\03_Project_Memory\\_logs\\scheduler.log",
+    "pwsh_candidates": [
+      "C:\\Users\\youyou\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+      "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "C:\\Users\\youyou\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\fa694f517e5995233c80a9a8db5212c2\\pwsh\\pwsh.exe"
+    ]
+  },
+  "cross_project": {
+    "experience_root": "D:\\G22_CENTER\\03_Project_Memory\\跨项目经验库",
+    "known_projects": {
+      "G20S2": "D:\\g20s2\\docs\\G20魔改知识档案.md"
+    },
+    "note": "D:\\G20S2_PROJECT_MEMORY 尚不存在，仅只读互链，不代建"
+  },
+  "quality_system": {
+    "version": "2.1",
+    "templates_dir": "D:\\G22_CENTER\\03_Project_Memory\\技术知识库\\_模板",
+    "fix_index": "D:\\G22_CENTER\\03_Project_Memory\\14_成功修复条目索引.md",
+    "regression_registry": "D:\\G22_CENTER\\03_Project_Memory\\15_回归测试登记.md",
+    "invariant_registry": "D:\\G22_CENTER\\03_Project_Memory\\16_隐式不变量登记.md",
+    "evidence_levels": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "notes": "性能100倍与冗余代码-50%均为探索目标，非硬指标；无真实验证不得声称收益"
+  },
+  "knowledge_system": {
+    "version": "2.3.6",
+    "knowledge_map": "D:\\G22_CENTER\\03_Project_Memory\\17_技术知识地图.md",
+    "research_roadmap": "D:\\G22_CENTER\\03_Project_Memory\\18_研究方向库.md",
+    "handoff": "D:\\G22_CENTER\\03_Project_Memory\\19_交接摘要.md",
+    "binary_registry": "D:\\G22_CENTER\\03_Project_Memory\\20_反汇编与二进制资产登记.md",
+    "knowledge_status": "D:\\G22_CENTER\\03_Project_Memory\\21_知识状态与纠错登记.md",
+    "templates_dir": "D:\\G22_CENTER\\03_Project_Memory\\技术知识库\\_模板",
+    "migration_package": "D:\\G22_CENTER\\03_Project_Memory\\技术知识库\\G22-Permanent-Memory-v2.3.8-Full.txt",
+    "stable_ids": [
+      "BUG",
+      "FIX",
+      "FAIL",
+      "MOD",
+      "FUN",
+      "RES",
+      "DB",
+      "PROTO",
+      "TEST",
+      "INV",
+      "DEC",
+      "REV",
+      "TASK",
+      "SKILL"
+    ],
+    "knowledge_states": [
+      "已确认",
+      "已验证",
+      "待验证",
+      "已推翻",
+      "可能过期",
+      "已过期",
+      "已被替代"
+    ],
+    "automation_states": [
+      "A规则已写入",
+      "B当前会话可执行",
+      "C后台已配置",
+      "D有执行记录",
+      "E结果已验证"
+    ],
+    "permission_tiers": 4,
+    "migration_package_legacy_note": "V2.2 历史镜像仍保留在 D:\\G22_CENTER\\03_Project_Memory\\技术知识库\\G22永久记忆系统_V2.2_完整迁移包.txt，不删除"
+  },
+  "autonomous": {
+    "root": "D:\\G22_CENTER\\05_Tools\\G22_AUTONOMOUS",
+    "config": "D:\\G22_CENTER\\05_Tools\\G22_AUTONOMOUS\\Config\\autonomous.json",
+    "core_dir": "D:\\G22_CENTER\\05_Tools\\G22_AUTONOMOUS\\Core",
+    "reports_dir": "D:\\G22_CENTER\\05_Tools\\G22_AUTONOMOUS\\Reports",
+    "ai_entry": "doubao",
+    "platform_neutral": true,
+    "adapter": "none-selected",
+    "optional_backends": [
+      "codebuddy",
+      "codex",
+      "other-local-agent"
+    ],
+    "agent_connected": false,
+    "enabled_tiers": [
+      "A0",
+      "A1"
+    ],
+    "note": "V2.3.1 平台无关架构：豆包为当前 AI 入口，Agent/Skill/执行器/调度器/守卫/记忆分层；执行后端可替换，CodeBuddy/Codex 仅为可选后端。未接通真实 Agent 前调度器仅由 mock/shell 适配器跑闭环测试；A2 须用户逐项授权路径与类型；A3 一律 BLOCKED。"
+  },
+  "verify_levels": [
+    "CONFIRMED",
+    "STATIC",
+    "INFERRED",
+    "UNKNOWN"
+  ],
+  "unified_center": {
+    "root": "D:\\G22_CENTER",
+    "since": "2026-12-23",
+    "task": "G22-278",
+    "authority": "SKILL.md §52",
+    "sql_data_dirs_never_move": [
+      "D:\\g22\\_db",
+      "D:\\g22\\_attach"
+    ],
+    "junction_policy": "旧路径 junction 逐条退役；仅保留经实测仍有活外部引用的条目；禁止批量删除",
+    "note": "原 D:\\g22、D:\\G22_PROJECT_MEMORY、D:\\G22_REPO、D:\\MabinogiPotato、D:\\RE_Tools、D:\\G22_AUTONOMOUS、D:\\G22_DIAG 均已迁入本中心"
+  }
+}
