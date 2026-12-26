@@ -26,6 +26,13 @@ param(
 #   PID set matches the selected CH1 PID. If HOUSE or any other PID owns the
 #   port, the state stays NOT READY and polling continues; HOUSE is never
 #   promoted to CH1. The three G22-429 fixes above are preserved.
+#
+# [G22-429A-1] Unknown listener ownership is never dropped or treated as READY.
+#   Get-PortListenRecords keeps every Listen record. PID 0, missing OwningProcess
+#   or an unreadable PID is recorded as PidValid=$false / OwnerStatus='unknown'.
+#   Get-ListenerPids preserves PID 0. READY requires non-empty records, every
+#   record with a valid positive PID, and all PID values equal to the selected
+#   CH1 PID. Any unknown or different PID stays NOT READY.
 
 $DefaultCh1Dir = 'D:\G22_CENTER\01_Server\Production\GameServer64_ch1'
 
@@ -118,18 +125,45 @@ function Get-PortListenRecords {
         $conns = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
         foreach ($c in $conns) {
             $op = 0
-            try { $op = [int]$c.OwningProcess } catch { $op = 0 }
-            if ($op -gt 0) {
-                $records += [pscustomobject]@{
-                    LocalAddress  = [string]$c.LocalAddress
-                    LocalPort     = [int]$c.LocalPort
-                    OwningProcess = $op
-                    State         = [string]$c.State
+            $valid = $false
+            try {
+                $raw = $c.OwningProcess
+                if ($null -ne $raw) {
+                    $tmp = [int]$raw
+                    if ($tmp -gt 0) {
+                        $op = $tmp
+                        $valid = $true
+                    }
                 }
+            } catch {
+                $op = 0
+                $valid = $false
+            }
+            $records += [pscustomobject]@{
+                LocalAddress  = [string]$c.LocalAddress
+                LocalPort     = [int]$c.LocalPort
+                OwningProcess = $op
+                PidValid      = $valid
+                OwnerStatus   = $(if ($valid) { 'known' } else { 'unknown' })
+                State         = [string]$c.State
             }
         }
     } catch { }
     return @($records)
+}
+
+function Get-ListenerRecordPid {
+    param($Record)
+    if ($null -eq $Record) { return 0 }
+    $pv = $Record.PSObject.Properties['PidValid']
+    if ($null -ne $pv -and $pv.Value -eq $false) { return 0 }
+    $opProp = $Record.PSObject.Properties['OwningProcess']
+    if ($null -eq $opProp -or $null -eq $opProp.Value) { return 0 }
+    try {
+        $op = [int]$opProp.Value
+        if ($op -gt 0) { return $op }
+    } catch { }
+    return 0
 }
 
 function Get-ListenerPids {
@@ -137,52 +171,68 @@ function Get-ListenerPids {
     $pids = @()
     foreach ($r in @($ListenerRecords)) {
         if ($null -eq $r) { continue }
-        $op = 0
-        try { $op = [int]$r.OwningProcess } catch { $op = 0 }
-        if ($op -gt 0 -and $pids -notcontains $op) { $pids += $op }
+        $op = Get-ListenerRecordPid -Record $r
+        if ($pids -notcontains $op) { $pids += $op }
     }
     return @($pids)
 }
 
+function Format-OwnerPids {
+    param($Pids)
+    $arr = @($Pids)
+    if ($arr.Count -eq 0) { return 'none' }
+    $parts = @()
+    foreach ($p in $arr) {
+        if ([int]$p -gt 0) { $parts += [string]$p } else { $parts += 'unknown(0)' }
+    }
+    return ($parts -join ',')
+}
+
 function Resolve-Ch1MonitorState {
     param($Ch1Process, $ListenerRecords, [int]$Port = 21020)
-    $pids = @(Get-ListenerPids -ListenerRecords $ListenerRecords)
-    $ownerText = if ($pids.Count -gt 0) { ($pids -join ',') } else { 'none' }
+    $records = @(@($ListenerRecords) | Where-Object { $null -ne $_ })
+    $pids = @(Get-ListenerPids -ListenerRecords $records)
+    $invalid = @($records | Where-Object { (Get-ListenerRecordPid -Record $_) -le 0 })
+    $ownerText = Format-OwnerPids -Pids $pids
     if ($null -eq $Ch1Process) {
         return [pscustomobject]@{
-            Code      = 'WAITING'
-            State     = 'WAITING - CH1 process not found'
-            IsReady   = $false
-            Ch1Pid    = 0
-            OwnerPids = $pids
+            Code              = 'WAITING'
+            State             = 'WAITING - CH1 process not found'
+            IsReady           = $false
+            Ch1Pid            = 0
+            OwnerPids         = $pids
+            UnknownOwnerCount = $invalid.Count
         }
     }
     $ch1Pid = [int]$Ch1Process.Id
-    if ($pids.Count -eq 0) {
+    if ($records.Count -eq 0) {
         return [pscustomobject]@{
-            Code      = 'NOT_LISTENING'
-            State     = ("NOT READY - port " + $Port + " not listening (CH1 PID " + $ch1Pid + ")")
-            IsReady   = $false
-            Ch1Pid    = $ch1Pid
-            OwnerPids = $pids
+            Code              = 'NOT_LISTENING'
+            State             = ("NOT READY - port " + $Port + " not listening (CH1 PID " + $ch1Pid + ")")
+            IsReady           = $false
+            Ch1Pid            = $ch1Pid
+            OwnerPids         = $pids
+            UnknownOwnerCount = 0
         }
     }
     $other = @($pids | Where-Object { $_ -ne $ch1Pid })
-    if ($other.Count -eq 0) {
+    if ($invalid.Count -eq 0 -and $other.Count -eq 0 -and $ch1Pid -gt 0) {
         return [pscustomobject]@{
-            Code      = 'READY'
-            State     = 'LISTENING - READY'
-            IsReady   = $true
-            Ch1Pid    = $ch1Pid
-            OwnerPids = $pids
+            Code              = 'READY'
+            State             = 'LISTENING - READY'
+            IsReady           = $true
+            Ch1Pid            = $ch1Pid
+            OwnerPids         = $pids
+            UnknownOwnerCount = 0
         }
     }
     return [pscustomobject]@{
-        Code      = 'NOT_READY'
-        State     = ("NOT READY - port " + $Port + " owned by PID " + $ownerText + " (CH1 PID " + $ch1Pid + ")")
-        IsReady   = $false
-        Ch1Pid    = $ch1Pid
-        OwnerPids = $pids
+        Code              = 'NOT_READY'
+        State             = ("NOT READY - port " + $Port + " owned by PID " + $ownerText + " (CH1 PID " + $ch1Pid + ")")
+        IsReady           = $false
+        Ch1Pid            = $ch1Pid
+        OwnerPids         = $pids
+        UnknownOwnerCount = $invalid.Count
     }
 }
 
