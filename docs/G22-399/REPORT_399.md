@@ -179,7 +179,8 @@
 | 机制 | Gitea push mirror `remote_mirror_aL5UO68cXV`，`interval=10m`，`sync_on_commit=true` |
 | 本轮首次观察 | `last_update=2026-12-26 09:12:38`，`last_error` 空（成功一次） |
 | 手动触发 | `POST /api/v1/repos/wenwen/g22-ops/push_mirrors-sync` → HTTP 200（第一次触发与自动任务并发，产生一次 `PushRejected ... is at a68fd75 but expected e97e3db`；结果为 GitHub 已到 `a68fd75`，属并发竞态，非仓库故障） |
-| 最终状态 | `last_update=2026-12-26 09:14:29`，`last_error` 长度 0；GitHub `commits/main` = `a68fd757a90229fde0812a64ca4dd98c1776595a`，与当时 Gitea HEAD 完全一致 |
+| 当轮同步结果（`a68fd75` 时点） | `last_update=2026-12-26 09:14:29`，`last_error` 长度 0；GitHub `commits/main` = `a68fd757a90229fde0812a64ca4dd98c1776595a`，与当时 Gitea HEAD 完全一致 |
+| 时点声明 | 本报告为 2026-12-26 09:17 前后时点快照，不回填后续提交；核验时 Gitea/GitHub 的 HEAD 与 `push_mirrors` 状态以 `git log -1 --pretty=%H` 与 Gitea API 实测为准 |
 | 目录核验 | `GET contents/docs/G22-398` = 6 个文件；`GET contents/docs/G22-399` = 7 个文件（`EVIDENCE.md, INTERNAL_ARCHIVE_393.csv, LINE_ENDING_POLICY.md, REPORT_399.md, SCOPE_393_SHA256SUMS.md, SHA256SUMS.txt, check_399.ps1`） |
 | 处置原则 | 只在 GitHub 未跟随既有 `sync_on_commit`/10 分钟周期时用既有端点触发；**不改配置、不改 interval、不建代理、不改 hosts/DNS** |
 | 校验 | `GET commits/main` 取 HEAD；`GET contents/docs/G22-398` 与 `docs/G22-399` 目录清单；raw 固定 ref 逐件比对哈希 |

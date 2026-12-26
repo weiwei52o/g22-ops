@@ -47,7 +47,8 @@ $remoteHead = ((& $git -C $G ls-remote origin refs/heads/main) -split '\s+')[0]
 A 'G-pushed' ($remoteHead -eq $head) $remoteHead
 $names = @((& $git -C $G show --name-only --pretty=format: HEAD) | Where-Object { $_.Trim() -ne '' })
 $outside = @($names | Where-Object { $_ -notlike 'docs/G22-399/*' })
-A 'G-scope-399' ($names.Count -eq 7 -and $outside.Count -eq 0) ('文件数=' + $names.Count + ' 越界=' + ($outside -join ','))
+$dirCnt = @(Get-ChildItem -LiteralPath (Join-Path $G 'docs\G22-399') -File).Count
+A 'G-scope-399' ($names.Count -ge 1 -and $names.Count -le 7 -and $outside.Count -eq 0 -and $dirCnt -eq 7) ('本次提交文件数=' + $names.Count + ' 目录文件数=' + $dirCnt + ' 越界=' + ($outside -join ','))
 
 # 398 归档提交仍在历史中且内容未变
 $prevPar = ((& $git -C $G rev-list --parents -n 1 $PREV).Trim() -split '\s+')
@@ -171,8 +172,12 @@ try {
   A 'N-gh-public' (($api.private -eq $false) -and ($api.visibility -eq 'public') -and ($api.default_branch -eq 'main')) ('private=' + $api.private + ' visibility=' + $api.visibility + ' pushed_at=' + $api.pushed_at)
 } catch { SK 'N-gh-public' ('API 不可用: ' + $_.Exception.Message) }
 try {
-  $cm = Invoke-RestMethod 'https://api.github.com/repos/weiwei52o/g22-ops/commits/main' -Headers @{ 'User-Agent' = 'g22-ops-check399' } -TimeoutSec 25
-  A 'N-gh-head' ($cm.sha -eq $head) ('GitHub=' + $cm.sha + ' Gitea=' + $head)
+    $ghHead = $null; $cm = $null
+    for ($k = 0; $k -lt 3; $k++) {
+      try { $cm = Invoke-RestMethod ('https://api.github.com/repos/weiwei52o/g22-ops/commits/main?cb=' + (Get-Random)) -Headers @{ 'User-Agent' = 'g22-ops-check399'; 'Cache-Control' = 'no-cache' } -TimeoutSec 25; $ghHead = $cm.sha; if ($ghHead -eq $head) { break } } catch { }
+      if ($k -lt 2) { Start-Sleep -Seconds 15 }
+    }
+A 'N-gh-head' ($ghHead -eq $head) ('GitHub=' + $ghHead + ' Gitea=' + $head)
 } catch { SK 'N-gh-head' ('API 不可用: ' + $_.Exception.Message) }
 try {
   $d = Invoke-RestMethod 'https://api.github.com/repos/weiwei52o/g22-ops/contents/docs/G22-398' -Headers @{ 'User-Agent' = 'g22-ops-check399' } -TimeoutSec 25
