@@ -1,0 +1,29 @@
+# check_429A4.ps1 第 113–139 行（D2 = P2 段，逐字复制带行号）
+
+ 113: Section 'D2 P2：2R 九件审计材料存在且哈希匹配（钉来源：HASHES_429A2R.txt）'
+ 114: A ($AUD9_LIST.Count -eq 9) ("D2.0 审计材料钉表条数 = 9（实际 " + $AUD9_LIST.Count + "；删条目即失败）")
+ 115: A (Test-Path -LiteralPath $AuditDir) ("D2.0b 审计材料根目录存在（" + $AuditDir + "）")
+ 116: $audHashSrc = @()
+ 117: foreach ($srcName in 'HASHES_429A2R.txt', 'SHA256SUMS.txt') {
+ 118:   $hsPath = Join-Path $AuditDir $srcName
+ 119:   if (Test-Path -LiteralPath $hsPath) {
+ 120:     $audHashSrc += @(Get-Content -LiteralPath $hsPath -Encoding utf8 | ForEach-Object { $_.Trim() } |
+ 121:       ForEach-Object { if ($_ -match '^([0-9A-Fa-f]{64})') { $Matches[1].ToUpper() } })
+ 122:   }
+ 123: }
+ 124: $i = 0
+ 125: foreach ($e in $AUD9_LIST) {
+ 126:   $i++
+ 127:   $n = $e[0]; $h = $e[1]
+ 128:   $fp = Join-Path $AuditDir $n
+ 129:   if (-not (Test-Path -LiteralPath $fp)) { A $false ("D2." + $i + " " + $n + " 存在（缺失）"); continue }
+ 130:   $got = (Get-FileHash -LiteralPath $fp -Algorithm SHA256).Hash
+ 131:   A ($got -eq $h) ("D2." + $i + " " + $n + " = " + $h.Substring(0,8) + "…（实际 " + $got.Substring(0,8) + "…）")
+ 132: }
+ 133: $srcMiss = @($AUD9_LIST | Where-Object { $audHashSrc -notcontains $_[1] } | ForEach-Object { $_[0] })
+ 134: A (($audHashSrc.Count -ge 9) -and ($srcMiss.Count -eq 0)) ("D2.10 九件钉值均在 2R 的 HASHES_429A2R.txt / SHA256SUMS.txt 中出现（来源可追溯，缺失 " + $srcMiss.Count + "：" + ($srcMiss -join ',') + "）")
+ 135: $trustRoot = Join-Path $AuditDir 'SHA256SUMS.txt'
+ 136: $trustHash = if (Test-Path -LiteralPath $trustRoot) { (Get-FileHash -LiteralPath $trustRoot -Algorithm SHA256).Hash } else { '' }
+ 137: A ($trustHash -eq '2CF4EE57AC168264A5362FC7B5FBE281C7ADB041332ED2DB10A0826690E0086C') 'D2.12 2R SUMS 本身 = 2CF4EE57…（钉值信任根未被替换）'
+ 138: $patDots = 'Test' + '-Path[^\r\n]*' + '\.\.'
+ 139: A (-not ($selfTxt -match $patDots)) 'D2.11 审计材料路径不含上级目录穿越（只按目录内文件名定位）'

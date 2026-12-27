@@ -1,0 +1,18 @@
+# check_429A4.ps1 第 96–111 行（D1 = P1 段，逐字复制带行号）
+
+  96: Section 'D1 P1：T1 原始提交身份必须仍为 HEAD 祖先（提交身份，不是文件名/内容相似）'
+  97: & $git -C $Repo merge-base --is-ancestor $T1 HEAD 2>$null
+  98: A ($LASTEXITCODE -eq 0) ("D1.1 T1 原始提交（" + $T1.Substring(0,7) + "）仍是 HEAD 的祖先（锚点之后的末端提交身份未被静默移除/改写）")
+  99: $t1Parent = ''
+ 100: try { $t1Parent = ((& $git -C $Repo rev-parse ($T1 + '^') 2>$null) -join '').Trim() } catch { $t1Parent = '' }
+ 101: A ($t1Parent -eq $ANCHOR3) ("D1.2 T1 的父提交 == ANCHOR3（位置钉：T1 必须紧贴 ANCHOR3，实际 " + $(if ($t1Parent.Length -ge 7) { $t1Parent.Substring(0,7) } else { $t1Parent }) + "）")
+ 102: $t1Subj = ''
+ 103: try { $t1Subj = ((& $git -C $Repo log -1 --format=%s $T1 2>$null) -join ' ').Trim() } catch { $t1Subj = '' }
+ 104: A ($t1Subj -eq $T1_SUBJ) ("D1.3 T1 提交主题逐字匹配（提交身份钉，实际：" + $t1Subj + "）")
+ 105: $t1Tree = ''
+ 106: try { $t1Tree = ((& $git -C $Repo rev-parse ($T1 + '^{tree}') 2>$null) -join '').Trim() } catch { $t1Tree = '' }
+ 107: A ($t1Tree -eq $T1_TREE) ("D1.4 T1 提交 tree == 93902d45…（内容级身份钉，实际 " + $(if ($t1Tree.Length -ge 8) { $t1Tree.Substring(0,8) } else { $t1Tree }) + "…）")
+ 108: $t1Use = @([regex]::Matches($selfTxt, '\$T1\b')).Count
+ 109: A (($t1Use -ge 3) -and ($selfTxt.Contains('merge-base --is-ancestor $T1 HEAD'))) ("D1.5 P1 判定基于 " + '$T1' + " 提交对象（引用 " + $t1Use + " 处），而非文件存在性/同名/内容相似")
+ 110: $patT1File = 'Test' + '-Path[^\r\n]*T1_'
+ 111: A (-not ($selfTxt -match $patT1File)) 'D1.6 脚本内不存在「以 T1 文档文件是否存在」替代提交身份判定的写法'

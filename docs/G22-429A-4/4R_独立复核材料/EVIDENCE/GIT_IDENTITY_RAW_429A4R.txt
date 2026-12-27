@@ -1,0 +1,42 @@
+# G22-429A-4R / 第一部分 Git 身份核对原始输出（2026-12-27 11:07:47）
+# 命令均为只读：rev-parse / log / show / status / ls-remote / merge-base --is-ancestor
+
+## git -C <repo> rev-parse HEAD
+89eeb26bf23dd47e53bf8a0eb8f602550e22074c
+
+## git log -3 --format='%H|%P|%ai|%ci|%an <%ae>|%s'
+89eeb26bf23dd47e53bf8a0eb8f602550e22074c|19b5ac91ce0b665264da8d72d8fa9e2cf1c4d08f|2026-12-27 10:25:40 +0800|2026-12-27 10:25:40 +0800|youyou <youyou@192.168.1.2>|docs(G22-429A-4): P2 恢复 2R 九件审计材料哈希钉
+19b5ac91ce0b665264da8d72d8fa9e2cf1c4d08f|d9003349adab472dc4bf073514017a229bac7064|2026-12-27 10:25:26 +0800|2026-12-27 10:25:26 +0800|youyou <youyou@192.168.1.2>|docs(G22-429A-4): P1 固定 T1 原始提交身份（提交身份钉，非文件名/相似）
+d9003349adab472dc4bf073514017a229bac7064|541cf2ca9d76d37b9f63c2ac8dea7ee9ed1241fc|2026-12-27 09:14:21 +0800|2026-12-27 09:14:21 +0800|youyou <youyou@local>|docs(G22-429A-3): T1 合规文档追加（验证祖先锚点复用）
+
+## git rev-list --count HEAD
+229
+
+## git status --porcelain（空=干净）
+
+
+## git show --name-status 19b5ac9
+19b5ac91ce0b665264da8d72d8fa9e2cf1c4d08f docs(G22-429A-4): P1 固定 T1 原始提交身份（提交身份钉，非文件名/相似）
+
+A	"docs/G22-429A-4/P1_\345\233\272\345\256\232T1\346\217\220\344\272\244\350\272\253\344\273\275.md"
+
+## git show --name-status 89eeb26
+89eeb26bf23dd47e53bf8a0eb8f602550e22074c docs(G22-429A-4): P2 恢复 2R 九件审计材料哈希钉
+
+A	"docs/G22-429A-4/P2_2R\345\256\241\350\256\241\346\235\220\346\226\231\345\223\210\345\270\214\351\222\211.md"
+
+## T1 各字段
+T1          = d9003349adab472dc4bf073514017a229bac7064
+T1^         = 541cf2ca9d76d37b9f63c2ac8dea7ee9ed1241fc
+T1^{tree}   = 93902d4514907a6c00e0810896ea906d8fd10459
+T1 主题      = docs(G22-429A-3): T1 合规文档追加（验证祖先锚点复用）
+T1 提交时间  = 2026-12-27 09:14:21 +0800
+
+## 祖先判定
+merge-base --is-ancestor 02cc48e HEAD => exit 0
+merge-base --is-ancestor 541cf2c HEAD => exit 0
+merge-base --is-ancestor d900334 HEAD => exit 0
+
+## 远端
+gitea origin/main = 89eeb26bf23dd47e53bf8a0eb8f602550e22074c	refs/heads/main
+github main       = github main       =  refs/heads/main    [2026-12-27 11:09:48 补记]

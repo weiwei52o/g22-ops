@@ -1,0 +1,10 @@
+# 沙箱与正式仓库状态取证（2026-12-27 11:10:56）
+- _sandbox 是否存在: 
+False
+- HEAD: 
+89eeb26bf23dd47e53bf8a0eb8f602550e22074c
+- 提交数: 
+229
+- status --porcelain 行数: 
+0
+- 2R 九件 + SUMS 复核: 0 不符（见 P2_REVIEW §2）
