@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 <# G22-444R · 生成 MANIFEST.csv 与 SHA256SUMS.txt（排除 sandbox 与门禁结果文件） #>
 $ErrorActionPreference = 'Stop'
 $R = 'D:\G22_CENTER\07_Deploy\G22-444R'
@@ -15,6 +15,7 @@ foreach ($f in $files) {
     '^guard_v3\.ps1$|^txn_lib\.ps1$' { 'CANDIDATE-LIB'; break }
     '^test_p0.*\.ps1$|^test_p1.*\.ps1$|^child_.*\.ps1$|^e_gen_.*\.ps1$' { 'TEST-TOOL'; break }
     '^check\.ps1$|^selfcheck\.ps1$|^gen_manifest\.ps1$' { 'GATE'; break }
+    '^git_receipt\.txt$' { 'RECEIPT'; break }
     '\.csv$' { 'EVIDENCE'; break }
     default { 'OTHER' }
   }

@@ -1,0 +1,25 @@
+# G22-444R 提交回执（双端）
+
+## 1. 内网 Gitea（权威）
+- 仓库：http://192.168.1.2:3000/wenwen/g22-ops.git（Private）
+- 推送结果：53a0a2f..190f58c  main -> main（快进，未 force）
+- main HEAD：190f58c7b9be7a668fbe78a78cc95f368d2a8754
+- 提交信息：docs(G22-444R): 代际发布恢复机制与编号完整事务补正候选交付（37+60项故障注入全绿，四门禁PASS）
+- 文件清单：docs/G22-444R/ 共 25 个文件（21 个 MANIFEST 文件 + 4 个门禁结果）
+
+## 2. GitHub 公开只读镜像
+- 仓库：https://github.com/weiwei52o/g22-ops.git（Public，由 Gitea push mirror 自动同步）
+- 核验方式：本机直连 github.com 出口被阻断（Connection reset / Could not connect，exit 128，非凭据问题）；
+  改用云主机执行 `git ls-remote --heads https://github.com/weiwei52o/g22-ops.git`
+- 核验结果：190f58c7b9be7a668fbe78a78cc95f368d2a8754  refs/heads/main（与 Gitea 相同）
+
+## 3. 提交链
+18fa2e5（基线）→ d67e523 → ee0d048 → 601408e → d8c2cae（G22-443/443R）
+→ 00aa2ad → 7174e77 → 9203836 → 53a0a2f（G22-444）
+→ 190f58c（G22-444R）
+
+## 4. 门禁
+- check.ps1：TOTAL=27 PASS=27 FAIL=0，exit 0
+- selfcheck.ps1：TOTAL=4 FAIL=0，exit 0
+- mem check：PASS，exit 0（只读）
+- mem selfcheck：PASS，exit 0（只读）
