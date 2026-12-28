@@ -1,0 +1,3 @@
+whoami = desktop-iai62h7\youyou
+is_admin = False
+user_sid = S-1-5-21-4026416004-1066610474-2432803874-1002

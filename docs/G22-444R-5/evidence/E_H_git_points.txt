@@ -1,0 +1,14 @@
+G22-444R-5 GIT READ-ONLY CHECK  at=2026-12-28 15:37:03
+
+LOCAL main   = 43f0c6e2762f8f025e67a72b2a65f858d76643d0
+LOCAL HEAD   = 43f0c6e2762f8f025e67a72b2a65f858d76643d0
+GITEA (origin ls-remote):
+43f0c6e2762f8f025e67a72b2a65f858d76643d0	refs/heads/main
+GITHUB attempts:
+  ip=140.82.112.3 ok=False out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21068 ms: Could not connect to server
+  ip=20.205.243.166 ok=False out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21032 ms: Could not connect to server
+  ip=140.82.113.3 ok=False out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21081 ms: Could not connect to server
+  ip=140.82.114.3 ok=True out=43f0c6e2762f8f025e67a72b2a65f858d76643d0	refs/heads/main
+GITHUB main (via 140.82.114.3): 43f0c6e2762f8f025e67a72b2a65f858d76643d0	refs/heads/main
+STATUS --porcelain:
+?? "tools/watch_ch01\347\232\204\345\206\262\347\252\201\346\226\207\344\273\266 2026-12-27 19\357\274\23237\357\274\23214.557948.ps1"

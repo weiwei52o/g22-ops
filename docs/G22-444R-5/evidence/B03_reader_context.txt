@@ -1,0 +1,229 @@
+# B-03 读者行上下文（每条读取行向上 2 行 / 向下 3 行）
+
+=== C:\Users\youyou\AppData\Local\Doubao\User Data\Profile 3\.doubao\agent_mode\workspace\.user_skills\g22-permanent-memory\scripts\mem.ps1 (lines=1317) ===
+--- L44 ---
+    42: $CfgPath = Join-Path $PSScriptRoot '..\config.json'
+    43: if (-not (Test-Path -LiteralPath $CfgPath)) { throw "找不到配置文件: $CfgPath" }
+>   44: $Cfg = Get-Content -LiteralPath $CfgPath -Raw -Encoding utf8 | ConvertFrom-Json
+    45: 
+    46: $Mem = $Cfg.memory_root
+    47: $RegDir = Join-Path $Mem '_registry'
+--- L63 ---
+    61: 
+    62: function Read-Text([string]$p) {
+>   63:   if (Test-Path -LiteralPath $p) { return [System.IO.File]::ReadAllText($p, $Utf8) }
+    64:   return ''
+    65: }
+    66: 
+--- L101 ---
+    99:   $max = 0
+   100:   if (Test-Path -LiteralPath $Registry) {
+>  101:     foreach ($line in (Get-Content -LiteralPath $Registry -Encoding utf8)) {
+   102:       if (-not $line.Trim()) { continue }
+   103:       try {
+   104:         $o = $line | ConvertFrom-Json
+--- L153 ---
+   151:     $p = Join-Path $Mem $f
+   152:     Write-Host "---- $f ----" -ForegroundColor Yellow
+>  153:     if (Test-Path -LiteralPath $p) { Write-Host ((Get-Content -LiteralPath $p -Encoding utf8 -TotalCount 60) -join "`n") }
+   154:     else { Write-Host '缺失（需先执行 init）' -ForegroundColor Red }
+   155:     Write-Host ''
+   156:   }
+--- L172 ---
+   170:     foreach ($l in $logs) {
+   171:       Write-Host "  [$($l.BaseName)]"
+>  172:       (Get-Content -LiteralPath $l.FullName -Encoding utf8 | Select-Object -Skip 3 | Select-Object -First 8) | ForEach-Object { Write-Host "    $_" }
+   173:     }
+   174:   } else { Write-Host '  （无）' }
+   175:   Write-Host ''
+--- L211 ---
+   209:   $data = [ordered]@{}
+   210:   if (Test-Path -LiteralPath $HashesFile) {
+>  211:     $raw = Get-Content -LiteralPath $HashesFile -Raw -Encoding utf8
+   212:     if ($raw.Trim()) {
+   213:       $old = ConvertFrom-Json $raw
+   214:       foreach ($p in $old.PSObject.Properties) {
+--- L235 ---
+   233:   if (-not $Path) { throw 'unhash 需要 -Path 指定要归档并移除的文件（可多个）' }
+   234:   if (-not (Test-Path -LiteralPath $HashesFile)) { throw "指纹库不存在: $HashesFile" }
+>  235:   $raw = Get-Content -LiteralPath $HashesFile -Raw -Encoding utf8
+   236:   $obj = ConvertFrom-Json $raw
+   237:   $map = [ordered]@{}
+   238:   foreach ($p in $obj.PSObject.Properties) {
+--- L260 ---
+   258:   if (-not $paths -or @($paths).Count -eq 0) { return $done }
+   259:   if (-not (Test-Path -LiteralPath $HashesFile)) { return $done }
+>  260:   $raw = Get-Content -LiteralPath $HashesFile -Raw -Encoding utf8
+   261:   if (-not $raw.Trim()) { return $done }
+   262:   $obj = ConvertFrom-Json $raw
+   263:   $map = [ordered]@{}
+--- L314 ---
+   312:   foreach ($file in $targets) {
+   313:     if ($hits -ge 30) { Write-Host '（已达到 30 段上限，缩小关键词可查更准）' -ForegroundColor DarkYellow; break }
+>  314:     $lines = @(Get-Content -LiteralPath $file -Encoding utf8)
+   315:     $head = '(文件开头)'
+   316:     $buf = New-Object System.Collections.Generic.List[string]
+   317:     for ($i = 0; $i -le $lines.Count; $i++) {
+--- L360 ---
+   358:   $rows = @()
+   359:   if (Test-Path -LiteralPath $HashesFile) {
+>  360:     $raw = Get-Content -LiteralPath $HashesFile -Raw -Encoding utf8
+   361:     if ($raw.Trim()) {
+   362:       $obj = ConvertFrom-Json $raw
+   363:       foreach ($p in $obj.PSObject.Properties) {
+--- L471 ---
+   469:   else {
+   470:     $n = 0
+>  471:     foreach ($line in (Get-Content -LiteralPath $Registry -Encoding utf8)) {
+   472:       if (-not $line.Trim()) { continue }
+   473:       try { $null = $line | ConvertFrom-Json; $n++ } catch { Write-Host "事件流行损坏: $line" -ForegroundColor Red; $fail++ }
+   474:     }
+--- L482 ---
+   480:   }
+   481:   if (Test-Path -LiteralPath $HashesFile) {
+>  482:     $raw = Get-Content -LiteralPath $HashesFile -Raw -Encoding utf8
+   483:     if ($raw.Trim()) {
+   484:       $obj = ConvertFrom-Json $raw
+   485:       foreach ($p in $obj.PSObject.Properties) {
+--- L507 ---
+   505:   if (-not (Test-Path -LiteralPath $manifest)) { throw "缺少清单: $manifest" }
+   506:   Write-Host "按清单展示可还原项（不自动覆盖，需人工确认后执行）：$dir" -ForegroundColor Yellow
+>  507:   Get-Content -LiteralPath $manifest -Encoding utf8 | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object { Write-Host "  $_" }
+   508:   Write-Host '提示：还原本身也是一次变更，必须再登记一条记录并附验证结果。'
+   509: }
+   510: 
+--- L514 ---
+   512:   $list = @()
+   513:   if (Test-Path -LiteralPath $Registry) {
+>  514:     foreach ($line in (Get-Content -LiteralPath $Registry -Encoding utf8)) {
+   515:       if (-not $line.Trim()) { continue }
+   516:       try { $o = $line | ConvertFrom-Json } catch { continue }
+   517:       try { $t = [datetime]::ParseExact($o.time, 'yyyy-MM-dd HH:mm:ss', $null) } catch { continue }
+--- L698 ---
+   696:   $p01 = Join-Path $Mem '01_当前项目状态.md'
+   697:   if (Test-Path -LiteralPath $p01) {
+>  698:     $state = @(Get-Content -LiteralPath $p01 -Encoding utf8 -TotalCount 40 | Where-Object { $_.Trim() -and $_.Trim() -ne '---' -and $_ -notmatch '^#{1,3}\s' -and $_ -notmatch '^\s*>' -and $_ -notmatch '^\s*\*\*' } | Select-Object -First 5)
+   699:   }
+   700: 
+   701:   $recent = @()
+--- L703 ---
+   701:   $recent = @()
+   702:   if (Test-Path -LiteralPath $Registry) {
+>  703:     $all = @(Get-Content -LiteralPath $Registry -Encoding utf8 | Where-Object { $_.Trim() } | ForEach-Object { try { $_ | ConvertFrom-Json } catch { } })
+   704:     $recent = @($all | Select-Object -Last 5)
+   705:     $todoEv = @($all | Where-Object { $_.type -eq 'todo' } | Select-Object -Last 3)
+   706:   } else { $todoEv = @() }
+--- L835 ---
+   833:   Write-Host '---- 未完成待办（事件流 todo 尾部 6 条） ----' -ForegroundColor Yellow
+   834:   if (Test-Path -LiteralPath $Registry) {
+>  835:     $todos = @(Get-Content -LiteralPath $Registry -Encoding utf8 | Where-Object { $_.Trim() } | ForEach-Object { try { $_ | ConvertFrom-Json } catch { } } |
+   836:         Where-Object { $_.type -eq 'todo' } | Select-Object -Last 6)
+   837:     if ($todos.Count) { $todos | ForEach-Object { Write-Host ('  {0} ｜ {1} ｜ {2}' -f $_.id, $_.title, $_.status) } } else { Write-Host '  （无）' }
+   838:   } else { Write-Host '  （事件流缺失）' -ForegroundColor Red }
+--- L881 ---
+   879:     return 1
+   880:   }
+>  881:   $seal = Get-Content -LiteralPath $sp -Raw -Encoding utf8 | ConvertFrom-Json
+   882:   $bad = 0
+   883:   Write-Host "封条版本 : v$($seal.version)  封版时间: $($seal.sealed_at)"
+   884:   if ([string]$seal.version -ne [string]$Cfg.skill_version) {
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_snapshot.ps1 (lines=203) ===
+--- L102 ---
+   100:   $mf = Join-Path $dir 'MANIFEST.csv'
+   101:   if (-not (Test-Path -LiteralPath $mf)) { throw "MANIFEST 缺失：$mf" }
+>  102:   $rows = Import-Csv -LiteralPath $mf
+   103:   $bad = 0
+   104:   foreach ($r in $rows) {
+   105:     $f = Join-Path (Join-Path $dir 'files') $r.Name
+--- L121 ---
+   119:   $dir = Join-Path $SnapRoot $Restore
+   120:   if (-not (Test-Path -LiteralPath $dir)) { throw "快照不存在：$dir" }
+>  121:   $rows = Import-Csv -LiteralPath (Join-Path $dir 'MANIFEST.csv')
+   122:   # 恢复前先备份当前台账（不覆盖任何东西，只往 _prewrite 里加）
+   123:   foreach ($r in $rows) {
+   124:     $tgt = Join-Path $MemoryRoot $r.Name
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\server_health.ps1 (lines=142) ===
+--- L49 ---
+    47:     $fs = $null
+    48:     try {
+>   49:         $fs = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    50:     } catch {
+    51:         $fs = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+    52:     }
+--- L51 ---
+    49:         $fs = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    50:     } catch {
+>   51:         $fs = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+    52:     }
+    53:     $ms = New-Object IO.MemoryStream
+    54:     $fs.CopyTo($ms)
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\g22_preflight_check.ps1 (lines=37) ===
+--- L31 ---
+    29: 
+    30: Write-Host '== 4. 版本 ==' -ForegroundColor Cyan
+>   31: $sv=(Get-Content -LiteralPath 'D:\g22\_newshop\server\wwwroot\web\Launcher\version.txt' -Raw).Trim()
+    32: $cv=(Get-Content -LiteralPath 'D:\MabinogiPotato\version.dat' -Raw).Trim()
+    33: Write-Host "服务端清单 $sv / 本机客户端 $cv"
+    34: if ($sv -ne $cv) { Write-Host '提示: 客户端与本机不同版本，启动器会先更新' -ForegroundColor DarkYellow }
+--- L32 ---
+    30: Write-Host '== 4. 版本 ==' -ForegroundColor Cyan
+    31: $sv=(Get-Content -LiteralPath 'D:\g22\_newshop\server\wwwroot\web\Launcher\version.txt' -Raw).Trim()
+>   32: $cv=(Get-Content -LiteralPath 'D:\MabinogiPotato\version.dat' -Raw).Trim()
+    33: Write-Host "服务端清单 $sv / 本机客户端 $cv"
+    34: if ($sv -ne $cv) { Write-Host '提示: 客户端与本机不同版本，启动器会先更新' -ForegroundColor DarkYellow }
+    35: 
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\g22_secrets_admin.ps1 (lines=289) ===
+--- L52 ---
+    50: function Read-SecretFile {
+    51:     if (-not (Test-Path -LiteralPath $SecretFile)) { return $null }
+>   52:     return (Get-Content -LiteralPath $SecretFile -Raw -Encoding UTF8 | ConvertFrom-Json)
+    53: }
+    54: 
+    55: function Write-SecretFile($obj) {
+--- L73 ---
+    71:         $p = Join-Path $root $relPath
+    72:         if (Test-Path -LiteralPath $p) {
+>   73:             $t = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
+    74:             return @{ Path = $p; Text = $t }
+    75:         }
+    76:     }
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\space_maint.ps1 (lines=177) ===
+--- L153 ---
+   151:     $prev = Get-ChildItem -LiteralPath $OutDir -Filter 'l1_*.json' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+   152:     if ($prev) {
+>  153:       $old = Get-Content -LiteralPath $prev.FullName -Raw -Encoding utf8 | ConvertFrom-Json
+   154:       foreach ($cur in $result.L1) {
+   155:         $o = $old.L1 | Where-Object Dir -eq $cur.Dir
+   156:         if ($o -and ($cur.GB - $o.GB) -gt 5) { Say ("MONTHLY 增长 {0}: {1} -> {2} GB" -f $cur.Dir, $o.GB, $cur.GB) }
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\daily_maintenance.ps1 (lines=83) ===
+--- L70 ---
+    68:         $report = Join-Path $HealthDir ("health_{0}.txt" -f (Get-Date -Format 'yyyyMMdd'))
+    69:         if (Test-Path $report) {
+>   70:             $raw = Get-Content -LiteralPath $report -Raw -Encoding UTF8
+    71:             $hit = ([regex]::Matches($raw, '(?m)^\s*\[问题\]')).Count
+    72:             Write-Log ("体检完成: {0}  报告内【问题】标记 {1} 条" -f $report, $hit)
+    73:         } else {
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\g22_db_backup.ps1 (lines=123) ===
+--- L83 ---
+    81: function Truncate-File([string]$p) {
+    82:     try {
+>   83:         $fs = [System.IO.File]::Open($p, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Write, [System.IO.FileShare]::ReadWrite)
+    84:         $fs.SetLength(0); $fs.Close(); return $true
+    85:     } catch { return $false }
+    86: }
+
+=== D:\G22_CENTER\05_Tools\Scripts\_tools\g22_secrets.ps1 (lines=111) ===
+--- L34 ---
+    32:         throw "G22 凭据库不存在：$p 。请用运行该脚本的账户执行：g22_secrets_admin.ps1 -Init"
+    33:     }
+>   34:     $json = Get-Content -LiteralPath $p -Raw -Encoding UTF8
+    35:     try { $obj = $json | ConvertFrom-Json } catch { throw "G22 凭据库 JSON 解析失败：$p -> $($_.Exception.Message)" }
+    36:     if ($null -eq $obj.secrets) { throw "G22 凭据库缺少 secrets 节点：$p" }
+    37:     $script:G22SecretStoreRaw = $obj
