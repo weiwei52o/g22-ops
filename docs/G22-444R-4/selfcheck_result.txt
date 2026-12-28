@@ -1,0 +1,11 @@
+SELFCHECK ASSERTIONS=9 FAIL=0
+PASS  sums:count-gt-20  expected=True actual=True
+PASS  sums:mismatch  expected=0 actual=0
+PASS  manifest:set-equal  expected=0 actual=0
+PASS  manifest:duplicates  expected=0 actual=0
+PASS  check:fail0  expected=True actual=True
+PASS  check:pass  expected=True actual=True
+PASS  sandbox:exists  expected=True actual=True
+PASS  sandbox:not-manifested  expected=0 actual=0
+PASS  baseline:not-manifested  expected=0 actual=0
+SELFCHECK: PASS
