@@ -1,5 +1,5 @@
 # G22-452R-2 selfcheck.ps1 —— 独立复算（不采信 check 结论）
-param([switch]$NoLog,[switch]$PreTag)
+param([string]$TagName='g22-452-final-r3',[switch]$NoLog,[switch]$PreTag)
 $ErrorActionPreference = 'Continue'
 $Root = Split-Path -Parent $PSScriptRoot
 $P452 = 'D:\G22_CENTER\07_Deploy\G22-452'
@@ -66,11 +66,11 @@ $t1 = (& $Git -C $Repo rev-parse 'g22-452-final-r1^{commit}').Trim()
 $head = (& $Git -C $Repo rev-parse HEAD).Trim()
 Add-Result "旧 tag g22-452-final 未被覆盖 = ed2b067" ($t0 -eq 'ed2b067183ccf69538bfb55b0adf412f5bafc2f7') "tag=$t0"
 Add-Result "旧 tag g22-452-final-r1 未被覆盖 = 99264b7" ($t1 -eq '99264b73b9d666a16d9a60faf004662c9fee00b5') "tag=$t1"
-$t2 = ''; try { $t2 = (& $Git -C $Repo rev-parse -q --verify 'g22-452-final-r2^{commit}').Trim() } catch { $t2 = '' }
+$t2 = ''; try { $t2 = (& $Git -C $Repo rev-parse -q --verify "$TagName^{commit}").Trim() } catch { $t2 = '' }
 if($PreTag){
-  Add-Result "PRE-TAG：g22-452-final-r2 尚未创建" ([string]::IsNullOrEmpty($t2)) "r2='$t2'"
+  Add-Result "PRE-TAG：$TagName 尚未创建" ([string]::IsNullOrEmpty($t2)) "r2='$t2'"
 } else {
-  Add-Result "新 tag g22-452-final-r2 = HEAD" (($t2 -ne '') -and ($t2 -eq $head)) "r2=$t2 HEAD=$head"
+  Add-Result "新 tag $TagName = HEAD" (($t2 -ne '') -and ($t2 -eq $head)) "r2=$t2 HEAD=$head"
 }
 
 # 7 远端
@@ -80,8 +80,8 @@ if($PreTag){
   Add-Result "PRE-TAG：HEAD = origin/main" ($head -eq $om) "HEAD=$head origin=$om"
   Add-Result "PRE-TAG：HEAD = github/main" ($head -eq $gm) "HEAD=$head github=$gm"
 } else {
-  $ot = (& $Git -C $Repo ls-remote origin 'refs/tags/g22-452-final-r2').Split("`t")[0]
-  $gt = (& $Git -C $Repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.114.3 ls-remote github 'refs/tags/g22-452-final-r2').Split("`t")[0]
+  $ot = (& $Git -C $Repo ls-remote origin "refs/tags/").Split("`t")[0]
+  $gt = (& $Git -C $Repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.114.3 ls-remote github "refs/tags/").Split("`t")[0]
   Add-Result "三端 main 一致" (($head -eq $om) -and ($head -eq $gm)) "HEAD=$head origin=$om github=$gm"
   Add-Result "双端 tag r2 = HEAD" (($ot -eq $head) -and ($gt -eq $head)) "origin=$ot github=$gt"
 }

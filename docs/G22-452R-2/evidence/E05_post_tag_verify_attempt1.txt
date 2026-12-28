@@ -1,0 +1,25 @@
+G22-452R-2 POST-TAG VERIFY  2026-12-28 23:09:19  HEAD=c283373095374a115446d4c85d98dd5a34e56c5e
+仓库: D:\G22_CENTER\04_Repository\g22-ops
+--------------------------------------------------------------
+PASS  tag g22-452-final-r2 = HEAD                          r2=c283373095374a115446d4c85d98dd5a34e56c5e HEAD=c283373095374a115446d4c85d98dd5a34e56c5e
+PASS  HEAD = origin/main（Gitea）                            origin=c283373095374a115446d4c85d98dd5a34e56c5e
+PASS  HEAD = github/main（Public 镜像）                        github=c283373095374a115446d4c85d98dd5a34e56c5e
+FAIL  双端 tag r2 = HEAD                                     origin=c283373095374a115446d4c85d98dd5a34e56c5e github=
+PASS  旧 tag g22-452-final 未被移动（ed2b067）                    tag=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  旧 tag g22-452-final-r1 未被移动（99264b7）                 tag=99264b73b9d666a16d9a60faf004662c9fee00b5
+PASS  GitHub API ref/heads/main = HEAD                     api=c283373095374a115446d4c85d98dd5a34e56c5e
+FAIL  GitHub API ref/tags/g22-452-final-r2 = HEAD          api=ERR:Response status code does not indicate success: 404 (Not Found).
+PASS  GitHub API commits/main = HEAD                       api=c283373095374a115446d4c85d98dd5a34e56c5e
+PASS  docs 工作区干净                                           dirty=
+PASS  本次提交仅含 G22-452 / G22-452R-2 文档                       
+--------------------------------------------------------------
+API 轮询轨迹（每次尝试的 7 位 SHA）：
+  try1: main=99264b7 tag=ERR:Res commit=99264b7
+  try2: main=c283373 tag=ERR:Res commit=c283373
+  try3: main=c283373 tag=ERR:Res commit=c283373
+  try4: main=c283373 tag=ERR:Res commit=c283373
+  try5: main=c283373 tag=ERR:Res commit=c283373
+--------------------------------------------------------------
+RESULT  POST-TAG VERIFY FAIL  PASS=9  FAIL=2  exit=1
+--------------------------------------------------------------
+
