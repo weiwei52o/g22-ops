@@ -69,3 +69,23 @@ ROOT_CAUSE_MATRIX.csv	3516	52898D031035E15691432DAFE26B372ABD6599DA82467510756EB
 EXIT CODE: 0
 
 合计: check=PASS selfcheck=PASS
+
+==================== Git 提交与双端同步 ====================
+C1 提交: 8be08d7453cf085fbacdb4aa851cf0d9291f3a1e
+  提交信息: [G22-447] 正式服务器 BAT 缺失原因调查：只读取证（49 支在位 / 13 项缺失 / 成因矩阵 C-01~C-08），check+selfcheck 双 PASS
+  变更: 28 files changed, 589 insertions(+)（含 -f 强制入仓的 CHECK.log 与 2 个 .txt 证据，规避 .gitignore 的 *.log）
+  提交前基线: 51d960e64a109cf21cb3e7aa8ea785038f3e2364（G22-444R-6 收尾）
+  未改写历史 / 未 force push / 未提交既存未跟踪文件 tools/watch_ch01 的冲突文件…ps1
+
+Gitea (origin, Private 权威):
+  git push origin main -> 51d960e..8be08d7  main -> main
+  git ls-remote --heads origin -> 8be08d7453cf085fbacdb4aa851cf0d9291f3a1e  refs/heads/main
+
+GitHub (github, Public 只读镜像):
+  本机 push 客户端长时间无回执（10 分钟无输出，连接挂起），已停止该前台进程，不重复强推。
+  服务端生效核验（云主机 vm 独立网络，匿名只读）:
+    git ls-remote --heads https://github.com/weiwei52o/g22-ops.git -> 8be08d7453cf085fbacdb4aa851cf0d9291f3a1e  refs/heads/main
+  本机随后 fetch github main 成功，github/main = 8be08d7453cf085fbacdb4aa851cf0d9291f3a1e（推送确已生效）
+
+三点一致性: local HEAD = origin/main = github/main = 8be08d7453cf085fbacdb4aa851cf0d9291f3a1e
+说明: 本回执提交（C2）只追加本段文字，不改变任何证据文件内容；C2 之后的最终 HEAD 由复核方以 git rev-parse HEAD 读取。
