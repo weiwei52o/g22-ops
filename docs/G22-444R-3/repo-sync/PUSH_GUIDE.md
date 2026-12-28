@@ -29,7 +29,7 @@ Get-FileHash .\g22ops-444r3.bundle -Algorithm SHA256
 # 交付根 MANIFEST.csv / SHA256SUMS.txt 可对 42 个文件逐条核验
 ```
 
-## 4. 边界
+## 4. bundle 的存放位置（重要）\n\n`.gitignore` 第 94 行 `*.bundle` 使 bundle **不入仓库**（444R-2 同样只有 `PUSH_GUIDE.md` 入库）。bundle 实体只存在于交付目录：\n\n```\nD:\G22_CENTER\07_Deploy\G22-444R-3\repo-sync\g22ops-444r3.bundle\n```\n\n需要离线搬运时请直接取该文件；仓库内 `docs/G22-444R-3/repo-sync/` 仅有本说明。\n\n## 5. 边界
 
 - 本目录与 `sandbox\` 均**不入** MANIFEST（`selfcheck.ps1` 有断言）；
 - 未改 Git 历史、未 force push；GitHub 侧为只读镜像，同步延迟 5–8 分钟，核验请在 Linux 侧 `git ls-remote --heads` 做。
