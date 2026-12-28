@@ -1,30 +1,34 @@
-G22-444R-2 · Git 交付回执
+G22-444R-2 · Git 交付回执（定稿）
 
 时间：2026-12-28（UTC+8）
-仓库：D:\G22_CENTER\04_Repository\g22-ops
-分支：main
+仓库：D:\G22_CENTER\04_Repository\g22-ops；分支：main
 Gitea（Private，权威）：http://192.168.1.2:3000/wenwen/g22-ops.git
-GitHub（Public 只读镜像）：https://github.com/weiwei52o/g22-ops.git（remote 名 github，由 Gitea push mirror 同步）
+GitHub（Public 只读镜像）：https://github.com/weiwei52o/g22-ops.git
 
-内容提交（docs/G22-444R-2 全量）：
-  36323d5ace633e8ce42cd8240f1e3bda9298b524
-  "[G22-444R-2] 事务一致性/接管/ReadOnly重定级/隔离事务化 候选补正与故障注入"
-
-上一轮（G22-444R 终点）：c9389105fb94d032d39a6c4a0126ff9157a061e1
-
-提交链（近 6）：
+提交链（近 4）：
+0ea511c [G22-444R-2] 追加 Git 回执与清单刷新
 36323d5 [G22-444R-2] 事务一致性/接管/ReadOnly重定级/隔离事务化 候选补正与故障注入
 c938910 docs(G22-444R): 回执定稿（提交链与门禁口径）
 65ee56b docs(G22-444R): 回执回填（双端同 SHA 190f58c，check 27/27、selfcheck 4/4、mem 双 PASS）
-190f58c docs(G22-444R): 代际发布恢复机制与编号完整事务补正候选交付（37+60项故障注入全绿，四门禁PASS）
-53a0a2f [G22-444] 入库文件计数口径修正（34 个文件 / MANIFEST 28 项）
-9203836 [G22-444] 提交回执定稿（提交1 00aa2ad / 提交2 7174e77）
 
-Gitea 远端 main 实测：36323d5ace633e8ce42cd8240f1e3bda9298b524（ls-remote origin main，push 返回 c938910..36323d5）
-GitHub 镜像：本回执生成时点实测仍为 c9389105fb94d032d39a6c4a0126ff9157a061e1（同步尚未完成，状态 PENDING，需复核时二次核对；不伪造已同步结论）
+本轮提交：
+  36323d5ace633e8ce42cd8240f1e3bda9298b524  [G22-444R-2] 内容提交（docs/G22-444R-2 全量 22 文件 + evidence 10 文件）
+  0ea511cafaad9bf90a4b805702029b28b7b716e0  [G22-444R-2] 追加 Git 回执与清单刷新
+上一轮终点：c9389105fb94d032d39a6c4a0126ff9157a061e1（G22-444R）
 
-仓库内交付件：22 个顶层文件 + evidence\ 10 个文件（sandbox\ 现场仅在 07_Deploy 保留，不入仓库、不入 MANIFEST）
-MANIFEST.csv：28 项（不含 MANIFEST.csv / SHA256SUMS.txt / check_result.txt / selfcheck_result.txt / git_receipt.txt，避免自指）
-门禁：check 46 断言 FAIL=0 exit 0；selfcheck 8 断言 FAIL=0 exit 0；mem check PASS exit 0；mem selfcheck PASS exit 0
+双端 SHA 实测：
+  Gitea  origin/main = 0ea511cafaad9bf90a4b805702029b28b7b716e0（ls-remote origin main，push 返回 36323d5..0ea511c）
+  GitHub main       = c9389105fb94d032d39a6c4a0126ff9157a061e1（未同步，BLOCKED，见下）
 
-说明：回执本身在内容提交之后追加，故 MANIFEST/SHA256SUMS 不收录本文件；入库顺序为 内容提交(36323d5) → 回执+清单刷新提交。
+GitHub 镜像同步受阻（证据，不伪造结论）：
+  (1) Gitea 仓库未配置 push mirror：API GET /api/v1/repos/wenwen/g22-ops 实测 mirror=False、original_url 空、mirror_updated=0001-01-01；wenwen/g22-memory 同。
+  (2) 本机 Windows → github.com：DNS 解析正常（20.247.166.64）、TCP 443 可连，但 TLS 握手被重置（curl -I https://github.com 退出码 52 空响应；git push github 报 Recv failure: Connection was reset）。本机无本地代理监听，WinHTTP Direct。
+  (3) 云主机 vm → github.com：匿名 git ls-remote 可读；但环境变量 GITHUB_TOKEN 为空串（长度 0），api.github.com/user 返回 401 Bad credentials，无 ~/.git-credentials。
+  (4) 本机凭据管理器无 github.com 项（git credential fill 直接触发交互登录）。
+  结论：两侧均无可用写凭证 → 镜像同步状态 BLOCKED（PREVIOUSLY 0ea511c 未推送），补推方案与增量 bundle 见 repo-sync/PUSH_GUIDE.md。
+
+仓库内交付件：22 个顶层文件 + evidence 10 个 + repo-sync 2 个（G22-444R-2 目录合计 34 文件）；sandbox A1–A11/B1–B7/C1–C6/D1–D8 现场仅留 07_Deploy，不入仓库、不入 MANIFEST。
+MANIFEST.csv：28 项（排除 MANIFEST.csv、SHA256SUMS.txt、check_result.txt、selfcheck_result.txt、git_receipt.txt，避免自指；repo-sync\ 为同步辅助件，不纳入清单，已在本文说明）。
+
+门禁（本轮实测）：check 46 断言 FAIL=0 exit 0；selfcheck 8 断言 FAIL=0 exit 0；mem check PASS exit 0；mem selfcheck PASS exit 0。
+生产哈希钉全部与 444R 基线一致（check.ps1 hash:/bytes: 断言 PASS）→ 生产零写入、未启停服务、ACL 未改。
