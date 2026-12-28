@@ -1,0 +1,3 @@
+=== exit-code verification run (round 3, extra; 两轮复跑记录仍以 run1/run2 为准) ===
+P1 run3 exit=0 tail=P1R3 ASSERTIONS=107 FAIL=0 CSV=D:\G22_CENTER\07_Deploy\G22-444R-3\evidence\p1_consistency_v3_run3.csv | P1: PASS
+P0 run3 exit=0 tail=P0R3 ASSERTIONS=76 FAIL=0 CSV=D:\G22_CENTER\07_Deploy\G22-444R-3\evidence\p0_quarantine_v3_run3.csv | P0: PASS

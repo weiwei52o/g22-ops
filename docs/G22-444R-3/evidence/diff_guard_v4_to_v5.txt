@@ -1,0 +1,386 @@
+warning: in the working copy of 'D:\G22_CENTER\07_Deploy\G22-444R-2\guard_v4.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:\G22_CENTER\07_Deploy\G22-444R-3\guard_v5.ps1', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-444R-2\\guard_v4.ps1" "b/D:\\G22_CENTER\\07_Deploy\\G22-444R-3\\guard_v5.ps1"
+index 872ad19..ceb5b09 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-444R-2\\guard_v4.ps1"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-444R-3\\guard_v5.ps1"
+@@ -1,17 +1,19 @@
+ #Requires -Version 7.0
+ <#
+-  G22-444R-2 · 代际发布恢复机制补正候选库 guard_v4.ps1（v4.0.0-candidate）
+-  相对 G22-444 guard_v2.ps1 的补正点：
+-   1) 发布前先落 .wip 认领记录（pid/ts/bytes/sha256），使"写入中"与"孤儿"可区分；
+-   2) 恢复扫描 Get-GuardInventory 同时枚举 .wip/.new/.ok（不再只认 .ok），并给出6类状态；
+-   3) 提交标记完整性校验：schema/seq/sha256/bytes 与 .new 逐项比对，附 .ok 自身可解析性；
+-   4) 代际文件误删防护：提交后给 .new/.ok 置 ReadOnly（删除/截断均需先解除），清理时显式解除；
+-   5) 孤儿隔离：Move-GuardOrphanToQuarantine（只移动+留 CSV 审计，绝不删除，需 token QUARANTINE）；
+-   6) 清理顺序门禁：Remove-GuardGeneration3 必须先有一次新鲜恢复扫描，否则抛错；
+-   7) 读者 Read-GuardText3 只认 COMMITTED，且返回前重新核验内容哈希。
++  G22-444R-3 · 代际发布与隔离崩溃窗口候选库 guard_v5.ps1（v5.0.0-candidate）
++  相对 guard_v4.ps1（v4.0.0, 27e85a4）的补正：
++   1) 隔离"移动已发生、ITEM-MOVED 未落盘"窗口：搬移前 ITEM-PLANNED 已带 src/dst/bytes/sha256，
++      恢复时对 !src && dst 分支做长度+SHA 双校验：匹配 → 补记 ITEM-MOVED(recovered_record=true)；
++      不符 → RECOVERY-CONFLICT(DST-CONTENT-MISMATCH)；双存 → 冲突不覆盖不删除；
++      双缺 → RECOVERY-BLOCKED(BOTH-MISSING)。
++   2) 旧入口 Move-GuardOrphanToQuarantine（无事务记录、Move -Force 可覆盖目标）在本候选层
++      显式阻断为 GUARD5-DEPRECATED，保留同名签名以便调用方立刻暴露，不再静默可用。
++   3) 新增故障点 move-nowrite-first / move-nowrite-second：恰好落在"文件已搬移、记录未落盘"
++      的崩溃窗口，用于证明恢复可补记且幂等。
++   4) 恢复全程只补记/只续移，不删除任何文件、不覆盖未知内容；第二起 Actions=0。
+   仅在临时目录使用，不部署、不改正式件。
+ #>
+-$script:GuardV3Version = '4.0.0-candidate'
++$script:GuardV5Version = '5.0.0-candidate'
+ $script:LastRecoveryScan = $null
+ $script:ScanMaxAgeSeconds = 10
+ 
+@@ -107,7 +109,6 @@ function Read-GuardText3 {
+     $top = $committed[-1]
+     $new = Get-GenPath $Path $top.Seq 'new'
+     $txt = [IO.File]::ReadAllText($new, [Text.Encoding]::UTF8)
+-    # 返回前重新核验：内容字节的哈希必须等于提交标记里的哈希
+     $shaNow = Get-FileHashOf $new
+     if ($shaNow -ne $top.Sha256) { throw "GUARD3: 读取时内容已被改变：$new" }
+     return [pscustomobject]@{ Text = $txt; Seq = $top.Seq; Source = 'generation'; Sha256 = $shaNow }
+@@ -138,7 +139,6 @@ function Write-GuardText3 {
+     if ($h0 -ne $h1) { throw "GUARD3: 备份校验失败（源与备份哈希不一致）：$dest" }
+     $backup = $dest
+   }
+-  # 路线 A：原子替换（无 DENY 环境）
+   $tmp = "$Path.guardtmp3"
+   try {
+     $fs = [IO.File]::Create($tmp); try { $b = $enc.GetBytes($Content); $fs.Write($b, 0, $b.Length); $fs.Flush($true) } finally { $fs.Dispose() }
+@@ -152,7 +152,6 @@ function Write-GuardText3 {
+     $warnings += "atomic-replace 失败：$($_.Exception.Message)"
+     if (Test-Path -LiteralPath $tmp) { try { [IO.File]::Delete($tmp) } catch { $warnings += "tmp 清理失败：$($_.Exception.Message)" } }
+   }
+-  # 路线 B：代际发布（DENY 环境）
+   $mtx = New-Object Threading.Mutex($false, (Get-GuardMutexName3 $Path))
+   $got = $false
+   try { $got = $mtx.WaitOne(15000) } catch { $got = $false }
+@@ -171,10 +170,8 @@ function Write-GuardText3 {
+     $liveBefore = if (Test-Path -LiteralPath $Path) { Get-FileHashOf $Path } else { '' }
+     $marker = [ordered]@{ schema_version = 1; seq = $seq; sha256 = $sha; bytes = $bytes; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff'); pid = $PID; live_before_sha256 = $liveBefore; host = $env:COMPUTERNAME } | ConvertTo-Json -Compress
+     $fs = [IO.File]::Create($okP); try { $b = [Text.Encoding]::UTF8.GetBytes($marker); $fs.Write($b, 0, $b.Length); $fs.Flush($true) } finally { $fs.Dispose() }
+-    # 提交后自检：本代必须被判为 COMMITTED
+     $st = @(Get-GuardInventory -Path $Path -Silent | Where-Object { $_.Seq -eq $seq })
+     if ($st.Count -ne 1 -or $st[0].State -notlike 'COMMITTED*') { throw "提交标记自检失败：seq=$seq state=$(if($st.Count -eq 1){$st[0].State}else{'missing'})" }
+-    # 误删防护：置 ReadOnly（先对 .ok 再对 .new，避免读者中途看到半保护状态）
+     [void](Set-GenReadOnly $okP); [void](Set-GenReadOnly $newP)
+     if (Test-Path -LiteralPath $wipP) { try { [IO.File]::Delete($wipP) } catch { $warnings += "wip 清理失败：$($_.Exception.Message)" } }
+     return [pscustomobject]@{ Path = $Path; Method = 'gen-publish'; Seq = $seq; Bytes = $bytes; Sha256 = $sha; Backup = $backup; Warnings = $warnings }
+@@ -186,46 +183,19 @@ function Get-FileHashOfText([string]$Text, $Enc) {
+   return ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b)) -replace '-', '')
+ }
+ 
+-# ---------- 孤儿隔离：只移动，不删除 ----------
++# ---------- 旧入口：显式阻断（不再静默可用） ----------
+ function Move-GuardOrphanToQuarantine {
++  <#
++    GUARD5-DEPRECATED：v4 及以前的隔离入口，无事务记录、移动用 -Force 可覆盖目标、
++    无逐件 SHA 与恢复协议。本候选层保留同名签名，但一律抛错阻断，调用方会立刻暴露。
++  #>
+   param(
+     [Parameter(Mandatory)][string]$Path,
+     [int[]]$Seq = @(),
+     [string]$ConfirmToken = '',
+     [string]$QuarantineRoot = ''
+   )
+-  if ($ConfirmToken -ne 'QUARANTINE') { throw 'GUARD4: 隔离需要 -ConfirmToken QUARANTINE' }
+-  if (-not $QuarantineRoot) { $QuarantineRoot = Join-Path (Get-GenDir $Path) '_quarantine' }
+-  $inv = @(Get-GuardInventory -Path $Path)
+-  $cand = @($inv | Where-Object {
+-    ($Seq.Count -eq 0 -or $Seq -contains $_.Seq) -and
+-    ($_.State -in @('ORPHAN-NEW', 'INTERRUPTED-WRITING', 'MARKER-CORRUPT', 'MARKER-MISMATCH', 'MARKER-SEQ-MISMATCH', 'DATA-MISSING', 'CLAIM-ONLY'))
+-  })
+-  if ($cand.Count -eq 0) { return @() }
+-  $stem = Get-GenStem $Path
+-  $moved = @()
+-  foreach ($c in $cand) {
+-    $dst = Join-Path (Join-Path $QuarantineRoot $stem) ('g{0:D6}' -f $c.Seq)
+-    if (-not (Test-Path -LiteralPath $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }
+-    $rows = @()
+-    foreach ($kind in @('wip', 'new', 'ok')) {
+-      $srcP = Get-GenPath $Path $c.Seq $kind
+-      if (-not (Test-Path -LiteralPath $srcP)) { continue }
+-      $h = Get-FileHashOf $srcP; $len = (Get-Item -LiteralPath $srcP -Force).Length
+-      [void](Clear-GenReadOnly $srcP)
+-      Move-Item -LiteralPath $srcP -Destination (Join-Path $dst (Split-Path -Leaf $srcP)) -Force
+-      $rows += [pscustomobject]@{ Seq = $c.Seq; Kind = $kind; State = $c.State; Bytes = $len; Sha256 = $h; QuarantinedAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') }
+-    }
+-    $mf = Join-Path $dst 'manifest.csv'
+-    [IO.File]::WriteAllText($mf, (($rows | ConvertTo-Csv -NoTypeInformation) -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding($false)))
+-    $audit = Join-Path $QuarantineRoot 'quarantine_audit.csv'
+-    $newFile = -not (Test-Path -LiteralPath $audit)
+-    $line = ($rows | ForEach-Object { "{0},{1},{2},{3},{4},{5},{6}" -f $_.Seq, $_.Kind, $_.State, $_.Bytes, $_.Sha256, $_.QuarantinedAt, $stem }) -join "`r`n"
+-    if ($newFile) { [IO.File]::WriteAllText($audit, "seq,kind,state,bytes,sha256,quarantined_at,target`r`n$line`r`n", (New-Object Text.UTF8Encoding($false))) }
+-    else { [IO.File]::AppendAllText($audit, "$line`r`n", (New-Object Text.UTF8Encoding($false))) }
+-    $moved += [pscustomobject]@{ Seq = $c.Seq; State = $c.State; QuarantineDir = $dst; Files = $rows.Count }
+-  }
+-  return $moved
++  throw 'GUARD5-DEPRECATED: Move-GuardOrphanToQuarantine 已废弃并被阻断（无事务记录/可覆盖目标/无恢复协议）。请改用 Move-GuardOrphanToQuarantine3；本次调用未移动任何文件。'
+ }
+ 
+ function Restore-GuardQuarantine {
+@@ -273,7 +243,7 @@ function Remove-GuardGeneration3 {
+   return [pscustomobject]@{ Removed = $removed; Warnings = $warnings; Kept = (@($inv | Where-Object { $_.State -like 'COMMITTED*' }).Count) }
+ }
+ 
+-# ================= G22-444R-2：事务化隔离（运行级事务记录，先落盘后移动） =================
++# ================= 事务化隔离 v5（运行级事务记录 + 崩溃窗口可补记） =================
+ function Get-TextSharedQ([string]$Path) {
+   if (-not (Test-Path -LiteralPath $Path)) { return '' }
+   $fs = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, ([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+@@ -285,9 +255,11 @@ function Add-QRec([string]$TxnFile, $Obj) {
+ function Get-QTxn([string]$TxnFile) {
+   $out = @()
+   if (-not (Test-Path -LiteralPath $TxnFile)) { return $out }
++  $n = 0
+   foreach ($ln in ((Get-TextSharedQ $TxnFile) -split "`n")) {
+-    if (-not $ln.Trim()) { continue }
+-    try { $out += ($ln | ConvertFrom-Json) } catch { $out += [pscustomobject]@{ state = 'UNPARSABLE'; raw = $ln } }
++    $n++; if (-not $ln.Trim()) { continue }
++    try { $o = $ln | ConvertFrom-Json; $o | Add-Member -NotePropertyName _line -NotePropertyValue $n -Force; $out += $o }
++    catch { $out += [pscustomobject]@{ state = 'UNPARSABLE'; raw = $ln; _line = $n } }
+   }
+   return $out
+ }
+@@ -296,7 +268,7 @@ function Get-QCandidateStates {
+ }
+ function Get-QRunFile([string]$QuarantineRoot) { return (Join-Path $QuarantineRoot '_qrun.jsonl') }
+ 
+-function Move-GuardOrphanToQuarantine2 {
++function Move-GuardOrphanToQuarantine3 {
+   param(
+     [Parameter(Mandatory)][string]$Path,
+     [int[]]$Seq = @(),
+@@ -304,7 +276,7 @@ function Move-GuardOrphanToQuarantine2 {
+     [string]$QuarantineRoot = '',
+     [string]$FaultPoint = 'none'
+   )
+-  if ($ConfirmToken -ne 'QUARANTINE') { throw 'GUARD4: 隔离需要 -ConfirmToken QUARANTINE' }
++  if ($ConfirmToken -ne 'QUARANTINE') { throw 'GUARD5: 隔离需要 -ConfirmToken QUARANTINE' }
+   if (-not $QuarantineRoot) { $QuarantineRoot = Join-Path (Get-GenDir $Path) '_quarantine' }
+   New-Item -ItemType Directory -Path $QuarantineRoot -Force | Out-Null
+   $run = Get-QRunFile $QuarantineRoot
+@@ -314,7 +286,6 @@ function Move-GuardOrphanToQuarantine2 {
+   if ($cand.Count -eq 0) { return [pscustomobject]@{ Moved = @(); Conflicts = @(); Code = 'NOTHING-TO-DO'; Txn = $run; RunId = '' } }
+   $stem = Get-GenStem $Path
+   $runId = (Get-Date -Format 'yyyyMMddHHmmssfff') + '-' + $PID
+-  # 1) 先把整批计划落盘（含每件 src/dst/bytes/sha256），再动文件
+   $items = @()
+   Add-QRec $run ([ordered]@{ state = 'RUN-BEGIN'; run = $runId; target = $stem; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff'); pid = $PID; candidates = $cand.Count })
+   foreach ($c in $cand) {
+@@ -325,29 +296,41 @@ function Move-GuardOrphanToQuarantine2 {
+       if (-not (Test-Path -LiteralPath $srcP)) { continue }
+       $dstP = Join-Path $qdir (Split-Path -Leaf $srcP)
+       $sha = Get-FileHashOf $srcP; $len = (Get-Item -LiteralPath $srcP -Force).Length
+-      $it = [pscustomobject]@{ Run = $runId; Seq = $c.Seq; Kind = $kind; Src = $srcP; Dst = $dstP; Bytes = $len; Sha256 = $sha; GenState = $c.State }
+       if ((Test-Path -LiteralPath $dstP) -and (Get-FileHashOf $dstP) -ne $sha) {
+-        Add-QRec $run ([ordered]@{ state = 'ITEM-CONFLICT'; run = $runId; seq = $c.Seq; kind = $kind; src = $srcP; dst = $dstP; src_sha256 = $sha; dst_sha256 = (Get-FileHashOf $dstP); reason = 'DST-EXISTS-DIFFERENT' })
++        Add-QRec $run ([ordered]@{ state = 'ITEM-CONFLICT'; run = $runId; seq = $c.Seq; kind = $kind; src = $srcP; dst = $dstP; src_sha256 = $sha; dst_sha256 = (Get-FileHashOf $dstP); reason = 'DST-EXISTS-DIFFERENT'; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+         continue
+       }
+       Add-QRec $run ([ordered]@{ state = 'ITEM-PLANNED'; run = $runId; seq = $c.Seq; kind = $kind; gen_state = $c.State; src = $srcP; dst = $dstP; bytes = $len; sha256 = $sha; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+-      $items += $it
++      $items += [pscustomobject]@{ Run = $runId; Seq = $c.Seq; Kind = $kind; Src = $srcP; Dst = $dstP; Bytes = $len; Sha256 = $sha; GenState = $c.State }
+     }
+   }
+   Add-QRec $run ([ordered]@{ state = 'PLAN-DONE'; run = $runId; items = $items.Count; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+   if ($FaultPoint -eq 'plan-cut') { [IO.File]::AppendAllText($run, '{"state":"ITEM-PLA', (New-Object Text.UTF8Encoding($false))); [Diagnostics.Process]::GetCurrentProcess().Kill() }
+-  # 2) 逐件移动，移动前后各留证
+   $moved = @(); $n = 0
+   foreach ($it in $items) {
+     [void](Clear-GenReadOnly $it.Src)
+     Move-Item -LiteralPath $it.Src -Destination $it.Dst -Force
++    # 崩溃窗口：文件已在 dst，ITEM-MOVED 尚未落盘
++    if ($FaultPoint -eq 'move-nowrite-first' -and $n -eq 0) { [Diagnostics.Process]::GetCurrentProcess().Kill() }
++    if ($FaultPoint -eq 'move-nowrite-second' -and $n -eq 1) { [Diagnostics.Process]::GetCurrentProcess().Kill() }
+     $after = Get-FileHashOf $it.Dst
+-    Add-QRec $run ([ordered]@{ state = 'ITEM-MOVED'; run = $runId; seq = $it.Seq; kind = $it.Kind; src = $it.Src; dst = $it.Dst; bytes = $it.Bytes; sha256 = $it.Sha256; dst_sha256 = $after; ok = ($after -eq $it.Sha256); ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
++    Add-QRec $run ([ordered]@{ state = 'ITEM-MOVED'; run = $it.Run; seq = $it.Seq; kind = $it.Kind; src = $it.Src; dst = $it.Dst; bytes = $it.Bytes; sha256 = $it.Sha256; dst_sha256 = $after; ok = ($after -eq $it.Sha256); ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+     $moved += $it; $n++
+     if ($FaultPoint -eq 'after-move-first' -and $n -eq 1) { [Diagnostics.Process]::GetCurrentProcess().Kill() }
+     if ($FaultPoint -eq 'after-move-second' -and $n -eq 2) { [Diagnostics.Process]::GetCurrentProcess().Kill() }
+   }
+   if ($FaultPoint -eq 'manifest-cut') { [IO.File]::AppendAllText($run, '{"state":"RUN-MANIFEST-DO', (New-Object Text.UTF8Encoding($false))); [Diagnostics.Process]::GetCurrentProcess().Kill() }
++  # 每代 manifest.csv（与运行级事务记录互为印证）
++  $bySeq = @($moved | Group-Object Seq)
++  foreach ($g in $bySeq) {
++    $seqN = [int]$g.Name
++    $qdir = Join-Path (Join-Path $QuarantineRoot $stem) ('g{0:D6}' -f $seqN)
++    $rowsM = @($g.Group | ForEach-Object { [pscustomobject]@{ seq = $_.Seq; kind = $_.Kind; state = $_.GenState; bytes = $_.Bytes; sha256 = $_.Sha256; quarantined_at = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') } })
++    if ($rowsM.Count -gt 0) {
++      $mf = Join-Path $qdir 'manifest.csv'
++      [IO.File]::WriteAllText($mf, (($rowsM | ConvertTo-Csv -NoTypeInformation) -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding($false)))
++    }
++  }
+   Add-QRec $run ([ordered]@{ state = 'RUN-MANIFEST-DONE'; run = $runId; files = $moved.Count; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+   if ($FaultPoint -eq 'audit-cut') { [Diagnostics.Process]::GetCurrentProcess().Kill() }
+   $audit = Join-Path $QuarantineRoot 'quarantine_audit.csv'
+@@ -360,93 +343,124 @@ function Move-GuardOrphanToQuarantine2 {
+   return [pscustomobject]@{ Moved = $moved; Conflicts = $confl; Code = $(if ($confl.Count -gt 0) { 'PARTIAL-CONFLICT' } else { 'MOVED' }); Txn = $run; RunId = $runId }
+ }
+ 
+-# ---------- 恢复：按运行事务识别 5 类中断态，幂等补齐，不覆盖不删除 ----------
+-function Repair-GuardQuarantine2 {
+-  param([Parameter(Mandatory)][string]$Path, [string]$QuarantineRoot = '')
++# ---------- 恢复 v5：五类态 + 崩溃窗口补记，幂等，不删不覆盖 ----------
++function Repair-GuardQuarantine3 {
++  param([Parameter(Mandatory)][string]$Path, [string]$QuarantineRoot = '', [string]$FaultPoint = 'none')
+   if (-not $QuarantineRoot) { $QuarantineRoot = Join-Path (Get-GenDir $Path) '_quarantine' }
+   $stem = Get-GenStem $Path
+   $run = Get-QRunFile $QuarantineRoot
+-  if (-not (Test-Path -LiteralPath $run)) { return [pscustomobject]@{ Rows = @(); Conflicts = @(); Actions = 0; Verified = 0; Code = 'NO-QUARANTINE' } }
++  if (-not (Test-Path -LiteralPath $run)) { return [pscustomobject]@{ Rows = @(); Conflicts = @(); Blocked = @(); Actions = 0; Verified = 0; Code = 'NO-QUARANTINE' } }
+   $recs = @(Get-QTxn $run)
+   $runIds = @($recs | Where-Object { $_.state -eq 'RUN-BEGIN' } | ForEach-Object { $_.run } | Sort-Object -Unique)
+-  $out = @(); $conflicts = @(); $actions = 0; $verified = 0
++  $out = @(); $conflicts = @(); $blocked = @(); $actions = 0; $verified = 0
++  $unparsableAll = @($recs | Where-Object { $_.state -eq 'UNPARSABLE' })
+   foreach ($rid in $runIds) {
+     $mine = @($recs | Where-Object { $_.run -eq $rid })
+-    $unparsableAll = @($recs | Where-Object { $_.state -eq 'UNPARSABLE' }).Count
+     $planned = @($mine | Where-Object { $_.state -eq 'ITEM-PLANNED' })
+     $movedR = @($mine | Where-Object { $_.state -eq 'ITEM-MOVED' })
+     $confR = @($mine | Where-Object { $_.state -eq 'ITEM-CONFLICT' })
+     $hasManifest = @($mine | Where-Object { $_.state -eq 'RUN-MANIFEST-DONE' }).Count -gt 0
+     $hasAudit = @($mine | Where-Object { $_.state -eq 'RUN-AUDIT-DONE' }).Count -gt 0
+-    $rowActions = @()
+-    $stateNow = 'UNKNOWN'
+-    if ($confR.Count -gt 0) { $stateNow = 'CONFLICT-BLOCKED' }
+-    elseif ($unparsableAll -gt 0) { $stateNow = 'MANIFEST-TRUNCATED' }
+-    elseif (-not $hasManifest) { $stateNow = $(if ($movedR.Count -gt 0) { 'MOVED-MANIFEST-INCOMPLETE' } else { 'NOT-MOVED' }) }
+-    elseif (-not $hasAudit) { $stateNow = 'MANIFEST-DONE-AUDIT-PENDING' }
+-    else { $stateNow = 'COMPLETE' }
+-    $stateDetected = $stateNow
+-    # 1) 未移动项续做
++    $rowActions = @(); $rowConf = @(); $rowBlock = @()
++    foreach ($c in $confR) { $rowConf += [pscustomobject]@{ Run = $rid; Kind = $c.kind; Reason = $c.reason } }   # 搬移阶段已判定的冲突必须延续到恢复结论
++    # ---- 1) 计划项与已移动记录对账，处理四种窗口 ----
+     foreach ($pl in $planned) {
+-      if (@($movedR | Where-Object { $_.src -eq $pl.src }).Count -gt 0) { continue }
++      $mv = @($movedR | Where-Object { $_.src -eq $pl.src })
++      if ($mv.Count -gt 0) {
++        if (Test-Path -LiteralPath $pl.src) { $rowConf += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = 'SRC-RESURFACED-AFTER-MOVE' } }
++        continue
++      }
+       $srcOk = Test-Path -LiteralPath $pl.src; $dstOk = Test-Path -LiteralPath $pl.dst
+       if ($srcOk -and -not $dstOk) {
+         [void](Clear-GenReadOnly $pl.src)
+         Move-Item -LiteralPath $pl.src -Destination $pl.dst -Force
+         $h = Get-FileHashOf $pl.dst
+-        Add-QRec $run ([ordered]@{ state = 'ITEM-MOVED'; run = $rid; seq = $pl.seq; kind = $pl.kind; src = $pl.src; dst = $pl.dst; bytes = $pl.bytes; sha256 = $pl.sha256; dst_sha256 = $h; ok = ($h -eq $pl.sha256); recovered = $true; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
++        Add-QRec $run ([ordered]@{ state = 'ITEM-MOVED'; run = $rid; seq = $pl.seq; kind = $pl.kind; src = $pl.src; dst = $pl.dst; bytes = $pl.bytes; sha256 = $pl.sha256; dst_sha256 = $h; ok = ($h -eq $pl.sha256); recovered = $true; recovery_action = 'RESUME-MOVE'; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+         $actions++; $rowActions += "resume-move:$($pl.kind)"
+-        if ($h -ne $pl.sha256) { $conflicts += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = 'RESUME-HASH-MISMATCH' } }
++        if ($h -ne $pl.sha256) { $rowConf += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = 'RESUME-HASH-MISMATCH' } }
++      }
++      elseif (-not $srcOk -and $dstOk) {
++        # 崩溃窗口：文件已搬移、ITEM-MOVED 未落盘。长度 + SHA 双校验后补记，绝不覆盖/删除。
++        $h = Get-FileHashOf $pl.dst; $len = (Get-Item -LiteralPath $pl.dst -Force).Length
++        if (($h -eq $pl.sha256) -and ($len -eq [int]$pl.bytes)) {
++          Add-QRec $run ([ordered]@{ state = 'ITEM-MOVED'; run = $rid; seq = $pl.seq; kind = $pl.kind; src = $pl.src; dst = $pl.dst; bytes = $pl.bytes; sha256 = $pl.sha256; dst_sha256 = $h; ok = $true; recovered = $true; recovered_record = $true; recovery_action = 'RECORD-RECOVERED'; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
++          $actions++; $rowActions += "record-recovered:$($pl.kind)"
++          $movedR += [pscustomobject]@{ src = $pl.src; dst = $pl.dst; seq = $pl.seq; kind = $pl.kind; sha256 = $pl.sha256; bytes = $pl.bytes }
++        } else {
++          $rowConf += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = "DST-CONTENT-MISMATCH(sha=" + $(if ($h -eq $pl.sha256) { 'ok' } else { 'diff' }) + ",len=" + $len + "/" + $pl.bytes + ")" }
++          Add-QRec $run ([ordered]@{ state = 'RECOVERY-CONFLICT'; run = $rid; seq = $pl.seq; kind = $pl.kind; src = $pl.src; dst = $pl.dst; expect_sha256 = $pl.sha256; expect_bytes = $pl.bytes; dst_sha256 = $h; dst_bytes = $len; reason = 'DST-CONTENT-MISMATCH'; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
++          $actions++; $rowActions += "conflict-record:$($pl.kind)"
++        }
+       }
+       elseif ($srcOk -and $dstOk) {
+         $h1 = Get-FileHashOf $pl.src; $h2 = Get-FileHashOf $pl.dst
+         $reason = $(if ($h1 -ne $h2) { 'SRC-DST-DIFFERENT' } else { 'SRC-DST-DUPLICATE' })
+-        $conflicts += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = $reason }
++        $rowConf += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = $reason }
+         $rowActions += "conflict:$($pl.kind)"
+       }
+-      elseif (-not $srcOk -and -not $dstOk) {
+-        $conflicts += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = 'BOTH-MISSING' }
+-        $rowActions += "conflict-missing:$($pl.kind)"
++      else {
++        $rowBlock += [pscustomobject]@{ Run = $rid; Kind = $pl.kind; Reason = 'BOTH-MISSING' }
++        $rowActions += "blocked-both-missing:$($pl.kind)"
++        Add-QRec $run ([ordered]@{ state = 'RECOVERY-BLOCKED'; run = $rid; seq = $pl.seq; kind = $pl.kind; src = $pl.src; dst = $pl.dst; reason = 'BOTH-MISSING'; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
++        $actions++
+       }
+     }
++    if ($FaultPoint -eq 'repair-cut-after-first-record' -and $actions -gt 0) { [Diagnostics.Process]::GetCurrentProcess().Kill() }
++    # ---- 2) 已移动记录：源复活即冲突 ----
+     foreach ($mv in $movedR) {
+       if (Test-Path -LiteralPath $mv.src) {
+         $h1 = Get-FileHashOf $mv.src; $h2 = Get-FileHashOf $mv.dst
+         $reason = $(if ($h1 -ne $h2) { 'SRC-DST-DIFFERENT' } else { 'SRC-DST-DUPLICATE' })
+-        $conflicts += [pscustomobject]@{ Run = $rid; Kind = $mv.kind; Reason = $reason }
++        $rowConf += [pscustomobject]@{ Run = $rid; Kind = $mv.kind; Reason = $reason }
+         $rowActions += "conflict-resurfaced:$($mv.kind)"
+       }
+     }
+-    if ($conflicts.Count -gt 0) { $stateNow = 'CONFLICT-BLOCKED' }
+-    # 2) 补齐 manifest 标记
+-    if (-not $hasManifest -and $stateNow -notin @('CONFLICT-BLOCKED', 'MANIFEST-TRUNCATED')) {
+-      Add-QRec $run ([ordered]@{ state = 'RUN-MANIFEST-DONE'; run = $rid; files = (@($movedR).Count); recovered = $true; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+-      $actions++; $rowActions += 'append-manifest-done'
+-      $hasManifest = $true
+-      if ($stateNow -in @('MOVED-MANIFEST-INCOMPLETE', 'NOT-MOVED')) { $stateNow = 'MANIFEST-DONE-AUDIT-PENDING' }
++    # ---- 3) manifest / 审计补齐（冲突或截断时不补，避免把坏状态写成完成） ----
++    $stateNow = 'UNKNOWN'
++    if ($rowConf.Count -gt 0) { $stateNow = 'CONFLICT-BLOCKED' }
++    elseif ($unparsableAll.Count -gt 0) { $stateNow = 'MANIFEST-TRUNCATED' }
++    elseif ($rowBlock.Count -gt 0) { $stateNow = 'RECOVERY-BLOCKED' }
++    elseif (-not $hasManifest) { $stateNow = $(if ($movedR.Count -gt 0) { 'MOVED-MANIFEST-INCOMPLETE' } else { 'NOT-MOVED' }) }
++    elseif (-not $hasAudit) { $stateNow = 'MANIFEST-DONE-AUDIT-PENDING' }
++    else { $stateNow = 'COMPLETE' }
++    $stateDetected = $stateNow
++    if (-not $hasManifest -and $stateNow -in @('NOT-MOVED', 'MOVED-MANIFEST-INCOMPLETE')) {
++      Add-QRec $run ([ordered]@{ state = 'RUN-MANIFEST-DONE'; run = $rid; files = (@(Get-QTxn $run | Where-Object { $_.state -eq 'ITEM-MOVED' -and $_.run -eq $rid }).Count); recovered = $true; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
++      $actions++; $rowActions += 'append-manifest-done'; $hasManifest = $true
++      $stateNow = 'MANIFEST-DONE-AUDIT-PENDING'
++      # 每代 manifest.csv 缺失则按事务记录补写（只补不覆盖）
++      $mvForMf = @(Get-QTxn $run | Where-Object { $_.state -eq 'ITEM-MOVED' -and $_.run -eq $rid })
++      foreach ($g in @($mvForMf | Group-Object seq)) {
++        $qdir = Join-Path (Join-Path $QuarantineRoot $stem) ('g{0:D6}' -f [int]$g.Name)
++        $mf = Join-Path $qdir 'manifest.csv'
++        if (-not (Test-Path -LiteralPath $mf) -and $g.Group.Count -gt 0) {
++          $rowsM = @($g.Group | ForEach-Object { [pscustomobject]@{ seq = $_.seq; kind = $_.kind; state = 'RECOVERED'; bytes = $_.bytes; sha256 = $_.sha256; quarantined_at = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') } })
++          [IO.File]::WriteAllText($mf, (($rowsM | ConvertTo-Csv -NoTypeInformation) -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding($false)))
++          $rowActions += "write-manifest-csv:$($g.Name)"
++        }
++      }
+     }
+-    # 3) 补齐全局审计
+-    if ($hasManifest -and -not $hasAudit -and $stateNow -notin @('CONFLICT-BLOCKED', 'MANIFEST-TRUNCATED')) {
++    if ($hasManifest -and -not $hasAudit -and $stateNow -eq 'MANIFEST-DONE-AUDIT-PENDING') {
+       $audit = Join-Path $QuarantineRoot 'quarantine_audit.csv'
+       $newFile = -not (Test-Path -LiteralPath $audit)
+-      $mvAll = @($movedR) + @(Get-QTxn $run | Where-Object { $_.state -eq 'ITEM-MOVED' -and $_.run -eq $rid -and $_.recovered })
++      $mvAll = @(Get-QTxn $run | Where-Object { $_.state -eq 'ITEM-MOVED' -and $_.run -eq $rid })
+       $body = (@($mvAll | ForEach-Object { "{0},{1},{2},{3},{4},{5},{6}" -f $_.seq, $_.kind, 'RECOVERED', $_.bytes, $_.sha256, (Split-Path -Leaf $_.dst), $stem }) -join "`r`n")
+       if ($newFile) { [IO.File]::WriteAllText($audit, "seq,kind,state,bytes,sha256,file,target`r`n$body`r`n", (New-Object Text.UTF8Encoding($false))) }
+       elseif ($body) { [IO.File]::AppendAllText($audit, "$body`r`n", (New-Object Text.UTF8Encoding($false))) }
+       Add-QRec $run ([ordered]@{ state = 'RUN-AUDIT-DONE'; run = $rid; recovered = $true; ts = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff') })
+-      $actions++; $rowActions += 'append-audit-done'
+-      $stateNow = 'COMPLETE'
++      $actions++; $rowActions += 'append-audit-done'; $stateNow = 'COMPLETE'
+     }
+-    # 4) 逐件核验
++    # ---- 4) 逐件 SHA 核验（按落盘记录为准） ----
+     $allMoved = @(Get-QTxn $run | Where-Object { $_.state -eq 'ITEM-MOVED' -and $_.run -eq $rid })
+     $okCount = 0
+     foreach ($m in $allMoved) { if ((Test-Path -LiteralPath $m.dst) -and (Get-FileHashOf $m.dst) -eq $m.sha256) { $okCount++ } }
+     $verified += $okCount
+-    $out += [pscustomobject]@{ Run = $rid; Detected = $stateDetected; State = $stateNow; Files = $allMoved.Count; Verified = $okCount; Actions = ($rowActions -join ','); Txn = $run }
++    $conflicts += $rowConf; $blocked += $rowBlock
++    $out += [pscustomobject]@{ Run = $rid; Detected = $stateDetected; State = $stateNow; Files = $allMoved.Count; Verified = $okCount; Actions = ($rowActions -join ','); Conflicts = $rowConf.Count; Blocked = $rowBlock.Count; Txn = $run }
+   }
+   $code = 'RECOVERED'
+-  if (@($out | Where-Object { $_.State -eq 'CONFLICT-BLOCKED' }).Count -gt 0) { $code = 'RECOVERY-CONFLICT' }
+-  elseif ($conflicts.Count -gt 0) { $code = 'RECOVERY-CONFLICT' }
+-  elseif (@($out | Where-Object { $_.State -eq 'MANIFEST-TRUNCATED' }).Count -gt 0) { $code = 'RECOVERY-BLOCKED' }
+-  return [pscustomobject]@{ Rows = $out; Conflicts = $conflicts; Actions = $actions; Verified = $verified; Code = $code }
++  if ($conflicts.Count -gt 0) { $code = 'RECOVERY-CONFLICT' }
++  elseif ($blocked.Count -gt 0) { $code = 'RECOVERY-BLOCKED' }
++  elseif ($unparsableAll.Count -gt 0) { $code = 'RECOVERY-BLOCKED' }
++  return [pscustomobject]@{ Rows = $out; Conflicts = $conflicts; Blocked = $blocked; Actions = $actions; Verified = $verified; Code = $code }
+ }
