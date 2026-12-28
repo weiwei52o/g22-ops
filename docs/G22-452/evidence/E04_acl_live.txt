@@ -1,0 +1,55 @@
+# E04_acl_live.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+## 根对象
+路径      : D:\G22_CENTER\01_Server\Production
+Owner     : DESKTOP-IAI62H7\youyou
+Protected : False
+SDDL      : O:S-1-5-21-4026416004-1066610474-2432803874-1002G:S-1-5-21-4026416004-1066610474-2432803874-513D:(A;ID;FA;;;BA)(A;OICIIOID;GA;;;BA)(A;ID;FA;;;SY)(A;OICIIOID;GA;;;SY)(A;ID;0x1301bf;;;AU)(A;OICIIOID;SDGXGWGR;;;AU)(A;ID;0x1200a9;;;BU)(A;OICIIOID;GXGR;;;BU)
+
+## ACE 明细（Identity / Rights / Inherited / Propagation）
+BUILTIN\Administrators                     FullControl                        inherited=True prop=None
+BUILTIN\Administrators                     268435456                          inherited=True prop=InheritOnly
+NT AUTHORITY\SYSTEM                        FullControl                        inherited=True prop=None
+NT AUTHORITY\SYSTEM                        268435456                          inherited=True prop=InheritOnly
+NT AUTHORITY\Authenticated Users           Modify, Synchronize                inherited=True prop=None
+NT AUTHORITY\Authenticated Users           -536805376                         inherited=True prop=InheritOnly
+BUILTIN\Users                              ReadAndExecute, Synchronize        inherited=True prop=None
+BUILTIN\Users                              -1610612736                        inherited=True prop=InheritOnly
+
+## 顶层计数
+顶层条目=71 目录=37 文件=34
+BAT=20 PS1=3
+
+## 关键目录 ACL（改前基线，供 P1–P5 对照）
+[.] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[_logs] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[__DumpEventLog] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_ch1] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_ch1\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_ch1\cache\script_cache] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_ch1\data\db] Protected=False ACE=9 Everyone=1 AU=2 youyou=0 显式=1
+    EXPLICIT Everyone                               FullControl
+[GameServer64_house] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_house\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_house\cache\script_cache] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[GameServer64_house\data\db] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[LoginServer64] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[LoginServer64\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[LoginServer64\BLOG] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[LoginServer64\IPAUTHLOG] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[NpcClient_ch1\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[NpcClient_ch2\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[NpcClient_ch3\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[NpcClient_house\Log] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[Coordinator64] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[MessengerServer] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[Authenticator] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[AuctionServer] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[DB_XMLServer] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[aura] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[publish] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[wwwroot] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[Redis-x64-3.2.100] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0
+[_bak] Protected=False ACE=8 Everyone=0 AU=2 youyou=0 显式=0

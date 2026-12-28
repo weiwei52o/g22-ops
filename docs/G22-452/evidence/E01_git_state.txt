@@ -1,0 +1,33 @@
+# E01_git_state.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+## 本地引用
+HEAD               801ae2d41dd984baabed720019f819c42afef5a5
+refs/heads/main    801ae2d41dd984baabed720019f819c42afef5a5
+origin/main        801ae2d41dd984baabed720019f819c42afef5a5
+github/main        801ae2d41dd984baabed720019f819c42afef5a5
+
+## ls-remote origin (Gitea Private)
+801ae2d41dd984baabed720019f819c42afef5a5	refs/heads/main
+
+## ls-remote github (Public mirror)
+fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21091 ms: Could not connect to server
+
+## tags
+g22-449-final g22-450-final
+
+## log --oneline -10
+801ae2d docs(G22-451): CHECK.log 追加 Git 回执与三端一致性锚点
+b5b9f7d docs(G22-451): 回填提交回执与三端一致性锚点
+59fe840 docs(G22-451): 补入 CHECK.log（.gitignore 需 -f）
+ed3ef71 docs(G22-451): 权限边界与 ACL 收紧可行性审计交付（只读）
+f39490f docs(G22-450): CHECK.log 追加 Git 回执与三端一致性锚点
+f5f3cc1 docs(G22-450): BAT 现状复核与恢复治理交付
+8d1b4b7 docs(G22-449R): 修正编号笔误 479->449、437->447，补最终提交链与三端证据
+0f98aa5 docs(G22-449): 回执快照勘误并刷新 SHA256SUMS
+c9b6714 docs(G22-449): 追加 Git 回执并刷新 SHA256SUMS
+6de2076 feat(G22-449): 9 个缺失 ZIP 全项目本地溯源与独立归档恢复（9/9 CONFIRMED）
+
+## status --porcelain
+?? "tools/watch_ch01\347\232\204\345\206\262\347\252\201\346\226\207\344\273\266 2026-12-27 19\357\274\23237\357\274\23214.557948.ps1"

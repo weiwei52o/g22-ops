@@ -205,3 +205,12 @@ Users           GENERIC_READ+EXECUTE  (OI)(CI)/InheritOnly
 - 本文件写入提交回执后，另有一次"回执提交"（仅 `REPORT.md`/`SHA256SUMS.txt`/`CHECK.log`），其哈希记录在 `CHECK.log` 的 `GIT RECEIPT` 段；`docs/G22-451` 与本地逐文件一致由 `selfcheck` 断言
 - 回执提交链查询：`git -C D:\G22_CENTER\04_Repository\g22-ops log --oneline -- docs/G22-451`
 - 未使用 `force`、未改写既有提交历史；Gitea Private 权威 / GitHub Public 只读镜像的分工保持不变
+
+---
+
+> **勘误（G22-452）**：本节（§9）中"GitHub Public 只读镜像：同步至 `59fe840`""三端一致性（selfcheck 实测）：`HEAD = origin/main = github/main = 59fe840`"，以及 `CHECK.log` 里 `GIT RECEIPT` 段的"回执基准 `b5b9f7d` / 三端一致 `b5b9f7d`"，都属于**当时**（各自提交存在时）的实测记录，**不是** G22-451 的最终提交状态。原文保留未改（追加不覆盖）。
+>
+> - **历史检查结果**：`check.ps1` PASS=49 最后一次执行于 `59fe840`；`selfcheck.ps1` PASS=18 最后一次执行于 `b5b9f7d`。`801ae2d` 只追加了 `CHECK.log`，**未重跑双检**。
+> - **最终提交结果**：以轻量 tag `g22-452-final` 指向的提交为准，现场取值 `git -C D:\G22_CENTER\04_Repository\g22-ops rev-parse g22-452-final`。三端一致性由 G22-452 的 `selfcheck.ps1` **在最终提交上**实测，记录见 `D:\G22_CENTER\07_Deploy\G22-452\CHECK.log`。
+> - **提交链（历史）**：`ed3ef71`（交付）→ `59fe840`（补 CHECK.log）→ `b5b9f7d`（回填回执 + 重算 SHA256SUMS）→ `801ae2d`（CHECK.log 追加 GIT RECEIPT）；G22-452 在其后再追加勘误提交，未使用 `force`、未改写历史。
+> - **依据与逐条对照**：`D:\G22_CENTER\07_Deploy\G22-452\GIT_RECEIPT_CORRECTION.md`（含修改前后哈希）。

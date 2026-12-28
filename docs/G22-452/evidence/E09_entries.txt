@@ -1,0 +1,65 @@
+# E09_entries.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+## Production 根入口文件（.bat / .ps1）逐个指纹 + ACL 概况
+入口文件数 = 23（bat=20 ps1=3）
+Name                                  Bytes LastWrite           SHA256(16) ACL
+_bind_affinity.ps1                     6321 2026-12-23 22:20:24 F93350DB00AF8827 Protected=False 显式=0
+_start_all.ps1                         6202 2026-12-23 22:36:00 103C8220BF6B8E79 Protected=False 显式=0
+_start_login.ps1                       3385 2026-12-23 22:36:00 E8E2B7687485D9FD Protected=False 显式=0
+00_一键启动全部.bat                           239 2026-12-23 22:20:24 1470631CAA260A27 Protected=False 显式=0
+01_数据服_XMLDB.bat                        342 2026-12-23 22:20:24 3A6A598A43F9B1F3 Protected=False 显式=0
+02_消息服_Messenger.bat                    368 2026-12-23 22:20:24 29F8C0E16450F36F Protected=False 显式=0
+03_认证服_Authenticator.bat                367 2026-12-23 22:20:24 A6BA44547C811A65 Protected=False 显式=0
+04_登录服_LoginServer.bat                  426 2026-12-23 22:20:24 A374E5D1F9344902 Protected=False 显式=0
+04b_拍卖行_Auction.bat                     479 2026-12-23 22:20:24 516C38E78053ADCB Protected=False 显式=0
+05_协调服_Coordinator.bat                  399 2026-12-23 22:20:24 85023C1062D3D095 Protected=False 显式=0
+05b_商城_Redis_CashShop.bat               959 2026-12-23 22:20:24 3821271A2A0CB317 Protected=False 显式=0
+06_主频道_CH1.bat                          479 2026-12-23 22:20:24 1521E97C195D5323 Protected=False 显式=0
+07_房屋服_HOUSE.bat                        467 2026-12-23 22:20:24 A57A80E3DF2E0E38 Protected=False 显式=0
+08_NPC客端_CH1.bat                        337 2026-12-23 22:20:24 39FA810EC27269A0 Protected=False 显式=0
+08b_NPC客端_HOUSE.bat                     354 2026-12-23 22:20:24 0BFAB666B5AEBB44 Protected=False 显式=0
+08c_NPC客端_CH2.bat                       348 2026-12-23 22:20:24 33E96D8E1586B176 Protected=False 显式=0
+08d_NPC客端_CH3.bat                       348 2026-12-23 22:20:24 9778C3260C540146 Protected=False 显式=0
+09_停止全部服务端.bat                          384 2026-12-23 22:20:24 D5E4C1760BF5EEB6 Protected=False 显式=0
+91_频道诊断_带控制台日志.bat                      204 2026-12-23 22:36:00 7E8128609EFE87A9 Protected=False 显式=0
+93_diag_inner.bat                       299 2026-12-23 22:36:00 B4772FFE19808501 Protected=False 显式=0
+99_绑定CPU核心.bat                          210 2026-12-23 22:20:24 A0F6F82CB196FE31 Protected=False 显式=0
+清空日志.bat                               3981 2026-12-23 22:20:24 F62402243C1B326B Protected=False 显式=0
+Mabinogi_Server_Port_Rules.bat         6230 2026-12-23 22:20:24 A6B7CF1D8D332BB7 Protected=False 显式=0
+
+## 应用池显式授权目录（P4 对象，源自 G22-451 E04 dirs）
+应用池显式目录 = 32
+  .\排行榜服务器代码\MabinogiRankingWeb\publish :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\cs :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\de :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\es :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\fr :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\it :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\ja :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\ko :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\pl :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\pt-BR :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\publish :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\refs :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\ru :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\tr :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\wwwroot :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\zh-Hans :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\zh-Hant :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\unix :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-arm :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-arm64 :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-x64 :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-x86 :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\unix\lib :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\unix\lib\net6.0 :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win\lib :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win\lib\net6.0 :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-arm\native :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-arm64\native :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-x64\native :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+  .\排行榜服务器代码\MabinogiRankingWeb\publish\runtimes\win-x86\native :: IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize

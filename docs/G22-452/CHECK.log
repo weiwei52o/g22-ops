@@ -1,0 +1,73 @@
+==============================================================
+G22-452 CHECK  2026-12-28 22:05:04
+范围：ACL 加固准备 + 云盘解绑准备 + G22-451 回执补正；只读门禁
+==============================================================
+PASS  交付件存在: REPORT.md                                    
+PASS  交付件存在: GIT_RECEIPT_CORRECTION.md                    
+PASS  交付件存在: ACL_FINAL_PLAN.md                            
+PASS  交付件存在: ACL_PHASE_MATRIX.csv                         
+PASS  交付件存在: CLOUD_UNBIND_PLAN.md                         
+PASS  交付件存在: ROLLBACK.md                                  
+PASS  交付件存在: CHECK.log                                    
+PASS  交付件存在: SHA256SUMS.txt                               
+PASS  证据存在且非空: E01_git_state.txt                          1652 B
+PASS  证据存在且非空: E02_g22451_docs_scan.txt                   2246 B
+PASS  证据存在且非空: E03_cloud_state.txt                        1514 B
+PASS  证据存在且非空: E04_acl_live.txt                           3845 B
+PASS  证据存在且非空: E05_iis_sql.txt                            4430 B
+PASS  证据存在且非空: E06_p3_targets.txt                         3966 B
+PASS  证据存在且非空: E07_everyone_scope.txt                     693 B
+PASS  证据存在且非空: E08_repro_notes.txt                        899 B
+PASS  证据存在且非空: E09_entries.txt                            6931 B
+PASS  ACL_PHASE_MATRIX 行数 >= 30                           rows=35
+PASS  矩阵列完整(13)                                           missing=
+PASS  矩阵含阶段 P1                                            n=3
+PASS  矩阵含阶段 P2                                            n=2
+PASS  矩阵含阶段 P3                                            n=23
+PASS  矩阵含阶段 P4                                            n=2
+PASS  矩阵含阶段 P5                                            n=3
+PASS  矩阵含阶段 P6                                            n=1
+PASS  矩阵含阶段 P0                                            n=1
+PASS  P1 使用 /remove:g 去 Everyone                          
+PASS  P2-01 使用 /inheritance:r 断链                          
+PASS  P3 显式授予 youyou 修改（非 AU）                             n=23
+PASS  矩阵命令不含 Authenticated Users 授权                       
+PASS  P5 授予 SQL 服务账号                                      
+PASS  P0 卷根标记 FORBIDDEN                                   
+PASS  P6 标记 DEFERRED（裁决暂缓）                                
+PASS  每行都有回滚说明                                            空=0
+PASS  每行都有失败停止条件                                          空=0
+PASS  绝大多数对象限于 Production 之下                              n=30
+PASS  D:\ 仅一条且为禁止项                                        
+PASS  Production 继承未被阻断(仍 False)                          
+PASS  Production 顶层条目数仍为 71                               count=71
+PASS  Production SDDL 与采集时一致                              identical=True
+PASS  游戏进程未被本轮启动(0)                                       
+PASS  SQL 服务仍 Running                                     state=Running
+PASS  保护哈希 MATCH: 01_当前项目状态.md                            751193 / 8E1433EA23B65209
+PASS  保护哈希 MATCH: G20魔改知识档案.md                            2414466 / 0017942113058555
+PASS  保护哈希 MATCH: ledger_guard.ps1                        8786 / 38AA6F43C65744B2
+PASS  保护哈希 MATCH: ledger_snapshot.ps1                     9122 / 2C1990F8F3CE3753
+PASS  保护哈希 MATCH: ledger_write.ps1                        2741 / F0683B94596997B2
+PASS  云盘客户端进程为 0（未启动）                                     n=0
+PASS  同步库副本哈希与 E03 记录一致                                   5C60CA09F3184D53
+PASS  G22-451 REPORT 含勘误段                                 
+PASS  G22-451 CHECK.log 含回执勘误段                            
+PASS  G22-451 REPORT 指向 tag 锚点                            
+PASS  勘误前后哈希记录存在                                          
+PASS  REPORT 已追加（长度增长）                                    14886 > 
+PASS  勘误记录: CHECK.log 行存在                                 
+PASS  G22-451 SHA256SUMS 条数=21（重算后）                       n=21
+PASS  G22-451 SHA256SUMS 逐项 MATCH                         bad=
+PASS  REPORT 含任务号 G22-452                                 
+PASS  REPORT 明示云盘解绑未执行                                    
+PASS  REPORT 明示本轮只做准备                                     
+PASS  REPORT 使用 tag 锚点而非写死 sha                            
+PASS  勘误文档区分历史/最终结果                                       
+PASS  勘误文档含未伪造声明                                          
+PASS  解绑方案写明保留本地/拒绝删云端                                    
+PASS  解绑方案含实测绑定状态                                         
+PASS  HEAD = origin/main（本地引用）                            801ae2d vs 801ae2d
+--------------------------------------------------------------
+RESULT  PASS=66  FAIL=0  exit=0
+--------------------------------------------------------------

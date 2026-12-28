@@ -1,0 +1,84 @@
+# E05_iis_sql.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+MSSQL$SQLEXPRESS State=Running StartMode=Auto StartName=NT Service\MSSQL$SQLEXPRESS
+
+## netsh http show servicestate（摘要）
+Snapshot of HTTP service state (Request Queue View):
+Request queue name: G22Ranking
+    State: Active
+    Process IDs:
+        State: Active
+        Request queue name: G22Ranking
+            Number of registered URLs: 1
+            Registered URLs:
+            State: Active
+Request queue name: DefaultAppPool
+    State: Active
+    Process IDs:
+        State: Active
+        Request queue name: DefaultAppPool
+            State: Active
+        State: Active
+        Request queue name: DefaultAppPool
+            Number of registered URLs: 1
+            Registered URLs:
+            State: Active
+Request queue name: G22Web
+    State: Active
+    Process IDs:
+        State: Active
+        Request queue name: G22Web
+            Number of registered URLs: 1
+            Registered URLs:
+            State: Active
+        State: Active
+        Request queue name: G22Web
+            Number of registered URLs: 1
+            Registered URLs:
+            State: Active
+Request queue name: Request queue is unnamed.
+    State: Active
+    Process IDs:
+        State: Active
+        Request queue name: Request queue is unnamed.
+            Number of registered URLs: 1
+            Registered URLs:
+            State: Active
+
+## IIS 应用池配置文件可读性
+C:\Windows\System32\inetsrv\config\applicationHost.config READ DENIED -> BLOCKED（MethodInvocationException）
+C:\Windows\System32\inetsrv\config\redirection.config READ DENIED -> BLOCKED（MethodInvocationException）
+
+## SQL 数据目录 ACL（P5 目标）
+[D:\g22\_db] Protected=False ACE=9
+    NT SERVICE\MSSQL$SQLEXPRESS              FullControl                    inherited=False
+    BUILTIN\Administrators                   FullControl                    inherited=True
+    BUILTIN\Administrators                   268435456                      inherited=True
+    NT AUTHORITY\SYSTEM                      FullControl                    inherited=True
+    NT AUTHORITY\SYSTEM                      268435456                      inherited=True
+    NT AUTHORITY\Authenticated Users         Modify, Synchronize            inherited=True
+    NT AUTHORITY\Authenticated Users         -536805376                     inherited=True
+    BUILTIN\Users                            ReadAndExecute, Synchronize    inherited=True
+    BUILTIN\Users                            -1610612736                    inherited=True
+[D:\g22\_db\g22] Protected=False ACE=9
+    NT SERVICE\MSSQL$SQLEXPRESS              FullControl                    inherited=True
+    BUILTIN\Administrators                   FullControl                    inherited=True
+    BUILTIN\Administrators                   268435456                      inherited=True
+    NT AUTHORITY\SYSTEM                      FullControl                    inherited=True
+    NT AUTHORITY\SYSTEM                      268435456                      inherited=True
+    NT AUTHORITY\Authenticated Users         Modify, Synchronize            inherited=True
+    NT AUTHORITY\Authenticated Users         -536805376                     inherited=True
+    BUILTIN\Users                            ReadAndExecute, Synchronize    inherited=True
+    BUILTIN\Users                            -1610612736                    inherited=True
+[D:\g22\_attach] Protected=False ACE=9
+    NT SERVICE\MSSQL$SQLEXPRESS              FullControl                    inherited=False
+    BUILTIN\Administrators                   FullControl                    inherited=True
+    BUILTIN\Administrators                   268435456                      inherited=True
+    NT AUTHORITY\SYSTEM                      FullControl                    inherited=True
+    NT AUTHORITY\SYSTEM                      268435456                      inherited=True
+    NT AUTHORITY\Authenticated Users         Modify, Synchronize            inherited=True
+    NT AUTHORITY\Authenticated Users         -536805376                     inherited=True
+    BUILTIN\Users                            ReadAndExecute, Synchronize    inherited=True
+    BUILTIN\Users                            -1610612736                    inherited=True

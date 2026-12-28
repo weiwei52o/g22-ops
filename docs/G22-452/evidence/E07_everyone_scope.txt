@@ -1,0 +1,18 @@
+# E07_everyone_scope.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+输入 E04_explicit_ace_dirs.csv 94258 B sha256=050F2C15FD270F341180C7809548DAC18C0A37E233A9792565B4558622CE0BA1
+输入 E04_explicit_ace_files.csv 3035396 B sha256=AE9982DAED2D3012F0A60A41398895E5C72A98F122E09FE0AD3DEAFE457F6BDE
+
+Everyone 显式目录 = 868
+Everyone 显式文件 = 25450
+按顶层目录（目录）：
+  _bak                   2
+  GameServer64_ch1       866
+按顶层目录（文件）：
+  _bak                   532
+  GameServer64_ch1       24918
+
+GameServer64_ch1 二级分布（目录）：
+  data                   866

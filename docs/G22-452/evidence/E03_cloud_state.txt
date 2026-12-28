@@ -1,0 +1,46 @@
+# E03_cloud_state.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+## 同步客户端进程
+进程数=0（未运行）
+
+## 安装目录 C:\Program Files\ecloud
+eCloud.exe                       971648 B  2026-12-01 10:08:06
+ecloudUMountDiskSetup.exe     255030656 B  2026-12-01 10:08:10
+uninst.exe                       241080 B  2026-12-01 10:08:14
+UninstSetup.exe                 4493184 B  2026-12-01 10:08:18
+
+## 相关服务
+cloudidsvc State=Stopped StartMode=Manual StartName=NT AUTHORITY\NetworkService
+
+## 开机自启项（HKCU/HKLM Run）
+两个 Run 键中无 ecloud 相关自启项
+
+## 同步仓库库（只读副本解析）
+副本 syncdiskRepoDB.db 16384 B sha256=5C60CA09F3184D530133E17F3C152DB84E0B0EE53E0198522DD8DA4BE85C00DD
+原库 16384 B sha256=5C60CA09F3184D530133E17F3C152DB84E0B0EE53E0198522DD8DA4BE85C00DD
+--- dump_repo.py 输出 ---
+{
+ "dbId": 6,
+ "userId": "36a8fe20a8c8699a5184188b5371eba0",
+ "syncFolderId": 0,
+ "repoId": "3350448",
+ "status": 1,
+ "repoName": "G22_CENTER",
+ "permission": "",
+ "familyId": null,
+ "initialTransId": 0,
+ "createTime": 1798005090000,
+ "modifyTime": 0,
+ "localPath": "D:/G22_CENTER",
+ "localModifyTime": 0,
+ "lastTransId": -1,
+ "filterTypes": "",
+ "syncStatus": 0,
+ "switchStatus": 0
+}
+
+## 本地目录存在性（解绑不影响本地文件的核验基准）
+D:\G22_CENTER 存在；一级条目 14 个
+D:\G22_CENTER\01_Server\Production 存在；一级条目 71 个

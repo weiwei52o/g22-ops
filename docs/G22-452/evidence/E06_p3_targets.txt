@@ -1,0 +1,57 @@
+# E06_p3_targets.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+## P3 候选目录实测（存在性、文件数、Protected、显式 ACE）
+[_logs] 文件=38 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:28:06
+[__DumpEventLog] 文件=10 Protected=False 显式=0 Everyone=0 AU=2 最新写=2025-08-31 21:19:58
+[GameServer64_ch1\Log] 文件=10 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:22:47
+[GameServer64_ch1\cache] 文件=72718 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 15:25:58
+[GameServer64_ch1\cache\script_cache] 文件=26887 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 15:25:58
+[GameServer64_ch1\data\db] 文件=12185 Protected=False 显式=1 Everyone=1 AU=2 最新写=2026-12-27 14:57:55
+[GameServer64_house\Log] 文件=8 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 15:27:50
+[GameServer64_house\cache] 文件=53738 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 15:26:53
+[GameServer64_house\cache\script_cache] 文件=53738 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 15:26:53
+[GameServer64_house\data\db] 文件=12173 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 14:57:55
+[LoginServer64\Log] 文件=8 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:28:05
+[LoginServer64\BLOG] 文件=8861 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:28:05
+[LoginServer64\IPAUTHLOG] 文件=2 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:22:42
+[NpcClient_ch1\Log] 文件=8 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:27:47
+[NpcClient_ch2\Log] 文件=75 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:27:52
+[NpcClient_ch3\Log] 文件=76 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-27 19:27:54
+[NpcClient_house\Log] 文件=0 Protected=False 显式=0 Everyone=0 AU=2 最新写=无文件
+[Coordinator64\log] 文件=0 Protected=False 显式=0 Everyone=0 AU=2 最新写=无文件
+[Coordinator64\Log] 文件=0 Protected=False 显式=0 Everyone=0 AU=2 最新写=无文件
+[MISS] MessengerServer\Log
+[MISS] Authenticator\Log
+[AuctionServer\Log] 文件=0 Protected=False 显式=0 Everyone=0 AU=2 最新写=无文件
+[DB_XMLServer\log] 文件=0 Protected=False 显式=0 Everyone=0 AU=2 最新写=无文件
+[aura\log] 文件=0 Protected=False 显式=0 Everyone=0 AU=2 最新写=无文件
+[Redis-x64-3.2.100] 文件=18 Protected=False 显式=0 Everyone=0 AU=2 最新写=2025-10-04 17:02:51
+[publish] 文件=33435 Protected=False 显式=0 Everyone=0 AU=2 最新写=2026-12-06 21:18:15
+
+## 供矩阵生成使用的原始行（相对路径|文件数|Protected|显式ACE数|最新写入）
+_logs|38|False|0|2026-12-27 19:28:06
+__DumpEventLog|10|False|0|2025-08-31 21:19:58
+GameServer64_ch1\Log|10|False|0|2026-12-27 19:22:47
+GameServer64_ch1\cache|72718|False|0|2026-12-27 15:25:58
+GameServer64_ch1\cache\script_cache|26887|False|0|2026-12-27 15:25:58
+GameServer64_ch1\data\db|12185|False|1|2026-12-27 14:57:55
+GameServer64_house\Log|8|False|0|2026-12-27 15:27:50
+GameServer64_house\cache|53738|False|0|2026-12-27 15:26:53
+GameServer64_house\cache\script_cache|53738|False|0|2026-12-27 15:26:53
+GameServer64_house\data\db|12173|False|0|2026-12-27 14:57:55
+LoginServer64\Log|8|False|0|2026-12-27 19:28:05
+LoginServer64\BLOG|8861|False|0|2026-12-27 19:28:05
+LoginServer64\IPAUTHLOG|2|False|0|2026-12-27 19:22:42
+NpcClient_ch1\Log|8|False|0|2026-12-27 19:27:47
+NpcClient_ch2\Log|75|False|0|2026-12-27 19:27:52
+NpcClient_ch3\Log|76|False|0|2026-12-27 19:27:54
+NpcClient_house\Log|0|False|0|
+Coordinator64\log|0|False|0|
+Coordinator64\Log|0|False|0|
+AuctionServer\Log|0|False|0|
+DB_XMLServer\log|0|False|0|
+aura\log|0|False|0|
+Redis-x64-3.2.100|18|False|0|2025-10-04 17:02:51
+publish|33435|False|0|2026-12-06 21:18:15

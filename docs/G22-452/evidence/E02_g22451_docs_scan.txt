@@ -1,0 +1,27 @@
+# E02_g22451_docs_scan.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+## 文件指纹（扫描时点）
+REPORT.md            13558 B  修改 2026-12-28 21:46:47  sha256=E509E9D115E139D96E5FCDF8ACD055C4BC5AF670BE2B4976C3CA2FC438076B1F
+CHECK.log            16943 B  修改 2026-12-28 21:47:36  sha256=B92A9A2EACA7F0050956A5BBA07A733A9AE4F124B723FEA9842458C9FD0B0774
+SHA256SUMS.txt        1968 B  修改 2026-12-28 21:46:50  sha256=923FC91A63B5A50C6F7F7487540D578D67E16E8F3EA84CE1675A263D2AE0076B
+
+## 旧/新提交号出现次数（逐文件逐串）
+file             ed3ef71  59fe840  b5b9f7d  801ae2d  f39490f  f5f3cc1
+REPORT.md        1        5        0        0        0        0
+CHECK.log        1        5        8        0        0        0
+SHA256SUMS.txt   0        0        0        0        0        0
+
+## 命中行原文（REPORT.md / CHECK.log 中出现的旧回执断言）
+REPORT.md:201: - 交付提交（Gitea Private `origin/main`）：`ed3ef71` → `59fe840`（后者补入 `CHECK.log`，`.gitignore` 需 `-f`）
+REPORT.md:202: - GitHub Public 只读镜像：同步至 `59fe840`（`api.github.com/repos/weiwei52o/g22-ops/commits/main` 实测 `59fe840`，`raw.githubusercontent.com/.../59fe840/docs/G22-451/REPORT.md` 可读）
+REPORT.md:203: - 三端一致性（`selfcheck.ps1` 实测）：`HEAD = origin/main = github/main = 59fe840`
+CHECK.log:129: PASS  HEAD = origin/main                                 59fe840 vs 59fe840
+CHECK.log:130: PASS  HEAD = github/main                                 59fe840 vs 59fe840
+CHECK.log:207: PASS  HEAD = origin/main                                 b5b9f7d vs b5b9f7d
+CHECK.log:208: PASS  HEAD = github/main                                 b5b9f7d vs b5b9f7d
+CHECK.log:217: 交付提交链  : ed3ef71 (docs/G22-451 交付) -> 59fe840 (补 CHECK.log) -> b5b9f7d (回填提交回执 + 重算 SHA256SUMS)
+CHECK.log:218: 回执基准    : b5b9f7d39947e085991814953149186ea3be6e4b
+CHECK.log:219: 三端一致    : HEAD = origin/main = github/main = b5b9f7d
+CHECK.log:220: （origin = http://192.168.1.2:3000/wenwen/g22-ops.git；github = weiwei52o/g22-ops.git；GitHub refs/heads/main 实测 b5b9f7d）

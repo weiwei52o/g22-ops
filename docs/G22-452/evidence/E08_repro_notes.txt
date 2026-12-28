@@ -1,0 +1,10 @@
+# E08_repro_notes.txt
+# 采集时间 2026-12-28 21:59:58
+# 采集方式：只读（Get-* / git ls-remote / SQLite 只读副本）
+
+1. 全部命令只读：Get-Acl / Get-ChildItem / Get-FileHash / Get-CimInstance / netsh http show servicestate / git ls-remote。
+2. 未执行：icacls 任何写参数、Set-Acl、服务启停、BAT、云盘客户端、清空日志、任何移动/删除。
+3. 云盘库只做「复制后只读解析」，原库未改动（哈希见 E03）。
+4. Everyone 范围复用 G22-451 全树扫描产物（E04 CSV，含哈希），本轮不重扫全树以免 3–4 分钟重复扫描与日志写入干扰。
+5. 复跑：pwsh -NoProfile -File scripts\gen_evidence.ps1（参数可覆盖 Root/ProdRoot/Repo/Prev451）。
+6. 已知限制：非提升会话下 server_gmsecret / inetsrv\config 不可读 -> BLOCKED；游戏进程未运行 -> 运行时令牌 NOT TESTED。
