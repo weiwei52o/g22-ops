@@ -1,4 +1,4 @@
-# G22-443R 独立复核补证与最终验收 · 主报告
+﻿# G22-443R 独立复核补证与最终验收 · 主报告
 
 日期：2026-12-28　执行者：Doubao（MainAgent）　状态：**待幽幽最终复核**（未安排 G22-444）
 交付目录：`D:\G22_CENTER\07_Deploy\G22-443R\`
@@ -21,7 +21,9 @@
 - 仓库工作副本：`D:\G22_CENTER\04_Repository\g22-ops`（branch `main`，remote `origin` = `http://192.168.1.2:3000/wenwen/g22-ops.git`，Gitea **Private**）。
 - GitHub 镜像：`https://github.com/weiwei52o/g22-ops.git`（**Public 只读镜像**），以 `github` 远程推送，未使用 `--force`。
 - 提交前基线：`18fa2e5`（Gitea 与 GitHub 两端一致）。
-- 本轮两个提交：**A = 443 材料**、**B = 443R 材料 + 回执回填**；对应 SHA、两端文件清单与逐文件 SHA256 记在：
+- 本轮提交 **A = `d67e523f7e7a99cb031a3913fde74a4a7df72053`**（443 材料 + 443R 主体材料，37 件 / 183,850 B）；提交 **B = 本报告定稿 + P0 文档 + 回执**（SHA 见仓库 `COMMIT_RECEIPT.md`）。
+- 两端 `main` 实测同提交：`git ls-remote` 两侧均为 `d67e523`；本地无 GitHub 凭据（`fatal: unable to get password from user`），GitHub 侧由 Gitea push mirror 自动同步，**未使用 force**。
+- 对应 SHA、两端文件清单与逐文件 SHA256 记在：
   - 仓库内 `docs/G22-443R/COMMIT_RECEIPT.md`（含 Gitea/GitHub 两端 SHA 与同步核验结果）
   - 本目录 `G22-443R_P0_Git同步核验.md`（含 `git ls-remote` 实测输出、两端清单、直接可访问路径）
 - 同步范围（公开面）只含文档、门禁脚本、测试证据 CSV/日志、MANIFEST/SHA256SUMS；**未提交**任何台账正文、`01` 全量副本、回填明细表（保持"内部台账不进 GitHub"边界）。
