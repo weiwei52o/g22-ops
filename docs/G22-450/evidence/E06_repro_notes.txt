@@ -1,0 +1,51 @@
+﻿G22-450 复现说明（E06）
+生成：2026-12-28 20:58:10
+说明：本文件记录本轮每条结论的复现命令，便于复核逐条重放。全部命令为只读。
+
+[1] 全量 BAT 盘点与内容解析
+  pwsh -NoProfile -File D:\G22_CENTER\07_Deploy\G22-450\scripts\build_inventory.ps1
+  产出：work\bat_raw.csv（304 行 = 268 .bat + 36 .cmd）
+  逻辑：递归 Get-ChildItem *.bat/*.cmd → 剔除 rem/:: 注释行 → 14 类危险正则（DEL_TREE/RMDIR_TREE/FORMAT/
+        SHUTDOWN/TASKKILL_FORCE/NET_STOP/SC_STOP_DELETE/REG_WRITE/ACL_GRANT_ALL/TAKEOWN/PS_ENCODED/
+        DOWNLOAD_EXEC/FIREWALL_MOD/BCDEDIT）+ 调用对象抽取 + SHA256
+
+[2] 分类与仓库比对
+  pwsh -NoProfile -File ...\scripts\classify_inventory.ps1
+  产出：BAT_INVENTORY.csv（268 行）
+  规则：路径前缀 → RoleClass；生产根 .bat 与 04_Repository\g22-ops\server_root 同名件比对 SHA256
+
+[3] 历史矩阵
+  pwsh -NoProfile -File ...\scripts\build_history_matrix.ps1
+  产出：evidence\E04_history_matrix.csv（21 行 × 5 来源）
+
+[4] 云索引 vs 磁盘（python 内置 sqlite3，只读打开）
+  库：D:\G22_E_CLOUD_BACKUP\G22-434-P1_20261227\syncdiskDatabase\
+      36a8fe20a8c8699a5184188b5371eba0\3350448\1652224BA4AE981B0B87D7964A3C62B3\syncComplete.db
+  关键 SQL：
+    select count(*) from syncCompleteTable;                                  -- 248,633
+    select path,size,syncTime from syncCompleteTable where path like '/01_Server/Production/%';
+  生产根级条目取 path 中 '/' 出现 3 次（/01_Server/Production/X）；逐条 os.path.exists 判定 → 80 / 67 / 13
+  全库缺失：248,633 条逐条判定 → missing 2,175（E03 明细）
+  连接串：sqlite3.connect('file:<db>?mode=ro&immutable=1', uri=True)
+
+[5] ACL
+  Get-Acl -LiteralPath 'D:\G22_CENTER\01_Server\Production\<name>.bat' → evidence\E05_prod_root_bat_acl.csv
+  结论：20 支同一条 ACL，含 NTAUTHORITY\AuthenticatedUsers:Modify
+
+[6] 数据库物理路径（只读，证明"14 个 127.0.0.1 数据库文件"属迁移）
+  & 'C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\SQLCMD.EXE' -S .\SQLEXPRESS -E -C `
+    -Q "set nocount on; select DB_NAME(database_id)+'|'+physical_name from sys.master_files where database_id>4" -h -1 -W
+  结果：库文件位于 D:\g22\_db\g22\（mabinogi_0/1/2.ldf 等）与 D:\g22\_attach\（g22_shop/g22_advertise/
+        g22_webshop/db_shop_sync.mdf）。注意：现库字节已大于 12-23 索引值（库在写入），不能按字节比对。
+
+[7] 退役与删除通道核查
+  & 'C:\Program Files\Git\cmd\git.exe' -C D:\G22_CENTER\04_Repository\g22-ops log --all --diff-filter=D `
+      --name-only -- "*10_频道进度监视.bat"  → 0 条
+  同法核查 zz2k_texture.pack / 启动_主服.bat / 清空D盘回收站.bat / IIS诊断与修复_管理员.bat / 补80端口.bat → 各 0 条
+
+[8] 双检
+  pwsh -NoProfile -File ...\scripts\check.ps1      → 退出码见 CHECK.log
+  pwsh -NoProfile -File ...\scripts\selfcheck.ps1  → 退出码见 CHECK.log（并生成 SHA256SUMS.txt）
+
+[9] 保护基线
+  见 evidence\E01_protection_baseline.txt（开工前采集）；events.jsonl 原路径已不存在，本轮按 5 项核验

@@ -1,0 +1,63 @@
+G22-450 CHECK.log
+生成：2026-12-28 20:59:46  主机：DESKTOP-IAI62H7  用户：youyou
+非管理员（IsInRole(Administrator)=False）：True
+pwsh：C:\Users\youyou\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\pwsh\pwsh.exe
+PSVersion：7.6.4
+运行方式：pwsh -NoProfile -ExecutionPolicy Bypass -File，两脚本各自独立进程执行；命令范围全部只读
+SHA256SUMS：覆盖 7 件交付与脚本/证据，不含 SHA256SUMS.txt 与 CHECK.log 自身（自引用），CHECK.log 完整性以 git blob 为准
+
+============ CHECK.PS1 ============
+[PASS] A-REPORT.md  bytes=26599 (>500 视为成稿)
+[PASS] A-BAT_INVENTORY.csv  bytes=77744 (>500 视为成稿)
+[PASS] A-HISTORY_COMPARISON.md  bytes=6110 (>500 视为成稿)
+[PASS] A-ROOT_CAUSE.md  bytes=7018 (>500 视为成稿)
+[PASS] A-RESTORE_PLAN.md  bytes=11589 (>500 视为成稿)
+[PASS] A-ROLLBACK.md  bytes=4113 (>500 视为成稿)
+[PASS] A-E01_protection_baseline.txt  exists=True
+[PASS] A-E02_cloud_root_index_47.csv  exists=True
+[PASS] A-E03_cloudindex_vs_disk_missing.csv  exists=True
+[PASS] A-E04_history_matrix.csv  exists=True
+[PASS] A-E05_prod_root_bat_acl.csv  exists=True
+[PASS] A-E06_repro_notes.txt  exists=True
+[PASS] B-001  BAT_INVENTORY 行数=268 (期望 268)
+[PASS] B-002  空字段行数=0
+[PASS] B-003  RelPath 唯一数=268
+[PASS] C-001  生产根 BAT 数=20 (期望 20)
+[PASS] C-002  生产根 vs 仓库同哈希, diff=[]
+[PASS] D-001  云索引 Production 根级条目=80
+[PASS] D-002  PRESENT=67 MISSING=13
+[PASS] D-003  13 项缺失仍缺失（未回填），复活数=0
+[PASS] E-001  E03 缺失条数=2175 (期望 2175)
+[PASS] E-002  缺失 .bat 数=20
+[PASS] F-001  保护哈希 MATCH=5/5
+[PASS] G-001  暂存 ZIP 数=9
+[PASS] G-002  暂存总字节=314114855
+[PASS] H-001  母本三卷字节 MATCH=3/3
+[PASS] I-001  生产根无仓库未登记 BAT，数=0
+[PASS] I-002  今日被修改的生产根文件数=0
+[PASS] J-001  REPORT 含总数 268
+[PASS] J-002  REPORT 含缺失 2,175
+[PASS] J-003  REPORT 结论：BAT 恢复需求 0 项
+[PASS] J-004  报告/方案含 ACL 关键证据
+[PASS] J-005  发起者仍标 UNKNOWN
+[PASS] J-006  RESTORE_PLAN 含 9 ZIP 处置
+[PASS] J-007  RESTORE_PLAN 含执行顺序与授权点
+
+SUMMARY pass=35 fail=0
+CHECK.PS1 EXIT CODE = 0
+
+============ SELFCHECK.PS1 ============
+[PASS] S-001  重扫 BAT=268 / 清单=268
+[PASS] S-002  仅在清单=0 仅在磁盘=0
+[PASS] S-003  抽样重哈希不符=0 / 样本=89 
+[PASS] S-004  生产/仓库 名集合一致（20 / 20）
+[PASS] S-005  云索引总条数=248633
+[PASS] S-006  根级条目=80 缺失=13
+[PASS] S-007  保护哈希 MATCH=5/5
+[PASS] S-008  10_频道进度监视.bat 仍不在生产根
+[PASS] S-009  SHA256SUMS.txt 条目=6 bytes=494
+[PASS] S-010  七件交付在位=7/7
+
+SUMMARY pass=10 fail=0
+SELFCHECK.PS1 EXIT CODE = 0
+
