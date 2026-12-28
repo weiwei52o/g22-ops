@@ -7,7 +7,7 @@ foreach ($f in @(Get-ChildItem -LiteralPath $root -File -Force | Sort-Object Nam
 foreach ($f in @(Get-ChildItem -LiteralPath (Join-Path $root 'evidence') -File -Force | Sort-Object Name)) { $items += $f }
 $rows = @()
 foreach ($f in $items) {
-  if ($f.Name -in @('MANIFEST.csv', 'SHA256SUMS.txt', 'check_result.txt', 'selfcheck_result.txt')) { continue }
+  if ($f.Name -in @('MANIFEST.csv', 'SHA256SUMS.txt', 'check_result.txt', 'selfcheck_result.txt', 'git_receipt.txt')) { continue }
   $sha = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToUpper()
   $rel = $f.FullName.Substring($root.Length + 1)
   $rows += [pscustomobject]@{ Path = $rel; Bytes = $f.Length; Sha256 = $sha }

@@ -23,7 +23,7 @@ foreach ($ln in $sums) {
 # 2) MANIFEST 与磁盘集合一致
 $man = @(Import-Csv -LiteralPath (Join-Path $root 'MANIFEST.csv'))
 $disk = @()
-foreach ($f in @(Get-ChildItem -LiteralPath $root -File -Force)) { if ($f.Name -notin @('MANIFEST.csv', 'SHA256SUMS.txt', 'check_result.txt', 'selfcheck_result.txt')) { $disk += $f.Name } }
+foreach ($f in @(Get-ChildItem -LiteralPath $root -File -Force)) { if ($f.Name -notin @('MANIFEST.csv', 'SHA256SUMS.txt', 'check_result.txt', 'selfcheck_result.txt', 'git_receipt.txt')) { $disk += $f.Name } }
 foreach ($f in @(Get-ChildItem -LiteralPath (Join-Path $root 'evidence') -File -Force)) { $disk += ('evidence\' + $f.Name) }
 $setM = @($man | ForEach-Object { $_.Path } | Sort-Object -Unique)
 $setD = @($disk | Sort-Object -Unique)
