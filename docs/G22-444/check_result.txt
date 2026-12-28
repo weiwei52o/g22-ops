@@ -1,9 +1,9 @@
 [A01] PASS   9 份文档齐备 missing=
-[A02] PASS   证据行数 p2_guardtmp.csv rows=8 expect=8
-[A02] PASS   证据行数 p0_faultinjection.csv rows=7 expect=7
 [A02] PASS   证据行数 p0_acl_delete.csv rows=2 expect=2
 [A02] PASS   证据行数 p1_concurrency.csv rows=7 expect=7
 [A02] PASS   证据行数 p0_acl_matrix.csv rows=5 expect=5
+[A02] PASS   证据行数 p0_faultinjection.csv rows=7 expect=7
+[A02] PASS   证据行数 p2_guardtmp.csv rows=8 expect=8
 [A03] PASS   故障注入 7 项全部 Pass=True count=7 bad=
 [A04] PASS   并发 7 项全部 Pass=True count=7 bad=
 [A05] PASS   对照组 P1-T1 确实撞号（缺陷真实存在） ids=CHG-20261228-006,CHG-20261228-006,CHG-20261228-006 dup=1 eventsDelta=3
