@@ -104,18 +104,25 @@
 | 验收要求 | 结果 |
 |---|---|
 | 最终 Git 回执真实准确 | 完成（勘误 + tag 锚定 + 三端现场核验，见 §2） |
-| 三端提交号一致 | 由 `selfcheck.ps1` 在最终提交上实测（`CHECK.log`） |
+| 三端提交号一致 | `selfcheck.ps1` **写入日志的那次执行于 `43e083c`（C1）**；`ed2b067`（C2）上仅作不写日志的引用核验（PASS=35/exit 0），两者时点已在 §9 与 `CHECK.log` 的 `[INFO]` 段分别标明（G22-452R 补正） |
 | ACL 方案逐目录可执行、可回滚 | 完成（35 行矩阵，每行含命令/验证/回滚/失败停止） |
 | 云盘解绑不误删本地 | 完成论证（§4 + `CLOUD_UNBIND_PLAN.md §2`） |
-| check、selfcheck 全部通过 | 见 `CHECK.log`（含退出码） |
+| check、selfcheck 全部通过 | 见 `CHECK.log`（含退出码）。**时点分离**：`check PASS=66` 末次于 `ed2b067`（C2）执行；`selfcheck PASS=35` 写入日志于 `43e083c`（C1），`ed2b067` 上复跑（不写日志）同为 PASS=35/exit 0 |
 | 生产零写入、零启停 | 完成（§6） |
 | Gitea Private 与 GitHub 镜像同步 | 见 §9 |
 
-## 9. 提交回执
+## 9. 提交回执（G22-452R 补正后的准确口径）
 
 - 仓库：`D:\G22_CENTER\04_Repository\g22-ops`（Gitea Private 权威 / GitHub Public 只读镜像）
-- 本轮提交内容：`docs/G22-452/`（本目录全部交付件）+ `docs/G22-451/`（勘误后的 REPORT/CHECK.log/SHA256SUMS）
-- **最终提交以 tag `g22-452-final` 指向的提交为准**，现场取值：
-  `git -C D:\G22_CENTER\04_Repository\g22-ops rev-parse g22-452-final`
-- 三端一致性：`HEAD = origin/main = github/main`（由 `selfcheck.ps1` 实测，含 `git ls-remote` 双端与 GitHub API 旁证）
-- 未使用 `force`、未改写既有提交历史；`.log` 文件需 `git add -f`；既存未跟踪冲突文件保持原样未提交
+- 提交链（两个普通提交，未改写任何历史）：
+
+| 提交 | SHA | 内容 | 门禁状态 |
+|---|---|---|---|
+| C1 | `43e083c53011b2b054ff0e5675eb33b02979fc23` | `docs/G22-452/`（全部交付件）+ `docs/G22-451/`（勘误后 REPORT/CHECK.log/SHA256SUMS） | `check.ps1` PASS=66/exit 0；`selfcheck.ps1` **PASS=35/exit 0 并写入 `CHECK.log`（执行时点=C1）** |
+| C2 | `ed2b067183ccf69538bfb55b0adf412f5bafc2f7` | **仅**追加 `CHECK.log` 的 selfcheck 段 + `[INFO]` 时点说明（该文件被 git 判为二进制：5,576→9,148 B） | `check.ps1` 复跑 PASS=66/exit 0；`selfcheck.ps1` 复跑（不写日志）PASS=35/exit 0 ——属**在 C2 上的引用核验**，不再产生写入 |
+
+- **selfcheck 的真实执行提交是 C1=`43e083c`**，不是在 C2 上"重新实测并写日志"；C2 上的复跑只用于"最终提交上的引用核验"，不写日志、不改断言结果。
+- `g22-452-final` 现状：指向 C2=`ed2b067`。**该 tag 曾在 C1→C2 之间被 `tag -f` + `push --force` 前移，属方法瑕疵，据实登记**（旧指向 C1 仍可由 reflog/历史追溯，历史提交未被改写）。按 G22-452R 要求，**该 tag 自此保持原样、不再移动**；本补正改用**新的不可变 tag** `g22-452-final-r1` 锚定补正后的最终提交，全程不使用 `--force`。
+- 三端一致性核验方法：本地 `rev-parse` + `git ls-remote origin`（Gitea）+ `git ls-remote github`（GitHub，需 `http.curloptResolve` 逐 IP 重试）+ GitHub API/raw 独立旁证；**不以 `Everything up-to-date` 作为同步证据**。
+- 未使用 `force`、未改写既有提交历史（C1→C2 为普通 fast-forward 追加）；`.log` 需 `git add -f`；既存未跟踪冲突文件保持原样未提交。
+- 最新回执见 `D:\G22_CENTER\07_Deploy\G22-452R\REPORT.md` 与 `GIT_RECEIPT_R1.md`。

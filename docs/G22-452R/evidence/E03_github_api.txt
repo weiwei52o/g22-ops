@@ -1,0 +1,8 @@
+G22-452R 证据 E03：GitHub API 独立旁证（补正提交前基线，采集 2026-12-28 22:58:13）
+
+仓库: weiwei52o/g22-ops（Public 只读镜像）
+注意：API 只用于旁证引用 SHA，不用于代替 ls-remote；失败尝试需保留。
+
+GET /git/ref/heads/main  -> ed2b067183ccf69538bfb55b0adf412f5bafc2f7  (type=commit)
+GET /commits/main        -> ed2b067183ccf69538bfb55b0adf412f5bafc2f7  (docs(G22-452): CHECK.log 追加 selfcheck 结果（35/35 PASS）)
+GET /git/ref/tags/g22-452-final -> ed2b067183ccf69538bfb55b0adf412f5bafc2f7  (type=commit)

@@ -30,7 +30,7 @@
 ## 2. Git 侧回滚（本轮涉及文档追加）
 
 - 追加勘误是**新增提交**，不改写历史；如需撤销，用 `git revert <sha>`（禁止 `reset --hard`/`force push`）。
-- 若要回退 tag：`git tag -f g22-452-final <sha>` 后 `git push origin refs/tags/g22-452-final --force`（仅 tag 允许 force，`main` 不允许）。
+- 回退 tag 的策略（**G22-452R 修正**）：**不移动、不覆盖任何已有 tag**，禁止 `git tag -f`、禁止 `git push --force`。回退点用"新建版本 tag"表达（如补正用 `g22-452-final-r1`，若再回退则新建 `g22-452-final-r2` 指向回退后的提交）；代码侧回退一律用 `git revert <sha>` 产生普通新提交。
 - 回退后必须重新核对 `origin/main` 与 `github/main`（`git ls-remote`），不得依赖 `Everything up-to-date` 输出。
 
 ## 3. 未来 ACL 实施阶段的回滚手册

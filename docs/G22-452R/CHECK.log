@@ -1,0 +1,165 @@
+
+==============================================================
+G22-452R CHECK  2026-12-28 22:58:40  HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7  cwd=D:\G22_CENTER\07_Deploy\G22-452R
+==============================================================
+PASS  交付件存在且>200B: REPORT.md                                           9621 B
+PASS  交付件存在且>200B: GIT_RECEIPT_R1.md                                   5624 B
+PASS  交付件存在且>200B: DOC_ERRATA_R1.md                                    7109 B
+PASS  交付件存在且>200B: SHA256SUMS.txt                                      1508 B
+PASS  交付件存在且>200B: evidence\E01_git_chain.txt                          1288 B
+PASS  交付件存在且>200B: evidence\E02_remote_lsremote.txt                    592 B
+PASS  交付件存在且>200B: evidence\E03_github_api.txt                         569 B
+PASS  交付件存在且>200B: evidence\E04_doc_changes.txt                        5652 B
+PASS  交付件存在且>200B: scripts\check.ps1                                   10000 B
+PASS  交付件存在且>200B: scripts\selfcheck.ps1                               9762 B
+PASS  交付件存在且>200B: scripts\verify_posttag.ps1                          4547 B
+PASS  交付件存在且>200B: scripts\regen_sha256.ps1                            1710 B
+PASS  交付件存在且>200B: work\before\REPORT.md                               9681 B
+PASS  交付件存在且>200B: work\before\ROLLBACK.md                             5273 B
+PASS  交付件存在且>200B: work\before\CLOUD_UNBIND_PLAN.md                    6770 B
+PASS  452 REPORT 已删除旧表述「在最终提交上实测」                                      
+PASS  452 REPORT 明写 selfcheck 真实执行提交为 C1=43e083c                       
+PASS  452 REPORT §8 标注 43e083c（C1）为写入日志时点                              
+PASS  452 REPORT 登记 tag 曾被 force 前移（方法瑕疵）                              
+PASS  452 REPORT 声明新 tag g22-452-final-r1 不用 force                     
+PASS  452 REPORT 保留「不以 Everything up-to-date 作证据」纪律                    
+FAIL  452 ROLLBACK 不含 git tag -f 建议                                    
+PASS  452 ROLLBACK 不含「g22-452-final --force」可执行建议                      
+PASS  452 ROLLBACK 明确禁止 tag -f / push --force                          
+PASS  452 ROLLBACK 回退方式改为 git revert                                   
+PASS  452 CLOUD §2 标题为「条件性判断，未经实测」                                     
+PASS  452 CLOUD 标注解绑界面 NOT TESTED                                      
+PASS  452 CLOUD 每行含「仅当」成立条件                                            
+PASS  452 CLOUD 已删除绝对化「**不会**（只要」表述                                    
+PASS  452 CLOUD 有「以取消为唯一正确动作」硬闸门                                       
+PASS  452 CLOUD 实测值 repoId=3350448 保留                                  
+PASS  452 CHECK.log 含 G22-452R 纠正段                                     
+PASS  452 SHA256SUMS 登记 REPORT 改后哈希 93A65936                           
+PASS  452 SHA256SUMS 登记 ROLLBACK 改后哈希 82BBC5C9                         
+PASS  452 SHA256SUMS 登记 CLOUD 改后哈希 A2B081F1                            
+PASS  452R REPORT 含提交链表（C1/C2/R1）                                      
+PASS  452R REPORT 声明 POST-TAG VERIFY PASS                              
+PASS  452R GIT_RECEIPT 声明新 tag 不可变且不使用 --force                         
+PASS  452R GIT_RECEIPT 区分写入日志时点与引用核验时点                                 
+PASS  452R DOC_ERRATA 记录三对前后哈希                                         
+FAIL  SHA256SUMS 逐项 MATCH（14 条）                                        哈希不符:scripts\check.ps1
+PASS  HEAD = origin/main                                               HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7 origin=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  HEAD = github/main                                               HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7 github=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  旧 tag g22-452-final 未移动 = ed2b067                                tag=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  Production 顶层仍 71                                                count=71
+PASS  Production 根仍为继承态（Protected=False、8 条 ACE 全继承）                   protected=False count=8
+PASS  RAR 母本不变: server新商城.part01.rar                                   3221225472 B
+PASS  RAR 母本不变: server新商城.part02.rar                                   3221225472 B
+PASS  RAR 母本不变: server新商城.part03.rar                                   2468225796 B
+PASS  保护文件 MATCH: 01_当前项目状态.md                                         751193 B / 8E1433EA…
+PASS  保护文件 MATCH: G20魔改知识档案.md                                         2414466 B / 00179421…
+PASS  保护文件 MATCH: ledger_guard.ps1                                     8786 B / 38AA6F43…
+PASS  保护文件 MATCH: ledger_snapshot.ps1                                  9122 B / 2C1990F8…
+PASS  保护文件 MATCH: ledger_write.ps1                                     2741 B / F0683B94…
+PASS  云盘客户端 0 进程                                                       count=0
+PASS  云盘同步库哈希未变（5C60CA09…C00DD）                                        
+--------------------------------------------------------------
+RESULT  PASS=54  FAIL=2  exit=1
+--------------------------------------------------------------
+
+==============================================================
+G22-452R CHECK  2026-12-28 22:59:01  HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7  cwd=D:\G22_CENTER\07_Deploy\G22-452R
+==============================================================
+PASS  交付件存在且>200B: REPORT.md                                           9621 B
+PASS  交付件存在且>200B: GIT_RECEIPT_R1.md                                   5624 B
+PASS  交付件存在且>200B: DOC_ERRATA_R1.md                                    7109 B
+PASS  交付件存在且>200B: SHA256SUMS.txt                                      1508 B
+PASS  交付件存在且>200B: evidence\E01_git_chain.txt                          1288 B
+PASS  交付件存在且>200B: evidence\E02_remote_lsremote.txt                    592 B
+PASS  交付件存在且>200B: evidence\E03_github_api.txt                         569 B
+PASS  交付件存在且>200B: evidence\E04_doc_changes.txt                        5652 B
+PASS  交付件存在且>200B: scripts\check.ps1                                   10014 B
+PASS  交付件存在且>200B: scripts\selfcheck.ps1                               9776 B
+PASS  交付件存在且>200B: scripts\verify_posttag.ps1                          4547 B
+PASS  交付件存在且>200B: scripts\regen_sha256.ps1                            1710 B
+PASS  交付件存在且>200B: work\before\REPORT.md                               9681 B
+PASS  交付件存在且>200B: work\before\ROLLBACK.md                             5273 B
+PASS  交付件存在且>200B: work\before\CLOUD_UNBIND_PLAN.md                    6770 B
+PASS  452 REPORT 已删除旧表述「在最终提交上实测」                                      
+PASS  452 REPORT 明写 selfcheck 真实执行提交为 C1=43e083c                       
+PASS  452 REPORT §8 标注 43e083c（C1）为写入日志时点                              
+PASS  452 REPORT 登记 tag 曾被 force 前移（方法瑕疵）                              
+PASS  452 REPORT 声明新 tag g22-452-final-r1 不用 force                     
+PASS  452 REPORT 保留「不以 Everything up-to-date 作证据」纪律                    
+PASS  452 ROLLBACK 不含 git tag -f 建议                                    
+PASS  452 ROLLBACK 不含「g22-452-final --force」可执行建议                      
+PASS  452 ROLLBACK 明确禁止 tag -f / push --force                          
+PASS  452 ROLLBACK 回退方式改为 git revert                                   
+PASS  452 CLOUD §2 标题为「条件性判断，未经实测」                                     
+PASS  452 CLOUD 标注解绑界面 NOT TESTED                                      
+PASS  452 CLOUD 每行含「仅当」成立条件                                            
+PASS  452 CLOUD 已删除绝对化「**不会**（只要」表述                                    
+PASS  452 CLOUD 有「以取消为唯一正确动作」硬闸门                                       
+PASS  452 CLOUD 实测值 repoId=3350448 保留                                  
+PASS  452 CHECK.log 含 G22-452R 纠正段                                     
+PASS  452 SHA256SUMS 登记 REPORT 改后哈希 93A65936                           
+PASS  452 SHA256SUMS 登记 ROLLBACK 改后哈希 82BBC5C9                         
+PASS  452 SHA256SUMS 登记 CLOUD 改后哈希 A2B081F1                            
+PASS  452R REPORT 含提交链表（C1/C2/R1）                                      
+PASS  452R REPORT 声明 POST-TAG VERIFY PASS                              
+PASS  452R GIT_RECEIPT 声明新 tag 不可变且不使用 --force                         
+PASS  452R GIT_RECEIPT 区分写入日志时点与引用核验时点                                 
+PASS  452R DOC_ERRATA 记录三对前后哈希                                         
+PASS  SHA256SUMS 逐项 MATCH（14 条）                                        
+PASS  HEAD = origin/main                                               HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7 origin=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  HEAD = github/main                                               HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7 github=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  旧 tag g22-452-final 未移动 = ed2b067                                tag=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  Production 顶层仍 71                                                count=71
+PASS  Production 根仍为继承态（Protected=False、8 条 ACE 全继承）                   protected=False count=8
+PASS  RAR 母本不变: server新商城.part01.rar                                   3221225472 B
+PASS  RAR 母本不变: server新商城.part02.rar                                   3221225472 B
+PASS  RAR 母本不变: server新商城.part03.rar                                   2468225796 B
+PASS  保护文件 MATCH: 01_当前项目状态.md                                         751193 B / 8E1433EA…
+PASS  保护文件 MATCH: G20魔改知识档案.md                                         2414466 B / 00179421…
+PASS  保护文件 MATCH: ledger_guard.ps1                                     8786 B / 38AA6F43…
+PASS  保护文件 MATCH: ledger_snapshot.ps1                                  9122 B / 2C1990F8…
+PASS  保护文件 MATCH: ledger_write.ps1                                     2741 B / F0683B94…
+PASS  云盘客户端 0 进程                                                       count=0
+PASS  云盘同步库哈希未变（5C60CA09…C00DD）                                        
+--------------------------------------------------------------
+RESULT  PASS=56  FAIL=0  exit=0
+--------------------------------------------------------------
+
+==============================================================
+G22-452R SELFCHECK(PRE-TAG)  2026-12-28 22:59:10  HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+==============================================================
+PASS  SHA256SUMS 全量重算 MATCH（14 条）                                      
+PASS  docs/G22-452R 与本地逐项一致（14 项）                                      
+PASS  三份文档改前/改后哈希独立复算: REPORT.md                                       after=93A65936… before=CB9ED75E…
+PASS  三份文档改前/改后哈希独立复算: ROLLBACK.md                                     after=82BBC5C9… before=9A69980A…
+PASS  三份文档改前/改后哈希独立复算: CLOUD_UNBIND_PLAN.md                            after=A2B081F1… before=72826E45…
+PASS  452 SHA256SUMS 已收录三份文档新哈希                                        
+PASS  C1→C2 差异仅 docs/G22-452/CHECK.log                                 diff=docs/G22-452/CHECK.log
+PASS  旧 tag g22-452-final 仍 = ed2b067（未被覆盖）                            tag=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  PRE-TAG：新 tag 尚未创建（预期为空）                                         r1=''
+PASS  PRE-TAG：HEAD = origin/main                                       HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7 origin=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  PRE-TAG：HEAD = github/main                                       HEAD=ed2b067183ccf69538bfb55b0adf412f5bafc2f7 github=ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+PASS  Production 顶层仍 71                                                
+PASS  Production 根未断链（显式 ACE = 0）                                      protected=False explicit=0 total=8
+PASS  ACL 抽样未变（无显式 ACE）: GameServer64_ch1\Log                          explicit=0
+PASS  ACL 抽样未变（无显式 ACE）: GameServer64_ch1\cache                        explicit=0
+PASS  ACL 抽样未变（无显式 ACE）: GameServer64_house\Log                        explicit=0
+PASS  ACL 抽样未变（无显式 ACE）: LoginServer64\Log                             explicit=0
+PASS  保护文件独立复算 MATCH: 01_当前项目状态.md                                     
+PASS  保护文件独立复算 MATCH: G20魔改知识档案.md                                     
+PASS  保护文件独立复算 MATCH: ledger_guard.ps1                                 
+PASS  保护文件独立复算 MATCH: ledger_snapshot.ps1                              
+PASS  保护文件独立复算 MATCH: ledger_write.ps1                                 
+PASS  RAR 母本存在且大小不变: server新商城.part01.rar                              
+PASS  RAR 母本存在且大小不变: server新商城.part02.rar                              
+PASS  RAR 母本存在且大小不变: server新商城.part03.rar                              
+PASS  G22-449 recovered 目录未被触碰（存在）                                     
+PASS  云盘客户端 0 进程                                                       
+PASS  云盘同步库哈希未变                                                        
+PASS  452 ROLLBACK 无 tag -f / --force 可执行建议                            
+PASS  452 CLOUD 已条件化（含仅当/取消闸门）                                         
+PASS  452 REPORT 已标注 43e083c 为 selfcheck 写入时点                          
+PASS  PRE-TAG：docs 变更仅限 G22-452/G22-452R（待提交）                          dirty= M docs/G22-452/CHECK.log; M docs/G22-452/CLOUD_UNBIND_PLAN.md; M docs/G22-452/REPORT.md; M docs/G22-452/ROLLBACK.md; M docs/G22-452/SHA256SUMS.txt;?? docs/G22-452R/
+--------------------------------------------------------------
+SELFCHECK RESULT(PRE-TAG)  PASS=32  FAIL=0  exit=0
+--------------------------------------------------------------

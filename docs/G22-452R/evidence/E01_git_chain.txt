@@ -1,0 +1,25 @@
+G22-452R 证据 E01：提交链与 tag 现状（采集时刻 2026-12-28 22:56:19)
+仓库: D:\G22_CENTER\04_Repository\g22-ops
+
+== git log --oneline -6 ==
+ed2b067 docs(G22-452): CHECK.log 追加 selfcheck 结果（35/35 PASS）
+43e083c docs(G22-452): ACL 加固实施准备 + 云盘解绑准备 + G22-451 回执补正（只读）
+801ae2d docs(G22-451): CHECK.log 追加 Git 回执与三端一致性锚点
+b5b9f7d docs(G22-451): 回填提交回执与三端一致性锚点
+59fe840 docs(G22-451): 补入 CHECK.log（.gitignore 需 -f）
+ed3ef71 docs(G22-451): 权限边界与 ACL 收紧可行性审计交付（只读）
+
+== 全部 g22-45x tag（对象 SHA）==
+g22-450-final commit f39490f78a5b0cbdd85ce0137840af23e165bd9a docs(G22-450): CHECK.log 追加 Git 回执与三端一致性锚点
+g22-452-final commit ed2b067183ccf69538bfb55b0adf412f5bafc2f7 docs(G22-452): CHECK.log 追加 selfcheck 结果（35/35 PASS）
+
+== rev-parse ==
+HEAD              = ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+g22-452-final     = ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+g22-452-final-r1  = 
+
+== C1→C2 差异（--name-status）==
+M	docs/G22-452/CHECK.log
+== C1→C2 差异统计 ==
+ docs/G22-452/CHECK.log | Bin 5576 -> 9148 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)

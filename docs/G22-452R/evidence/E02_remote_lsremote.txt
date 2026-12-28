@@ -1,0 +1,11 @@
+G22-452R 证据 E02：远端引用（采集时刻 2026-12-28 22:56:28）
+
+== ls-remote origin（Gitea 192.168.1.2:3000）==
+ed2b067183ccf69538bfb55b0adf412f5bafc2f7	refs/heads/main
+f39490f78a5b0cbdd85ce0137840af23e165bd9a	refs/tags/g22-450-final
+ed2b067183ccf69538bfb55b0adf412f5bafc2f7	refs/tags/g22-452-final
+
+== ls-remote github（Public 镜像，HTTP/1.1 + curloptResolve 140.82.114.3）==
+ed2b067183ccf69538bfb55b0adf412f5bafc2f7	refs/heads/main
+f39490f78a5b0cbdd85ce0137840af23e165bd9a	refs/tags/g22-450-final
+ed2b067183ccf69538bfb55b0adf412f5bafc2f7	refs/tags/g22-452-final
