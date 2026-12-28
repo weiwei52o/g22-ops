@@ -32,3 +32,5 @@ MANIFEST.csv：28 项（排除 MANIFEST.csv、SHA256SUMS.txt、check_result.txt�
 
 门禁（本轮实测）：check 46 断言 FAIL=0 exit 0；selfcheck 8 断言 FAIL=0 exit 0；mem check PASS exit 0；mem selfcheck PASS exit 0。
 生产哈希钉全部与 444R 基线一致（check.ps1 hash:/bytes: 断言 PASS）→ 生产零写入、未启停服务、ACL 未改。
+
+勘误追加（不改上文，仅补时序说明）：本回执定稿版本所在提交为 23a06544052cd74ce8dd4a97b813b546ada37718；此后若再有提交，Gitea 最新头以 `git ls-remote origin main` 实测为准，GitHub 侧仍为 BLOCKED 直至按 repo-sync/PUSH_GUIDE.md 补推。
