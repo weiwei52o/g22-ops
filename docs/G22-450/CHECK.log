@@ -61,3 +61,17 @@ CHECK.PS1 EXIT CODE = 0
 SUMMARY pass=10 fail=0
 SELFCHECK.PS1 EXIT CODE = 0
 
+
+============ GIT RECEIPT (FINAL) ============
+回执追加时间：2026-12-28 21:00:25
+交付提交（第 1 次）：f5f3cc1ac8964fb199faf9d24873e3a2b3d4f8ed  docs(G22-450): BAT 现状复核与恢复治理交付
+三端核对（第 1 次推送后实测，命令与返回值原文）：
+  git ls-remote origin refs/heads/main      -> f5f3cc1ac8964fb199faf9d24873e3a2b3d4f8ed
+  git ls-remote github refs/heads/main      -> f5f3cc1ac8964fb199faf9d24873e3a2b3d4f8ed
+  GitHub API /repos/weiwei52o/g22-ops/commits/main -> f5f3cc1ac8964fb199faf9d24873e3a2b3d4f8ed
+  git rev-parse HEAD                        -> f5f3cc1ac8964fb199faf9d24873e3a2b3d4f8ed
+说明：本文件追加本回执后产生第 2 次提交（仅改 CHECK.log），其提交号以轻量标签 g22-450-final 指向为准；
+      两次提交均已推送 Gitea(origin) 与 GitHub(github)，未使用 force、未改写历史。
+交付范围：docs/G22-450/ 共 22 个文件（7 件主交付 + evidence 6 + scripts 7 + work 1 + SHA256SUMS 1）。
+SHA256SUMS 覆盖除自身与 CHECK.log 外的交付件；CHECK.log 完整性以本提交的 git blob 为准。
+工作区其它未跟踪件（tools\watch_ch01 的冲突文件 …2026-12-27 19：37：14.557948.ps1）本轮未触碰、未提交。
