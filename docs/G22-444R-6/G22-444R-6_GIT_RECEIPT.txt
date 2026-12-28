@@ -1,0 +1,42 @@
+G22-444R-6 GIT RECEIPT（材料归档与双端同步回执）
+==============================================================
+生成时间: 2026-12-28 16:03:28 +08:00
+
+[1] 仓库与远端
+  REPO            = D:\G22_CENTER\04_Repository\g22-ops
+  remote origin   = http://192.168.1.2:3000/wenwen/g22-ops.git  (Gitea, Private)
+  remote github   = https://github.com/weiwei52o/g22-ops.git   (Public 只读镜像)
+
+[2] 归档提交
+  MATERIALS_COMMIT = 2653cb10492f5e0adec545372d67f62cd62128d9
+  PARENT           = 43f0c6e2762f8f025e67a72b2a65f858d76643d0  (G22-444R-4 最终交付点)
+  COMMIT_TIME      = 2026-12-28T15:53:49+08:00
+  SUBJECT          = G22-444R-5：剩余验收缺口核查与阻断项收敛（只读取证归档：5 交付件 + 26 快照 + 6 只读脚本）
+  FILES            = 37（5 交付件 + 26 快照 + 6 只读脚本）
+  源↔仓库副本哈希  = ALL MATCH (37/37)
+
+[3] 远端状态（ls-remote）
+  GITEA  origin/main = 2653cb10492f5e0adec545372d67f62cd62128d9	refs/heads/main
+  GITHUB github/main = 2653cb10492f5e0adec545372d67f62cd62128d9	refs/heads/main   [via 140.82.112.3]
+
+[4] GitHub 镜像校验（fetch + tree 对比）
+From https://github.com/weiwei52o/g22-ops
+ * branch            main       -> FETCH_HEAD
+  GITHUB_HEAD(after fetch) = 2653cb10492f5e0adec545372d67f62cd62128d9
+  TREE_ENTRIES local=37  github=37  DIFF_ROWS=0
+
+[5] 三点一致性
+  LOCAL_MAIN = 2653cb10492f5e0adec545372d67f62cd62128d9
+  GITEA_MAIN = 2653cb10492f5e0adec545372d67f62cd62128d9
+  GITHUB_MAIN= 2653cb10492f5e0adec545372d67f62cd62128d9
+  THREE_POINT_EQUAL = True
+
+[6] 边界声明
+  本轮未部署、未改生产文件/ACL/台账/_registry、未删移 .guardtmp、未启停服务、未执行 -FsUnlock、
+  未触碰 1111/123123、未 force push、未覆盖其他提交、未安排 G22-447。
+  本次证据归档不等于部署授权。
+
+[7] 自指说明
+  GIT_RECEIPT 与 G22-444R-6_SHA256.csv 无法写入"自身所在提交"的哈希；
+  其所在索引提交的哈希与推送后三点校验结果记录于 docs/G22-444R-6/R6_VERIFY.txt。
+==============================================================
