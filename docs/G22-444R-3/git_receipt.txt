@@ -1,0 +1,62 @@
+# G22-444R-3 · Git 回执
+
+## 1. 交付目录与仓库副本
+
+| 项 | 值 |
+|---|---|
+| 交付目录 | `D:\G22_CENTER\07_Deploy\G22-444R-3\` |
+| 仓库 | `D:\G22_CENTER\04_Repository\g22-ops`（Gitea Private 权威） |
+| 仓库内副本 | `docs/G22-444R-3/`（42 个文件 + 本回执） |
+| 分支 | `main` |
+
+## 2. 提交链（本轮，自 444R-2 定稿之后）
+
+| # | SHA | 说明 |
+|---|---|---|
+| 0 | `27e85a47af64bb8ce97fb40a2e6dce0cb35647a5` | G22-444R-2 定稿（父提交，本轮基线） |
+| 1 | `5f6882c61d10d8caf1f50eb64dba06d3b3f38d79` | 主体：42 文件（报告 1 + 文档 8 + 候选代码 7 + 证据 19 + 门禁 4 + 清单 3） |
+| 2 | `b47c7f63aec2d01befc875c122db22ec02b005dc` | 追加 `repo-sync/PUSH_GUIDE.md`（`*.bundle` 被 .gitignore 忽略，bundle 未入库） |
+| 3 | `7b91f78f741b4534694cb7bf4a3dcaf6740983cc` | PUSH_GUIDE 勘误：说明 bundle 存放位置 |
+| 4 | `744d04399f9c19921ac39a8396eae4005ebc1755` | PUSH_GUIDE 文本修正（替换误写入的换行转义） |
+| 5 | `6685807d95de70a90a13f41328acfee98e39341b` | 清单与门禁重算：`docs/07` 口径修正后 MANIFEST/SHA256SUMS 重算，check 79 / selfcheck 9 双 PASS |
+| 6 | 本回执入库提交 | `[G22-444R-3] Git 回执`；其 SHA 见仓库 `git log -1`（回执无法自指） |
+
+未使用 `--force`，未改写任何历史；提交身份 `wenwen <wenwen@local>`。
+
+## 3. 双端 SHA
+
+| 端 | 远端 | `refs/heads/main` |
+|---|---|---|
+| Gitea（权威） | `http://192.168.1.2:3000/wenwen/g22-ops.git` | `6685807d95de70a90a13f41328acfee98e39341b`（推送前） |
+| GitHub（Public 只读镜像） | `https://github.com/weiwei52o/g22-ops.git` | `6685807d95de70a90a13f41328acfee98e39341b`（核验时点，与本地 HEAD 完全一致） |
+
+- GitHub 侧核验方式：Linux 云主机 `git ls-remote --heads https://github.com/weiwei52o/g22-ops.git`（独立网络），输出 `6685807d95de70a90a13f41328acfee98e39341b refs/heads/main`；
+- Windows 侧 `git ls-remote --heads github` 同步复现同一 SHA；
+- 镜像为自动同步（延迟 5–8 分钟），本回执入库提交（#6）在镜像侧会随后续同步出现，核验时以 `docs/G22-444R-3/git_receipt.txt` 是否出现在 GitHub 树中作为最终判据。
+
+## 4. 提交范围与排除项
+
+| 纳入 | 说明 |
+|---|---|
+| `docs/G22-444R-3/*` | 报告、文档 01–08、候选代码 7 件、证据 19 件、门禁 4 件、清单 3 件、本回执 |
+
+| 排除 | 原因 |
+|---|---|
+| `sandbox\` | 测试现场（含 `_diag\diag.ps1`），临时产物，不入 MANIFEST、不入库 |
+| `repo-sync\g22ops-444r3.bundle` | `.gitignore:94 *.bundle`；444R-2 同样未入库 |
+| `tools/watch_ch01 的冲突文件 …ps1` | 既存未跟踪文件（2026-12-27），非本轮产出，未删未提交 |
+
+## 5. 推送实录
+
+```
+To http://192.168.1.2:3000/wenwen/g22-ops.git
+   27e85a4..5f6882c  main -> main
+   5f6882c..b47c7f6  main -> main
+   b47c7f6..7b91f78  main -> main
+   7b91f78..744d043  main -> main
+   744d043..6685807  main -> main
+```
+
+## 6. 生产零写入（提交前后一致）
+
+`03_Project_Memory\01_当前项目状态.md`（751,193 / `8E1433EA…547A0`）、`D:\g20s2\docs\G20魔改知识档案.md`（2,414,466 / `00179421…789EF`）、`_registry\events.jsonl`（4,338,858 / `75C0E7DC…F80FE`）、`ledger_guard.ps1`（8,786 / `38AA6F43…B39D`）、`ledger_snapshot.ps1`（9,122 / `2C1990F8…8D86`）、`ledger_write.ps1`（2,741 / `F0683B94…74717`）、8 个 `.guardtmp`（7,774,745 B）均为原值；`check.ps1` 内固化为断言并在最后一轮 PASS。
