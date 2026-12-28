@@ -1,0 +1,20 @@
+E02 Production 根 ACL（只读）
+TIME=2026-12-29 04:38:42
+PATH=D:\G22_CENTER\01_Server\Production
+OWNER=
+DESKTOP-IAI62H7\youyou
+DACL_PROTECTED=
+False
+TOTAL_ACE=
+8
+EXPLICIT_ACE=
+0
+
+BUILTIN\Administrators	Allow	None	None	Inherited=True
+BUILTIN\Administrators	Allow	ContainerInherit, ObjectInherit	InheritOnly	Inherited=True
+NT AUTHORITY\SYSTEM	Allow	None	None	Inherited=True
+NT AUTHORITY\SYSTEM	Allow	ContainerInherit, ObjectInherit	InheritOnly	Inherited=True
+NT AUTHORITY\Authenticated Users	Allow	None	None	Inherited=True
+NT AUTHORITY\Authenticated Users	Allow	ContainerInherit, ObjectInherit	InheritOnly	Inherited=True
+BUILTIN\Users	Allow	None	None	Inherited=True
+BUILTIN\Users	Allow	ContainerInherit, ObjectInherit	InheritOnly	Inherited=True

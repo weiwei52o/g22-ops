@@ -1,0 +1,31 @@
+E09 计划任务（只读）
+TIME=2026-12-29 04:40:04
+
+Account Cleanup	State=Disabled	Last=1999/11/30 0:00:00	Next=	Result=267011	%windir%\System32\rundll32.exe %windir%\System32\Windows.SharedPC.AccountManager.dll,StartMaintenance
+Backup	State=Ready	Last=2026/12/24 21:40:40	Next=2027/1/2 10:09:09	Result=0	 
+Backup	State=Ready	Last=2026/12/28 18:10:10	Next=	Result=0	 
+BackupNonMaintenance	State=Ready	Last=2026/12/27 0:29:29	Next=2026/12/30 1:49:49	Result=0	 
+CleanupTemporaryState	State=Ready	Last=2026/12/23 16:33:33	Next=	Result=0	%windir%\system32\rundll32.exe Windows.Storage.ApplicationData.dll,CleanupTemporaryState
+DsSvcCleanup	State=Ready	Last=2026/12/28 18:10:10	Next=	Result=0	%windir%\system32\dstokenclean.exe 
+G20S2_AutoBackup	State=Ready	Last=2026/12/29 4:00:00	Next=2026/12/30 4:00:00	Result=1	"D:\g20s2\_backup\db\ch42_other12.bat" 
+G20S2_BackupCore14	State=Ready	Last=2026/12/29 4:00:00	Next=2026/12/29 6:00:00	Result=1	"D:\g20s2\_backup\db\ch42_core14.bat" 
+G20S2_BackupPrune	State=Ready	Last=2026/12/27 5:00:00	Next=2027/1/3 5:00:00	Result=1	"D:\g20s2\_backup\db\ch42_prune_dryrun.bat" 
+G20S2_BackupSystem	State=Ready	Last=2026/12/29 3:40:40	Next=2026/12/30 3:40:40	Result=1	"D:\g20s2\_backup\db\ch42_sys.bat" 
+G22_每日维护	State=Ready	Last=2026/12/28 5:00:00	Next=2026/12/29 5:00:00	Result=0	powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\daily_maintenance.ps1"
+G22_内存采样	State=Disabled	Last=2026/12/23 23:51:51	Next=2026/12/29 5:01:01	Result=4294770688	powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\mem_sample.ps1"
+G22_数据库每日备份	State=Ready	Last=2026/12/29 4:00:00	Next=2026/12/30 4:00:00	Result=0	powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\backup_db.ps1"
+G22_数据库索引维护	State=Ready	Last=2026/12/27 3:30:30	Next=2027/1/3 3:30:30	Result=0	powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\db_index_maintenance.ps1"
+G22_DB_DailyBackup	State=Disabled	Last=2026/12/14 5:00:00	Next=2026/12/29 5:00:00	Result=0	C:\Windows\System32\cmd.exe /c "D:\G22_CENTER\05_Tools\Scripts\_tools\run_backup.cmd"
+G22_SPACE_MAINT	State=Ready	Last=2026/12/29 4:30:30	Next=2026/12/30 4:30:30	Result=0	C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "D:\G22_CENTER\05_Tools\Scripts\_tools\space_maint.ps1" -Apply
+G22_V2_每日整理	State=Ready	Last=2026/12/28 22:00:00	Next=2026/12/29 22:00:00	Result=0	cmd.exe /c "D:\G22_CENTER\03_Project_Memory\自动化脚本\run_daily.cmd" D:\G22_CENTER\03_Project_Memory\自动化脚本
+G22_V2_每周复盘	State=Ready	Last=2026/12/27 22:00:00	Next=2027/1/3 22:00:00	Result=0	cmd.exe /c "D:\G22_CENTER\03_Project_Memory\自动化脚本\run_weekly.cmd" D:\G22_CENTER\03_Project_Memory\自动化脚本
+G22_V2_完整性检查	State=Ready	Last=2026/12/28 22:10:10	Next=2026/12/29 22:10:10	Result=0	cmd.exe /c "D:\G22_CENTER\03_Project_Memory\自动化脚本\run_selfcheck.cmd" D:\G22_CENTER\03_Project_Memory\自动化脚本
+G22CleanBinOnce	State=Ready	Last=2026/11/27 11:49:49	Next=	Result=1	powershell.exe -NoProfile -Command "Clear-RecycleBin -DriveLetter D -Force"
+MareBackup	State=Ready	Last=1999/11/30 0:00:00	Next=	Result=267011	%windir%\system32\compattelrunner.exe -m:aeinv.dll -f:UpdateSoftwareInventoryW invsvc ; %windir%\system32\compattelrunner.exe -m:appraiser.dll -f:DoScheduledTelemetryRun ; %windir%\system32\compattelrunner.exe -m:aemarebackup.dll -f:BackupMareData
+PcaPatchDbTask	State=Ready	Last=2026/12/29 4:07:07	Next=2026/12/29 15:02:02	Result=0	%windir%\system32\rundll32.exe %windir%\system32\PcaSvc.dll,PcaPatchSdbTask
+Pre-staged app cleanup	State=Disabled	Last=2026/10/20 18:46:46	Next=	Result=0	%windir%\system32\rundll32.exe %windir%\system32\AppxDeploymentClient.dll,AppxPreStageCleanupRunTask
+PrinterCleanupTask	State=Ready	Last=2026/12/25 13:00:00	Next=2027/1/24 12:00:00	Result=2147746132	 
+RegIdleBackup	State=Ready	Last=2026/12/22 17:46:46	Next=	Result=0	 
+ResPriStaticDbSync	State=Ready	Last=2026/12/26 18:13:13	Next=	Result=0	 
+SilentCleanup	State=Ready	Last=2026/12/28 18:10:10	Next=	Result=0	%windir%\system32\cleanmgr.exe /autoclean /d %systemdrive%
+StartComponentCleanup	State=Ready	Last=2026/12/25 0:01:01	Next=	Result=0	 

@@ -1,0 +1,111 @@
+# G22-453 SELFCHECK — 交付完整性 / 三端一致性 / 零写入二次校验
+# 用法: powershell -NoProfile -File selfcheck.ps1
+# 只读：不改 Git、不写生产；GitHub API 仅 GET
+$ErrorActionPreference = 'Continue'
+$Root   = 'D:\G22_CENTER\07_Deploy\G22-453'
+$Ev     = Join-Path $Root 'evidence'
+$Prod   = 'D:\G22_CENTER\01_Server\Production'
+$Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
+$GitExe = 'C:\Program Files\Git\cmd\git.exe'
+$TagNew = 'g22-453-final'
+
+$script:fail = 0
+$script:pass = 0
+function T($id,$desc,$ok,$detail){
+    if($ok){ $script:pass++; "PASS`t$id`t$desc`t$detail" } else { $script:fail++; "FAIL`t$id`t$desc`t$detail" }
+}
+function GitAt($repo,$argsArr){ & $GitExe -C $repo @argsArr 2>&1 }
+
+"===== G22-453 SELFCHECK ====="
+"TIME=$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+"USER=$env:USERNAME"
+""
+
+# ---------- S1 Git 本地 ----------
+$head = (GitAt $Repo @('rev-parse','HEAD')) -join ''
+T 'S01' '本地 HEAD 可解析' ($head -match '^[0-9a-f]{40}$') "HEAD=$head"
+$filesInCommit = (GitAt $Repo @('ls-tree','-r','--name-only','HEAD','--','docs/G22-453')) -join "`n"
+T 'S02' 'HEAD 提交内含 docs/G22-453 五份文档' (($filesInCommit -match 'REPORT\.md') -and ($filesInCommit -match 'RISK_MATRIX\.md') -and ($filesInCommit -match 'EVIDENCE_MANIFEST\.md') -and ($filesInCommit -match 'RECOVERY_PLAN\.md') -and ($filesInCommit -match 'ROLLBACK\.md')) 'docs present in tree'
+$evInCommit = ([regex]::Matches($filesInCommit,'docs/G22-453/evidence/E\d+.*')).Count
+T 'S03' 'HEAD 提交内含 13 件证据文件' ($evInCommit -eq 13) "count=$evInCommit"
+$tagSha = ((GitAt $Repo @('rev-list','-n','1',$TagNew)) -join '').Trim()
+T 'S04' '新 tag 存在且指向 HEAD' ($tagSha -eq $head -and $tagSha -match '^[0-9a-f]{40}$') "tag=$tagSha"
+foreach($old in @('g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
+  $s = ((GitAt $Repo @('rev-list','-n','1',$old)) -join '').Trim()
+  T ('S05.' + $old) "旧 tag $old 仍在且未指向 HEAD" ($s -match '^[0-9a-f]{40}$' -and $s -ne $head) "sha=$($s.Substring(0,8))"
+}
+
+# ---------- S2 三端一致 ----------
+$originMain = ((GitAt $Repo @('ls-remote','origin','refs/heads/main')) -join '')
+$originSha = ($originMain -split "`t")[0].Trim()
+T 'S10' 'Gitea main == 本地 HEAD' ($originSha -eq $head) "gitea=$($originSha.Substring(0,[Math]::Min(8,$originSha.Length)))"
+$originTag = ((GitAt $Repo @('ls-remote','origin',"refs/tags/$TagNew")) -join '')
+$originTagSha = ($originTag -split "`t")[0].Trim()
+T 'S11' 'Gitea 存在新 tag 且同 SHA' ($originTagSha -eq $head) "giteaTag=$($originTagSha.Substring(0,[Math]::Min(8,$originTagSha.Length)))"
+$ghMain = ((GitAt $Repo @('ls-remote','github','refs/heads/main')) -join '')
+$ghSha = ($ghMain -split "`t")[0].Trim()
+T 'S12' 'GitHub main == 本地 HEAD' ($ghSha -eq $head) "github=$($ghSha.Substring(0,[Math]::Min(8,$ghSha.Length)))"
+$ghTag = ((GitAt $Repo @('ls-remote','github',"refs/tags/$TagNew")) -join '')
+$ghTagSha = ($ghTag -split "`t")[0].Trim()
+T 'S13' 'GitHub 存在新 tag 且同 SHA' ($ghTagSha -eq $head) "githubTag=$($ghTagSha.Substring(0,[Math]::Min(8,$ghTagSha.Length)))"
+try{
+  $api = Invoke-RestMethod -Uri "https://api.github.com/repos/weiwei52o/g22-ops/git/refs/heads/main" -Headers @{ 'User-Agent'='g22-selfcheck' } -TimeoutSec 30
+  T 'S14' 'GitHub API 旁证 branches/main' ($api.object.sha -eq $head) "api=$($api.object.sha)"
+}catch{
+  T 'S14' 'GitHub API 旁证 branches/main' $false "BLOCKED: $($_.Exception.Message)"
+}
+
+# ---------- S3 交付完整性 ----------
+$sumFile = Join-Path $Root 'SHA256SUMS.txt'
+$checked = 0; $mismatch = 0
+foreach($l in (Get-Content -LiteralPath $sumFile)){
+  if($l -notmatch '^([0-9a-fA-F]{64})  (.+)$'){ continue }
+  $exp = $Matches[1].ToLower(); $p = Join-Path $Root ($Matches[2] -replace '/','\')
+  if(-not (Test-Path -LiteralPath $p)){ $mismatch++; continue }
+  $checked++
+  if(((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower()) -ne $exp){ $mismatch++ }
+}
+T 'S20' 'SHA256SUMS 与磁盘内容一致' ($mismatch -eq 0 -and $checked -ge 18) "checked=$checked mismatch=$mismatch"
+$diff = (GitAt $Repo @('status','--porcelain','--','docs/G22-453'))
+T 'S21' 'docs/G22-453 工作区干净（无未提交改动）' ([string]::IsNullOrWhiteSpace(($diff -join ''))) "status=$(($diff -join ';'))"
+$log = if(Test-Path -LiteralPath (Join-Path $Root 'CHECK.log')){ Get-Content -LiteralPath (Join-Path $Root 'CHECK.log') -Raw } else { '' }
+T 'S22' 'CHECK.log 含 CHECK RESULT=PASS' ($log -match '(?m)^RESULT=PASS') 'check passed'
+T 'S23' 'CHECK.log 含 SELFCHECK 段' ($log -match 'SELFCHECK') 'selfcheck logged'
+
+# ---------- S4 零写入复核 ----------
+$prot = @(
+  @{p='D:\G22_CENTER\03_Project_Memory\01_当前项目状态.md'; h='8E1433EA23B65209'},
+  @{p='D:\g20s2\docs\G20魔改知识档案.md';                   h='0017942113058555'},
+  @{p='D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_guard.ps1';    h='38AA6F43C65744B2'},
+  @{p='D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_snapshot.ps1'; h='2C1990F8F3CE3753'},
+  @{p='D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_write.ps1';    h='F0683B94596997B2'}
+)
+$badH = 0
+foreach($x in $prot){
+  if(Test-Path -LiteralPath $x.p){
+    if(-not ((Get-FileHash -LiteralPath $x.p -Algorithm SHA256).Hash.StartsWith($x.h))){ $badH++ }
+  } else { $badH++ }
+}
+T 'S30' '5 项保护哈希仍 MATCH（生产零写入）' ($badH -eq 0) "bad=$badH"
+$top = @(Get-ChildItem -LiteralPath $Prod -Force)
+T 'S31' 'Production 顶层仍为 71 项' ($top.Count -eq 71) "items=$($top.Count)"
+$acl = Get-Acl -LiteralPath $Prod
+T 'S32' '根 ACL 仍为 8 ACE / 显式 0 / Protected=False' ($acl.Access.Count -eq 8 -and @($acl.Access|Where-Object{-not $_.IsInherited}).Count -eq 0 -and -not $acl.AccessAreAccessRulesProtected) 'acl unchanged'
+$ec = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match 'ecloud|CloudDisk|ctyun' })
+T 'S33' '云盘 0 进程（未启动/未登录）' ($ec.Count -eq 0) "now=$($ec.Count)"
+$g22tasks = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -like 'G22*' })
+T 'S34' '未新增 G22 计划任务（仍 9 条）' ($g22tasks.Count -eq 9) "count=$($g22tasks.Count): $($g22tasks.TaskName -join ',')"
+
+# ---------- S5 本轮脚本无破坏性动作 ----------
+$badOp = @()
+$checkScripts = @(Join-Path $Root 'scripts\check.ps1', Join-Path $Root 'scripts\selfcheck.ps1', Join-Path $Root 'scripts\regen_sha256.ps1')
+foreach($s in $checkScripts){
+  if(-not (Test-Path -LiteralPath $s)){ $badOp += "missing:$s"; continue }
+  $c = Get-Content -LiteralPath $s -Raw
+  if($c -match '(?i)(Remove-Item|Move-Item|Start-Process|Stop-Process|Set-Acl|icacls\s+/grant|taskkill|git\s+push|git\s+tag)'){ $badOp += "unsafe:$s" }
+}
+T 'S35' '三个脚本不含写/破坏命令' ($badOp.Count -eq 0) "hits=$($badOp -join ',')"
+
+""
+"SELFCHECK_SUMMARY pass=$($script:pass) fail=$($script:fail)"
+if($script:fail -eq 0){ "RESULT=PASS"; "EXITCODE=0"; exit 0 } else { "RESULT=FAIL"; "EXITCODE=1"; exit 1 }

@@ -1,0 +1,12 @@
+E10 天翼云盘同步范围与进程（只读）
+TIME=2026-12-29 04:40:04
+
+SYNCDB=C:\Users\youyou\AppData\Roaming\ecloud\syncdiskDatabase\syncdiskRepoDB.db  BYTES=16384  SHA256=5C60CA09F3184D530133E17F3C152DB84E0B0EE53E0198522DD8DA4BE85C00DD
+STRINGS_HIT=KtableSyncdiskRepoInfoTableSyncdiskRepoInfoTable | CREATE TABLE SyncdiskRepoInfoTable(dbId integer primary key autoincrement, userId varchar(1024), syncFolderId int, repoId varchar(1024) unique, status int, repoName varchar(1024), permission varchar(16), familyId int64, initialTransId int64, createTime int64, modifyTime int64, localPath text, localPathMD5 text, localModifyTime int64, lastTransId int64, filterTypes varchar(2048), syncStatus int, switchStatus int)I | indexsqlite_autoindex_SyncdiskRepoInfoTable_1SyncdiskRepoInfoTable | 36a8fe20a8c8699a5184188b5371eba03350448G22_CENTER | D:/G22_CENTER1652224BA4AE981B0B87D7964A3C62B3 | SyncdiskRepoInfoTable
+--- PROCESS ---
+NO_ECLOUD_PROCESS
+--- D:\天翼云盘 是否在同步库范围 ---
+sync_repo_localPath=D:/G22_CENTER ; D:\天翼云盘\G22_ARCHIVE 不在该 repo localPath 下（仅按库内记录判定）
+--- 目录存在性 ---
+D:\天翼云盘 EXISTS=True
+D:\天翼云盘\G22_ARCHIVE\20261203 EXISTS=True
