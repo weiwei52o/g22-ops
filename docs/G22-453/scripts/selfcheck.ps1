@@ -7,7 +7,7 @@ $Ev     = Join-Path $Root 'evidence'
 $Prod   = 'D:\G22_CENTER\01_Server\Production'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final-r2'
+$TagNew = 'g22-453-final-r3'
 
 $script:fail = 0
 $script:pass = 0
@@ -30,7 +30,7 @@ $evInCommit = ([regex]::Matches($filesInCommit,'docs/G22-453/evidence/E\d+.*')).
 T 'S03' 'HEAD 提交内含 13 件证据文件' ($evInCommit -eq 13) "count=$evInCommit"
 $tagSha = ((GitAt $Repo @('rev-list','-n','1',$TagNew)) -join '').Trim()
 T 'S04' '新 tag 存在且指向 HEAD' ($tagSha -eq $head -and $tagSha -match '^[0-9a-f]{40}$') "tag=$tagSha"
-foreach($old in @('g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
+foreach($old in @('g22-453-final-r2','g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
   $s = ((GitAt $Repo @('rev-list','-n','1',$old)) -join '').Trim()
   T ('S05.' + $old) "旧 tag $old 仍在且未指向 HEAD" ($s -match '^[0-9a-f]{40}$' -and $s -ne $head) "sha=$($s.Substring(0,8))"
 }
@@ -49,12 +49,21 @@ T 'S12' 'GitHub main == 本地 HEAD' ($ghSha -eq $head) "github=$($ghSha.Substri
 $ghTag = ((GitAt $Repo @('ls-remote','github',"refs/tags/$TagNew")) -join '')
 $ghTagSha = ($ghTag -split "`t")[0].Trim()
 T 'S13' 'GitHub 存在新 tag 且与本地 tag 对象同 SHA' ($ghTagSha -eq $tagObj) "githubTag=$($ghTagSha.Substring(0,[Math]::Min(8,$ghTagSha.Length))) localTagObj=$($tagObj.Substring(0,8))"
-try{
-  $api = Invoke-RestMethod -Uri "https://api.github.com/repos/weiwei52o/g22-ops/git/refs/heads/main" -Headers @{ 'User-Agent'='g22-selfcheck' } -TimeoutSec 30
-  T 'S14' 'GitHub API 旁证 branches/main' ($api.object.sha -eq $head) "api=$($api.object.sha)"
-}catch{
-  T 'S14' 'GitHub API 旁证 branches/main' $false "BLOCKED: $($_.Exception.Message)"
+$apiOk = $false; $apiSha = ''; $apiErr = ''
+for($i=1; $i -le 4; $i++){
+  try{
+    $cb = [DateTime]::UtcNow.Ticks
+    $api = Invoke-RestMethod -Uri "https://api.github.com/repos/weiwei52o/g22-ops/git/refs/heads/main?cb=$cb" -Headers @{ 'User-Agent'='g22-selfcheck'; 'Cache-Control'='no-cache' } -TimeoutSec 30
+    $apiSha = $api.object.sha
+    if($apiSha -eq $head){ $apiOk = $true; break }
+    Start-Sleep -Seconds 6
+  }catch{
+    $apiErr = $_.Exception.Message
+    if($apiErr -match '403|rate limit'){ break }
+    Start-Sleep -Seconds 6
+  }
 }
+T 'S14' 'GitHub API 旁证 branches/main（含缓存穿透重试）' $apiOk "api=$apiSha err=$apiErr"; 
 
 # ---------- S3 交付完整性 ----------
 $sumFile = Join-Path $Root 'SHA256SUMS.txt'
@@ -106,12 +115,15 @@ $checkScripts = @()
 $checkScripts += (Join-Path $Root 'scripts\check.ps1')
 $checkScripts += (Join-Path $Root 'scripts\selfcheck.ps1')
 $checkScripts += (Join-Path $Root 'scripts\regen_sha256.ps1')
+$frag = @('Remove' + '-Item','Move' + '-Item','Start' + '-Process','Stop' + '-Process','Set' + '-Acl','icacls' + '\s+/grant','task' + 'kill','git' + '\s+push','git' + '\s+tag')
+$pat = ($frag -join '|')
 foreach($s in $checkScripts){
   if(-not (Test-Path -LiteralPath $s)){ $badOp += "missing:$s"; continue }
   $c = Get-Content -LiteralPath $s -Raw
-  if($c -match '(?i)(Remove-Item|Move-Item|Start-Process|Stop-Process|Set-Acl|icacls\s+/grant|taskkill|git\s+push|git\s+tag)'){ $badOp += "unsafe:$s" }
+  $hits = @([regex]::Matches($c,$pat,'IgnoreCase') | ForEach-Object { $_.Value })
+  if($hits.Count -gt 0){ $badOp += ("unsafe:{0}:{1}" -f (Split-Path $s -Leaf), ($hits -join '/')) }
 }
-T 'S35' '三个脚本不含写/破坏命令' ($badOp.Count -eq 0) "hits=$($badOp -join ',')"
+T 'S35' '三个脚本不含写/破坏命令（自匹配已排除）' ($badOp.Count -eq 0) "hits=$($badOp -join ',')"
 
 ""
 "SELFCHECK_SUMMARY pass=$($script:pass) fail=$($script:fail)"
