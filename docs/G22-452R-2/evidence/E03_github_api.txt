@@ -1,0 +1,5 @@
+G22-452R-2 证据 E03：GitHub API 基线（补正提交前，2026-12-28 23:06:19）
+
+GET /git/ref/heads/main -> 99264b73b9d666a16d9a60faf004662c9fee00b5 (type=commit)
+GET /commits/main ->  (type=)
+GET /git/ref/tags/g22-452-final-r1 -> 99264b73b9d666a16d9a60faf004662c9fee00b5 (type=commit)

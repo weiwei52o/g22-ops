@@ -1,0 +1,38 @@
+G22-452R-2 证据 E01：提交链与 tag 现状（采集 2026-12-28 23:06:16）
+仓库: D:\G22_CENTER\04_Repository\g22-ops
+
+== git log --oneline -5 ==
+99264b7 docs(G22-452R): 最终 Git 回执纠正与云盘解绑结论收窄（只读）
+ed2b067 docs(G22-452): CHECK.log 追加 selfcheck 结果（35/35 PASS）
+43e083c docs(G22-452): ACL 加固实施准备 + 云盘解绑准备 + G22-451 回执补正（只读）
+801ae2d docs(G22-451): CHECK.log 追加 Git 回执与三端一致性锚点
+b5b9f7d docs(G22-451): 回填提交回执与三端一致性锚点
+
+== g22-45x tag ==
+g22-450-final commit f39490f78a5b0cbdd85ce0137840af23e165bd9a
+g22-452-final commit ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+g22-452-final-r1 commit 99264b73b9d666a16d9a60faf004662c9fee00b5
+
+== rev-parse ==
+HEAD             = 99264b73b9d666a16d9a60faf004662c9fee00b5
+g22-452-final    = ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+g22-452-final-r1 = 99264b73b9d666a16d9a60faf004662c9fee00b5
+g22-452-final-r2 = 
+
+== C1→C2 差异 ==
+M	docs/G22-452/CHECK.log
+== C2→R1 差异（前 12 行）==
+M	docs/G22-452/CHECK.log
+M	docs/G22-452/CLOUD_UNBIND_PLAN.md
+M	docs/G22-452/REPORT.md
+M	docs/G22-452/ROLLBACK.md
+M	docs/G22-452/SHA256SUMS.txt
+A	docs/G22-452R/CHECK.log
+A	docs/G22-452R/DOC_ERRATA_R1.md
+A	docs/G22-452R/GIT_RECEIPT_R1.md
+A	docs/G22-452R/REPORT.md
+A	docs/G22-452R/SHA256SUMS.txt
+A	docs/G22-452R/evidence/E01_git_chain.txt
+A	docs/G22-452R/evidence/E02_remote_lsremote.txt
+== C2→R1 统计 ==
+ 21 files changed, 632 insertions(+), 16 deletions(-)

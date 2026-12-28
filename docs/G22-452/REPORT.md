@@ -124,5 +124,8 @@
 - **selfcheck 的真实执行提交是 C1=`43e083c`**，不是在 C2 上"重新实测并写日志"；C2 上的复跑只用于"最终提交上的引用核验"，不写日志、不改断言结果。
 - `g22-452-final` 现状：指向 C2=`ed2b067`。**该 tag 曾在 C1→C2 之间被 `tag -f` + `push --force` 前移，属方法瑕疵，据实登记**（旧指向 C1 仍可由 reflog/历史追溯，历史提交未被改写）。按 G22-452R 要求，**该 tag 自此保持原样、不再移动**；本补正改用**新的不可变 tag** `g22-452-final-r1` 锚定补正后的最终提交，全程不使用 `--force`。
 - 三端一致性核验方法：本地 `rev-parse` + `git ls-remote origin`（Gitea）+ `git ls-remote github`（GitHub，需 `http.curloptResolve` 逐 IP 重试）+ GitHub API/raw 独立旁证；**不以 `Everything up-to-date` 作为同步证据**。
-- 未使用 `force`、未改写既有提交历史（C1→C2 为普通 fast-forward 追加）；`.log` 需 `git add -f`；既存未跟踪冲突文件保持原样未提交。
+- **force 使用情况必须分段表述（G22-452R-2 修正，勿合并成一句）**：
+  - **G22-452 历史操作**：曾对 `g22-452-final` 使用 `git tag -f` + `git push --force` 把 tag 从 C1 前移到 C2，属**已登记的方法瑕疵**，本条不删除、不淡化。
+  - **G22-452R 补正过程**：**未使用 `force`**、未改写提交历史（C1→C2 与 C2→R1 均为普通追加式提交）、未移动或覆盖任何既有 tag（`g22-452-final` 仍指 `ed2b067`），新 tag `g22-452-final-r1` 为新建不可变 tag。
+- 其余 Git 纪律：`.log` 需 `git add -f`（与 force push 无关）；既存未跟踪冲突文件保持原样未提交。
 - 最新回执见 `D:\G22_CENTER\07_Deploy\G22-452R\REPORT.md` 与 `GIT_RECEIPT_R1.md`。
