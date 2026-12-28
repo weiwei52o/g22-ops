@@ -1,0 +1,37 @@
+# G22-451 E07 HTTP.sys 请求队列与注册 URL（只读 netsh）
+Request queue name: G22Ranking
+Number of active processes attached: 0
+Controller process ID: 3424
+Process IDs:
+Request queue name: G22Ranking
+Number of registered URLs: 1
+Registered URLs:
+HTTP://*:18085/RANKING/
+Request queue name: DefaultAppPool
+Number of active processes attached: 0
+Controller process ID: 3424
+Process IDs:
+Request queue name: DefaultAppPool
+Request queue name: DefaultAppPool
+Number of registered URLs: 1
+Registered URLs:
+HTTP://*:18085/
+Request queue name: G22Web
+Number of active processes attached: 0
+Controller process ID: 3424
+Process IDs:
+Request queue name: G22Web
+Number of registered URLs: 1
+Registered URLs:
+HTTP://*:18085/GUILD/
+Request queue name: G22Web
+Number of registered URLs: 1
+Registered URLs:
+HTTP://*:18085/REGISTER/
+Request queue name: Request queue is unnamed.
+Number of active processes attached: 1
+Process IDs:
+Request queue name: Request queue is unnamed.
+Number of registered URLs: 1
+Registered URLs:
+HTTP://*:5357/466873BA-A07F-4801-AE40-7E7CC419CE4D/

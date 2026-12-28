@@ -1,0 +1,31 @@
+# G22-451 E05 服务/进程/任务运行身份（只读）
+## whoami /groups 关键行
+BUILTIN\Administrators                 Alias            S-1-5-32-544 Group used for deny only                          
+NT AUTHORITY\Authenticated Users       Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+Mandatory Label\Medium Mandatory Level Label            S-1-16-8192                                                    
+## query user
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>youyou                                    2  Disc         3:29  2026/12/23 22:15
+## Win32_Service（路径含 G22/Mabinogi/Redis/RCS 等）
+Name=RCClient State=Stopped StartMode=Manual StartName=LocalSystem Path=D:\g22\server_yd\server\RCSWork(Client)\RCClientService.exe
+Name=RCServer State=Stopped StartMode=Manual StartName=LocalSystem Path=D:\g22\server_yd\server\RCSWork(Server)\RCServerService.exe
+## 游戏进程（当前会话）
+匹配进程数=0
+## w3wp / IIS 工作进程
+w3wp数=0
+## 计划任务（动作含 G22 路径）
+\G22_DB_DailyBackup user=youyou state=Disabled exec=C:\Windows\System32\cmd.exe args=/c "D:\G22_CENTER\05_Tools\Scripts\_tools\run_backup.cmd"
+\G22_SPACE_MAINT user=youyou state=Ready exec=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe args=-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "D:\G22_CENTER\05_Tools\Scripts\_tools\space_maint.ps1" -Apply
+\G22_V2_完整性检查 user=youyou state=Ready exec=cmd.exe args=/c "D:\G22_CENTER\03_Project_Memory\自动化脚本\run_selfcheck.cmd" D:\G22_CENTER\03_Project_Memory\自动化脚本
+\G22_V2_每周复盘 user=youyou state=Ready exec=cmd.exe args=/c "D:\G22_CENTER\03_Project_Memory\自动化脚本\run_weekly.cmd" D:\G22_CENTER\03_Project_Memory\自动化脚本
+\G22_V2_每日整理 user=youyou state=Ready exec=cmd.exe args=/c "D:\G22_CENTER\03_Project_Memory\自动化脚本\run_daily.cmd" D:\G22_CENTER\03_Project_Memory\自动化脚本
+\G22_内存采样 user=youyou state=Disabled exec=powershell.exe args=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\mem_sample.ps1"
+\G22_数据库每日备份 user=youyou state=Ready exec=powershell.exe args=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\backup_db.ps1"
+\G22_数据库索引维护 user=youyou state=Ready exec=powershell.exe args=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\db_index_maintenance.ps1"
+\G22_每日维护 user=youyou state=Ready exec=powershell.exe args=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "D:\G22_CENTER\05_Tools\Scripts\_tools\daily_maintenance.ps1"
+## SQL Server 服务身份
+Name=MSSQL$SQLEXPRESS State=Running StartName=NT Service\MSSQL$SQLEXPRESS
+## IIS 身份旁证（显式 ACE 中的 APPPOOL）
+.\排行榜服务器代码\MabinogiRankingWeb\publish => IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+.\排行榜服务器代码\MabinogiRankingWeb\publish\cs => IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+.\排行榜服务器代码\MabinogiRankingWeb\publish\de => IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize

@@ -1,0 +1,12 @@
+# G22-451 E08 显式弱授权（Everyone / APPPOOL / MSSQL 服务账号）汇总
+目录总数=4307  文件总数=273793
+显式ACE目录=900  显式ACE文件=25450
+
+## 按顶层目录 × 身份 统计（目录）
+   866  GameServer64_ch1, Everyone=FullControl
+    32  排行榜服务器代码, IIS APPPOOL\G22Ranking=ReadAndExecute, Synchronize
+     2  _bak, Everyone=FullControl
+
+## 按顶层目录 × 身份 统计（文件）
+ 24918  GameServer64_ch1, Everyone=FullControl
+   532  _bak, Everyone=FullControl

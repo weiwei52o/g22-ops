@@ -1,0 +1,76 @@
+# G22-451 E06 写入依赖证据（12-23 之后被写入的目录分布 + 日志/DB 现状）
+近期写入文件数=18108
+## 按目录聚合（Top 40）
+  9146  .\GameServer64_house\cache\script_cache  最新=2026-12-27 15:26:53
+  8619  .\GameServer64_ch1\cache\script_cache  最新=2026-12-27 15:25:58
+    34  .\_logs  最新=2026-12-27 19:28:06
+    33  .  最新=2026-12-24 21:30:55
+    13  .\_master\Launcher  最新=2026-12-27 21:43:24
+    12  .\NpcClient_ch2\Log\Common  最新=2026-12-27 19:27:52
+    12  .\NpcClient_ch3\Log\Common  最新=2026-12-27 19:27:54
+    10  .\LoginServer64\BLOG\20261224  最新=2026-12-24 21:24:42
+     8  .\GameServer64_house\data\db  最新=2026-12-27 14:57:55
+     8  .\GameServer64_ch1\data\db  最新=2026-12-27 14:57:55
+     6  .\LoginServer64\BLOG\20261223  最新=2026-12-23 23:16:55
+     5  .\GameServer64_house\data\script\FieldQuest  最新=2026-12-24 13:19:11
+     5  .\GameServer64_house\data\script\dungeon2  最新=2026-12-25 23:16:29
+     5  .\GameServer64_ch1\data\script\FieldQuest  最新=2026-12-24 13:19:11
+     5  .\GameServer64_ch1\data\script\dungeon2  最新=2026-12-25 23:16:29
+     4  .\NpcClient_ch3\Log\Error  最新=2026-12-27 15:27:01
+     4  .\GameServer64_ch1\Log\Common  最新=2026-12-27 19:22:47
+     4  .\NpcClient_ch2\Log\Default  最新=2026-12-27 15:26:55
+     4  .\wwwroot\web\gm  最新=2026-12-25 22:36:54
+     4  .\NpcClient_ch2\Log\Network  最新=2026-12-27 15:26:55
+     4  .\NpcClient_ch2\Log\PacketCnt  最新=2026-12-27 15:26:55
+     4  .\NpcClient_ch3\Log\CSAuthModule  最新=2026-12-27 15:27:01
+     4  .\NpcClient_ch2\Log\CSAuthModule  最新=2026-12-27 15:26:55
+     4  .\NpcClient_ch3\Log\PacketCnt  最新=2026-12-27 15:27:01
+     4  .\NpcClient_ch3\Log\Network  最新=2026-12-27 15:27:01
+     4  .\NpcClient_ch3\Log\Default  最新=2026-12-27 15:27:01
+     4  .\NpcClient_ch2\Log\Error  最新=2026-12-27 15:26:55
+     4  .\LoginServer64\BLOG\20261227  最新=2026-12-27 19:28:05
+     4  .\_master\updates\data\local\xml  最新=2026-12-26 14:02:13
+     3  .\GameServer64_house\data\script\Puzzle\element  最新=2026-12-26 00:23:18
+     3  .\GameServer64_ch1\Dump  最新=2026-12-24 00:38:40
+     3  .\GameServer64_ch1\data\script\Puzzle\element  最新=2026-12-26 00:23:18
+     3  .\GameServer64_ch1\data\script\Puzzle\boss  最新=2026-12-24 11:37:59
+     3  .\GameServer64_ch1\data\script\Event\Item  最新=2026-12-23 12:09:03
+     3  .\GameServer64_ch1\data\script\Zhengzong\itemnpc  最新=2026-12-24 14:36:22
+     3  .\GameServer64_house  最新=2026-12-27 15:27:42
+     3  .\GameServer64_house\data\script\Puzzle\boss  最新=2026-12-24 11:37:59
+     3  .\NpcClient_ch1\Log\Common  最新=2026-12-27 19:27:47
+     3  .\wwwroot\web\UiUpload\ui\Shenqi\496  最新=2026-12-27 19:28:06
+     2  .\GameServer64_house\data\script\Zhengzong  最新=2026-12-24 14:36:22
+## 关键日志目录状态
+_logs                                      文件数=    38 最新=2026-12-27 19:28:06
+Coordinator64\Log                          文件数=     0 最新=-
+Coordinator64\log                          文件数=     0 最新=-
+aura\log                                   文件数=     0 最新=-
+LoginServer64\Log                          文件数=     8 最新=2026-12-27 19:28:05
+LoginServer64\BLOG                         文件数=  8861 最新=2026-12-27 19:28:05
+LoginServer64\IPAUTHLOG                    文件数=     2 最新=2026-12-27 19:22:42
+AuctionServer\Log                          文件数=     0 最新=-
+DB_XMLServer\Log                           文件数=     0 最新=-
+DB_XMLServer\log                           文件数=     0 最新=-
+GameServer64_ch1\Log                       文件数=    10 最新=2026-12-27 19:22:47
+GameServer64_house\Log                     文件数=     8 最新=2026-12-27 15:27:50
+NpcClient_ch1\Log                          文件数=     8 最新=2026-12-27 19:27:47
+NpcClient_ch2\Log                          文件数=    75 最新=2026-12-27 19:27:52
+NpcClient_ch3\Log                          文件数=    76 最新=2026-12-27 19:27:54
+NpcClient_house\Log                        文件数=     0 最新=-
+GameServer64_ch1\cache\script_cache        文件数= 26887 最新=2026-12-27 15:25:58
+GameServer64_house\cache\script_cache      文件数= 53738 最新=2026-12-27 15:26:53
+## 同步冲突文件（写入者旁证）
+冲突文件数=18
+2026-12-27 15:25:58  .\GameServer64_ch1\cache\script_cache\mint@cache的冲突文件 2026-12-27 19：46：41.512637.xml
+2026-12-27 15:12:02  .\_master\Launcher\files.txt的冲突文件 2026-12-27 19：38：41.039692.sig
+2026-12-27 15:12:01  .\_master\Launcher\version的冲突文件 2026-12-27 19：38：40.340687.txt
+2026-12-27 15:12:01  .\_master\Launcher\files的冲突文件 2026-12-27 19：38：42.302198.txt
+2026-12-27 14:57:55  .\GameServer64_house\data\db\NpcInfo的冲突文件 2026-12-27 20：01：22.185021.xml
+2026-12-27 14:57:55  .\GameServer64_ch1\data\db\NpcInfo的冲突文件 2026-12-27 19：48：09.618635.xml
+2026-12-27 12:56:02  .\GameServer64_house\data\db\NPC的冲突文件 2026-12-27 20：01：22.134021.xml
+2026-12-27 12:20:32  .\GameServer64_ch1\data\db\NPC的冲突文件 2026-12-27 19：48：09.592635.xml
+2026-12-26 14:06:20  .\GameServer64_ch1\cache\script_cache\7894D206DA67112B1332F35798487F95的冲突文件 2026-12-27 19：47：49.138634.code
+2026-12-26 14:06:20  .\GameServer64_ch1\cache\script_cache\F76C6F54E8149C25E2BD9EA15F3E3587的冲突文件 2026-12-27 19：47：03.374638.code
+2026-12-26 14:06:20  .\GameServer64_ch1\cache\script_cache\69E5A92D3844D63251D180D0A14B4E25的冲突文件 2026-12-27 19：44：59.087757.code
+2026-12-26 14:06:20  .\GameServer64_ch1\cache\script_cache\1EDCDBCCFAEA244CB80B571783FBA414的冲突文件 2026-12-27 19：45：29.270472.code

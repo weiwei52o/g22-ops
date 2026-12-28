@@ -1,0 +1,11 @@
+# G22-451 E09 复现说明
+本目录全部证据由 scripts\gen_evidence.ps1 生成，脚本仅使用只读命令：Get-Acl / Get-ChildItem / Get-CimInstance / Get-FileHash / whoami / query user / netsh http show servicestate。
+未执行 icacls 修改、未执行 set-acl、未启动或停止任何服务与进程、未写入 Production 任何文件。
+ACL 读取受限项：server_gmsecret（Get-Acl 返回 UnauthorizedOperation）、C:\Windows\System32\inetsrv\config\*（Access denied）——均按 BLOCKED 登记，未申请提权。
+Windows PowerShell 5.1 语义下运行的等效命令示例（供复核人本地重放）：
+  icacls "D:\G22_CENTER\01_Server\Production"           # 只读查看 DACL
+  (Get-Acl "D:\G22_CENTER\01_Server\Production").Sddl
+  Get-ChildItem D:\G22_CENTER\01_Server\Production -Directory -Recurse | ForEach-Object { (Get-Acl $_.FullName).Access | Where-Object { -not $_.IsInherited } }
+  netsh http show servicestate view=requestq
+  Get-CimInstance Win32_Service | Where-Object PathName -match "G22"
+  Get-ScheduledTask | Where-Object { $_.Actions.Arguments -match "G22_CENTER" }
