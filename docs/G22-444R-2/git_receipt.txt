@@ -34,3 +34,8 @@ MANIFEST.csv：28 项（排除 MANIFEST.csv、SHA256SUMS.txt、check_result.txt�
 生产哈希钉全部与 444R 基线一致（check.ps1 hash:/bytes: 断言 PASS）→ 生产零写入、未启停服务、ACL 未改。
 
 勘误追加（不改上文，仅补时序说明）：本回执定稿版本所在提交为 23a06544052cd74ce8dd4a97b813b546ada37718；此后若再有提交，Gitea 最新头以 `git ls-remote origin main` 实测为准，GitHub 侧仍为 BLOCKED 直至按 repo-sync/PUSH_GUIDE.md 补推。
+
+勘误二（2026-12-28，append-only，撤回上文 BLOCKED 判定）：
+  实测 GitHub main = acd1d907695dfe3b9b9d4ebd7e6c872ce4d7d0e7，与 Gitea origin/main 一致 → 公开镜像同步实际可用，仅为延迟（本轮首推 36323d5 后约 5–8 分钟才在 GitHub 可见，非秒级 40–45s；期间多次 ls-remote 均为旧值 c938910，导致前述误判 BLOCKED）。
+  修正结论：双端一致成立；保留两项客观事实——(a) Gitea 该仓库 API 显示 mirror=False，说明同步并非由 push mirror 触发，具体触发机制本轮未查明（NOT TESTED）；(b) GitHub 侧同步存在分钟级延迟，复核时不得以推送后立即 ls-remote 的结果判定失败。
+  repo-sync/PUSH_GUIDE.md 同步降级为“应急手工补推方案”，非当前必需。
