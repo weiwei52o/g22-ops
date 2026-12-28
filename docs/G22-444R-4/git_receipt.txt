@@ -36,3 +36,16 @@ docs\01-08（8 件）、evidence\（19 件）
 - 核验时刻三点同值：local main / gitea origin/main / github ls-remote main = `f8c4af8ca7af5952e91ecfdbd34a743a88202aa7`。
 - 前文“回执自指提交”段落里的 `双端 main = ded30a1` 为写入时点取值（当时 GitHub 侧尚停在 644f5a6）；以本段为准。
 - 本段所在提交为回执补充提交，其哈希即提交链末端，两端与本地 HEAD 同值（`git log -1` / `ls-remote` 可复核）。
+
+## 提交链终稿（2026-12-28）
+- 6898435  清单与门禁结果先行入库
+- 644f5a6  代码/文档/证据 42 件入库
+- ded30a1  Git 回执（提交链、双端、排除项、零写入）
+- f8c4af8  回执自指修正
+- c50b6a0  回执补充：DNS 污染根因与 curloptResolve 绕过、三点同值 f8c4af8
+- 803399e  补入 6 份故障注入原始日志（`*.log` 规则下 `add -f`，不改任何哈希断言）
+- 本提交    回执终稿（仅本文件追加）
+
+双端 main 在 803399e 时点三点同值：local / gitea origin/main / github ls-remote = `803399e08c387e921f325a7816497acb5c3b12de`；
+其后仅本文件追加，双端与本地 HEAD 仍同值（`git log -1` / `ls-remote --heads` 复核）。
+入库范围最终 43 件：根 16 件（含 check/selfcheck 结果、git_receipt）、docs 8 件、evidence 19 件。
