@@ -1,0 +1,27 @@
+# G22-444R-4 Git 回执
+
+日期：2026-12-28
+仓库：D:\G22_CENTER\04_Repository\g22-ops
+
+## 提交链（本轮）
+- 6898435  [G22-444R-4] 台账全量解析/隔离恢复目标核验/冲突幂等（清单与门禁结果先行入库）
+- 644f5a6  [G22-444R-4] 补齐代码/文档/证据：txn_lib4、guard_v6、test_p1_v4/test_p0_v4、docs 01-08、evidence
+- 见下方"回执自指提交"
+
+## 双端 main
+- Gitea Private  origin  http://192.168.1.2:3000/wenwen/g22-ops.git
+- GitHub Public  github  https://github.com/weiwei52o/g22-ops.git
+- 核验方式：`git rev-parse main` / `rev-parse refs/remotes/origin/main` / `fetch github main` 三者同 SHA
+
+## 入库范围（42 件）
+根：txn_lib4.ps1、guard_v6.ps1、test_p1_v4.ps1、test_p0_v4.ps1、child_txn4.ps1、child_quarantine4.ps1、scan_v4.ps1、gen_manifest.ps1、check.ps1、selfcheck.ps1、REPORT.md、MANIFEST.csv、SHA256SUMS.txt、check_result.txt、selfcheck_result.txt
+docs\01-08（8 件）、evidence\（19 件）
+
+## 未入库（有意排除）
+- sandbox\（测试重建目录，可复现）
+- baseline\txn_lib3.ps1、baseline\guard_v5.ps1（与库内 docs\G22-444R-3 同名件字节相同，不重复入库）
+- git_receipt.txt 自身（不入 MANIFEST、不参与哈希断言）
+- 仓库既存未跟踪文件 `tools/watch_ch01 的冲突文件 ...ps1`（非本轮产出，未 add）
+
+## 生产零写入复核（提交前）
+6 个哈希钉 6/6 一致；8 个 .guardtmp 共 7,774,745 B 数量字节未变。
