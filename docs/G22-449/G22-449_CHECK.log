@@ -1,0 +1,92 @@
+G22-449 CHECK.log (final)
+run_at    = 2026-12-28 20:18:36
+host      = DESKTOP-IAI62H7  user=youyou  admin=False
+pwsh      = C:\Users\youyou\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\pwsh\pwsh.exe
+python    = C:\Users\youyou\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\python.exe
+7z        = D:\Tools\7-Zip\7z.exe
+
+=== G22-449 check.ps1 ===
+time=2026-12-28 20:18:37
+PASS  交付件存在: G22-449_REPORT.md
+PASS  交付件存在: G22-449_ZIP_TRACE.csv
+PASS  交付件存在: G22-449_SHA256_MANIFEST.csv
+PASS  交付件存在: G22-449_SOURCE_EVIDENCE.csv
+PASS  交付件存在: G22-449_RECOVERY_LOG.csv
+PASS  交付件存在: G22-449_CHECK.log
+PASS  交付件存在: G22-449_ROLLBACK.md
+PASS  ZIP_TRACE 行数=9
+PASS  ZIP_TRACE 全部 CONFIRMED
+PASS  ZIP_TRACE 三重比对 9/9 = YES
+PASS  SHA256_MANIFEST 行数=9
+PASS  登记字节合计=314114855
+PASS  9 件 SHA256 互不相同
+PASS  字节一致: publish.zip (84666394)
+PASS  字节一致: wwwroot.zip (61922171)
+PASS  字节一致: wwwroot1.zip (62188557)
+PASS  字节一致: sqlbak最后备份.zip (37561018)
+PASS  字节一致: sqlbak空数据库.zip (16534444)
+PASS  字节一致: Redis-x64-3.2.100.zip (5051433)
+PASS  字节一致: 充值系统源码.zip (5777642)
+PASS  字节一致: 排行榜服务器代码.zip (14208228)
+PASS  字节一致: 新版登录器和源码 仿官方样式.zip (26204968)
+PASS  recovered 目录无多余文件（恰 9 件）
+PASS  生产根 9 项仍全部不存在
+PASS  6 个保护文件哈希全部 MATCH
+PASS  REPORT 含关键表述: CONFIRMED
+PASS  REPORT 含关键表述: 314,114,855
+PASS  REPORT 含关键表述: server新商城.part01.rar
+PASS  REPORT 含关键表述: 生产环境零变动
+PASS  REPORT 含关键表述: 未验证
+PASS  ROLLBACK 含母本保护条款
+PASS  evidence 文件数=10 (>=8)
+PASS  证据件存在: E01_rar_full_listing.txt.gz
+PASS  证据件存在: E04_rar_member_test.txt
+PASS  证据件存在: E05_recovered_hash_zip.json
+PASS  证据件存在: E06_rar_member_crc_9.txt
+PASS  证据件存在: E07_rar_parts_sha256.csv
+PASS  证据件存在: E08_protection_baseline.txt
+PASS  证据件存在: E10_near_miss_candidates_excluded.csv
+RESULT: fail=0
+CHECK: PASS
+check.ps1 exit=0
+=== G22-449 selfcheck.ps1 ===
+time=2026-12-28 20:18:37
+identity=DESKTOP-IAI62H7\youyou IsAdmin=False
+PASS  SHA256 复算一致: publish.zip
+PASS  ZIP 结构独立校验 OK: publish.zip
+PASS  字节复算一致: publish.zip
+PASS  SHA256 复算一致: wwwroot.zip
+PASS  ZIP 结构独立校验 OK: wwwroot.zip
+PASS  字节复算一致: wwwroot.zip
+PASS  SHA256 复算一致: wwwroot1.zip
+PASS  ZIP 结构独立校验 OK: wwwroot1.zip
+PASS  字节复算一致: wwwroot1.zip
+PASS  SHA256 复算一致: sqlbak最后备份.zip
+PASS  ZIP 结构独立校验 OK: sqlbak最后备份.zip
+PASS  字节复算一致: sqlbak最后备份.zip
+PASS  SHA256 复算一致: sqlbak空数据库.zip
+PASS  ZIP 结构独立校验 OK: sqlbak空数据库.zip
+PASS  字节复算一致: sqlbak空数据库.zip
+PASS  SHA256 复算一致: Redis-x64-3.2.100.zip
+PASS  ZIP 结构独立校验 OK: Redis-x64-3.2.100.zip
+PASS  字节复算一致: Redis-x64-3.2.100.zip
+PASS  SHA256 复算一致: 充值系统源码.zip
+PASS  ZIP 结构独立校验 OK: 充值系统源码.zip
+PASS  字节复算一致: 充值系统源码.zip
+PASS  SHA256 复算一致: 排行榜服务器代码.zip
+PASS  ZIP 结构独立校验 OK: 排行榜服务器代码.zip
+PASS  字节复算一致: 排行榜服务器代码.zip
+PASS  SHA256 复算一致: 新版登录器和源码 仿官方样式.zip
+PASS  ZIP 结构独立校验 OK: 新版登录器和源码 仿官方样式.zip
+PASS  字节复算一致: 新版登录器和源码 仿官方样式.zip
+PASS  恢复件磁盘合计=314114855
+PASS  生产目录 0 个同名件（零回填）
+PASS  母本卷未改: server新商城.part01.rar
+PASS  母本卷未改: server新商城.part02.rar
+PASS  母本卷未改: server新商城.part03.rar
+PASS  保护哈希复算 6/6 MATCH
+PASS  ZIP_TRACE 与 MANIFEST 文件集合一致
+RESULT: fail=0
+SELFCHECK: PASS
+selfcheck.ps1 exit=0
+DUAL-CHECK RESULT: check=0 selfcheck=0

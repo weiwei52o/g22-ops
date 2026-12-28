@@ -1,0 +1,57 @@
+decoded with utf-8
+[
+ {
+  "path": "server\\publish.zip",
+  "size": "84666394",
+  "modified": "2025-10-04 15:10:20.8978872",
+  "crc": "42D9E89C"
+ },
+ {
+  "path": "server\\Redis-x64-3.2.100.zip",
+  "size": "5051433",
+  "modified": "2025-10-04 15:09:17.0202766",
+  "crc": "2C6B4E44"
+ },
+ {
+  "path": "server\\sqlbak最后备份.zip",
+  "size": "37561018",
+  "modified": "2025-08-31 04:50:36.5956235",
+  "crc": "E7B5BB77"
+ },
+ {
+  "path": "server\\sqlbak空数据库.zip",
+  "size": "16534444",
+  "modified": "2025-08-31 04:50:20.0159180",
+  "crc": "9174CEF3"
+ },
+ {
+  "path": "server\\wwwroot.zip",
+  "size": "61922171",
+  "modified": "2025-09-01 12:11:00.6968580",
+  "crc": "FBD05F0C"
+ },
+ {
+  "path": "server\\wwwroot1.zip",
+  "size": "62188557",
+  "modified": "2025-09-21 10:05:29.5402559",
+  "crc": "FDE13878"
+ },
+ {
+  "path": "server\\充值系统源码.zip",
+  "size": "5777642",
+  "modified": "2025-08-27 18:43:20.0320395",
+  "crc": "11C5C106"
+ },
+ {
+  "path": "server\\排行榜服务器代码.zip",
+  "size": "14208228",
+  "modified": "2025-08-27 22:45:02.3005378",
+  "crc": "05D464D5"
+ },
+ {
+  "path": "server\\新版登录器和源码 仿官方样式.zip",
+  "size": "26204968",
+  "modified": "2025-08-28 21:54:40.2399869",
+  "crc": "F36F8079"
+ }
+]

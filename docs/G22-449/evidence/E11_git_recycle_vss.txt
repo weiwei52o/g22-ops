@@ -1,0 +1,33 @@
+G22-449 辅助证据：Git 历史 / 回收站 / 卷影副本 / 关键字干扫描
+captured_at = 2026-12-28 20:18:17
+
+[A] git rev-list --objects --all 中 *.zip 对象数量
+count = 0
+
+[B] 9 个名字在 git log --all 中的提交数（path 层面）
+publish.zip => 0
+wwwroot.zip => 0
+wwwroot1.zip => 0
+sqlbak最后备份.zip => 0
+sqlbak空数据库.zip => 0
+Redis-x64-3.2.100.zip => 0
+充值系统源码.zip => 0
+排行榜服务器代码.zip => 0
+新版登录器和源码 仿官方样式.zip => 0
+
+[C] D:\$RECYCLE.BIN 下 SID 目录与 $I 记录（目录级删除，$R 载荷已不存在）
+SID S-1-5-18: items=0
+SID S-1-5-21-4026416004-1066610474-2432803874-1002: items=7
+   $I7VZG2D bytes=78
+   $IA2FSRD bytes=96
+   $IA5O2N7 bytes=84
+   $IEZFII9 bytes=90
+   $IQ819GT.md bytes=76
+   $IXY70KB bytes=80
+   desktop.ini bytes=129
+SID S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415: items=0
+
+[D] 卷影副本
+Win32_ShadowCopy => 初始化失败（非管理员）；vssadmin list shadows => 需要提升权限，未获证据
+
+[E] 关键字干扫描（651,094 个文件）命中明细见 REPORT §5 与 E10_near_miss_candidates_excluded.csv

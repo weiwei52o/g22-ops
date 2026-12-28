@@ -1,0 +1,146 @@
+[
+ {
+  "name": "Redis-x64-3.2.100.zip",
+  "bytes": 5051433,
+  "sha256": "731B86CB82B25AFF38E7EFD15ABC4C4F16B7EF0534B4F3208E68CE966685189D",
+  "crc32": "2C6B4E44",
+  "mtime": "2025-10-04 15:09:17",
+  "is_zip": true,
+  "entries": 19,
+  "first_entries": [
+   "Redis-x64-3.2.100/",
+   "Redis-x64-3.2.100/EventLog.dll",
+   "Redis-x64-3.2.100/Redis on Windows Release Notes.docx"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "publish.zip",
+  "bytes": 84666394,
+  "sha256": "FA1C7298F8C9D491F8892E597CB24CF547076880A2178E33E223682EB86763D8",
+  "crc32": "42D9E89C",
+  "mtime": "2025-10-04 15:10:20",
+  "is_zip": true,
+  "entries": 32837,
+  "first_entries": [
+   "publish/",
+   "publish/MabinogiCashShop.exe",
+   "publish/Microsoft.Data.SqlClient.SNI.dll"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "sqlbak最后备份.zip",
+  "bytes": 37561018,
+  "sha256": "63FC8F0D3A65B799BF19FAA03CC0EF5C57A7CFE1843CF556475A151837634A1C",
+  "crc32": "E7B5BB77",
+  "mtime": "2025-08-31 04:50:36",
+  "is_zip": true,
+  "entries": 15,
+  "first_entries": [
+   "sqlbak/",
+   "sqlbak/AdminDB",
+   "sqlbak/Memo"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "sqlbak空数据库.zip",
+  "bytes": 16534444,
+  "sha256": "F734DF4F1DBC317DBD18E98B256A92C006E4C23EB41821AB73C8BF4FFAB87E34",
+  "crc32": "9174CEF3",
+  "mtime": "2025-08-31 04:50:20",
+  "is_zip": true,
+  "entries": 15,
+  "first_entries": [
+   "sqlbak空数据库/",
+   "sqlbak空数据库/AdminDB",
+   "sqlbak空数据库/Memo"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "wwwroot.zip",
+  "bytes": 61922171,
+  "sha256": "18E4D330CB72BFCC896229B9FA90C84E9C9E218E9BE9B0F07E5251170F5DEE6D",
+  "crc32": "FBD05F0C",
+  "mtime": "2025-09-01 12:11:00",
+  "is_zip": true,
+  "entries": 2924,
+  "first_entries": [
+   "wwwroot/",
+   "wwwroot/web/",
+   "wwwroot/web/App_Browsers/"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "wwwroot1.zip",
+  "bytes": 62188557,
+  "sha256": "96380A264AF880E917D589BF1A3BDC5A0B52E65F147D84DB3425B0EC5BC94C17",
+  "crc32": "FDE13878",
+  "mtime": "2025-09-21 10:05:29",
+  "is_zip": true,
+  "entries": 2933,
+  "first_entries": [
+   "wwwroot/",
+   "wwwroot/web/",
+   "wwwroot/web/App_Browsers/"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "充值系统源码.zip",
+  "bytes": 5777642,
+  "sha256": "8D12AA59068841E61FB204F4339F5702707CCD2356A8699A375B214D788C259D",
+  "crc32": "11C5C106",
+  "mtime": "2025-08-27 18:43:20",
+  "is_zip": true,
+  "entries": 176,
+  "first_entries": [
+   "充值系统源码/",
+   "充值系统源码/.vs/",
+   "充值系统源码/.vs/MabinogiRechargeSystem/"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "排行榜服务器代码.zip",
+  "bytes": 14208228,
+  "sha256": "A9E8588D131E23BDB44E8CEE53C2B5DABACC7637769C737F6E1C55C93EDC8056",
+  "crc32": "05D464D5",
+  "mtime": "2025-08-27 22:45:02",
+  "is_zip": true,
+  "entries": 491,
+  "first_entries": [
+   "排行榜服务器代码/",
+   "排行榜服务器代码/.vs/",
+   "排行榜服务器代码/.vs/MabinogiRankingWeb/"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ },
+ {
+  "name": "新版登录器和源码 仿官方样式.zip",
+  "bytes": 26204968,
+  "sha256": "55949600C7FAB4126EE6AEF1BB7204C1EDEF15A31F10755A7DC3524BC27B8AE8",
+  "crc32": "F36F8079",
+  "mtime": "2025-08-28 21:54:40",
+  "is_zip": true,
+  "entries": 349,
+  "first_entries": [
+   "新版登录器和源码 仿官方样式/",
+   "新版登录器和源码 仿官方样式/.vs/",
+   "新版登录器和源码 仿官方样式/.vs/GameLauncher/"
+  ],
+  "testzip": "OK",
+  "archive_comment": ""
+ }
+]
