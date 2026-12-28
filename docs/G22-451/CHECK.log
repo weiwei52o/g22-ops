@@ -186,3 +186,39 @@ PASS  SQL 服务仍 Running                                      state=Running
 PASS  游戏进程未被本轮启动(0)                                        count=0
 --------------------------------------------------------------
 RESULT  PASS=49  FAIL=0  exit=0
+==============================================================
+G22-451 SELFCHECK  2026-12-28 21:47:28
+==============================================================
+PASS  SHA256SUMS 逐项 MATCH                                checked=20 bad=
+PASS  E04 目录 Everyone=868                                =868
+PASS  E04 文件 Everyone=25450                              =25450
+PASS  E04 应用池显式目录=32                                     =32
+PASS  ACL_INVENTORY 聚合行与 E04 同数                          868 个目录 / 25450 个文件
+PASS  抽样 ACL 一致: .\GameServer64_ch1\data\db              live AU=True row AU=True
+PASS  抽样 ACL 一致: .\_logs                                 live AU=True row AU=True
+PASS  抽样 ACL 一致: .\wwwroot                               live AU=True row AU=True
+PASS  抽样 ACL 一致: .\LoginServer64\BLOG                    live AU=True row AU=True
+PASS  保护哈希二次 MATCH: 01_当前项目状态.md                         
+PASS  保护哈希二次 MATCH: G20魔改知识档案.md                         
+PASS  保护哈希二次 MATCH: ledger_guard.ps1                     
+PASS  保护哈希二次 MATCH: ledger_snapshot.ps1                  
+PASS  保护哈希二次 MATCH: ledger_write.ps1                     
+PASS  入仓 docs/G22-451 与本地一致                              compared=29 mismatch=
+PASS  HEAD = origin/main                                 b5b9f7d vs b5b9f7d
+PASS  HEAD = github/main                                 b5b9f7d vs b5b9f7d
+PASS  工作区无 G22-451 未提交改动                                 dirty=
+--------------------------------------------------------------
+SELFCHECK RESULT  PASS=18  FAIL=0  exit=0
+
+==============================================================
+GIT RECEIPT  2026-12-28
+==============================================================
+仓库        : D:\G22_CENTER\04_Repository\g22-ops
+交付提交链  : ed3ef71 (docs/G22-451 交付) -> 59fe840 (补 CHECK.log) -> b5b9f7d (回填提交回执 + 重算 SHA256SUMS)
+回执基准    : b5b9f7d39947e085991814953149186ea3be6e4b
+三端一致    : HEAD = origin/main = github/main = b5b9f7d
+              （origin = http://192.168.1.2:3000/wenwen/g22-ops.git；github = weiwei52o/g22-ops.git；GitHub refs/heads/main 实测 b5b9f7d）
+双检        : check.ps1 PASS=49 FAIL=0 exit=0 ；selfcheck.ps1 PASS=18 FAIL=0 exit=0
+说明        : 本条回执自身所在提交（C3）不写入自身哈希，其一致性由 HEAD = origin/main = github/main 断言；
+              未使用 force、未改写历史；.log 需 git add -f。
+生产状态    : Production 零写入、零启停、零 BAT 执行；ACL 未变更（AreAccessRulesProtected 仍 False）。
