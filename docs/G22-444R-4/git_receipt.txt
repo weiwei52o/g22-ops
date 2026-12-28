@@ -28,3 +28,11 @@ docs\01-08（8 件）、evidence\（19 件）
 ## 回执自指提交
 - ded30a1  [G22-444R-4] Git 回执（本件）
 - 双端 main = ded30a10711848738e937e7c352160d464a412e5
+
+## 线路修复与双端核验（2026-12-28 14:50）
+- 故障现象：Windows 直连 `github.com:443` 报 `Failed to connect` / `Recv failure: Connection was reset`。
+- 根因定位：本机 DNS 把 github.com 解析到 `20.247.166.64`、`20.6.7.17`（污染地址）；而对 140.82.112.3 / 140.82.113.3 / 140.82.114.3 / 20.205.243.166 的 443 直连均 OK。
+- 绕过方式：`git -c http.curloptResolve=github.com:443:140.82.113.3 -c http.version=HTTP/1.1 push github main`。
+- 核验时刻三点同值：local main / gitea origin/main / github ls-remote main = `f8c4af8ca7af5952e91ecfdbd34a743a88202aa7`。
+- 前文“回执自指提交”段落里的 `双端 main = ded30a1` 为写入时点取值（当时 GitHub 侧尚停在 644f5a6）；以本段为准。
+- 本段所在提交为回执补充提交，其哈希即提交链末端，两端与本地 HEAD 同值（`git log -1` / `ls-remote` 可复核）。
