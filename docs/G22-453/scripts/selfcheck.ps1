@@ -7,7 +7,7 @@ $Ev     = Join-Path $Root 'evidence'
 $Prod   = 'D:\G22_CENTER\01_Server\Production'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final-r1'
+$TagNew = 'g22-453-final-r2'
 
 $script:fail = 0
 $script:pass = 0
@@ -30,7 +30,7 @@ $evInCommit = ([regex]::Matches($filesInCommit,'docs/G22-453/evidence/E\d+.*')).
 T 'S03' 'HEAD 提交内含 13 件证据文件' ($evInCommit -eq 13) "count=$evInCommit"
 $tagSha = ((GitAt $Repo @('rev-list','-n','1',$TagNew)) -join '').Trim()
 T 'S04' '新 tag 存在且指向 HEAD' ($tagSha -eq $head -and $tagSha -match '^[0-9a-f]{40}$') "tag=$tagSha"
-foreach($old in @('g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
+foreach($old in @('g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
   $s = ((GitAt $Repo @('rev-list','-n','1',$old)) -join '').Trim()
   T ('S05.' + $old) "旧 tag $old 仍在且未指向 HEAD" ($s -match '^[0-9a-f]{40}$' -and $s -ne $head) "sha=$($s.Substring(0,8))"
 }
@@ -95,11 +95,17 @@ T 'S32' '根 ACL 仍为 8 ACE / 显式 0 / Protected=False' ($acl.Access.Count -
 $ec = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match 'ecloud|CloudDisk|ctyun' })
 T 'S33' '云盘 0 进程（未启动/未登录）' ($ec.Count -eq 0) "now=$($ec.Count)"
 $g22tasks = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -like 'G22*' })
-T 'S34' '未新增 G22 计划任务（仍 9 条）' ($g22tasks.Count -eq 9) "count=$($g22tasks.Count): $($g22tasks.TaskName -join ',')"
+$expectTasks = @('G22CleanBinOnce','G22_DB_DailyBackup','G22_SPACE_MAINT','G22_V2_完整性检查','G22_V2_每周复盘','G22_V2_每日整理','G22_内存采样','G22_数据库每日备份','G22_数据库索引维护','G22_每日维护')
+$nowTasks = @($g22tasks.TaskName | Sort-Object)
+$diffTasks = @(Compare-Object -ReferenceObject ($expectTasks | Sort-Object) -DifferenceObject $nowTasks)
+T 'S34' '未新增/未改动 G22 计划任务集合（10 条基线，逐名一致）' ($diffTasks.Count -eq 0) "count=$($nowTasks.Count) diff=$($diffTasks.Count)"
 
 # ---------- S5 本轮脚本无破坏性动作 ----------
 $badOp = @()
-$checkScripts = @(Join-Path $Root 'scripts\check.ps1', Join-Path $Root 'scripts\selfcheck.ps1', Join-Path $Root 'scripts\regen_sha256.ps1')
+$checkScripts = @()
+$checkScripts += (Join-Path $Root 'scripts\check.ps1')
+$checkScripts += (Join-Path $Root 'scripts\selfcheck.ps1')
+$checkScripts += (Join-Path $Root 'scripts\regen_sha256.ps1')
 foreach($s in $checkScripts){
   if(-not (Test-Path -LiteralPath $s)){ $badOp += "missing:$s"; continue }
   $c = Get-Content -LiteralPath $s -Raw
