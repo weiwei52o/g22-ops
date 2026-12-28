@@ -21,7 +21,7 @@
 - 仓库工作副本：`D:\G22_CENTER\04_Repository\g22-ops`（branch `main`，remote `origin` = `http://192.168.1.2:3000/wenwen/g22-ops.git`，Gitea **Private**）。
 - GitHub 镜像：`https://github.com/weiwei52o/g22-ops.git`（**Public 只读镜像**），以 `github` 远程推送，未使用 `--force`。
 - 提交前基线：`18fa2e5`（Gitea 与 GitHub 两端一致）。
-- 本轮提交 **A = `d67e523f7e7a99cb031a3913fde74a4a7df72053`**（443 材料 + 443R 主体材料，37 件 / 183,850 B）；提交 **B = 本报告定稿 + P0 文档 + 回执**（SHA 见仓库 `COMMIT_RECEIPT.md`）。
+- 本轮提交 **A = `d67e523f7e7a99cb031a3913fde74a4a7df72053`**（443 材料 + 443R 主体材料，37 件 / 183,850 B）；提交 **B = `ee0d048bfabc19162530e9b0f1c9f4207fb1e756`**（本报告定稿 + P0 文档 + 回执 + 门禁脚本与清单）。
 - 两端 `main` 实测同提交：`git ls-remote` 两侧均为 `d67e523`；本地无 GitHub 凭据（`fatal: unable to get password from user`），GitHub 侧由 Gitea push mirror 自动同步，**未使用 force**。
 - 对应 SHA、两端文件清单与逐文件 SHA256 记在：
   - 仓库内 `docs/G22-443R/COMMIT_RECEIPT.md`（含 Gitea/GitHub 两端 SHA 与同步核验结果）
