@@ -198,4 +198,10 @@ Users           GENERIC_READ+EXECUTE  (OI)(CI)/InheritOnly
 
 - 仓库：`D:\G22_CENTER\04_Repository\g22-ops`（Gitea Private 权威 / GitHub Public 只读镜像）
 - 提交内容：`docs/G22-451/`（本目录全部交付件）
-- 提交哈希与三端一致性：见本文件末尾追加段（`CHECK.log` 复跑后回填）
+- 交付提交（Gitea Private `origin/main`）：`ed3ef71` → `59fe840`（后者补入 `CHECK.log`，`.gitignore` 需 `-f`）
+- GitHub Public 只读镜像：同步至 `59fe840`（`api.github.com/repos/weiwei52o/g22-ops/commits/main` 实测 `59fe840`，`raw.githubusercontent.com/.../59fe840/docs/G22-451/REPORT.md` 可读）
+- 三端一致性（`selfcheck.ps1` 实测）：`HEAD = origin/main = github/main = 59fe840`
+- 双检：`check.ps1` **PASS=49 / FAIL=0 / exit 0**；`selfcheck.ps1` **PASS=18 / FAIL=0 / exit 0**
+- 本文件写入提交回执后，另有一次"回执提交"（仅 `REPORT.md`/`SHA256SUMS.txt`/`CHECK.log`），其哈希记录在 `CHECK.log` 的 `GIT RECEIPT` 段；`docs/G22-451` 与本地逐文件一致由 `selfcheck` 断言
+- 回执提交链查询：`git -C D:\G22_CENTER\04_Repository\g22-ops log --oneline -- docs/G22-451`
+- 未使用 `force`、未改写既有提交历史；Gitea Private 权威 / GitHub Public 只读镜像的分工保持不变
