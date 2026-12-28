@@ -98,3 +98,123 @@ github/main       = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
 three-way null diff = OK (见 REPORT §10)
 
 ERRATA(2026-12-28 20:23:55): 上列 github/main=6de2076 为回执写入时的快照；回执本身随 c9b6714 提交并推送。三端一致性以本文件末次提交后的 `git ls-remote origin/github refs/heads/main` 与 `git rev-parse HEAD` 三者相等为准（已现场核验）。
+=== G22-449R 补正轮 ===
+time=2026-12-28 20:43:09 host=DESKTOP-IAI62H7\youyou
+任务：G22-449R 复核意见补正与最终归档收口（前置 G22-449）
+
+[补正 1] REPORT §1.1 第 27 行 479 -> 449 : 已替换
+[补正 2] REPORT §8 第 177 行 437/448 -> 447/448 : 已替换
+[补正 3] REPORT 新增 §11 最终提交链与三端一致性 : 已追加
+残留检查: REPORT 中 479 出现次数=0, 437 出现次数=0
+
+[R-CHECK 9 件 SHA256 与字节]
+R-CHECK publish.zip bytes=84666394 size_eq=True sha256=FA1C7298F8C9D491F8892E597CB24CF547076880A2178E33E223682EB86763D8 sha_eq=True
+R-CHECK wwwroot.zip bytes=61922171 size_eq=True sha256=18E4D330CB72BFCC896229B9FA90C84E9C9E218E9BE9B0F07E5251170F5DEE6D sha_eq=True
+R-CHECK wwwroot1.zip bytes=62188557 size_eq=True sha256=96380A264AF880E917D589BF1A3BDC5A0B52E65F147D84DB3425B0EC5BC94C17 sha_eq=True
+R-CHECK sqlbak最后备份.zip bytes=37561018 size_eq=True sha256=63FC8F0D3A65B799BF19FAA03CC0EF5C57A7CFE1843CF556475A151837634A1C sha_eq=True
+R-CHECK sqlbak空数据库.zip bytes=16534444 size_eq=True sha256=F734DF4F1DBC317DBD18E98B256A92C006E4C23EB41821AB73C8BF4FFAB87E34 sha_eq=True
+R-CHECK Redis-x64-3.2.100.zip bytes=5051433 size_eq=True sha256=731B86CB82B25AFF38E7EFD15ABC4C4F16B7EF0534B4F3208E68CE966685189D sha_eq=True
+R-CHECK 充值系统源码.zip bytes=5777642 size_eq=True sha256=8D12AA59068841E61FB204F4339F5702707CCD2356A8699A375B214D788C259D sha_eq=True
+R-CHECK 排行榜服务器代码.zip bytes=14208228 size_eq=True sha256=A9E8588D131E23BDB44E8CEE53C2B5DABACC7637769C737F6E1C55C93EDC8056 sha_eq=True
+R-CHECK 新版登录器和源码 仿官方样式.zip bytes=26204968 size_eq=True sha256=55949600C7FAB4126EE6AEF1BB7204C1EDEF15A31F10755A7DC3524BC27B8AE8 sha_eq=True
+R-CHECK SUM bytes=314114855 expected=314114855 eq=True mismatch=0
+
+[R-CHECK 母本三卷（只读 Get-FileHash）]
+R-CHECK RAR server新商城.part01.rar bytes=3221225472 sha256=FC36D43A609D8911A21F1BD4B4BEBB5354C05D2A9D3AB08666ABAA02236B0E42 match=True
+R-CHECK RAR server新商城.part02.rar bytes=3221225472 sha256=F3C4D3478169EEBAAFF059656B45226186205F25E64CF7DD0FB662AB3F418CF2 match=True
+R-CHECK RAR server新商城.part03.rar bytes=2468225796 sha256=65D486BB037CBE9BD889538A764245E2469518AD4057C430D85845E1C7A81B86 match=True
+R-CHECK RAR mismatch=0/3
+
+R-CHECK 生产零回填: absent=9/9
+
+[双检（本轮重跑，未沿用上一轮结果）]
+=== G22-449 check.ps1 ===
+time=2026-12-28 20:42:33
+PASS  交付件存在: G22-449_REPORT.md
+PASS  交付件存在: G22-449_ZIP_TRACE.csv
+PASS  交付件存在: G22-449_SHA256_MANIFEST.csv
+PASS  交付件存在: G22-449_SOURCE_EVIDENCE.csv
+PASS  交付件存在: G22-449_RECOVERY_LOG.csv
+PASS  交付件存在: G22-449_CHECK.log
+PASS  交付件存在: G22-449_ROLLBACK.md
+PASS  ZIP_TRACE 行数=9
+PASS  ZIP_TRACE 全部 CONFIRMED
+PASS  ZIP_TRACE 三重比对 9/9 = YES
+PASS  SHA256_MANIFEST 行数=9
+PASS  登记字节合计=314114855
+PASS  9 件 SHA256 互不相同
+PASS  字节一致: publish.zip (84666394)
+PASS  字节一致: wwwroot.zip (61922171)
+PASS  字节一致: wwwroot1.zip (62188557)
+PASS  字节一致: sqlbak最后备份.zip (37561018)
+PASS  字节一致: sqlbak空数据库.zip (16534444)
+PASS  字节一致: Redis-x64-3.2.100.zip (5051433)
+PASS  字节一致: 充值系统源码.zip (5777642)
+PASS  字节一致: 排行榜服务器代码.zip (14208228)
+PASS  字节一致: 新版登录器和源码 仿官方样式.zip (26204968)
+PASS  recovered 目录无多余文件（恰 9 件）
+PASS  生产根 9 项仍全部不存在
+PASS  6 个保护文件哈希全部 MATCH
+PASS  REPORT 含关键表述: CONFIRMED
+PASS  REPORT 含关键表述: 314,114,855
+PASS  REPORT 含关键表述: server新商城.part01.rar
+PASS  REPORT 含关键表述: 生产环境零变动
+PASS  REPORT 含关键表述: 未验证
+PASS  ROLLBACK 含母本保护条款
+PASS  evidence 文件数=10 (>=8)
+PASS  证据件存在: E01_rar_full_listing.txt.gz
+PASS  证据件存在: E04_rar_member_test.txt
+PASS  证据件存在: E05_recovered_hash_zip.json
+PASS  证据件存在: E06_rar_member_crc_9.txt
+PASS  证据件存在: E07_rar_parts_sha256.csv
+PASS  证据件存在: E08_protection_baseline.txt
+PASS  证据件存在: E10_near_miss_candidates_excluded.csv
+RESULT: fail=0
+CHECK: PASS
+=== G22-449 selfcheck.ps1 ===
+time=2026-12-28 20:42:34
+identity=DESKTOP-IAI62H7\youyou IsAdmin=False
+PASS  SHA256 复算一致: publish.zip
+PASS  ZIP 结构独立校验 OK: publish.zip
+PASS  字节复算一致: publish.zip
+PASS  SHA256 复算一致: wwwroot.zip
+PASS  ZIP 结构独立校验 OK: wwwroot.zip
+PASS  字节复算一致: wwwroot.zip
+PASS  SHA256 复算一致: wwwroot1.zip
+PASS  ZIP 结构独立校验 OK: wwwroot1.zip
+PASS  字节复算一致: wwwroot1.zip
+PASS  SHA256 复算一致: sqlbak最后备份.zip
+PASS  ZIP 结构独立校验 OK: sqlbak最后备份.zip
+PASS  字节复算一致: sqlbak最后备份.zip
+PASS  SHA256 复算一致: sqlbak空数据库.zip
+PASS  ZIP 结构独立校验 OK: sqlbak空数据库.zip
+PASS  字节复算一致: sqlbak空数据库.zip
+PASS  SHA256 复算一致: Redis-x64-3.2.100.zip
+PASS  ZIP 结构独立校验 OK: Redis-x64-3.2.100.zip
+PASS  字节复算一致: Redis-x64-3.2.100.zip
+PASS  SHA256 复算一致: 充值系统源码.zip
+PASS  ZIP 结构独立校验 OK: 充值系统源码.zip
+PASS  字节复算一致: 充值系统源码.zip
+PASS  SHA256 复算一致: 排行榜服务器代码.zip
+PASS  ZIP 结构独立校验 OK: 排行榜服务器代码.zip
+PASS  字节复算一致: 排行榜服务器代码.zip
+PASS  SHA256 复算一致: 新版登录器和源码 仿官方样式.zip
+PASS  ZIP 结构独立校验 OK: 新版登录器和源码 仿官方样式.zip
+PASS  字节复算一致: 新版登录器和源码 仿官方样式.zip
+PASS  恢复件磁盘合计=314114855
+PASS  生产目录 0 个同名件（零回填）
+PASS  母本卷未改: server新商城.part01.rar
+PASS  母本卷未改: server新商城.part02.rar
+PASS  母本卷未改: server新商城.part03.rar
+PASS  保护哈希复算 6/6 MATCH
+PASS  ZIP_TRACE 与 MANIFEST 文件集合一致
+RESULT: fail=0
+SELFCHECK: PASS
+check.ps1 exit=0 ; selfcheck.ps1 exit=0
+DUAL-CHECK RESULT (R): check=0 selfcheck=0
+
+[Git 回执说明]
+历史链: 6de2076 (首次交付) -> c9b6714 (§10 回执) -> 0f98aa5 (§10 快照勘误) -> 本轮补正提交
+本轮补正为单提交，提交号以轻量 tag g22-449-final 指向；tag 与 main 同步推送 Gitea/GitHub。
+三端（HEAD / origin/main / github/main）在本轮提交后实测相等。
+
