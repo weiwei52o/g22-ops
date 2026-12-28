@@ -1,0 +1,6 @@
+"Script","Bytes","Class","Reason","Guarded","ReadCalls","WriteCalls","Hits"
+"D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_guard.ps1","8786","可保留","文件内提供/使用 Read-GuardText3 守卫读取","True","17","8","38/73/97/98/104/123"
+"D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_snapshot.ps1","9122","必须迁移","存在直接写入正式台账/事件/登记（写调用 5 处），需改走 txn_lib/write 通道","False","18","5","170/180"
+"D:\G22_CENTER\05_Tools\Scripts\_tools\ledger_write.ps1","2741","必须迁移","存在直接写入正式台账/事件/登记（写调用 2 处），需改走 txn_lib/write 通道","False","4","2","44"
+"D:\G22_CENTER\05_Tools\Scripts\_tools\space_maint.ps1","8528","必须迁移","存在直接写入正式台账/事件/登记（写调用 7 处），需改走 txn_lib/write 通道","False","6","7","153"
+"C:\Users\youyou\AppData\Local\Doubao\User Data\Profile 3\.doubao\agent_mode\workspace\.user_skills\g22-permanent-memory\scripts\mem.ps1","74233","必须迁移","存在直接写入正式台账/事件/登记（写调用 10 处），需改走 txn_lib/write 通道","False","83","10","44/58/59/63/101/153"

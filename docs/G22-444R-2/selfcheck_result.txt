@@ -1,0 +1,10 @@
+SELFCHECK ASSERTIONS=8 FAIL=0
+PASS  sums:count>0  expected=True actual=True
+PASS  sums:mismatch  expected=0 actual=0
+PASS  manifest:set-equal  expected=0 actual=0
+PASS  manifest:duplicates  expected=0 actual=0
+PASS  check:fail0  expected=True actual=True
+PASS  check:pass  expected=True actual=True
+PASS  sandbox:exists  expected=True actual=True
+PASS  sandbox:not-in-production  expected=True actual=True
+SELFCHECK: PASS
