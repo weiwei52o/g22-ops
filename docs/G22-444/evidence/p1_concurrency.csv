@@ -1,0 +1,8 @@
+"Id","Scenario","Expect","Observed","Pass","Note"
+"P1-T1","原算法（只扫 events、无锁）3 进程并发","对照组：出现重复编号（证明缺陷真实存在）","ids=CHG-20261228-006,CHG-20261228-006,CHG-20261228-006 dup=1 eventsDelta=3","True","对照组，非修复目标"
+"P1-T2","修复算法 3 进程并发取号写事件","编号互不相同、事件净增 3、无 RESERVED 滞留","ids=CHG-20261228-007,CHG-20261228-006,CHG-20261228-008 dup=0 eventsDelta=3 orphan=0","True",""
+"P1-T3","修复算法 10 进程并发","编号互不相同、事件净增 10、无 RESERVED 滞留","dup=0 eventsDelta=10 orphan=0 sample=ID CHG-20261228-006 ID CHG-20261228-013 ID CHG-20261228-007","True",""
+"P1-T4","修复算法 3 轮 × 10 进程压力（共 30 次）","编号互不相同、事件净增 30、无 RESERVED 滞留","dup=0 eventsDelta=30 orphan=0","True",""
+"P1-T5","两个进程""占号成功但事件丢失""后再取一号","两条 RESERVED 被判 LOST-RESERVATION、新号不与孤儿号冲突、新号可用","orphans=CHG-20261228-006,CHG-20261228-007 verdicts=LOST-RESERVATION,LOST-RESERVATION newId=CHG-20261228-008","True",""
+"P1-T6","取号后首次写事件失败、重试一次成功","同一编号重试成功、事件只落 1 条、无 RESERVED 滞留","childSaid=ID CHG-20261228-006 attempts=2 eventsDelta=1 orphan=0","True",""
+"P1-T7","另一进程持有取号锁 20s，子进程用 3s 超时取号","明确抛超时（exit=3）、不产生新编号、不降级无锁","childSaid=TIMEOUT IDALLOC: 取号锁等待超时（3000ms）：D:\G22_CENTER\07_Deploy\G22-444\sandbox\p1\T7 exit=3 elapsedMs=3329 newIds=-10","True","stronger claim: 只验证""未取到号""，未验证无锁降级写"

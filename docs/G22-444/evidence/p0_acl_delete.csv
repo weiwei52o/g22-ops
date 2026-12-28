@@ -1,0 +1,3 @@
+"Case","Mask","RmItem","ExistsAfterRm","IODelete","ExistsAfterIO","RenameAway"
+"none","0x","OK","False","OK","False","FAIL(FileNotFoundException: Could not find file 'D:\G22_CENTER\07_Deploy\G22-444\sandbox\del\none\target.md'.)"
+"D","0x10000","FAIL(UnauthorizedAccessException: Access to the path 'D:\G22_CENTER\07_Deploy\G22-444\sandbox\del\D\target.md' is denied.)","True","FAIL(UnauthorizedAccessException: Access to the path 'D:\G22_CENTER\07_Deploy\G22-444\sandbox\del\D\target.md' is denied.)","True","FAIL(UnauthorizedAccessException: Access to the path is denied.)"

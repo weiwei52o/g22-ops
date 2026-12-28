@@ -1,0 +1,25 @@
+[A01] PASS   9 份文档齐备 missing=
+[A02] PASS   证据行数 p0_faultinjection.csv rows=7 expect=7
+[A02] PASS   证据行数 p0_acl_matrix.csv rows=5 expect=5
+[A02] PASS   证据行数 p1_concurrency.csv rows=7 expect=7
+[A02] PASS   证据行数 p2_guardtmp.csv rows=8 expect=8
+[A02] PASS   证据行数 p0_acl_delete.csv rows=2 expect=2
+[A03] PASS   故障注入 7 项全部 Pass=True count=7 bad=
+[A04] PASS   并发 7 项全部 Pass=True count=7 bad=
+[A05] PASS   对照组 P1-T1 确实撞号（缺陷真实存在） ids=CHG-20261228-006,CHG-20261228-006,CHG-20261228-006 dup=1 eventsDelta=3
+[A06] PASS   8 个 guardtmp 全部 COMPLETE-SAME-AS-TARGET count=8 bad=
+[B01] PASS   生产哈希钉 01_当前项目状态.md bytes=751193 hash=8E1433EA23B6…
+[B02] PASS   生产哈希钉 G20魔改知识档案.md bytes=2414466 hash=001794211305…
+[B03] PASS   生产哈希钉 events.jsonl bytes=4338858 hash=75C0E7DC1F2C…
+[B04] PASS   生产哈希钉 ledger_guard.ps1 bytes=8786 hash=38AA6F43C657…
+[B05] PASS   生产哈希钉 ledger_snapshot.ps1 bytes=9122 hash=2C1990F8F3CE…
+[B06] PASS   生产哈希钉 ledger_write.ps1 bytes=2741 hash=F0683B945969…
+[C01] PASS   guardtmp 仍为 8 个且总量 7,774,745 B count=8 bytes=7774745
+[C02] PASS   03_Project_Memory 仍含 (DENY)(D,DC) 
+[C03] PASS   g20s2\docs 仍含 (DENY)(D,DC) 
+[C04] PASS   无游戏服务进程（本轮零启停） procs=
+[D01] PASS   guard_v2 存在代际发布与提交标记 
+[D02] PASS   guard_v2 不把就地截断写作为成功路径 
+[D03] PASS   id_alloc 有互斥+占号+共享读写 
+[E01] PASS   MANIFEST.csv 与 SHA256SUMS.txt 存在 
+---- G22-444 check：FAIL=0 / 共 24 条 ----

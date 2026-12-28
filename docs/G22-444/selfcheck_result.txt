@@ -1,0 +1,5 @@
+[F01] PASS   SHA256SUMS 逐条与磁盘一致 entries=28 bad=
+[F02] PASS   MANIFEST 与磁盘文件集合完全一致 disk=28 man=28 missing= extra=
+[F03] PASS   check_result.txt 存在且 FAIL=0 
+[F04] PASS   sandbox\p0 与 sandbox\p1 现场仍在 
+---- G22-444 selfcheck：FAIL=0 / 共 4 条 ----
