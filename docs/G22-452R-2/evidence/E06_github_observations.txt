@@ -1,0 +1,19 @@
+G22-452R-3 证据 E06：GitHub 侧观测（含匿名 API 限流情况）
+
+== 推送 ==
+2026-12-29  push origin main                         : c283373..0eff7e6  main -> main              （成功）
+2026-12-29  push origin refs/tags/g22-452-final-r3    : [new tag] g22-452-final-r3               （成功）
+2026-12-29  push github main（首次）                   : Recv failure: Connection was reset      （失败，未用 force）
+2026-12-29  push github main（重试 140.82.114.3）       : c283373..0eff7e6  main -> main              （成功）
+2026-12-29  push github refs/tags/g22-452-final-r3     : [new tag] g22-452-final-r3               （成功）
+
+== GitHub REST API（匿名）读数 ==
+GET /repos/weiwei52o/g22-ops/git/ref/heads/main            -> c283373095374a115446d4c85d98dd5a34e56c5e（推送前）
+GET /repos/weiwei52o/g22-ops/git/ref/tags/g22-452-final-r3 -> 0eff7e6eb50f9804c77bbc83f72cf40399f63cd6（tag 推送后）
+GET /repos/weiwei52o/g22-ops/git/ref/heads/main            -> 0eff7e6eb50f9804c77bbc83f72cf40399f63cd6（main 推送成功后）
+GET /repos/weiwei52o/g22-ops/git/ref/heads/main            -> 403 rate limit exceeded（之后连续调用触发匿名配额上限）
+
+== 说明 ==
+- 上表 API 读数为真实返回，未改写；随后出现的 404/403 是匿名配额与读缓存所致，已在 CHECK.log 的失败段中原样保留。
+- API 限流期间改用 git 协议 ls-remote 直读远端引用作为独立旁证（不消耗 API 配额），见 E07。
+- 未使用任何 token、未提权、未 force。

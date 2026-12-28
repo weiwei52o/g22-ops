@@ -1,5 +1,5 @@
 # G22-452R-2 verify_posttag.ps1 —— R2 提交+tag 推送后的四路终态复核
-param([string]$TagName='g22-452-final-r3',[switch]$NoLog)
+param([string]$TagName='g22-452-final-r3',[string]$GhIp='140.82.112.3',[switch]$NoLog)
 $ErrorActionPreference = 'Continue'
 $Root = Split-Path -Parent $PSScriptRoot
 $Repo = 'D:\G22_CENTER\04_Repository\g22-ops'
@@ -11,14 +11,14 @@ $R = New-Object System.Collections.Generic.List[object]
 function Add-Result([string]$n,[bool]$ok,[string]$d){ $R.Add([pscustomobject]@{ Name=$n; Ok=$ok; Detail=$d }) }
 
 $head = (& $Git -C $Repo rev-parse HEAD).Trim()
-$r2   = (& $Git -C $Repo rev-parse "^{commit}").Trim()
+$r2   = (& $Git -C $Repo rev-parse "$TagName^{commit}").Trim()
 $r1   = (& $Git -C $Repo rev-parse 'g22-452-final-r1^{commit}').Trim()
 $r0   = (& $Git -C $Repo rev-parse 'g22-452-final^{commit}').Trim()
 
 $om = (& $Git -C $Repo ls-remote origin refs/heads/main).Split("`t")[0]
-$gm = (& $Git -C $Repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.114.3 ls-remote github refs/heads/main).Split("`t")[0]
-$ot = (& $Git -C $Repo ls-remote origin "refs/tags/").Split("`t")[0]
-$gt = (& $Git -C $Repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.114.3 ls-remote github "refs/tags/").Split("`t")[0]
+$gm = (& $Git -C $Repo -c http.version=HTTP/1.1 -c ("http.curloptResolve=github.com:443:" + $GhIp) ls-remote github refs/heads/main).Split("`t")[0]
+$ot = (& $Git -C $Repo ls-remote origin "refs/tags/$TagName").Split("`t")[0]
+$gt = (& $Git -C $Repo -c http.version=HTTP/1.1 -c ("http.curloptResolve=github.com:443:" + $GhIp) ls-remote github "refs/tags/$TagName").Split("`t")[0]
 
 Add-Result "tag $TagName = HEAD" ($r2 -eq $head) "r2=$r2 HEAD=$head"
 Add-Result "HEAD = origin/main（Gitea）" ($head -eq $om) "origin=$om"

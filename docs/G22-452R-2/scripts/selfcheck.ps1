@@ -1,5 +1,5 @@
 # G22-452R-2 selfcheck.ps1 —— 独立复算（不采信 check 结论）
-param([string]$TagName='g22-452-final-r3',[switch]$NoLog,[switch]$PreTag)
+param([string]$TagName='g22-452-final-r3',[string]$GhIp='140.82.112.3',[switch]$NoLog,[switch]$PreTag)
 $ErrorActionPreference = 'Continue'
 $Root = Split-Path -Parent $PSScriptRoot
 $P452 = 'D:\G22_CENTER\07_Deploy\G22-452'
@@ -75,13 +75,13 @@ if($PreTag){
 
 # 7 远端
 $om = (& $Git -C $Repo ls-remote origin refs/heads/main).Split("`t")[0]
-$gm = (& $Git -C $Repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.114.3 ls-remote github refs/heads/main).Split("`t")[0]
+$gm = (& $Git -C $Repo -c http.version=HTTP/1.1 -c ("http.curloptResolve=github.com:443:" + $GhIp) ls-remote github refs/heads/main).Split("`t")[0]
 if($PreTag){
   Add-Result "PRE-TAG：HEAD = origin/main" ($head -eq $om) "HEAD=$head origin=$om"
   Add-Result "PRE-TAG：HEAD = github/main" ($head -eq $gm) "HEAD=$head github=$gm"
 } else {
-  $ot = (& $Git -C $Repo ls-remote origin "refs/tags/").Split("`t")[0]
-  $gt = (& $Git -C $Repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.114.3 ls-remote github "refs/tags/").Split("`t")[0]
+  $ot = (& $Git -C $Repo ls-remote origin "refs/tags/$TagName").Split("`t")[0]
+  $gt = (& $Git -C $Repo -c http.version=HTTP/1.1 -c ("http.curloptResolve=github.com:443:" + $GhIp) ls-remote github "refs/tags/$TagName").Split("`t")[0]
   Add-Result "三端 main 一致" (($head -eq $om) -and ($head -eq $gm)) "HEAD=$head origin=$om github=$gm"
   Add-Result "双端 tag r2 = HEAD" (($ot -eq $head) -and ($gt -eq $head)) "origin=$ot github=$gt"
 }

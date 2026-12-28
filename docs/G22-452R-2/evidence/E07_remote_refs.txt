@@ -1,0 +1,20 @@
+G22-452R-3 证据 E07：远端引用直读（git 协议 ls-remote，不消耗 API 配额）
+
+== Gitea（origin）==
+  refs/heads/main                  -> 0eff7e6eb50f9804c77bbc83f72cf40399f63cd6 refs/heads/main
+  refs/tags/g22-452-final          -> ed2b067183ccf69538bfb55b0adf412f5bafc2f7 refs/tags/g22-452-final
+  refs/tags/g22-452-final-r1       -> 99264b73b9d666a16d9a60faf004662c9fee00b5 refs/tags/g22-452-final-r1
+  refs/tags/g22-452-final-r2       -> c283373095374a115446d4c85d98dd5a34e56c5e refs/tags/g22-452-final-r2
+  refs/tags/g22-452-final-r3       -> 0eff7e6eb50f9804c77bbc83f72cf40399f63cd6 refs/tags/g22-452-final-r3
+
+== GitHub（HTTP/1.1 + curloptResolve）==
+  [ip 140.82.114.3] 失败：fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21090 ms: Could not connect to server
+  [ip 140.82.113.3] 失败：fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Recv failure: Connection was reset
+  [ip 140.82.112.3] 成功：
+    0eff7e6eb50f9804c77bbc83f72cf40399f63cd6 refs/heads/main
+    ed2b067183ccf69538bfb55b0adf412f5bafc2f7 refs/tags/g22-452-final
+    99264b73b9d666a16d9a60faf004662c9fee00b5 refs/tags/g22-452-final-r1
+    c283373095374a115446d4c85d98dd5a34e56c5e refs/tags/g22-452-final-r2
+    0eff7e6eb50f9804c77bbc83f72cf40399f63cd6 refs/tags/g22-452-final-r3
+
+== 结论 ==  GitHub 直读 成功（见上）
