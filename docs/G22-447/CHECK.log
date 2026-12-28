@@ -89,3 +89,9 @@ GitHub (github, Public 只读镜像):
 
 三点一致性: local HEAD = origin/main = github/main = 8be08d7453cf085fbacdb4aa851cf0d9291f3a1e
 说明: 本回执提交（C2）只追加本段文字，不改变任何证据文件内容；C2 之后的最终 HEAD 由复核方以 git rev-parse HEAD 读取。
+
+C2 提交（本回执所在的上一提交）: b1cef8821d2187f359a29118c4a87512d2e9dca4
+  git push origin main -> 8be08d7..b1cef88  main -> main；ls-remote origin -> b1cef88
+  GitHub 服务端核验（云主机 vm 匿名只读 ls-remote）-> b1cef8821d2187f359a29118c4a87512d2e9dca4  refs/heads/main
+  本机 push 客户端同样无回执（连接挂起），未改历史、未 force；以服务端 ls-remote 判生效。
+C3（本条所在提交）仅追加本段，不改任何证据文件；C3 之后的最终 HEAD 由复核方以 git rev-parse HEAD 读取。
