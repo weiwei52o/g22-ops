@@ -1,0 +1,44 @@
+G22-444R-6 VERIFY（推送后复核记录）
+==============================================================
+记录时间: 2026-12-28 16:2x (UTC+8)
+
+[1] 提交链
+  C1 MATERIALS = 2653cb10492f5e0adec545372d67f62cd62128d9
+       parent   = 43f0c6e2762f8f025e67a72b2a65f858d76643d0
+       files    = 37 (docs/G22-444R-5: 5 交付件 + evidence 26 + scripts 6)
+  C2 INDEX     = 5a9cdb8f8fc94d44dabf937387b6c6749b0e038b
+       parent   = 2653cb10492f5e0adec545372d67f62cd62128d9
+       files    = 4 (G22-444R-6_REPORT.md / _GIT_RECEIPT.txt / _SHA256.csv / scripts/R6_gen.ps1)
+
+[2] R-6 三份交付件（源 ↔ 仓库副本 SHA256 全等）
+  G22-444R-6_REPORT.md        90C04BB69BA6E27E903F5B0B0EB6839CDE0341788F9FB22055A475C5027E7387
+  G22-444R-6_GIT_RECEIPT.txt  1B3FC363B3D4CF63FA1F060C137C597D8C4FC89B5C4042598D6B357ACB2E109B
+  G22-444R-6_SHA256.csv       B922738FCFB6117DEC95A16857F3DC7F6E8D9C0276072357CE5A27D3BDE9CB73
+  scripts/R6_gen.ps1          C52E881C959B87FF23744BAC7701288C0B57F975D8CE964E890B061F23DC08CA
+
+[3] 三点一致性（对 C2 = 5a9cdb8）
+  LOCAL  main = 5a9cdb8f8fc94d44dabf937387b6c6749b0e038b
+  GITEA  main = 5a9cdb8f8fc94d44dabf937387b6c6749b0e038b   (git ls-remote --heads origin)
+  GITHUB main = 5a9cdb8f8fc94d44dabf937387b6c6749b0e038b   (独立环境核验，见 [4])
+  THREE_POINT_EQUAL = True
+
+[4] GitHub 独立核验方式（绕开本机 github.com 连通性抖动）
+  4.1 云主机（Linux, 独立网络）匿名只读:
+      git ls-remote --heads https://github.com/weiwei52o/g22-ops.git
+        -> 5a9cdb8f8fc94d44dabf937387b6c6749b0e038b  refs/heads/main
+  4.2 云主机 `git clone --bare --filter=blob:none --depth 1` 后取树清单，
+      与本地仓库同路径 ls-tree 结果做排序摘要比对（blob sha1 + path）:
+        docs/G22-444R-5  条目 37，清单 SHA256 = 9439f11508253f9fa425ecd569ca28e5c625784dbbf875031d6234689e5957a6  -> 两侧相同
+        docs/G22-444R-6  条目  4，清单 SHA256 = 55d09469827a70ac3dd80bf3be8832c0a7850d98978be52453097a4277450c50  -> 两侧相同
+  4.3 结论：GitHub 端两个目录的 blob 集合与本地/Gitea 完全一致（逐条相同，无差异）。
+
+[5] 生产保护复核（同一轮，16:03:42 实测）
+  6 个保护文件 字节+SHA256 全部与 R-5 结束值一致；`.guardtmp` COUNT=8 / BYTES=7,774,745 未变动。
+
+[6] 说明
+  - 本文件为收尾元数据提交（C3），其自身哈希无法写入自身；C3 推送后的双端一致性以 ls-remote 复核，
+    结果在交付说明中给出。
+  - 本轮未 force push、未改写历史、未删除历史证据；C1、C2 均为快进提交。
+  - 本轮未部署、未改生产/ACL/台账/_registry、未动 .guardtmp、未启停服务、未执行 -FsUnlock、
+    未触碰 1111/123123、未安排 G22-447。证据归档不等于部署授权。
+==============================================================
