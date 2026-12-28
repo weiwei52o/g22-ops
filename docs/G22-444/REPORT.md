@@ -88,7 +88,18 @@ Git（Gitea 权威 → GitHub 只读镜像）：
 
 ### 7.1 提交回执（运行后回填）
 
-（见文件末尾「提交回执」节，由收尾脚本追加真实 SHA 与文件清单。）
+| 提交 1（交付物） | `00aa2ad24c713b0588fe9d890ddcd86cd5792fee` `[G22-444] 原子写入与编号并发缺陷最小修复验证交付（候选库+故障注入7/7+并发7/7+guardtmp取证8/8）` |
+| 提交 2（门禁与回执回填） | 本次提交 SHA 见下方"提交 2"行 |
+
+入库文件清单（`docs/G22-444/`，共 34 项 = 28 个根文件 + 5 份 evidence + 1 个目录条目计数差异，以 `git show --stat` 为准）：
+
+- 文档 9 份：`REPORT.md`、`01`–`08`
+- 候选库 2 份：`guard_v2.ps1`、`id_alloc.ps1`
+- 测试/取证 7 份：`test_p0_faultinjection.ps1`、`test_p1_concurrency.ps1`、`child_pub.ps1`、`child_log.ps1`、`e_acl_matrix.ps1`、`e_acl_delete.ps1`、`p2_forensics.ps1`；过程脚本 2 份（`probe_s1.ps1`、`set_deny.ps1`，MANIFEST 标 `PROCESS-DO-NOT-CITE`）
+- 证据 5 份：`evidence\p0_acl_matrix.csv`、`p0_acl_delete.csv`、`p0_faultinjection.csv`、`p1_concurrency.csv`、`p2_guardtmp.csv`
+- 门禁 5 份：`gen_manifest.ps1`、`check.ps1`、`selfcheck.ps1`、`MANIFEST.csv`、`SHA256SUMS.txt` + 四份 `*_result.txt`
+
+**未入库**：`sandbox\`（现场保留在 `D:\G22_CENTER\07_Deploy\G22-444\sandbox`，体积与 `.new/.ok` 实验件不入库）。
 
 ## 8. 复核请求（请幽幽裁决 5 项）
 
