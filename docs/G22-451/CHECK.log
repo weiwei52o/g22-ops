@@ -1,0 +1,110 @@
+==============================================================
+G22-451 CHECK  2026-12-28 21:45:39
+范围：只读审计交付门禁；不修改 Production / 不启停服务 / 不执行 BAT
+==============================================================
+PASS  交付件存在: REPORT.md                                     
+PASS  交付件存在: ACL_INVENTORY.csv                             
+PASS  交付件存在: SERVICE_IDENTITY.csv                          
+PASS  交付件存在: WRITE_DEPENDENCY_MATRIX.csv                   
+PASS  交付件存在: ACL_TARGET_PLAN.md                            
+PASS  交付件存在: RISK_ASSESSMENT.md                            
+PASS  交付件存在: ROLLBACK.md                                   
+FAIL  交付件存在: CHECK.log                                     
+PASS  交付件存在: SHA256SUMS.txt                                
+PASS  证据存在: E01_protection_baseline.txt                    689 B
+PASS  证据存在: E02_prod_root_acl.txt                          7081 B
+PASS  证据存在: E03_top_level_acl.csv                          24770 B
+PASS  证据存在: E04_explicit_ace_dirs.csv                      94258 B
+PASS  证据存在: E04_explicit_ace_files.csv                     3035396 B
+PASS  证据存在: E05_service_identity.txt                       3269 B
+PASS  证据存在: E06_write_evidence.txt                         5875 B
+PASS  证据存在: E07_http_binding.txt                           1105 B
+PASS  证据存在: E08_everyone_apppool_summary.txt               522 B
+PASS  证据存在: E09_repro_notes.txt                            1128 B
+PASS  ACL_INVENTORY 行数 >= 120                              rows=124
+PASS  ACL_INVENTORY 含关键行: .                                
+PASS  ACL_INVENTORY 含关键行: .\server_gmsecret                
+PASS  ACL_INVENTORY 含关键行: [AGG] Everyone=FullControl 显式授权（目录） 
+PASS  ACL_INVENTORY 含关键行: [AGG] Everyone=FullControl 显式授权（文件） 
+PASS  ACL_INVENTORY 含关键行: D:\g22\_db                       
+PASS  ACL_INVENTORY 含关键行: D:\                              
+PASS  ACL_INVENTORY 列完整(20)                                missing=
+PASS  SERVICE_IDENTITY >= 8 行                              rows=9
+PASS  WRITE_DEPENDENCY_MATRIX >= 30 行                      rows=33
+PASS  WRITE_DEPENDENCY 有 Unknown/NOT TESTED 行              unknown=13
+PASS  保护哈希 MATCH: 01_当前项目状态.md                             751193 / 8E1433EA23B65209…
+PASS  保护哈希 MATCH: G20魔改知识档案.md                             2414466 / 0017942113058555…
+PASS  保护哈希 MATCH: ledger_guard.ps1                         8786 / 38AA6F43C65744B2…
+PASS  保护哈希 MATCH: ledger_snapshot.ps1                      9122 / 2C1990F8F3CE3753…
+PASS  保护哈希 MATCH: ledger_write.ps1                         2741 / F0683B94596997B2…
+PASS  Production 继承未被阻断(仍 False)                           Protected=False
+PASS  Production SDDL 与采集时一致                               identical
+PASS  Production 顶层条目数仍为 71                                count=71
+PASS  Production 顶层无本轮新增文件                                 
+PASS  方案含要素: T1_ADMIN_ENTRY                                
+PASS  方案含要素: T3_LOG_RW                                     
+PASS  方案含要素: T10_DB_SERVICE_RW                             
+PASS  方案含要素: /inheritance:r                                
+PASS  方案含要素: /remove:g "Everyone"                          
+PASS  方案明示未执行                                              
+PASS  报告含任务号 G22-451                                       
+PASS  报告明示发起者 BLOCKED/UNKNOWN                              
+PASS  SQL 服务仍 Running                                      state=Running
+PASS  游戏进程未被本轮启动(0)                                        count=0
+--------------------------------------------------------------
+RESULT  PASS=48  FAIL=1  exit=1
+==============================================================
+G22-451 CHECK  2026-12-28 21:45:44
+范围：只读审计交付门禁；不修改 Production / 不启停服务 / 不执行 BAT
+==============================================================
+PASS  交付件存在: REPORT.md                                     
+PASS  交付件存在: ACL_INVENTORY.csv                             
+PASS  交付件存在: SERVICE_IDENTITY.csv                          
+PASS  交付件存在: WRITE_DEPENDENCY_MATRIX.csv                   
+PASS  交付件存在: ACL_TARGET_PLAN.md                            
+PASS  交付件存在: RISK_ASSESSMENT.md                            
+PASS  交付件存在: ROLLBACK.md                                   
+PASS  交付件存在: CHECK.log                                     
+PASS  交付件存在: SHA256SUMS.txt                                
+PASS  证据存在: E01_protection_baseline.txt                    689 B
+PASS  证据存在: E02_prod_root_acl.txt                          7081 B
+PASS  证据存在: E03_top_level_acl.csv                          24770 B
+PASS  证据存在: E04_explicit_ace_dirs.csv                      94258 B
+PASS  证据存在: E04_explicit_ace_files.csv                     3035396 B
+PASS  证据存在: E05_service_identity.txt                       3269 B
+PASS  证据存在: E06_write_evidence.txt                         5875 B
+PASS  证据存在: E07_http_binding.txt                           1105 B
+PASS  证据存在: E08_everyone_apppool_summary.txt               522 B
+PASS  证据存在: E09_repro_notes.txt                            1128 B
+PASS  ACL_INVENTORY 行数 >= 120                              rows=124
+PASS  ACL_INVENTORY 含关键行: .                                
+PASS  ACL_INVENTORY 含关键行: .\server_gmsecret                
+PASS  ACL_INVENTORY 含关键行: [AGG] Everyone=FullControl 显式授权（目录） 
+PASS  ACL_INVENTORY 含关键行: [AGG] Everyone=FullControl 显式授权（文件） 
+PASS  ACL_INVENTORY 含关键行: D:\g22\_db                       
+PASS  ACL_INVENTORY 含关键行: D:\                              
+PASS  ACL_INVENTORY 列完整(20)                                missing=
+PASS  SERVICE_IDENTITY >= 8 行                              rows=9
+PASS  WRITE_DEPENDENCY_MATRIX >= 30 行                      rows=33
+PASS  WRITE_DEPENDENCY 有 Unknown/NOT TESTED 行              unknown=13
+PASS  保护哈希 MATCH: 01_当前项目状态.md                             751193 / 8E1433EA23B65209…
+PASS  保护哈希 MATCH: G20魔改知识档案.md                             2414466 / 0017942113058555…
+PASS  保护哈希 MATCH: ledger_guard.ps1                         8786 / 38AA6F43C65744B2…
+PASS  保护哈希 MATCH: ledger_snapshot.ps1                      9122 / 2C1990F8F3CE3753…
+PASS  保护哈希 MATCH: ledger_write.ps1                         2741 / F0683B94596997B2…
+PASS  Production 继承未被阻断(仍 False)                           Protected=False
+PASS  Production SDDL 与采集时一致                               identical
+PASS  Production 顶层条目数仍为 71                                count=71
+PASS  Production 顶层无本轮新增文件                                 
+PASS  方案含要素: T1_ADMIN_ENTRY                                
+PASS  方案含要素: T3_LOG_RW                                     
+PASS  方案含要素: T10_DB_SERVICE_RW                             
+PASS  方案含要素: /inheritance:r                                
+PASS  方案含要素: /remove:g "Everyone"                          
+PASS  方案明示未执行                                              
+PASS  报告含任务号 G22-451                                       
+PASS  报告明示发起者 BLOCKED/UNKNOWN                              
+PASS  SQL 服务仍 Running                                      state=Running
+PASS  游戏进程未被本轮启动(0)                                        count=0
+--------------------------------------------------------------
+RESULT  PASS=49  FAIL=0  exit=0
