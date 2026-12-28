@@ -18,7 +18,12 @@
 → 00aa2ad → 7174e77 → 9203836 → 53a0a2f（G22-444）
 → 190f58c（G22-444R）
 
-## 4. 门禁
+## 4. 本轮两次提交
+- 190f58c7b9be7a668fbe78a78cc95f368d2a8754 —— 交付物（22 文件）
+- 65ee56b38a2a031c3a6a9b3f34e148df0e5c4989 —— 回执回填
+- 最终 main 以 git ls-remote origin main 复核为准，本文件不自我引用所在提交的 SHA
+
+## 5. 门禁
 - check.ps1：TOTAL=27 PASS=27 FAIL=0，exit 0
 - selfcheck.ps1：TOTAL=4 FAIL=0，exit 0
 - mem check：PASS，exit 0（只读）
