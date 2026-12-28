@@ -200,3 +200,20 @@ server新商城.part03.rar  2,468,225,796  65D486BB037CBE9BD889538A764245E246951
 恢复件本体：`D:\G22_ARCHIVE_STAGING\G22-449\recovered\`（9 文件，314,114,855 B）。
 
 **本任务到此停止，等待幽幽复核；未部署、未回填生产、未安排 G22-450。**
+
+---
+
+## 10. Git 回执（三端一致）
+
+| 项 | 值 |
+|---|---|
+| 本地 HEAD | `6de207603d3f0987c55a3ecd14005514a7e4bfe6` |
+| Gitea origin/main | `6de207603d3f0987c55a3ecd14005514a7e4bfe6` |
+| GitHub main（vm 匿名 ls-remote 复核） | `6de207603d3f0987c55a3ecd14005514a7e4bfe6` |
+| 提交内容 | docs/G22-449/ 23 文件（交付 7 件 + SHA256SUMS + evidence 9 件 + scripts 3 件 + work 3 件） |
+| 提交方式 | 本地提交 → push origin(Gitea) → push github(镜像)；未 force、未改写历史 |
+| 镜像内容复核 | aw.githubusercontent.com/.../6de2076/docs/G22-449/… 取回 MANIFEST（10 行）与 REPORT 首行，与本地一致 |
+
+回执追加时间：
+2026-12-28 20:20:16
+（本段为追加，不改动前文任何结论）。

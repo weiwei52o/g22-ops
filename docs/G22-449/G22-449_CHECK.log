@@ -90,3 +90,9 @@ RESULT: fail=0
 SELFCHECK: PASS
 selfcheck.ps1 exit=0
 DUAL-CHECK RESULT: check=0 selfcheck=0
+
+GIT RECEIPT:
+local HEAD        = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
+origin/main       = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
+github/main       = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
+three-way null diff = OK (见 REPORT §10)
