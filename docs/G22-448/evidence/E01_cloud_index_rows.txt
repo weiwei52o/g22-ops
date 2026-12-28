@@ -1,0 +1,16 @@
+G22-448 云端索引行提取（只读，来源：天翼云盘本地同步索引库副本）
+DB_PATH : D:\G22_E_CLOUD_BACKUP\G22-434-P1_20261227\syncdiskDatabase\36a8fe20a8c8699a5184188b5371eba0\3350448\1652224BA4AE981B0B87D7964A3C62B3\syncComplete.db
+DB_SHA256: 90EE2FCAC19592A141BED80DCE35A98797142C9F116CE897BBA6106E1CC1FE2A
+DB_BYTES : 33042432
+QUERY_AT : 2026-12-28 18:43:44
+
+FileName | CloudPath | Size | SID | Status | SyncTime(ms) | SyncTime(CST) | Hits
+publish.zip | /01_Server/Production/publish.zip | 84666394 | 823691292642614954 | 4 | 1798012873671 | 2026-12-23 16:01:13 | 1
+wwwroot.zip | /01_Server/Production/wwwroot.zip | 61922171 | 123721292643960580 | 4 | 1798012883207 | 2026-12-23 16:01:23 | 1
+wwwroot1.zip | /01_Server/Production/wwwroot1.zip | 62188557 | 623511292644078441 | 4 | 1798012878617 | 2026-12-23 16:01:18 | 1
+sqlbak最后备份.zip | /01_Server/Production/sqlbak最后备份.zip | 37561018 | 723161292645061667 | 4 | 1798012874900 | 2026-12-23 16:01:14 | 1
+sqlbak空数据库.zip | /01_Server/Production/sqlbak空数据库.zip | 16534444 | 224971292644792966 | 4 | 1798012874126 | 2026-12-23 16:01:14 | 1
+Redis-x64-3.2.100.zip | /01_Server/Production/Redis-x64-3.2.100.zip | 5051433 | 423381292642395846 | 4 | 1798012877787 | 2026-12-23 16:01:17 | 1
+充值系统源码.zip | /01_Server/Production/充值系统源码.zip | 5777642 | 123201292644822462 | 4 | 1798012871057 | 2026-12-23 16:01:11 | 1
+排行榜服务器代码.zip | /01_Server/Production/排行榜服务器代码.zip | 14208228 | 323251292643342235 | 4 | 1798012882714 | 2026-12-23 16:01:22 | 1
+新版登录器和源码 仿官方样式.zip | /01_Server/Production/新版登录器和源码 仿官方样式.zip | 26204968 | 125141292644446007 | 4 | 1798012883035 | 2026-12-23 16:01:23 | 1

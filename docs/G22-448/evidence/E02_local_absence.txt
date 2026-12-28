@@ -1,0 +1,14 @@
+G22-448 本地存在性复核（只读递归按文件名，含新建暂存目录）
+SCAN_AT : 2026-12-28 18:43:45
+ROOTS   : D:\G22_CENTER | D:\G22_ORIGINAL_ARCHIVE | D:\g22 | D:\天翼云盘 | D:\G22_ARCHIVE_STAGING
+
+FileName | Hits | Paths
+publish.zip | 0 | <none>
+wwwroot.zip | 0 | <none>
+wwwroot1.zip | 0 | <none>
+sqlbak最后备份.zip | 0 | <none>
+sqlbak空数据库.zip | 0 | <none>
+Redis-x64-3.2.100.zip | 0 | <none>
+充值系统源码.zip | 0 | <none>
+排行榜服务器代码.zip | 0 | <none>
+新版登录器和源码 仿官方样式.zip | 0 | <none>

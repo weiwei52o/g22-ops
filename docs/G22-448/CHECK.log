@@ -1,0 +1,75 @@
+==================== G22-448 CHECK ====================
+运行环境: DESKTOP-IAI62H7\youyou
+
+---------- check.ps1 ----------
+=== G22-448 check === 
+RUN_AT 2026-12-28 19:15:06
+[PASS] deliverable REPORT.md (12694 B)
+[PASS] deliverable ZIP_INVENTORY.csv (3017 B)
+[PASS] deliverable SHA256_MANIFEST.csv (1336 B)
+[PASS] deliverable SOURCE_EVIDENCE.csv (4339 B)
+[PASS] deliverable MISSING_ORIGINALS.csv (3660 B)
+[PASS] deliverable ROLLBACK.md (2318 B)
+[PASS] evidence evidence\E01_cloud_index_rows.txt
+[PASS] evidence evidence\E02_local_absence.txt
+[PASS] evidence evidence\E03_env_protection_baseline.txt
+[PASS] ZIP_INVENTORY rows = 9 (expect 9)
+[PASS] ZIP_INVENTORY Retrieved=NO 9/9
+[PASS] ZIP_INVENTORY Status=BLOCKED 9/9
+[PASS] ZIP_INVENTORY SHA256=N/A 9/9（不以空或假哈希充数）
+[PASS] ZIP_INVENTORY ZipOpenable=NOT TESTED 9/9
+[PASS] ZIP_INVENTORY Blocker 统一 CLOUD_SESSION_UNAVAILABLE
+[PASS] SHA256_MANIFEST rows = 10 (1 DB + 9 ZIP)
+[PASS] SHA256_MANIFEST 索引库哈希与实测一致
+[PASS] SHA256_MANIFEST ZIP 行 9
+[PASS] SOURCE_EVIDENCE rows = 9 (expect 9)
+[PASS] SOURCE_EVIDENCE 云端路径 9/9 落在 /01_Server/Production/
+[PASS] SOURCE_EVIDENCE CloudStatus=4 9/9
+[PASS] SOURCE_EVIDENCE 本地副本全为 NONE
+[PASS] MISSING_ORIGINALS rows = 9 (expect 9)
+[PASS] MISSING_ORIGINALS BLOCKED 原因一致
+[PASS] REPORT 含 BLOCKED
+[PASS] REPORT 含 NOT TESTED
+[PASS] REPORT 声明不使用替代件
+[PASS] REPORT 收尾口径正确
+[PASS] staging\download 为空（0 文件）
+[PASS] staging 下无任何 .zip
+[PASS] protected 01_当前项目状态.md
+[PASS] protected G20魔改知识档案.md
+[PASS] protected events.jsonl
+[PASS] protected ledger_guard.ps1
+[PASS] protected ledger_snapshot.ps1
+[PASS] protected ledger_write.ps1
+[PASS] Production 根 mtime 未变 = 2026-12-26 17:10:43
+[PASS] Production 一级子目录 37
+[PASS] G22 进程 0（未启停服务）
+ 
+RESULT ALL PASS
+check.ps1 exit code = 0
+
+---------- selfcheck.ps1 ----------
+=== G22-448 selfcheck ===
+RUN_AT 2026-12-28 19:15:06
+[PASS] 447 清单 ZIP 条目 = 9
+[PASS] 与 447 清单文件名字节全对齐
+[PASS] 云端登记字节合计 = 314114855 (expect 314114855)
+[PASS] E01 状态4 行数 = 9
+[PASS] E01 登记索引库哈希
+[PASS] E02 0 命中行数 = 9
+[PASS] E03 保护哈希 6 行全 MATCH
+[PASS] E03 无 MISMATCH
+[PASS] E03 生产根 mtime 记录
+-- deliverable hashes --
+2F191359C24A9065B37C84747164C3F4700C1A524D4CCC60BF6F81437203AAC7  12694  REPORT.md
+CA4A9D22A349E0C54937C9987DEA4547A4C9327F43D574E134657804AA8825DD  3017  ZIP_INVENTORY.csv
+E432B8BFCBA7C9A7C5FDB38A3E866FB63F79B575B3768F34920450019B65B4ED  1336  SHA256_MANIFEST.csv
+2CF6C2891FDA94FB4F7613FC6B10EF7A08450DD0779C31BD875B224AACD14A72  4339  SOURCE_EVIDENCE.csv
+FE514BC75A585FA4B6FE58665D406FBC01FD1669F0282C20B0FA7AA7282D623F  3660  MISSING_ORIGINALS.csv
+512D66E61D2017A20C7F74D444075E23C9FC9E9F08255E710BBD204026A135B1  2318  ROLLBACK.md
+[PASS] 交付目录无 .zip 实物
+[PASS] 暂存目录仍为空
+
+RESULT ALL PASS
+selfcheck.ps1 exit code = 0
+
+=========== SUMMARY: check=0 selfcheck=0 ===========

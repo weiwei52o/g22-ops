@@ -1,0 +1,101 @@
+{
+  "publish.zip": [
+    {
+      "path": "/01_Server/Production/publish.zip",
+      "sid": "823691292642614954",
+      "size": 84666394,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012873671
+    }
+  ],
+  "wwwroot.zip": [
+    {
+      "path": "/01_Server/Production/wwwroot.zip",
+      "sid": "123721292643960580",
+      "size": 61922171,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012883207
+    }
+  ],
+  "wwwroot1.zip": [
+    {
+      "path": "/01_Server/Production/wwwroot1.zip",
+      "sid": "623511292644078441",
+      "size": 62188557,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012878617
+    }
+  ],
+  "sqlbak最后备份.zip": [
+    {
+      "path": "/01_Server/Production/sqlbak最后备份.zip",
+      "sid": "723161292645061667",
+      "size": 37561018,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012874900
+    }
+  ],
+  "sqlbak空数据库.zip": [
+    {
+      "path": "/01_Server/Production/sqlbak空数据库.zip",
+      "sid": "224971292644792966",
+      "size": 16534444,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012874126
+    }
+  ],
+  "Redis-x64-3.2.100.zip": [
+    {
+      "path": "/01_Server/Production/Redis-x64-3.2.100.zip",
+      "sid": "423381292642395846",
+      "size": 5051433,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012877787
+    }
+  ],
+  "充值系统源码.zip": [
+    {
+      "path": "/01_Server/Production/充值系统源码.zip",
+      "sid": "123201292644822462",
+      "size": 5777642,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012871057
+    }
+  ],
+  "排行榜服务器代码.zip": [
+    {
+      "path": "/01_Server/Production/排行榜服务器代码.zip",
+      "sid": "323251292643342235",
+      "size": 14208228,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012882714
+    }
+  ],
+  "新版登录器和源码 仿官方样式.zip": [
+    {
+      "path": "/01_Server/Production/新版登录器和源码 仿官方样式.zip",
+      "sid": "125141292644446007",
+      "size": 26204968,
+      "version": 1,
+      "type": 1,
+      "status": 4,
+      "syncTime": 1798012883035
+    }
+  ]
+}
