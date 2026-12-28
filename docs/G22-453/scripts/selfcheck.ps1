@@ -7,7 +7,7 @@ $Ev     = Join-Path $Root 'evidence'
 $Prod   = 'D:\G22_CENTER\01_Server\Production'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final'
+$TagNew = 'g22-453-final-r1'
 
 $script:fail = 0
 $script:pass = 0
@@ -30,7 +30,7 @@ $evInCommit = ([regex]::Matches($filesInCommit,'docs/G22-453/evidence/E\d+.*')).
 T 'S03' 'HEAD 提交内含 13 件证据文件' ($evInCommit -eq 13) "count=$evInCommit"
 $tagSha = ((GitAt $Repo @('rev-list','-n','1',$TagNew)) -join '').Trim()
 T 'S04' '新 tag 存在且指向 HEAD' ($tagSha -eq $head -and $tagSha -match '^[0-9a-f]{40}$') "tag=$tagSha"
-foreach($old in @('g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
+foreach($old in @('g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
   $s = ((GitAt $Repo @('rev-list','-n','1',$old)) -join '').Trim()
   T ('S05.' + $old) "旧 tag $old 仍在且未指向 HEAD" ($s -match '^[0-9a-f]{40}$' -and $s -ne $head) "sha=$($s.Substring(0,8))"
 }
@@ -39,15 +39,16 @@ foreach($old in @('g22-450-final','g22-452-final','g22-452-final-r1','g22-452-fi
 $originMain = ((GitAt $Repo @('ls-remote','origin','refs/heads/main')) -join '')
 $originSha = ($originMain -split "`t")[0].Trim()
 T 'S10' 'Gitea main == 本地 HEAD' ($originSha -eq $head) "gitea=$($originSha.Substring(0,[Math]::Min(8,$originSha.Length)))"
+$tagObj = ((GitAt $Repo @('rev-parse',$TagNew)) -join '').Trim()
 $originTag = ((GitAt $Repo @('ls-remote','origin',"refs/tags/$TagNew")) -join '')
 $originTagSha = ($originTag -split "`t")[0].Trim()
-T 'S11' 'Gitea 存在新 tag 且同 SHA' ($originTagSha -eq $head) "giteaTag=$($originTagSha.Substring(0,[Math]::Min(8,$originTagSha.Length)))"
+T 'S11' 'Gitea 存在新 tag 且与本地 tag 对象同 SHA（附注 tag 指向 HEAD）' ($originTagSha -eq $tagObj -and $tagSha -eq $head) "giteaTagObj=$($originTagSha.Substring(0,[Math]::Min(8,$originTagSha.Length))) localTagObj=$($tagObj.Substring(0,8)) → commit=$($tagSha.Substring(0,8))"
 $ghMain = ((GitAt $Repo @('ls-remote','github','refs/heads/main')) -join '')
 $ghSha = ($ghMain -split "`t")[0].Trim()
 T 'S12' 'GitHub main == 本地 HEAD' ($ghSha -eq $head) "github=$($ghSha.Substring(0,[Math]::Min(8,$ghSha.Length)))"
 $ghTag = ((GitAt $Repo @('ls-remote','github',"refs/tags/$TagNew")) -join '')
 $ghTagSha = ($ghTag -split "`t")[0].Trim()
-T 'S13' 'GitHub 存在新 tag 且同 SHA' ($ghTagSha -eq $head) "githubTag=$($ghTagSha.Substring(0,[Math]::Min(8,$ghTagSha.Length)))"
+T 'S13' 'GitHub 存在新 tag 且与本地 tag 对象同 SHA' ($ghTagSha -eq $tagObj) "githubTag=$($ghTagSha.Substring(0,[Math]::Min(8,$ghTagSha.Length))) localTagObj=$($tagObj.Substring(0,8))"
 try{
   $api = Invoke-RestMethod -Uri "https://api.github.com/repos/weiwei52o/g22-ops/git/refs/heads/main" -Headers @{ 'User-Agent'='g22-selfcheck' } -TimeoutSec 30
   T 'S14' 'GitHub API 旁证 branches/main' ($api.object.sha -eq $head) "api=$($api.object.sha)"
@@ -70,7 +71,7 @@ $diff = (GitAt $Repo @('status','--porcelain','--','docs/G22-453'))
 T 'S21' 'docs/G22-453 工作区干净（无未提交改动）' ([string]::IsNullOrWhiteSpace(($diff -join ''))) "status=$(($diff -join ';'))"
 $log = if(Test-Path -LiteralPath (Join-Path $Root 'CHECK.log')){ Get-Content -LiteralPath (Join-Path $Root 'CHECK.log') -Raw } else { '' }
 T 'S22' 'CHECK.log 含 CHECK RESULT=PASS' ($log -match '(?m)^RESULT=PASS') 'check passed'
-T 'S23' 'CHECK.log 含 SELFCHECK 段' ($log -match 'SELFCHECK') 'selfcheck logged'
+T 'S23' 'CHECK.log 记录 check 运行退出码 0' ($log -match '(?m)^CHECK_RUN_RC=0') 'check rc=0 logged'
 
 # ---------- S4 零写入复核 ----------
 $prot = @(
