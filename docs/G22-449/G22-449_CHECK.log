@@ -96,3 +96,5 @@ local HEAD        = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
 origin/main       = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
 github/main       = 6de207603d3f0987c55a3ecd14005514a7e4bfe6
 three-way null diff = OK (见 REPORT §10)
+
+ERRATA(2026-12-28 20:23:55): 上列 github/main=6de2076 为回执写入时的快照；回执本身随 c9b6714 提交并推送。三端一致性以本文件末次提交后的 `git ls-remote origin/github refs/heads/main` 与 `git rev-parse HEAD` 三者相等为准（已现场核验）。
