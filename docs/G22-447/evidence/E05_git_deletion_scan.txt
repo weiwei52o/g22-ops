@@ -1,0 +1,8 @@
+G22-447 E05｜git log --all --diff-filter=D -- '*.bat'
+执行时间: 2026-12-28 17:05:25
+仓库: D:\G22_CENTER\04_Repository\g22-ops
+HEAD: 
+51d960e64a109cf21cb3e7aa8ea785038f3e2364
+结果行数: 
+0
+---- 输出 ----

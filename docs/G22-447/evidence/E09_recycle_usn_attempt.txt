@@ -1,0 +1,27 @@
+G22-447 E09｜回收站与 USN 只读尝试
+时间: 2026-12-28 17:05:25
+---- D:\$RECYCLE.BIN ----
+ Volume in drive D has no label.
+ Volume Serial Number is D899-AAD9
+
+ Directory of D:\$RECYCLE.BIN
+
+2026/11/30  12:22    <DIR>          .
+2026/11/30  12:22    <DIR>          ..
+2026/11/26  16:48    <DIR>          S-1-5-18
+2026/12/23  21:32    <DIR>          S-1-5-21-4026416004-1066610474-2432803874-1002
+2026/11/13  13:07    <DIR>          S-1-5-82-3006700770-424185619-1745488364-794895919-4004696415
+               0 File(s)              0 bytes
+               5 Dir(s)  107,503,251,456 bytes free
+
+---- D:\$RECYCLE.BIN\S-1-5-18 ----
+ Volume in drive D has no label.
+ Volume Serial Number is D899-AAD9
+
+ Directory of D:\$RECYCLE.BIN\S-1-5-18
+
+File Not Found
+
+---- fsutil usn readjournal D: ----
+Error:  Access is denied.
+

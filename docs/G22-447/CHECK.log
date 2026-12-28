@@ -1,0 +1,71 @@
+G22-447 CHECK.log
+生成时间: 2026-12-28 17:07:45
+执行器: pwsh 7.6.4 / 账户: DESKTOP-IAI62H7\youyou / IsAdmin=False
+工作目录: D:\G22_CENTER\07_Deploy\G22-447
+
+==================== check.ps1 ====================
+== G22-447 CHECK == 2026-12-28 17:07:41
+[PASS] deliverable REPORT.md (18146 B)
+[PASS] deliverable BAT_INVENTORY.csv (14397 B)
+[PASS] deliverable MISSING_FILES.csv (8048 B)
+[PASS] deliverable EVIDENCE_MANIFEST.csv (2668 B)
+[PASS] deliverable ROOT_CAUSE_MATRIX.csv (3516 B)
+[PASS] deliverable ROLLBACK.md (3262 B)
+[PASS] BAT_INVENTORY rows=49
+[PASS] inventory split ROOT=20 SUBDIR=27 TRASH=2
+[PASS] root 20 bats all same-hash as repo server_root
+[PASS] all 49 live bats size-equal to cloud index
+[PASS] MISSING_FILES rows=13
+[PASS] missing split CONFIRMED_DELETED=12 MIGRATED=1
+[PASS] missing BAT count=1 (10_频道进度监视.bat)
+[PASS] every missing item has evidence text
+[PASS] every missing item has acceptance condition
+[PASS] ROOT_CAUSE_MATRIX rows=8
+[PASS] root-cause covers class CONFIRMED_DELETED
+[PASS] root-cause covers class MOVED
+[PASS] root-cause covers class OVERWRITTEN
+[PASS] root-cause covers class MIGRATED
+[PASS] root-cause covers class UNKNOWN
+[PASS] EVIDENCE_MANIFEST rows=11
+[PASS] all 11 evidence files match manifest (bytes+SHA256)
+[PASS] live production bat count=49 (unchanged)
+[PASS] production 49 bats: hash + mtime identical to inventory snapshot
+[PASS] Production root mtime unchanged (2026-12-26 17:10:43)
+[PASS] 6 protected files: hash identical to R-6 baseline
+[PASS] G22 processes=0 (server untouched)
+[PASS] repo HEAD readable: 51d960e64a109cf21cb3e7aa8ea785038f3e2364
+== CHECK RESULT: PASS (fail=0) ==
+EXIT CODE: 0
+
+==================== selfcheck.ps1 ====================
+== G22-447 SELFCHECK == 2026-12-28 17:07:45
+[PASS] E02 baseline rows=47
+[PASS] E02 recompute: present=34 missing=13
+[PASS] REPORT cites 47/34/13 consistently
+[PASS] E03 cloud bat paths=50
+[PASS] E03 unique missing bat = 10_频道进度监视.bat
+[PASS] E05 git bat deletion commits=0
+[PASS] E06 rows=20
+[PASS] E06 all 20 root bats same-hash as repo
+[PASS] E08 protected file rows=6
+[PASS] E09 USN access denied recorded
+[PASS] E09 recycle bin S-1-5-18 empty recorded
+[PASS] REPORT keeps boundary: 管理员/权限受限
+[PASS] REPORT keeps boundary: B级字节一致性未确认
+[PASS] REPORT keeps boundary: 发起者 UNKNOWN
+[PASS] REPORT keeps boundary: 实机未验证
+[PASS] REPORT declares waiting for review
+[PASS] REPORT declares no G22-448 scheduled
+[PASS] CHECK.log present
+---- deliverable SHA256 ----
+BAT_INVENTORY.csv	14397	70D9970BE72E107DFDEC787A19D3029368F4B059842C71C1C58FAF6A1E1BD124
+CHECK.log	2949	F37615B027FC06D8F0F9DFC340A1BD441D71918EA851E3C3FE1B04406F5ADBD8
+EVIDENCE_MANIFEST.csv	2668	BB093717777F4AF7F6AE42F784E74E44A60CE8307418DF6699DEDD30739F549E
+MISSING_FILES.csv	8048	EA2583271B5567AC86D4AC9D35CA3DCF4E1E6B9330817F39B5668B5498D5589C
+REPORT.md	18146	D23EDD25CADA3598358BC971CD0C37CAA477055E460C390F7A8822295BF2876B
+ROLLBACK.md	3262	EF4992A41F966D0B0726727C08C4BE101F0CF7024D37C49ABC40901C8552A0CA
+ROOT_CAUSE_MATRIX.csv	3516	52898D031035E15691432DAFE26B372ABD6599DA82467510756EB043E561876D
+== SELFCHECK RESULT: PASS (fail=0) ==
+EXIT CODE: 0
+
+合计: check=PASS selfcheck=PASS
