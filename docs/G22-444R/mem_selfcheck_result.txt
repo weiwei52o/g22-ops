@@ -1,0 +1,110 @@
+# G22-444R mem selfcheck（只读门禁）
+# run=2026-12-28 12:18:28 exit=0
+
+---- 台账与目录 ----
+存在: 10_通用技术经验.md
+存在: 11_Skill版本与升级记录.md
+存在: 12_每日整理记录.md
+存在: 13_每周复盘记录.md
+存在: 14_成功修复条目索引.md
+存在: 15_回归测试登记.md
+存在: 16_隐式不变量登记.md
+存在: 17_技术知识地图.md
+存在: 18_研究方向库.md
+存在: 19_交接摘要.md
+存在: 20_反汇编与二进制资产登记.md
+存在: 21_知识状态与纠错登记.md
+存在目录: 技术知识库
+存在目录: 技术知识库\_模板
+存在目录: 跨项目经验库
+存在目录: Skill历史版本
+存在目录: 自动化脚本
+存在目录: 备份
+存在目录: 每日工作日志
+---- V2.1/V2.2 模板 ----
+存在模板: 模板_成功修复条目.md
+存在模板: 模板_回归测试.md
+存在模板: 模板_隐式不变量.md
+存在模板: 模板_性能基准.md
+存在模板: 模板_代码精简评估.md
+存在模板: 模板_模块条目.md
+存在模板: 模板_研究方向.md
+存在模板: 模板_逆向研究记录.md
+存在模板: 模板_交接摘要.md
+---- Skill 文件 ----
+存在: SKILL.md (115735 B)
+存在: config.json (16816 B)
+存在: scripts\mem.ps1 (74233 B)
+SKILL.md frontmatter 可解析
+Skill 版本一致: 2.3.8
+---- 调度器健康 ----
+G22_V2_每日整理: Ready  最近结果正常
+G22_V2_完整性检查: Ready（自身任务，不判自身结果）
+G22_V2_每周复盘: Ready  最近结果正常
+G22_数据库每日备份: 最近结果正常
+G22_每日维护: 最近结果正常
+G22_数据库索引维护: 最近结果正常
+---- 版本基线与镜像 ----
+当前版本 v2.3.8 有历史基线
+镜像与主副本一致: C:\Users\youyou\.codebuddy\skills\g22-permanent-memory
+---- 版本封条（防绕过升级五步） ----
+封条版本 : v2.3.8  封版时间: 2026-12-24 00:01:16
+封条一致: SKILL.md
+封条一致: config.json
+封条一致: mem.ps1
+封条一致: AGENTS.md
+封条一致: G22-Permanent-Memory-v2.3.8-Full.txt
+---- Skill 升级台账 ↔ 事件流（ID 不重号、不脱账） ----
+11 条目 15 条，编号无重复
+11 每条均有对应事件行
+---- 交接摘要顺序（最新必须在第一条） ----
+顺序正确：首条 2026-12-28 10:41 即最新
+交接节数: 307
+---- 架构铁律（服务器 ≠ 测试机，SKILL §46.9） ----
+config.architecture.server_host 已登记
+config.architecture.server_no_gpu 已登记
+config.architecture.server_duties 已登记
+config.architecture.client_test_machine 已登记
+config.architecture.client_test_delivery 已登记
+SKILL 架构条款含「无独立显卡」
+SKILL 架构条款含「另一台电脑」
+SKILL 架构条款含「测试启动器」
+SKILL 架构条款含「§46.9」
+AGENTS.md 有架构条目并指向 §46.9
+---- 禁止重提清单与改动八件事（G22-SKILL-006） ----
+禁止重提清单: 5 条已登记
+SKILL 含「禁止重提清单」
+SKILL 含「改动八件事」
+SKILL 含「① 改前备份」
+SKILL 含「⑧ 记录新 SHA256」
+AGENTS 含「改动八件事」
+AGENTS 含「⑤ 改后复核」
+AGENTS 含「⑧ 记录新 SHA256」
+---- Git 版本管理（V2.3.6 §51） ----
+config.git_repos.local_root = D:\G22_CENTER\04_Repository\g22-ops
+config.git_repos.remote_url = http://192.168.1.2:3000/wenwen/g22-ops.git
+config.git_repos.default_branch = main
+SKILL 含 Git 登记项「wenwen/g22-ops」
+SKILL 含 Git 登记项「192.168.1.2:3000」
+SKILL 含 Git 登记项「G22_REPO」
+AGENTS.md 有 Gitea 条目并指向 §51
+---- 空间生命周期（V2.3.8 §53） ----
+config.space_lifecycle.section = SKILL §53
+config.space_lifecycle.maint_script = D:\G22_CENTER\05_Tools\Scripts\_tools\space_maint.ps1
+config.space_lifecycle.maint_task = G22_SPACE_MAINT
+space_lifecycle.file_classes = 5 类已登记
+SKILL 含空间条款「§53」
+SKILL 含空间条款「现役资产」
+SKILL 含空间条款「原版母本」
+SKILL 含空间条款「必要备份」
+SKILL 含空间条款「历史归档」
+SKILL 含空间条款「临时产物」
+SKILL 含空间条款「空间增量」
+AGENTS.md 有空间生命周期条目并指向 §53
+---- 体量提示（只提示，不算失败） ----
+19_交接摘要.md: 1.4 MB
+01_当前项目状态.md: 0.7 MB
+09_待办与后续计划.md: 0.8 MB
+---- 台账完整性 ----
+完整性检查：PASS
+selfcheck: PASS

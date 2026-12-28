@@ -1,0 +1,8 @@
+"Gen","Protect","RemoveItemForce","IoFileDelete","Overwrite","Note"
+"G0-control","none","OK","OK","OK","对照组：无保护"
+"G1-readonly","ReadOnly","OK","FAIL","FAIL","Remove-Item -Force 会先清属性；裸 Delete/覆盖失败"
+"G1b-cleared","ReadOnly 已显式解除","OK","n/a","n/a","清理须先解除属性"
+"G2-dir-deny","目录DENY(OI,CI)(D,DC)","OK","OK","OK","新建代际继承DENY=False（False=目录DENY不保护代际）"
+"G3-file-deny","文件DENY(D)","FAIL","FAIL","OK","可读不可删；清理必须解除 DENY"
+"G4-published","发布产物 .new/.ok (ReadOnly)","OK","FAIL","n/a","method=gen-publish seq=1"
+"G5-cleanup","清理路径(解除属性+删)","ALL-DELETED","n/a","n/a","removed=4 warnings=0"

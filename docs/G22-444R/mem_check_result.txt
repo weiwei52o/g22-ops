@@ -1,0 +1,29 @@
+# G22-444R mem check（只读门禁）
+# run=2026-12-28 12:18:16 exit=0
+# 说明：完整指纹流水已裁剪，仅保留判定行与末段，原始输出未落盘（只读执行，未改台账）
+
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-030_三个缺失副本脚本资源追踪报告.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\客户端\附件\G22-193\G22-193_两件礼包内置表缺失根因验证与92393独立兼容性报告.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-101_2019十周年缺失mint来源核查报告.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-109_正式版NPC功能完整性检查与缺失功能恢复报告.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-082_NPC功能完整性恢复与缺失功能修复教程.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-258_三类缺失清单_20261223.csv
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-101_缺失资源母本排查教程.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-258_官方NPC对话商店缺失核实_20261223.md
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-256_差异表_script引用缺失.csv
+指纹一致: D:\G22_CENTER\03_Project_Memory\技术知识库\服务端业务链路\G22-082_NPC功能完整性恢复与缺失功能修复报告.md
+指纹一致: D:\G22_CENTER\07_Deploy\G22-379\PASS_ROTATE\rotate_random.ps1
+完整性检查：PASS
+---- 末 12 行 ----
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-3\SHA256SUMS.txt
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-3\apply_server.ps1
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-3\rollback_server.ps1
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-3\apply_client_pack.ps1
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\G22-432R-6_经验与结算取证报告.md
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\G22-432R-6_证据清单.md
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\G22-432R-6_ExpTable逐级明细_v4v3v2_level1-115.csv
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\check.ps1
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\selfcheck.ps1
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\MANIFEST.csv
+指纹一致: D:\G22_CENTER\07_Deploy\G22-432R-6\SHA256SUMS.txt
+完整性检查：PASS

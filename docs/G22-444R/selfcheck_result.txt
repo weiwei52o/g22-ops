@@ -1,0 +1,5 @@
+SHA256SUMS entries=21 mismatch=0
+MANIFEST rows=21 disk=21 onlyDisk=0 onlyManifest=0
+check: TOTAL=27 PASS=27 FAIL=0
+sandbox p0=8/8 p1=10/10
+TOTAL=4 FAIL=0
