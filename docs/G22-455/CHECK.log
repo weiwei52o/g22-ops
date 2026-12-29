@@ -326,3 +326,45 @@ EXIT_CODE = 0
 ------------------------------------------------------------------
 END_RUN_5
 
+
+==================================================================
+[COMMIT / TAG 回执]（追加，不改动上文任何历史记录）
+------------------------------------------------------------------
+提交 1 : afc2d4fa5c14a0cb5cef3304e45a8a5fbdd195b7  26 files（5 文档 + 14 证据 + 6 脚本 + SHA256SUMS）
+提交 2 : 100946e4fb7d607932a8566a1c6ed0ce3511226c  1 file（docs/G22-455/CHECK.log，git add -f 绕过 .gitignore:61 *.log）
+tag    : g22-455-final  对象 dc8cba0437b88393826f3a0ede4f90418601de4d → commit 100946e4fb7d607932a8566a1c6ed0ce3511226c
+
+[Gitea origin 实测] ls-remote http://192.168.1.2:3000/wenwen/g22-ops.git
+  refs/heads/main                     = 100946e4fb7d607932a8566a1c6ed0ce3511226c
+  refs/tags/g22-455-final             = dc8cba0437b88393826f3a0ede4f90418601de4d
+  refs/tags/g22-455-final^{}          = 100946e4fb7d607932a8566a1c6ed0ce3511226c
+
+[GitHub 镜像 实测] REST API repos/weiwei52o/g22-ops
+  GET /git/refs/heads/main            = 100946e4fb7d607932a8566a1c6ed0ce3511226c
+  GET /git/refs/tags/g22-455-final    = dc8cba0437b88393826f3a0ede4f90418601de4d（type=tag）
+  GET /tags                           = g22-455-final → commit 100946e4fb7d607932a8566a1c6ed0ce3511226c
+
+[GitHub 文件清单 docs/G22-455（ref=main）]
+  CHECK.log 14493 / FIX_PLAN.md 9401 / ISSUES.md 11268 / REPORT.md 14742 / ROLLBACK.md 5553
+  SHA256SUMS.txt 2308 / SHOP_STATE.md 19640 / evidence/（14 件）/ scripts/（6 支）
+  → E01–E14 与 CHECK.log 均已提交，可独立查看。
+
+[旧 tag 未移动（本地 / Gitea 双端实测一致）]
+  g22-450-final        obj f39490f7…  commit f39490f7…
+  g22-452-final        obj ed2b0671…  commit ed2b0671…
+  g22-453-final        obj abab9e60…  commit a7da7588…
+  g22-453-final-r7     obj 3e786754…  commit 3cca6615…
+  g22-454-final        obj cb005199…  commit d0f4ae11…
+  g22-454-final-r1     obj a55ab757…  commit 0ad1b095…
+  g22-454-final-r2     obj 4ed6b955…  commit a42ddc02…（= 本轮基线 HEAD）
+
+[最终双检]
+  check.ps1      : 65/65 PASS，CHECK RESULT = PASS，EXIT_CODE = 0（RUN #3）
+  selfcheck.ps1  : 25/25 PASS，SELFCHECK RESULT = PASS，EXIT_CODE = 0（RUN #5）
+  首轮失败（RUN #1/#2/#4）原样保留，未删改。
+
+[边界复核]
+  未写 Production（今日零文件改写）、未启停服务（0 进程 / 9 端口全 CLOSED）、未运行任何 BAT、
+  未改 ACL/数据库/计划任务、未碰 1111/123123、未启动天翼云盘、未移动任何既有 tag、未使用 force/amend/reset --hard。
+==================================================================
+END_OF_LOG
