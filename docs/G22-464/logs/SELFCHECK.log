@@ -1,5 +1,10 @@
-# G22-464 SELFCHECK  2026-12-29 20:26:38  SkipGit=True
+# G22-464 SELFCHECK  2026-12-29 20:27:22  SkipGit=False
 [PASS] G0 交付目录 SHA256SUMS 自洽 :: 异常=无
 [PASS] G0b 仓库副本 9 件齐备 :: 缺失=无
+[PASS] G1 HEAD parent 链（= 463 收尾提交） :: parent=6ea7ae5ed1b4723a4b83df061543b3f68c2dfded
+[PASS] G2 tag 数不变 :: tags=30 期望=30
+[PASS] G3 工作区无意外脏文件 :: 异常=无（watch_ch01 已知脏文件已豁免）
+[PASS] G4 commit message 无危险动词 :: 命中=无
+[PASS] G5 三端 main 一致 :: local=cc77a3171f0ae426b8167d5016dccade071cc639 origin=cc77a3171f0ae426b8167d5016dccade071cc639 github=cc77a3171f0ae426b8167d5016dccade071cc639
 
-RESULT(SkipGit): PASS=2 FAIL=0
+RESULT: PASS=7 FAIL=0
