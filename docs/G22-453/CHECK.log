@@ -128,3 +128,55 @@ PRODUCTION_WRITE: 0（S30 五项保护哈希 MATCH；S31 顶层 71 项；S32 根
 SERVICE_CLOUD: 未启停服务；云盘 0 进程、0 操作
 
 GITHUB_CONTENTS_API: docs/G22-453/evidence 返回 13 件（含 E05_backup_artifacts.csv），ref=main 实取，独立于 git 协议。
+
+===== SELFCHECK RUN (453R 定版) =====
+TIME=2026-12-29 08:33:38
+HEAD=66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+TAG=g22-453-final-r6
+===== G22-453 SELFCHECK =====
+TIME=2026-12-29 08:33:34
+USER=youyou
+
+PASS	S01	本地 HEAD 可解析	HEAD=66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+PASS	S02	HEAD 提交内含 docs/G22-453 五份文档	docs present in tree
+PASS	S03	HEAD 提交内含 13 件证据文件	count=13
+PASS	S04	新 tag 存在且指向 HEAD	tag=66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+PASS	S05	既有 12 个旧 tag 全部存在且均未指向 HEAD（未移动/未覆盖）	g22-453-final-r5=e110d950 g22-453-final-r4=8d8d0230 g22-453-final-r3=4d1b6cac g22-453-final-r2=676d14f9 g22-453-final-r1=2d2234f0 g22-453-final=a7da7588 g22-450-final=f39490f7 g22-452-final=ed2b0671 g22-452-final-r1=99264b73 g22-452-final-r2=c2833730 g22-452-final-r3=0eff7e6e g22-452-final-r3-1=cea09dd9
+PASS	S10	Gitea main == 本地 HEAD	gitea=66cd74c5
+PASS	S11	Gitea 存在新 tag 且与本地 tag 对象同 SHA（附注 tag 指向 HEAD）	giteaTagObj=debc88ef localTagObj=debc88ef → commit=66cd74c5
+PASS	S12	GitHub main == 本地 HEAD	github=66cd74c5
+PASS	S13	GitHub 存在新 tag 且与本地 tag 对象同 SHA	githubTag=debc88ef localTagObj=debc88ef
+PASS	S14	GitHub API 旁证 branches/main（含缓存穿透重试）	api=66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e err=
+PASS	S20	SHA256SUMS 与磁盘内容一致	checked=22 mismatch=0
+PASS	S21	docs/G22-453 工作区干净（无未提交改动）	status=
+PASS	S22	CHECK.log 含 CHECK RESULT=PASS	check passed
+PASS	S23	CHECK.log 记录 check 运行退出码 0	check rc=0 logged
+PASS	S30	5 项保护哈希仍 MATCH（生产零写入）	bad=0
+PASS	S31	Production 顶层仍为 71 项	items=71
+PASS	S32	根 ACL 仍为 8 ACE / 显式 0 / Protected=False	acl unchanged
+PASS	S33	云盘 0 进程（未启动/未登录）	now=0
+PASS	S34	未新增/未改动 G22 计划任务集合（10 条基线，逐名一致）	count=10 diff=0
+PASS	S35	三个脚本不含写/破坏命令（自匹配已排除）	hits=
+
+SELFCHECK_SUMMARY pass=20 fail=0
+RESULT=PASS
+EXITCODE=0
+SELFCHECK_RUN_RC=0
+
+===== GIT RECEIPT (453R 定版) =====
+TIME=2026-12-29 08:33:59
+local main            66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+Gitea main            66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+GitHub main           66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+GitHub API main       66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e   (独立旁证，非仅凭 Everything up-to-date)
+tag g22-453-final-r6  object=debc88ef8bc463c0a8f2db954663ef45055717db
+Gitea tag object      debc88ef8bc463c0a8f2db954663ef45055717db
+GitHub tag object     debc88ef8bc463c0a8f2db954663ef45055717db
+提交链: cea09dd(452R-3) -> a7da758(-final) -> 2d2234f(-r1) -> 676d14f(-r2) -> 4d1b6ca(-r3) -> 8d8d023(-r4) -> e110d95(-r5) -> 66cd74c(-r6 定版)
+GATE: CHECK pass=51 fail=0 exit 0（提交前工作树）; SELFCHECK pass=20 fail=0 exit 0（r6 tag 之后执行，见上方 SELFCHECK RUN 段）; SEAL pass=17 fail=0 exit 0
+FORCE_USAGE: 453R 全程未使用 --force / tag -f / amend / rebase / reset --hard；g22-453-final / -r1 / -r2 / -r3 / -r4 / -r5 指向均未移动（逐条 SHA 见 SEAL L20 段与 S05 聚合断言）。
+LABEL_NOTE: seal.ps1 中 L04 的**描述文字**仍是"含 SELFCHECK 28/28"，其判定实际按 20 断言执行（旧 tag 校验 12 条已合为 1 条聚合断言，故断言总数由 28 变为 20）。此为文字标签未同步，不影响判定条件；为避免再产生提交/tag 循环，未改 seal.ps1，如实登记于此。
+PRODUCTION_WRITE: 0（5 项保护哈希 MATCH；Production 顶层 71 项；根 ACL 8 项全继承/显式 0/未断链）
+SERVICE_CLOUD: 未启停任何服务、未执行任何 BAT、未提权；天翼云盘 0 进程、0 登录、0 解绑、0 同步；未启动任何测试/隔离实例。
+ACCOUNT: 未触碰 1111 / 123123。
+STOP: 双检 + 封版通过，停止，等待幽幽复核；未进入 G22-454、未进入 ACL 实施、未做云盘解绑。

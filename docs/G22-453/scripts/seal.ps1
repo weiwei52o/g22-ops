@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Continue'
 $Root   = 'D:\G22_CENTER\07_Deploy\G22-453'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final-r6'
+$TagNew = 'g22-453-final-r7'
 $Log    = Join-Path $Root 'CHECK.log'
 
 $script:fail = 0; $script:pass = 0
