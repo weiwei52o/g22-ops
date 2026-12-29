@@ -1,0 +1,38 @@
+G22-460R-1 E12 期限口径证据（只读，三层分离）
+采集时间: 2026-12-29 13:00:04 (Asia/Shanghai)
+
+=== 层 1：现役商城条目是否有显式 expire（事实） ===
+  youyou.mint  L56: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  youyou.mint  L57: npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+  shangdian.mint L47: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  shangdian.mint L48: npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+  youyou.mint   全文含 expire 的行数: 0
+  shangdian.mint 全文含 expire 的行数: 0
+  → 结论：两店蜜蜡条目 AddItemEx 参数只有 id/count/price，没有 expire；两脚本全文 expire 命中 0。
+
+=== 层 2：Category 的 expiring 令牌（事实） ===
+  85033  Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+       含 expiring 令牌: True
+  85034  Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+       含 expiring 令牌: True
+  85101  Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+       含 expiring 令牌: True
+  63027  Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+       含 expiring 令牌: True
+
+=== 层 3：官方脚本中的 expire 写法（仅证明语法可行，不代表本服应加） ===
+  walter.mint L538: npcshop.AddItemEx(tabname,`id:60116 count:100 expire:10080`);
+  walter.mint L563: npcshop.AddItemEx(tabname,`id:95097 count:100 expire:10080`);
+  DungeonLobbyRock.mint L806: npcshop.AddItemEx(tabname,	`id:63471 expire:10080`); //알비 하급 통행증
+  DungeonLobbyRock.mint L807: npcshop.AddItemEx(tabname,	`id:63474 expire:10080`); //키아 하급 통행증
+  devilcat.mint L185: npcshop.AddItemEx(tabname, `id:75498 expire:1440 price:0`);	//고백 제스처 쿠폰
+  pc_event.mint L17322: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);
+  pc_event.mint L17423: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);
+
+=== 层 4：BLOCKED / NOT TESTED（不得写成结论） ===
+  - 实际是否过期、过期时长：BLOCKED（无运行证据）
+  - 10080 的单位（分钟/秒）：BLOCKED（静态不可判）
+  - 运行时由谁写入期限（SetExpireTime 等路径）：BLOCKED（未定位到调用链）
+  - 本任务未给任何商品添加 expire，未修改任何脚本
+
+口径结论：现役条目「无显式 expire」是事实；Category 含「expiring」是事实；「因此永久」不再输出为结论。

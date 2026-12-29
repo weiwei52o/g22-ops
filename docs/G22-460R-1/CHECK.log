@@ -1,0 +1,74 @@
+G22-460R-1 CHECK.log
+任务：G22-460 复核问题补正与最终收口（只读补正）
+生成时间: 2026-12-29 13:00:36 (Asia/Shanghai)
+性质：只读补正，未改生产、未启停服务、未跑 BAT、未入游戏、未加 expire
+
+[SECTION 1] check.ps1（门禁 33 项）EXIT=0
+=== G22-460R-1 CHECK ===
+Root = D:\G22_CENTER\07_Deploy\G22-460R-1
+UTC  = 2026-12-29 13:00:35
+
+[S] 交付物结构与脚本数量一致性
+  [PASS] S-01  REPORT.md 存在且 >= 6000 B
+  [PASS] S-02  CORRECTION_LOG.md 存在且 >= 5000 B
+  [PASS] S-03  ROLLBACK.md 存在且 >= 2500 B
+  [PASS] S-04  evidence 5 件齐全
+  [PASS] S-05  scripts 6 件齐全（含 xml_stats 与 collect_corrections）
+  [PASS] S-06  脚本数量动态一致：scripts\*.ps1 条数 == manifest S 行条数，且逐行文件存在
+
+[H] 清单与哈希
+  [PASS] H-07  EVIDENCE_MANIFEST.csv >= 14 数据行
+  [PASS] H-08  SHA256SUMS.txt >= 14 行
+  [PASS] H-09  manifest 内每个 sha256 与文件实算一致
+  [PASS] H-10  SUMS 内每个 sha256 与文件实算一致
+
+[P] 生产零变更（P-11..P-19 逐项复检）
+  [PASS] P-11  itemdb.xml(现役 ch1) 哈希未变
+  [PASS] P-12  NPC.xml(现役 ch1) 哈希未变
+  [PASS] P-13  NPCScriptLink_KOR.xml 哈希未变
+  [PASS] P-14  youyou.mint 哈希未变
+  [PASS] P-15  shangdian.mint 哈希未变
+  [PASS] P-16  ItemDB.china.txt(客户端) 哈希未变
+  [PASS] P-17  shangdian.mint(data_2025原版) 哈希未变
+  [PASS] P-18  StandardD64.dll(ch1) 哈希未变
+  [PASS] P-19  Client.exe 哈希未变
+
+[C] 补正口径与一致性
+  [PASS] C-20  CORRECTION_LOG 含 C1..C4 四章
+  [PASS] C-21  CORRECTION_LOG 保留 460 错误原文引用（不删历史）
+  [PASS] C-22  E02R 含四方法 + 1049 + 错误口径 0
+  [PASS] C-23  E02 原始错误副本存在且保留错误的 0
+  [PASS] C-24  ROLLBACK 统一 P-11..P-19 且不含 P-01..P-08
+  [PASS] C-25  ROLLBACK 声明无生产回滚 + 产物清理方式
+  [PASS] C-26  REPORT 期限三层口径、不出现确定性「永久」
+  [PASS] C-27  REPORT 价格降级为候选区间、货币未确认、无最终定价字样
+  [PASS] C-28  REPORT 保留 460 提交与 tag（325efdd / g22-460-final）
+  [PASS] C-29  REPORT 标 NOT TESTED 且不把静态写成实机 PASS
+  [PASS] C-30  REPORT 写明停止点（不进入 G22-461）
+  [PASS] C-31  E12 三层分离且含 expiring 令牌事实
+  [PASS] C-32  E13 含货币未确认、候选区间、官方锚点
+  [PASS] C-33  E14 编号映射含 S-06 与 P-11..P-19
+
+SUMMARY PASS=33 FAIL=0 TOTAL=33
+CHECK RESULT: PASS
+
+[SECTION 2] selfcheck.ps1（交付自检 10 项）EXIT=0
+=== G22-460R-1 SELFCHECK ===
+Root = D:\G22_CENTER\07_Deploy\G22-460R-1
+
+  [PASS] X-01  交付目录文件数 >= 18 且无多余类型
+  [PASS] X-02  manifest 分类计数 E=5 / S=6 / D=3
+  [PASS] X-03  manifest 所有 path 为绝对路径且存在
+  [PASS] X-04  CHECK.log 存在且含双 PASS 段（首次生成阶段按跳过处理，写入后复核必须真通过）
+  [PASS] X-05  5 件证据均 >= 800 B
+  [PASS] X-06  文档与证据数字一致（1049 / expire 0 行）
+  [PASS] X-07  无临时/垃圾文件（*.tmp / *.bak / ~* / _work*）
+  [PASS] X-08  仓库镜像 docs\G22-460R-1 若存在则逐文件哈希一致
+  [PASS] X-09  历史 tag 未被移动（g22-460-final=325efdd…，g22-459-final=d2781ae…）
+  [PASS] X-10  REPORT 含停止点与不改历史声明
+
+SUMMARY PASS=10 FAIL=0 TOTAL=10
+SELFCHECK RESULT: PASS
+
+[RESULT] 双检 PASS (check EXIT=0, selfcheck EXIT=0)  
+

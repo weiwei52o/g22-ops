@@ -1,0 +1,46 @@
+G22-460R-1 E13 价格与货币口径证据（只读）
+采集时间: 2026-12-29 13:00:04 (Asia/Shanghai)
+
+=== 1. 四件 itemdb 标价（官方字段，非本服售价） ===
+  85033  Price_Buy=0  Bundle_Max=1000
+  85034  Price_Buy=0  Bundle_Max=1000
+  85101  Price_Buy=5000  Bundle_Max=0
+  63027  Price_Buy=0  Bundle_Max=0
+
+=== 2. 本服现役挂载参数（无货币字段） ===
+  youyou.mint   L56: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  shangdian.mint L47: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+
+=== 3. tab 名称中的货币线索（不足以判定） ===
+  youyou.mint L13: npcshop.AddTab("[0]药水与恢复");
+  youyou.mint L14: npcshop.AddTab("[1]便利与材料");
+  youyou.mint L15: npcshop.AddTab("[2]内文商城");
+  youyou.mint L16: npcshop.AddTab("[3]内文珍品");
+  shangdian.mint L18: npcshop.AddTab(tabname);
+  shangdian.mint L21: npcshop.AddTab(tabname);
+  原版 shangdian.mint L19: npcshop.AddTab(tabname);
+  原版 shangdian.mint L22: npcshop.AddTab(tabname);
+  原版 shangdian.mint L25: npcshop.AddTab(tabname);
+  原版 shangdian.mint L28: npcshop.AddTab(tabname);
+  原版 shangdian.mint L31: npcshop.AddTab(tabname);
+  原版 shangdian.mint L34: npcshop.AddTab(tabname);
+  原版 shangdian.mint L37: npcshop.AddTab(tabname);
+  原版 shangdian.mint L40: npcshop.AddTab(tabname);
+  说明：shangdian.mint 存在「[1]点卷」tab，但蜜蜡两件挂在「[0]商城」；youyou.mint 四个 tab 未标注货币。
+        → 单价 number 究竟扣金币还是点券，静态不可判定。
+
+=== 4. 本服标价与官方 Price_Buy 的比值离散度（引用 460 E05 全表） ===
+  可比条目数: 54
+  比值 min = 0.38
+  比值 max = 2000000
+  比值中位数 = 200
+  → 比值跨 6 个数量级，本服无统一换算率，官方价只能当锚点。
+
+=== 5. 官方历史锚点（未启用，仅参考） ===
+  pierrick.mint L586: npcshop.AddItem(tabname, `-id85034 -price2000 -b6`);	// 던전 밀랍 날개 6묶음.
+  pierrick.mint L587: npcshop.AddItem(tabname, `-id85033 -price2000 -b6`);	// 밀랍 날개 6묶음.
+  说明：该段位于 /* */ 注释块内，属官方历史写法、未启用。
+
+=== 6. BLK-01 状态 ===
+  货币单位：未确认（BLK-01 保持 BLOCKED 级别 B2）
+  400–500 / 3500–5000 / 5000–8000 / 300000–500000：仅为候选讨论区间，不是落地售价，不是已批准售价

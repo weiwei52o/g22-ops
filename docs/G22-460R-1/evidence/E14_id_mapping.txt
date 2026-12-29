@@ -1,0 +1,31 @@
+G22-460R-1 E14 门禁编号一致性映射（460 vs 460R-1）
+采集时间: 2026-12-29 13:00:04 (Asia/Shanghai)
+
+=== 460 check.ps1 静态 ID 检查项（22 项） + foreach 动态 P 组 9 项（P-11..P-19） = 合计 31 项 ===
+  S-01 S-02 S-03 S-04 S-05 S-06 H-07 H-08 H-09 H-10 C-20 C-21 C-22 C-23 C-24 C-25 C-26 C-27 C-28 C-29 C-30 C-31
+=== 460R-1 check.ps1 静态 ID 检查项（24 项） + foreach 动态 P 组 9 项（P-11..P-19） = 合计 33 项 ===
+  S-01 S-02 S-03 S-04 S-05 S-06 H-07 H-08 H-09 H-10 C-20 C-21 C-22 C-23 C-24 C-25 C-26 C-27 C-28 C-29 C-30 C-31 C-32 C-33
+
+=== 脚本数量一致性 ===
+  460  scripts\*.ps1 实际条数 = 5 （check.ps1, collect_evidence.ps1, make_manifest.ps1, run_check.ps1, selfcheck.ps1）
+  460  manifest S 行条数 = 5 → 460 的 S-06 只校验 4 个脚本，漏 make_manifest.ps1，故不一致
+  460R-1 scripts\*.ps1 实际条数 = 6 （check.ps1, collect_corrections.ps1, make_manifest.ps1, run_check.ps1, selfcheck.ps1, xml_stats.ps1）
+  460R-1 S-06 口径 = 动态比对 manifest S 行与 scripts\*.ps1 实有条数（不再手写清单）
+
+=== P 组编号一致性 ===
+  460 ROLLBACK.md 出现的 P 编号: P-01 P-08  → 与实际 P-11..P-19 不符（460 原文写 P-01..P-08）
+  460R-1 ROLLBACK.md 出现的 P 编号: P-11 P-19 P-12 P-13 P-14 P-15 P-16 P-17 P-18  → 已统一为 P-11..P-19
+  460R-1 check.ps1 P 组为 foreach 动态生成（基线数组 9 个对象，编号 P-11..P-19），故不出现在静态 ID 列表里，实跑时逐项输出
+
+=== 每件交付物对应的检查项 ===
+  REPORT.md          → S-01（体量）+ C-26/C-27/C-28/C-29/C-30（期限/价格/保留原提交/NOT TESTED/停止点）
+  CORRECTION_LOG.md  → S-02（体量）+ C-20（C1..C4 四章）+ C-21（保留 460 原文引用）
+  ROLLBACK.md        → S-03（体量）+ C-24（P-11..P-19 且无 P-01..P-08）+ C-25（无回滚+清理）
+  E02_ORIGINAL_ERROR → E-01 + C-23（必须含错误的 0）
+  E02R 统计证据      → E-02 + C-22（四方法 + 1049 + 错误口径 0）
+  E12 期限证据       → E-03 + C-31（三层分离 + expiring）
+  E13 价格证据       → E-04 + C-32（货币未确认 + 候选区间 + 锚点）
+  E14 编号映射       → E-05 + C-33（含 S-06 与 P-11）
+  EVIDENCE_MANIFEST  → H-07/H-09 + S-06 动态校验
+  SHA256SUMS.txt     → H-08/H-10
+  CHECK.log          → run_check.ps1 生成，selfcheck X-04 交叉

@@ -1,0 +1,30 @@
+G22-460 E02 itemdb 四件原文（现役 ch1）
+源: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml  SHA256=94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021
+
+=== ID 85033 (L22398) ===
+<Mabi_Item ID="85033" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.20464]" Text_Desc1="_LT[xml.itemdb.23131]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+摘要: Name0=Beeswax Wings  NameKey=_LT[xml.itemdb.20464]  DescKey=_LT[xml.itemdb.23131]
+      Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+      Price_Buy=0 Price_Sell=0 Bundle_Type=1 Bundle_Max=1000 DB_StoreType=2 ActionFlag=3
+
+=== ID 85034 (L22399) ===
+<Mabi_Item ID="85034" DB_StoreType="2" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Text_Name1="_LT[xml.itemdb.20465]" Text_Desc1="_LT[xml.itemdb.23132]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" />
+摘要: Name0=Dungeon Beeswax Wing  NameKey=_LT[xml.itemdb.20465]  DescKey=_LT[xml.itemdb.23132]
+      Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+      Price_Buy=0 Price_Sell=0 Bundle_Type=1 Bundle_Max=1000 DB_StoreType=2 ActionFlag=3
+
+=== ID 85101 (L22520) ===
+<Mabi_Item ID="85101" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Premium Beeswax Wing" Text_Name1="_LT[xml.itemdb.40312]" Text_Desc1="_LT[xml.itemdb.40316]" Bundle_Type="1" Bundle_Max="0" Price_Buy="5000" Price_Sell="0" Attr_ActionFlag="1" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="2" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="41" App_Color2="41" App_Color3="41" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" SmartSearchFlag="china;" />
+摘要: Name0=Premium Beeswax Wing  NameKey=_LT[xml.itemdb.40312]  DescKey=_LT[xml.itemdb.40316]
+      Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+      Price_Buy=5000 Price_Sell=0 Bundle_Type=1 Bundle_Max=0 DB_StoreType=2 ActionFlag=1
+
+=== ID 63027 (L15507) ===
+<Mabi_Item ID="63027" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.18977]" Text_Desc1="_LT[xml.itemdb.21650]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Attr_ActionFlag="1" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" AuctionSearchFlag="korea;china;usa;taiwan;" />
+摘要: Name0=Beeswax Wings  NameKey=_LT[xml.itemdb.18977]  DescKey=_LT[xml.itemdb.21650]
+      Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+      Price_Buy=0 Price_Sell= Bundle_Type=0 Bundle_Max=0 DB_StoreType=2 ActionFlag=1
+
+四个 ID 在 itemdb 中命中节点总数: 4（应=4，即每件仅 1 个定义）
+全库 onuse= 出现次数: 0
+全库 onuse_client= 出现次数: 0
