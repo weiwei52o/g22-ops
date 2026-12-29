@@ -1,0 +1,15 @@
+SKIP (already original): GameServer64_ch1 data\script\Zhengzong\itemnpc\peelspecial.mint
+SKIP (already original): GameServer64_house data\script\Zhengzong\itemnpc\peelspecial.mint
+SKIP (already original): GameServer64_ch1 data\script\Zhengzong\castlenpc\tailormgr.mint
+SKIP (already original): GameServer64_house data\script\Zhengzong\castlenpc\tailormgr.mint
+SKIP (already original): GameServer64_ch1 data\script\Zhengzong\jinjienpc.mint
+SKIP (already original): GameServer64_house data\script\Zhengzong\jinjienpc.mint
+SKIP (already original): GameServer64_ch1 data\script\dungeon2\comTotem.mint
+SKIP (already original): GameServer64_house data\script\dungeon2\comTotem.mint
+SKIP (already original): GameServer64_ch1 data\script\Event\Skill\Skill50063.mint
+SKIP (already original): GameServer64_house data\script\Event\Skill\Skill50063.mint
+SKIP (already original): GameServer64_ch1 data\script\Zhengzong\duanzaoshi.mint
+SKIP (already original): GameServer64_house data\script\Zhengzong\duanzaoshi.mint
+SKIP (already original): GameServer64_ch1 data\db\FieldQuestServer.xml
+SKIP (already original): GameServer64_house data\db\FieldQuestServer.xml
+DRYRUN_DONE (no writes)

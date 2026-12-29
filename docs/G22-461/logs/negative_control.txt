@@ -1,0 +1,11 @@
+=== N1: tamper guard (summary not updated) -> expect FAIL ===
+FAIL  payload hash = registered  data\script\Zhengzong\itemnpc\peelspecial.mint
+FAIL  payload size = registered  data\script\Zhengzong\itemnpc\peelspecial.mint
+FAIL  peelspecial: AddItemEx -> IsNull guard -> RemoveItemCls(50002006)
+SUMMARY PASS=51 FAIL=3
+exit=1
+
+=== N2: tamper guard + refreshed summary hash -> expect semantic FAIL ===
+FAIL  peelspecial: AddItemEx -> IsNull guard -> RemoveItemCls(50002006)
+SUMMARY PASS=53 FAIL=1
+exit=1

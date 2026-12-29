@@ -1,0 +1,52 @@
+PASS  sha256 match: rollback\GameServer64_house\data\script\Zhengzong\duanzaoshi.mint
+PASS  sha256 match: rollback\GameServer64_ch1\data\script\Event\Skill\Skill50063.mint
+PASS  sha256 match: evidence\fieldquest_before_after.txt
+PASS  sha256 match: payload\data\db\FieldQuestServer.xml
+PASS  sha256 match: CHECK.log
+PASS  sha256 match: rollback\GameServer64_ch1\data\script\Zhengzong\duanzaoshi.mint
+PASS  sha256 match: tools\apply.ps1
+PASS  sha256 match: payload\data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  sha256 match: rollback\GameServer64_house\data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  sha256 match: logs\apply_dryrun.log
+PASS  sha256 match: logs\build_staged.log
+PASS  sha256 match: payload\data\script\Event\Skill\Skill50063.mint
+PASS  sha256 match: payload\data\script\Zhengzong\jinjienpc.mint
+PASS  sha256 match: rollback\GameServer64_ch1\data\db\FieldQuestServer.xml
+PASS  sha256 match: rollback\GameServer64_house\data\script\Event\Skill\Skill50063.mint
+PASS  sha256 match: rollback\GameServer64_house\data\script\dungeon2\comTotem.mint
+PASS  sha256 match: rollback\GameServer64_ch1\data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  sha256 match: rollback\GameServer64_ch1\data\script\dungeon2\comTotem.mint
+PASS  sha256 match: payload\BUILD_SUMMARY.csv
+PASS  sha256 match: rollback\GameServer64_house\data\db\FieldQuestServer.xml
+PASS  sha256 match: logs\verify.log
+PASS  sha256 match: payload\data\script\Zhengzong\duanzaoshi.mint
+PASS  sha256 match: logs\push_github.txt
+PASS  sha256 match: tools\verify.ps1
+PASS  sha256 match: CORRECTION_LOG.md
+PASS  sha256 match: EVIDENCE_MANIFEST.csv
+PASS  sha256 match: FIX_ITEMS.md
+PASS  sha256 match: tools\build_staged.ps1
+PASS  sha256 match: payload\data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  sha256 match: payload\data\script\dungeon2\comTotem.mint
+PASS  sha256 match: rollback\GameServer64_house\data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  sha256 match: logs\patch_diff.txt
+PASS  sha256 match: logs\push_gitea.txt
+PASS  sha256 match: tools\check.ps1
+PASS  sha256 match: rollback\GameServer64_house\data\script\Zhengzong\jinjienpc.mint
+PASS  sha256 match: REPORT.md
+PASS  sha256 match: evidence\PROD_BASELINE_SHA256.csv
+PASS  sha256 match: logs\final_three_end.txt
+PASS  sha256 match: rollback\GameServer64_ch1\data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  sha256 match: logs\rollback_dryrun.log
+PASS  sha256 match: tools\selfcheck.ps1
+PASS  sha256 match: logs\negative_control.txt
+PASS  sha256 match: rollback\GameServer64_ch1\data\script\Zhengzong\jinjienpc.mint
+PASS  sha256 match: tools\rollback.ps1
+PASS  all deliverable files listed in SHA256SUMS.txt (missing=)
+PASS  REPORT states CANDIDATE / NOT DEPLOYED
+PASS  REPORT states NOT TESTED for runtime
+PASS  FIX_ITEMS documents 3 deferred P1
+PASS  REPORT covers G419-05
+PASS  REPORT reports verify 54/0
+PASS  EVIDENCE_MANIFEST rows = 43
+SELFCHECK_SUMMARY PASS=51 FAIL=0

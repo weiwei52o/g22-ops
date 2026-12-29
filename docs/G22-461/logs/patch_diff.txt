@@ -1,0 +1,354 @@
+########## data\script\Zhengzong\itemnpc\peelspecial.mint ##########
+warning: in the working copy of 'data_script_Zhengzong_itemnpc_peelspecial.mint.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_script_Zhengzong_itemnpc_peelspecial.mint.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_itemnpc_peelspecial.mint.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_itemnpc_peelspecial.mint.new.txt"
+index 6e612b2..dfd1bf9 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_itemnpc_peelspecial.mint.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_itemnpc_peelspecial.mint.new.txt"
+@@ -102,5 +102,5 @@ server int onPeelSpecial(character me, character player)
+ 	player.InventorySynchItem(_itembase);
+-	player.RemoveItemCls(50002006, 1);
+-	
+ 	item _item = player.AddItemEx("id:40101007", true);
++	if (_item.IsNull()){player.EndTalk(me, "背包已满");return 1;}
++	player.RemoveItemCls(50002006, 1);
+ 	_item.SetExtraDesc("<color=5>Special Lv."+ToString(_srlevel));
+
+########## data\script\Zhengzong\castlenpc\tailormgr.mint ##########
+warning: in the working copy of 'data_script_Zhengzong_castlenpc_tailormgr.mint.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_script_Zhengzong_castlenpc_tailormgr.mint.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_castlenpc_tailormgr.mint.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_castlenpc_tailormgr.mint.new.txt"
+index 2a9a92f..a8b95f4 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_castlenpc_tailormgr.mint.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_castlenpc_tailormgr.mint.new.txt"
+@@ -348,4 +348,6 @@ server void OnExchange(character me, character player, dungeon2 _dungeon, int _l
+ 	if (player.GetItemNoWithClassId(_needitemid1) < _usecount1){player.EndTalk(me, _temp1);return;}
+-	if (player.GetItemNoWithClassId(_needitemid1) < _usecount2){player.EndTalk(me, _temp1);return;}
++	if (player.GetItemNoWithClassId(_needitemid2) < _usecount2){player.EndTalk(me, _temp1);return;}
+ 	
++	item _outitem = player.AddItemEx("id:"+ToString(_useitemid)+" count:"+ToString(_kindid), true);
++	if (_outitem.IsNull()){player.EndTalk(me, "背包已满");return;}
+ 	player.RemoveItemCls(_needitemid1, _usecount1);
+@@ -353,4 +355,2 @@ server void OnExchange(character me, character player, dungeon2 _dungeon, int _l
+ 	
+-	player.AddItemEx("id:"+ToString(_useitemid)+" count:"+ToString(_kindid), true);
+-	
+ 	player.EndTalk(me, "Finish");
+
+########## data\script\Zhengzong\jinjienpc.mint ##########
+warning: in the working copy of 'data_script_Zhengzong_jinjienpc.mint.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_script_Zhengzong_jinjienpc.mint.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_jinjienpc.mint.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_jinjienpc.mint.new.txt"
+index ab22311..bdc7840 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_jinjienpc.mint.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_jinjienpc.mint.new.txt"
+@@ -539,4 +539,2 @@ server void OnWeapon(character me, character player)
+ 	
+-	player.RemoveItemCls(_needitemid, _needcount);
+-
+ 	_temp1 = "请拿好";if (_iskorea > 0){_temp1 = "받으세요";}
+@@ -544,3 +542,5 @@ server void OnWeapon(character me, character player)
+ 	{
+-		player.AddItemEx("id:"+ToString(_stoneid), true);
++		item _stoneitem = player.AddItemEx("id:"+ToString(_stoneid), true);
++		if (_stoneitem.IsNull()){player.EndTalk(me, "背包已满");return;}
++		player.RemoveItemCls(_needitemid, _needcount);
+ 		player.EndTalk(me, _temp1);
+@@ -548,9 +548,24 @@ server void OnWeapon(character me, character player)
+ 	}
+-	if(_useid == 0 && player.IsGiant()){if (player.GetItemNoWithClassId(10020105) < 1){player.AddItemEx("id:10020105", true);}}
+-	if(_useid == 2){if (player.GetItemNoWithClassId(10020106) < 1){player.AddItemEx("id:10020106", true);}}
+-	else if(_useid == 3){if (player.GetItemNoWithClassId(10020105) < 1){player.AddItemEx("id:10020105", true);}}
+-	else if(_useid == 5){if (player.GetItemNoWithClassId(10020105) < 1){player.AddItemEx("id:10020105", true);}}
+-	player.AddItemEx("id:"+ToString(_tarid), true);
+-	
++	int _extraid = 0;
++	if(_useid == 0 && player.IsGiant() && player.GetItemNoWithClassId(10020105) < 1){_extraid = 10020105;}
++	else if(_useid == 2 && player.GetItemNoWithClassId(10020106) < 1){_extraid = 10020106;}
++	else if(_useid == 3 && player.GetItemNoWithClassId(10020105) < 1){_extraid = 10020105;}
++	else if(_useid == 5 && player.GetItemNoWithClassId(10020105) < 1){_extraid = 10020105;}
++	bool _extraok = true;
++	if (_extraid > 0)
++	{
++		item _extraitem = player.AddItemEx("id:"+ToString(_extraid), true);
++		if (_extraitem.IsNull()){_extraok = false;}
++	}
++	item _weaponitem = player.AddItemEx("id:"+ToString(_tarid), true);
++	if (_weaponitem.IsNull())
++	{
++		if (_extraok && _extraid > 0){player.RemoveItemCls(_extraid, 1);}
++		player.EndTalk(me, "背包已满");
++		return;
++	}
++	player.RemoveItemCls(_needitemid, _needcount);
+ 	player.EndTalk(me, _temp1);
++	return;
++	
+ }
+@@ -646,4 +661,5 @@ server void OnRelic(character me, character player)
+ 	
++	item _relicitem = player.AddItemEx("id:"+ToString(_tarid), true);
++	if (_relicitem.IsNull()){player.EndTalk(me, "背包已满");return;}
+ 	player.RemoveItemCls(_needitemid, _needcount);
+-	player.AddItemEx("id:"+ToString(_tarid), true);
+ 	
+
+########## data\script\dungeon2\comTotem.mint ##########
+warning: in the working copy of 'data_script_dungeon2_comTotem.mint.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_script_dungeon2_comTotem.mint.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_dungeon2_comTotem.mint.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_dungeon2_comTotem.mint.new.txt"
+index 7c47c28..c4d5520 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_dungeon2_comTotem.mint.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_dungeon2_comTotem.mint.new.txt"
+@@ -468,2 +468,3 @@ server void onOpenBox(character player, item _itembox)
+ 		onCreateTotem(player, _tarid);
++		if (player.GetItemNoWithClassId(_tarid) < 1){player.ShowCaptionEx("背包已满", "region", 5000, 0);return;}
+ 		player.RemoveItemCls(_itemid, 1);
+@@ -495,4 +496,5 @@ server void onOpenBox(character player, item _itembox)
+ 	{
++		item _crystal = player.AddItemEx("id:40000043 count:100", true);
++		if (_crystal.IsNull()){player.ShowCaptionEx("背包已满", "region", 5000, 0);return;}
+ 		player.ShowCaptionEx(_tarnick+_temp1, "region", 5000, 0);
+-		player.AddItemEx("id:40000043 count:100", true);
+ 		player.RemoveItemCls(_itemid, 1);
+@@ -501,4 +503,5 @@ server void onOpenBox(character player, item _itembox)
+ 	_temp1 = "已存在, 转化为赐福之书, 可以对圣物进行赐福升级";if (_iskorea > 0){_temp1 = "이미 소지중인 성물입니다, 사복의 서로 전환합니다, 성물에 사복 승급 가능";}
++	item _newtotem = player.AddItemEx("id:"+ToString(_needitemid), true);
++	if (_newtotem.IsNull()){player.ShowCaptionEx("背包已满", "region", 5000, 0);return;}
+ 	player.ShowCaptionEx(_tarnick+_temp1, "region", 5000, 0);
+-	player.AddItemEx("id:"+ToString(_needitemid), true);
+ 	player.RemoveItemCls(_itemid, 1);
+@@ -510,2 +513,3 @@ server void onCreateTotem(character player, int _itemid)
+ 	item _item = player.AddItemEx("id:"+ToString(_itemid), true);
++	if (_item.IsNull()){return;}
+ 	
+
+########## data\script\Event\Skill\Skill50063.mint ##########
+warning: in the working copy of 'data_script_Event_Skill_Skill50063.mint.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_script_Event_Skill_Skill50063.mint.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Event_Skill_Skill50063.mint.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Event_Skill_Skill50063.mint.new.txt"
+index 07d7e0b..57cac09 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Event_Skill_Skill50063.mint.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Event_Skill_Skill50063.mint.new.txt"
+@@ -64,24 +64,29 @@ server void BondingCharacter(
+ 	{
+-		if(invitor.SetBondingTarget(target) &&
+-			target.SetBondingInvitor(invitor))
++		item invitorItem, targetItem;
++		invitorItem = invitor.AddItemEx(`id:52163`, true);
++		targetItem = target.AddItemEx(`id:52164`, true);
++		if (!invitorItem.IsNull() && !targetItem.IsNull())
+ 		{
+-			if(invitor.SetBondingEvent(`ExpLinkCharacterEvent`) &&
+-				target.SetBondingEvent(`ExpLinkCharacterEvent`))
++			if(invitor.SetBondingTarget(target) &&
++				target.SetBondingInvitor(invitor))
+ 			{
+-				invitor.RemoveItemCls(52162);
++				if(invitor.SetBondingEvent(`ExpLinkCharacterEvent`) &&
++					target.SetBondingEvent(`ExpLinkCharacterEvent`))
++				{
++					invitor.RemoveItemCls(52162);
+ 
+-				item invitorItem, targetItem;
+-				invitorItem = invitor.AddItemEx(`id:52163`, true);	
+-				targetItem = target.AddItemEx(`id:52164`, true);	
++					invitorItem.SetExtraDesc(`<color=3>` + "링크 캐릭터 : " + targetName + `</color>`);
++					targetItem.SetExtraDesc(`<color=3>` + "링크 캐릭터 : " + invitorName + `</color>`);
+ 
+-				invitorItem.SetExtraDesc(`<color=3>` + "링크 캐릭터 : " + targetName + `</color>`);
+-				targetItem.SetExtraDesc(`<color=3>` + "링크 캐릭터 : " + invitorName + `</color>`);
++					invitor.InventorySynchItem(invitorItem);
++					target.InventorySynchItem(targetItem);
+ 
+-				invitor.InventorySynchItem(invitorItem);
+-				target.InventorySynchItem(targetItem);
+-
+-				invitor.ShowMessageView("{0}{와} 경험치 링크가 생성되었습니다."<<targetName);
+-				target.ShowMessageView("{0}{와} 경험치 링크가 생성되었습니다."<<invitorName);
+-				return;
++					invitor.ShowMessageView("{0}{와} 경험치 링크가 생성되었습니다."<<targetName);
++					target.ShowMessageView("{0}{와} 경험치 링크가 생성되었습니다."<<invitorName);
++					return;
++				}
+ 			}
++			// 링크 형성 실패 시 생성된 펜던트 회수
++			invitor.RemoveItemCls(52163, 1);
++			target.RemoveItemCls(52164, 1);
+ 		}
+
+########## data\script\Zhengzong\duanzaoshi.mint ##########
+warning: in the working copy of 'data_script_Zhengzong_duanzaoshi.mint.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_script_Zhengzong_duanzaoshi.mint.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_duanzaoshi.mint.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_duanzaoshi.mint.new.txt"
+index 9e7a3d4..8c9c1b7 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_duanzaoshi.mint.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_script_Zhengzong_duanzaoshi.mint.new.txt"
+@@ -218,3 +218,2 @@ server int ComposeGem(character me, character player)
+ 	
+-	player.RemoveItemCls(_needitemid, _needcoin);
+ 	int _idx,_random,_useitemid;
+@@ -224,6 +223,8 @@ server int ComposeGem(character me, character player)
+ 		_random = Random(1000000);
+-		if (_random > _needrate){player.RemoveItemCls(_gemid2, 1);continue;}
+-		
+-		player.RemoveItemCls(_gemid1, 1);
+-		player.RemoveItemCls(_gemid2, 1);
++		if (_random > _needrate)
++		{
++			player.RemoveItemCls(_needitemid, _needcount);
++			player.RemoveItemCls(_gemid2, 1);
++			continue;
++		}
+ 		if (_userate > 99)
+@@ -231,6 +232,17 @@ server int ComposeGem(character me, character player)
+ 			_useitemid = _gemid1 + 1;
+-			player.AddItemEx("id:"+ToString(_useitemid), true);
++			item _gemout = player.AddItemEx("id:"+ToString(_useitemid), true);
++			if (_gemout.IsNull()){player.ShowTalkMessage(me, "背包已满，强化已停止");break;}
++			player.RemoveItemCls(_needitemid, _needcount);
++			player.RemoveItemCls(_gemid1, 1);
++			player.RemoveItemCls(_gemid2, 1);
+ 			continue;
+ 		}
+-		PlayerAddGem(player, _kind1, _level2);
++		if (PlayerAddGem(player, _kind1, _level2) < 1)
++		{
++			player.ShowTalkMessage(me, "背包已满，强化已停止");
++			break;
++		}
++		player.RemoveItemCls(_needitemid, _needcount);
++		player.RemoveItemCls(_gemid1, 1);
++		player.RemoveItemCls(_gemid2, 1);
+ 	}
+@@ -240,3 +252,3 @@ server int ComposeGem(character me, character player)
+ }
+-server void PlayerAddGem(character player, int _kind, int _level)
++server int PlayerAddGem(character player, int _kind, int _level)
+ {
+@@ -249,3 +261,3 @@ server void PlayerAddGem(character player, int _kind, int _level)
+ 	if (_kind == 2){_value1 = 65 / 5;}
+-	if (_value1 < 1){return;}
++	if (_value1 < 1){return 0;}
+ 	int _index = Random(_value1);
+@@ -258,3 +270,5 @@ server void PlayerAddGem(character player, int _kind, int _level)
+ 	int _itemid = 40050000 + _kind * 1000 + _value2;
+-	player.AddItemEx("id:"+ToString(_itemid), true);
++	item _newgem = player.AddItemEx("id:"+ToString(_itemid), true);
++	if (_newgem.IsNull()){return 0;}
++	return 1;
+ }
+@@ -779,4 +793,2 @@ server int OnPomieLevel(character me, character player)
+ 	
+-	player.RemoveItemCls(_needitem, _needcount);
+-	
+ 	int _tarid = (_itemid / 10) * 10 + _level + 1;
+@@ -786,2 +798,4 @@ server int OnPomieLevel(character me, character player)
+ 	item _item = player.AddItemEx(_itemstring, true);
++	if (_item.IsNull()){player.ShowTalkMessage(me, "背包已满");return 1;}
++	player.RemoveItemCls(_needitem, _needcount);
+ 	
+@@ -915,6 +929,2 @@ server int OnDuoheLevel(character me, character player)
+ 	
+-	player.RemoveItemCls(_needitem1, _needcount);
+-	player.RemoveItemCls(_needitem2, _needcount);
+-	player.RemoveItemCls(_needitem3, _needcount3);
+-	
+ 	int _tarid = (_itemid / 10) * 10 + _level + 1;
+@@ -924,2 +934,6 @@ server int OnDuoheLevel(character me, character player)
+ 	item _item = player.AddItemEx(_itemstring, true);
++	if (_item.IsNull()){player.ShowTalkMessage(me, "背包已满");return 1;}
++	player.RemoveItemCls(_needitem1, _needcount);
++	player.RemoveItemCls(_needitem2, _needcount);
++	player.RemoveItemCls(_needitem3, _needcount3);
+ 	string charName = player.GetDisplayName();
+@@ -927,3 +941,2 @@ server int OnDuoheLevel(character me, character player)
+ 	_item.SetU16(`MKSLV`, 24);
+-	
+ 	if (_ergelevel > 0)
+@@ -1228,2 +1241,4 @@ server int ForgeAccKnight(character me, character player)
+ 	
++	item _item = player.AddItemEx("id:"+ToString(_itemid), true);
++	if (_item.IsNull()){player.ShowTalkMessage(me, "背包已满");return 1;}
+ 	player.RemoveItemCls(_needitem1, _needcount);
+@@ -1233,4 +1248,2 @@ server int ForgeAccKnight(character me, character player)
+ 	
+-	player.AddItemEx("id:"+ToString(_itemid), true);
+-	
+ 	player.ShowTalkMessage(me, "Finish");
+@@ -1439,6 +1452,2 @@ server int ForgeArmor51(character me, character player)
+ 	
+-	player.RemoveItemCls(_needitem1, _needcount1);
+-	player.RemoveItemCls(_needitem2, _needcount2);
+-	player.RemoveItemCls(_needitem3, _needcount3);
+-	
+ 	//释放
+@@ -1455,2 +1464,6 @@ server int ForgeArmor51(character me, character player)
+ 	item _item = player.AddItemEx(_itemstring, true);
++	if (_item.IsNull()){player.ShowTalkMessage(me, "背包已满");return 1;}
++	player.RemoveItemCls(_needitem1, _needcount1);
++	player.RemoveItemCls(_needitem2, _needcount2);
++	player.RemoveItemCls(_needitem3, _needcount3);
+ 	string charName = player.GetDisplayName();
+@@ -1564,2 +1577,4 @@ server int ForgeArmor41(character me, character player)
+ 	
++	item _item = player.AddItemEx("id:"+ToString(_itemid), true);
++	if (_item.IsNull()){player.ShowTalkMessage(me, "背包已满");return 1;}
+ 	player.RemoveItemCls(_needitem1, _needcount);
+@@ -1569,4 +1584,2 @@ server int ForgeArmor41(character me, character player)
+ 	
+-	player.AddItemEx("id:"+ToString(_itemid), true);
+-	
+ 	player.ShowTalkMessage(me, "Finish");
+@@ -1610,7 +1623,11 @@ server int CraftWeapon(character me, character player, int itemId, int resultId,
+ 		}
+-        // Remove the required items
+-        player.RemoveItemCls(itemId, requiredAmount);
+-        
+         // Add the crafted item to the player's inventory
+         item craftedItem = player.AddItemEx("id:" + ToString(resultId), true);
++        if (craftedItem.IsNull()) {
++            player.ShowTalkMessage(me, "背包已满");
++            return 0;
++        }
++        
++        // Remove the required items
++        player.RemoveItemCls(itemId, requiredAmount);
+         
+@@ -1784,7 +1801,2 @@ server int OnWeaponForge(character me, character player)
+ 
+-		// Remove required items
+-		player.RemoveItemCls(requiredItem1, requiredItemCount);
+-		player.RemoveItemCls(requiredItem2, requiredItemCount);
+-		player.RemoveItemCls(requiredItem3, requiredItem3Count);
+-
+ 		// Item creation logic
+@@ -1797,2 +1809,12 @@ server int OnWeaponForge(character me, character player)
+ 		item craftedItem = player.AddItemEx("id:" + ToString(craftedItemId), true);
++		if (craftedItem.IsNull()) {
++			player.ShowTalkMessage(me, "背包已满");
++			return 1;
++		}
++
++		// Remove required items
++		player.RemoveItemCls(requiredItem1, requiredItemCount);
++		player.RemoveItemCls(requiredItem2, requiredItemCount);
++		player.RemoveItemCls(requiredItem3, requiredItem3Count);
++
+ 		string characterName = player.GetDisplayName();
+
+########## data\db\FieldQuestServer.xml ##########
+warning: in the working copy of 'data_db_FieldQuestServer.xml.old.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'data_db_FieldQuestServer.xml.new.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_db_FieldQuestServer.xml.old.txt" "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_db_FieldQuestServer.xml.new.txt"
+index 1090f91..88ddd28 100644
+--- "a/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_db_FieldQuestServer.xml.old.txt"
++++ "b/C:\\Users\\youyou\\AppData\\Local\\Temp\\g22_461_diff\\data_db_FieldQuestServer.xml.new.txt"
+@@ -30,4 +30,4 @@
+ 		<!--普通BOSS-->
+-		<QuestZone ID="1" __locale="china" Position="(5037,103600,104500);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410100" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Fianna.mint" Sequence="Raid_Fianna_seq1.mint;" />
+-		<QuestZone ID="2" __locale="china" Position="(301,77000,90000);" Radius="8000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410101" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Gemini.mint" Sequence="Raid_Gemini_seq1.mint;" />
++		<QuestZone ID="1" __locale="china" Position="(5037,103600,104500);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410100" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Fianna.mint" Sequence="Raid_Fianna_seq1.mint" />
++		<QuestZone ID="2" __locale="china" Position="(301,77000,90000);" Radius="8000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410101" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Gemini.mint" Sequence="Raid_Gemini_seq1.mint" />
+ 		<!--中级BOSS-->
+

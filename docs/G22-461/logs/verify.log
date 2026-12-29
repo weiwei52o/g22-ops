@@ -1,0 +1,55 @@
+PASS  payload hash = registered  data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  payload size = registered  data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  production ch1 hash = pre-change baseline  data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  payload hash = registered  data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  payload size = registered  data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  production ch1 hash = pre-change baseline  data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  payload hash = registered  data\script\Zhengzong\jinjienpc.mint
+PASS  payload size = registered  data\script\Zhengzong\jinjienpc.mint
+PASS  production ch1 hash = pre-change baseline  data\script\Zhengzong\jinjienpc.mint
+PASS  payload hash = registered  data\script\dungeon2\comTotem.mint
+PASS  payload size = registered  data\script\dungeon2\comTotem.mint
+PASS  production ch1 hash = pre-change baseline  data\script\dungeon2\comTotem.mint
+PASS  payload hash = registered  data\script\Event\Skill\Skill50063.mint
+PASS  payload size = registered  data\script\Event\Skill\Skill50063.mint
+PASS  production ch1 hash = pre-change baseline  data\script\Event\Skill\Skill50063.mint
+PASS  payload hash = registered  data\script\Zhengzong\duanzaoshi.mint
+PASS  payload size = registered  data\script\Zhengzong\duanzaoshi.mint
+PASS  production ch1 hash = pre-change baseline  data\script\Zhengzong\duanzaoshi.mint
+PASS  payload hash = registered  data\db\FieldQuestServer.xml
+PASS  payload size = registered  data\db\FieldQuestServer.xml
+PASS  production ch1 hash = pre-change baseline  data\db\FieldQuestServer.xml
+PASS  peelspecial: AddItemEx -> IsNull guard -> RemoveItemCls(50002006)
+PASS  tailormgr: L349 material check fixed to _needitemid2
+PASS  tailormgr: AddItemEx -> IsNull guard -> RemoveItemCls
+PASS  jinjienpc OnRelic: AddItemEx -> IsNull guard -> RemoveItemCls
+PASS  jinjienpc OnWeapon: extra item rollback logic present
+PASS  jinjienpc OnWeapon: old unconditional pre-deduction removed
+PASS  jinjienpc OnWeapon: stone branch AddItemEx guarded
+PASS  comTotem onCreateTotem: IsNull guard
+PASS  comTotem onOpenBox: verify created totem before box removal
+PASS  comTotem onOpenBox: crystal branch guarded
+PASS  comTotem onOpenBox: duplicate-convert branch guarded
+PASS  Skill50063: pendant AddItemEx -> IsNull guard -> RemoveItemCls(52162)
+PASS  Skill50063: rollback on bonding failure present
+PASS  duanzaoshi ComposeGem: upfront coin deduction removed
+PASS  duanzaoshi ComposeGem: per-iteration create-then-deduct
+PASS  duanzaoshi PlayerAddGem: returns success/failure with null check
+PASS  duanzaoshi 5 mint-item guards present (OnPomie/OnDuohe/ForgeAcc/ForgeArmor51/ForgeArmor41)
+PASS  duanzaoshi ForgeAccKnight/ForgeArmor41 create-before-deduct (2)
+PASS  duanzaoshi CraftWeapon/OnWeaponForge guards (2)
+PASS  duanzaoshi server int OnPomieLevel : AddItemEx -> IsNull -> RemoveItemCls
+PASS  duanzaoshi server int OnDuoheLevel : AddItemEx -> IsNull -> RemoveItemCls
+PASS  duanzaoshi server int ForgeAccKnight : AddItemEx -> IsNull -> RemoveItemCls
+PASS  duanzaoshi server int ForgeArmor51 : AddItemEx -> IsNull -> RemoveItemCls
+PASS  duanzaoshi server int ForgeArmor41 : AddItemEx -> IsNull -> RemoveItemCls
+PASS  FieldQuestServer: 21 QuestZone parsed
+PASS  FieldQuestServer: zone1/zone2 Sequence without trailing semicolon
+PASS  FieldQuestServer: no Sequence with trailing semicolon
+PASS  braces balanced  data\script\Zhengzong\duanzaoshi.mint
+PASS  braces balanced  data\script\Event\Skill\Skill50063.mint
+PASS  braces balanced  data\script\Zhengzong\itemnpc\peelspecial.mint
+PASS  braces balanced  data\script\dungeon2\comTotem.mint
+PASS  braces balanced  data\script\Zhengzong\castlenpc\tailormgr.mint
+PASS  braces balanced  data\script\Zhengzong\jinjienpc.mint
+SUMMARY PASS=54 FAIL=0
