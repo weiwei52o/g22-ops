@@ -42,11 +42,27 @@ f68aa106413280d0df66f165e9f0e5c7adc6dbb2	refs/tags/g22-331r2-final
 - 既有 tag 未动：`g22-331r1-final`、`g22-331r2-final` 三端对象与 154e49c 时点相同（gate C-19）；其余 28 个 tag 对象逐一与 E04 基线一致（C-04）。
 - 本轮未新建 tag。
 
-## 4. 双检日志落位
+## 4. 双检日志落位（A 时点 / B 时点严格分离）
 
-| 轮次 | 执行 HEAD | 日志 |
-| --- | --- | --- |
-| final | A | `logs\final_check.log`、`logs\final_selfcheck.log`（并作为 `CHECK.log` 入仓于 B） |
-| final2 | B | `logs\final2_check.log`、`logs\final2_selfcheck.log`（交付目录保留，volatile 不入 SHA256SUMS） |
+> 注意：两轮日志的执行 HEAD 不同，**不得把 A 轮日志当作 B 提交的执行结果**；以每份日志头部 `# head=` 为准。
 
-每份 gate 日志头部携带 `# deliver=`、`# head=`、`# start=`，尾部携带 `RESULT PASS=.. FAIL=.. SKIP=..` 与 `EXIT=0`；selfcheck S-11 校对「日志头 HEAD == 当前 git HEAD」。
+| 轮次 | 时点 | 执行 HEAD（日志头 `# head=`） | 日志文件 | 结论行 |
+| --- | --- | --- | --- | --- |
+| final | **A 时点**（交付提交 b68243c 当次 HEAD） | `b68243ccf1ac02f0b9149f41ba44b02a005298f3` | `logs\final_check.log`、`logs\final_selfcheck.log`（同日拼接为 `CHECK.log`，随提交 B 入仓） | `RESULT PASS=22 FAIL=0 SKIP=0`；`SELFCHECK RESULT PASS=12 FAIL=0` |
+| final2 | **B 时点**（收口提交 902c5c5 当次 HEAD） | `902c5c55d60e764c162afbcfe7de040ee241716f` | `logs\final2_check.log`、`logs\final2_selfcheck.log`（R-4 起入仓，见 §5） | `RESULT PASS=22 FAIL=0 SKIP=0`；`SELFCHECK RESULT PASS=12 FAIL=0` |
+
+每份 gate 日志头部携带 `# deliver=`、`# head=`、`# start=`，尾部携带 `RESULT PASS=.. FAIL=.. SKIP=..` 与 `EXIT=0`；selfcheck S-11 校对「日志头 HEAD == 当前 git HEAD」。`CHECK.log` 只由 **final 轮（A 时点）** 两份日志拼成，不代表 B 提交上的执行结果；B 时点结果仅以 `final2_*` 两份日志为准。
+
+## 5. R-4 补正：B 时点原始证据入仓（2026-12-29 新增，追加说明）
+
+R-3 交付时 `final2_*` 三件仅保存在正式交付目录，未入仓；R-4 原字节补入 `docs/G22-331R-3/logs/`（未重跑、未改动任何脚本）：
+
+| 文件（交付目录原件 → 仓库同路径） | 字节数 | SHA256 | 时点 |
+| --- | --- | --- | --- |
+| `logs\final2_check.log` | 2401 B | `8A2D8B87A56E0093188714FC07785F74E7B830EE631EBEA160966BB5A581AC34` | B 时点（日志头 `# head=902c5c5…`） |
+| `logs\final2_selfcheck.log` | 1130 B | `6FD446E319421FC44FC161722A506F06D8A4C8576B2025E07C5F35540C607887` | B 时点（校验对象 `final2_check.log`） |
+| `logs\final2_three_end.txt` | 781 B | `60B2B40C9179C01D402378CB33329E14CF5EF26E7954B82990FDBD8930F09D81` | B 时点（captured 14:36:24 +08，三端 main=`902c5c55…`，`三端 main 一致 = YES`） |
+
+- A 时点三件（`final_check.log` / `final_selfcheck.log` / `final_three_end.txt`）内容未动，仍与 B 提交时入仓字节一致。
+- 本节追加仅修改本文件叙述与 `SHA256SUMS.txt` 中本文件对应哈希行（旧哈希 `8688200FFEEC60077C37AA8A5191378E525114B17594C9C42C995B2FA802BB7F` 记录于 R-4 的 CORRECTION_LOG）；其余证据文件、脚本、R-1/R-2 交付内容零改动。
+- R-4 自身回执（push 回显、入仓后三端 main 核对）见 `D:\G22_CENTER\07_Deploy\G22-331R-4\`，并在仓库 `docs/G22-331R-3/r4_receipts/` 留存副本。
