@@ -1,0 +1,34 @@
+# G22-331R-1 watch_ch01 regression, script = D:\G22_CENTER\04_Repository\g22-ops\tools\watch_ch01.ps1
+# host PowerShell = 7.6.4
+# started = 2026-12-29T13:43:33
+PASS  T1  script parses with 0 syntax errors
+PASS  T2a  no literal D:\g22\_tools\watch_ch01.ps1 anywhere
+PASS  T2b  no $Log assignment depends on _tools/_newshop/server_yd
+PASS  T2c  no Stop-Process / Start-Process / Kill in file
+PASS  T3a  functions loaded by dot-source (Select-GameServerProcess)
+PASS  T3b  Classify-GameServerProcess exists
+PASS  T3c  default log path resolves to Production CH1 Log
+PASS  T4a  empty process list -> Code NONE
+PASS  T4b  empty process list -> WAITING with "no GameServer* process at all"
+PASS  T5a  HOUSE only -> not selected
+PASS  T5b  HOUSE only -> HouseCount = 1
+PASS  T5c  HOUSE only -> WAITING text says HOUSE only
+PASS  T6a  CH1+HOUSE -> CH1 selected (PID 3333)
+PASS  T6b  CH1+HOUSE -> Source = path
+PASS  T7a  two CH1 -> Code MULTI_MATCH
+PASS  T7b  two CH1 -> no Selected (no silent pick)
+PASS  T7c  two CH1 -> state AMBIGUOUS, not ready, lists both PIDs
+PASS  T8a  abnormal PID counted, CH1 still selected
+PASS  T8b  unreadable non-owner only -> WAITING text names abnormal PID
+PASS  T9  port owner with no text -> selected via port-owner
+PASS  T10a  listener PID == CH1 PID -> READY
+PASS  T10b  unknown owner (PID 0) -> NOT READY
+PASS  T11a  missing log dir -> exit code 3
+PASS  T11b  missing log dir -> [error] message present
+   (T11 captured exit=3)
+PASS  T12a  AllowMissingLog -> exit code 0
+PASS  T12b  AllowMissingLog -> [warn] present, not [error]
+   (T12 captured exit=0)
+PASS  T13  main block contains exit 4 for MULTI_MATCH
+# finished = 2026-12-29T13:43:34
+# RESULT  PASS=27  FAIL=0

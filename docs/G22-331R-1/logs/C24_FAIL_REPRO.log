@@ -1,0 +1,10 @@
+# REPRO C-24 失效再现  2026-12-29T13:42:21.1463091+08:00
+## 机制A：空串 Substring 抛 InvalidOperation（旧实现的截断写法）
+A: CAUGHT  System.Management.Automation.MethodInvocationException: Exception calling "Substring" with "2" argument(s): "Index and length must refer to a location within the string. (Parameter 'length')"
+## 机制B1：旧 C-24 体（单 IP 硬编码 140.82.112.4；stderr 丢弃 → 空串 → 截断抛异常）
+B1: gh raw = ''  (len=0)
+## 机制B2：若把 stderr 合并（2>&1），错误文本会顶替哈希参与比对，得到 'github=fatal: ' 这类假值
+B2: gh raw = 'fatal: unable to access 'https://github.com/weiwei52o/g22-op'
+B: CAUGHT  System.Management.Automation.RuntimeException: You cannot call a method on a null-valued expression.
+B: 结论 = 门禁行在参数求值阶段即抛异常，Gate 未被调用，日志少一行 → selfcheck S-06 声明26/实际25 FAIL
+# REPRO END

@@ -1,0 +1,11 @@
+# rollback rehearsal, started 2026-12-29T13:43:35
+PASS  S1a  rollback (no backup) exit 0
+PASS  S1b  rollback (no backup) removed the sandbox target
+   (S1 exit=0)
+PASS  S2a  rollback (backup) exit 0
+PASS  S2b  rollback (backup) restored byte-identical file
+   (S2 exit=0, restored=1874736B5F953419)
+PASS  S3a  production dry-run exit 0
+PASS  S3b  production dry-run left prod file unchanged
+# finished 2026-12-29T13:43:36
+# RESULT  PASS=6  FAIL=0

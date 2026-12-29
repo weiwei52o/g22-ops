@@ -1,0 +1,14 @@
+# G22-331R-1 selfcheck  started=2026-12-29T13:43:33  check-log=D:\G22_CENTER\07_Deploy\G22-331R-1\logs\final2_check.log
+[PASS] S-01  gate log exists and carries a RESULT line  (lines=31)
+[PASS] S-02  gate log shows FAIL=0 and SKIP=0  (RESULT  PASS=26  FAIL=0  SKIP=0  2026-12-29T13:43:33)
+[PASS] S-03  SHA256SUMS verifies in full  (lines=22 bad=0)
+[PASS] S-04  checksum list covers every non-volatile file in the inventory  (expect=22 listed=22 missing=0)
+[PASS] S-05  no temporary/stray files in the delivery dir  (stray=0)
+[PASS] S-06  every gate id declared in check.ps1 appears in the log  (script=26 log=26)
+[PASS] S-07  regression rerun PASS=27 FAIL=0 (exit 0)  (exit=0 # RESULT  PASS=27  FAIL=0)
+[PASS] S-08  rollback rehearsal rerun PASS=6 FAIL=0 (exit 0)  (exit=0 # RESULT  PASS=6  FAIL=0)
+[PASS] S-09  production placed script still has the delivered hash
+[PASS] S-10  evidence manifest rows verify  (rows=19 bad=0)
+[PASS] S-11  gate log PASS count equals declared gate count  (pass=26 ids=26)
+
+SELFCHECK RESULT  PASS=11  FAIL=0  2026-12-29T13:43:36

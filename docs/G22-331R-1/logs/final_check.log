@@ -1,0 +1,31 @@
+# G22-331R-1 check  host=7.6.4  started=2026-12-29T13:40:04
+# deliver=D:\G22_CENTER\07_Deploy\G22-331R-1
+[PASS] C-01  payload copy exists and matches pinned hash  (bytes=18783)
+[PASS] C-02  production 05_Tools\Scripts\_tools\watch_ch01.ps1 placed with pinned hash  (bytes=18783)
+[PASS] C-03  repository tools\watch_ch01.ps1 equals payload byte-for-byte
+[PASS] C-04  after snapshot has 26 files (before 25 + 1)  (before=25 after=26)
+[PASS] C-05  diff is exactly one added file, zero removed, zero content change  (+1 / -0 / ~0)
+[PASS] C-06  placed script parses with 0 syntax errors  (errors=0)
+[PASS] C-07  placed script has no process control command
+[PASS] C-08  no $Log assignment depends on _tools/_newshop/server_yd; no old bat path literal
+[PASS] C-09  default log path resolves to Production CH1 Log  (resolved=D:\G22_CENTER\01_Server\Production\GameServer64_ch1\Log)
+[PASS] C-10  missing log dir -> exit 3 with [error]  (exit=3)
+[PASS] C-11  -AllowMissingLog -> exit 0 with [warn], no [error]  (exit=0)
+[PASS] C-12  regression log shows PASS=27 FAIL=0  (last=# RESULT  PASS=27  FAIL=0)
+[PASS] C-13  rollback rehearsal log shows PASS=6 FAIL=0  (last=# RESULT  PASS=6  FAIL=0)
+[PASS] C-14  retired bat keeps pinned hash and is absent from production
+[PASS] C-15  deprecated README records the G22-331R-1 placement status
+[PASS] C-16  P-11..P-19 all SAME as G22-460R-2 baseline  (rows=9 diff=0)
+[PASS] C-17  all required deliverables present  (missing=)
+[PASS] C-18  every EVIDENCE_MANIFEST row exists with matching SHA256  (rows=18 bad=0)
+[PASS] C-19  SHA256SUMS.txt verifies every listed file  (lines=21 bad=0)
+[PASS] C-20  FILE_INVENTORY.csv rows all exist on disk  (rows=29 missing=0)
+[PASS] C-21  sync-conflict duplicate is not tracked in HEAD  (tracked tools files=1131)
+[PASS] C-22  changed paths stay inside the task whitelist  (mode=HEAD-commit paths=28 viol=)
+[PASS] C-23  every pre-existing tag object is unchanged  (tags=28 moved=)
+[PASS] C-24  local = gitea = github main  (local=2c945b6 gitea=2c945b6 github=2c945b6)
+[PASS] C-25  no task script contains a server/process control command  (scanned=7 bad=)
+[PASS] C-26  pre-task backup preserved (12396 B, pinned hash) and differs from placed file
+
+RESULT  PASS=26  FAIL=0  SKIP=0  2026-12-29T13:40:50
+EXIT=0

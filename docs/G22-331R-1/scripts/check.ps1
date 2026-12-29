@@ -34,6 +34,7 @@ function Skip {
     $script:nSkip++; Write-Host ('[SKIP] ' + $Id + '  ' + $Desc + '  (' + $Why + ')')
 }
 function FileHash { param([string]$f) if (Test-Path -LiteralPath $f) { (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash } else { 'MISSING' } }
+function Short7 { param([string]$v) if ([string]::IsNullOrWhiteSpace($v)) { 'none' } else { $v.Substring(0, [Math]::Min(7, $v.Length)) } }
 
 Write-Host ('# G22-331R-1 check  host=' + $PSVersionTable.PSVersion.ToString() + '  started=' + (Get-Date -Format 's'))
 Write-Host ('# deliver=' + $Deliver)
@@ -187,9 +188,15 @@ if ($SkipRemote) {
     Skip 'C-24' 'local = gitea = github main' 'SkipRemote'
 } else {
     $local = (& $git -C $repo rev-parse HEAD)
-    $gt = (& $git -C $repo ls-remote origin refs/heads/main) -split "`t" | Select-Object -First 1
-    $gh = (& $git -C $repo -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.112.4 ls-remote github refs/heads/main) -split "`t" | Select-Object -First 1
-    Gate 'C-24' 'local = gitea = github main' ($local -and $gt -and $gh -and $local -eq $gt -and $local -eq $gh) ('local=' + $local.Substring(0,7) + ' gitea=' + ([string]$gt).Substring(0,7) + ' github=' + ([string]$gh).Substring(0,7))
+    $gtRaw = @(& $git -C $repo ls-remote origin refs/heads/main 2>$null)
+    $gt = if ($gtRaw.Count -gt 0) { (([string]$gtRaw[0]) -split "`t") | Select-Object -First 1 } else { '' }
+    $gh = ''
+    foreach ($ip in @('140.82.113.4', '140.82.112.4', '140.82.114.4', '140.82.121.4')) {
+        $opt = 'http.curloptResolve=github.com:443:' + $ip
+        $ghRaw = @(& $git -C $repo -c http.version=HTTP/1.1 -c $opt ls-remote github refs/heads/main 2>$null)
+        if ($ghRaw.Count -gt 0) { $gh = (([string]$ghRaw[0]) -split "`t") | Select-Object -First 1; break }
+    }
+    Gate 'C-24' 'local = gitea = github main' ([bool]$local -and [bool]$gt -and [bool]$gh -and $local -eq $gt -and $local -eq $gh) ('local=' + (Short7 $local) + ' gitea=' + (Short7 $gt) + ' github=' + (Short7 $gh))
 }
 
 # C-25 task scripts contain no server control
@@ -211,5 +218,6 @@ if ($script:nFail -gt 0) { $rc = 1 }
 if ($script:nSkip -gt 0 -and -not $AllowSkip) { $rc = 1 }
 Write-Host ('EXIT=' + $rc)
 exit $rc
+
 
 

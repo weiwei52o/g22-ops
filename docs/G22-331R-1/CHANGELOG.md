@@ -49,3 +49,14 @@
 1. `server_root\_deprecated\README.md`：新增"2026-12-29 状态更新（G22-331R-1）"，写明 ①已完成、②不做，并纠正"脚本内 `$Log` 仍写死旧树路径"这一已过期的描述。
 2. `TASKS.md` P2-8：标"已完成（G22-331R-1）"并给出哈希与证据路径。
 3. `docs\known-issues\01-已知问题登记表.md` 第 7 条：标"已修复"，保留行以备追溯。
+
+## 6. 门禁脚本自身改动（本轮第二轮，收口用）
+
+| # | 文件 | 改动 | 原因（真实缺陷，不是重构） |
+| --- | --- | --- | --- |
+| 4 | `scripts\check.ps1` | 新增 `Short7` 帮助函数；`C-24` 改为"`ls-remote` 输出判空 + 4 个 IP 轮试 + `-c` 值用变量承接 + 安全截断" | 旧实现把 `([string]$gh).Substring(0,7)` 直接写在 `Gate` 实参里，GitHub 连接失败时 `$gh` 为空串 → 参数求值即抛 `InvalidOperation` → `Gate` 从未被调用 → 日志少一行 → `selfcheck` 的 `S-06`（声明 26 / 实际 25）FAIL；单 IP 硬编码也会随网络变化整体失效 |
+| 5 | `scripts\repro_c24_fail.ps1`（新增） | 负向对照：按旧实现原样复现 A/B1/B2 三条失效机制 | 首轮失败日志被同名 `-Round final` 覆盖，须有可复跑的失败再现作为替代证据 |
+
+- `C-24` 现值（复跑实测）：`local=2c945b6 gitea=2c945b6 github=2c945b6` → PASS。
+- 双检复跑：`check PASS=26 FAIL=0 SKIP=0`、`selfcheck PASS=11 FAIL=0`、`run_check -Round final` 输出 `BOTH PASS`。
+- 未改动项：`selfcheck.ps1`、`run_check.ps1`、`tests\*`、`apply/rollback`、`watch_ch01.ps1` 本体（第二轮零改动）。

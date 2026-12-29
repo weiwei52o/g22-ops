@@ -105,8 +105,24 @@
 1. **回归测试** `tests\test_331R1.ps1`：27 项断言全 PASS（`logs\TEST_331R1.log`）。
    - 覆盖：语法解析、旧 junction 路径字面清零、无启停命令、默认日志路径、无进程、仅 HOUSE、CH1+HOUSE 共存、双 CH1（MULTI_MATCH）、异常进程、端口回退、READY/NOT READY、**缺日志目录真实 `exit 3`**、`-AllowMissingLog` 真实 `exit 0`。
 2. **回滚演练** `tests\rehearse_rollback_331R1.ps1`：6 项全 PASS（`logs\REHEARSE_ROLLBACK_331R1.log`），全部在 `%TEMP%` 沙箱内跑，生产只读。
-3. **门禁** `scripts\check.ps1`：26 项（`CHECK.log`）。
-4. **自检** `scripts\selfcheck.ps1`：检查门禁自身与清单一致性（`SELFCHECK.log`）。
+3. **门禁** `scripts\check.ps1`：26 项（C-01..C-26），`logs\final2_check.log` → 交付根 `CHECK.log`。
+4. **自检** `scripts\selfcheck.ps1`：11 项（S-01..S-11），`logs\final2_selfcheck.log`。
+
+**双检最终回执（真实数字）**：
+
+| 检查 | 结果 | 日志 |
+|---|---|---|
+| `check.ps1` | `PASS=26 FAIL=0 SKIP=0` | `logs\final2_check.log` / 交付根 `CHECK.log` |
+| `selfcheck.ps1` | `PASS=11 FAIL=0` | `logs\final2_selfcheck.log` |
+| `run_check.ps1 -Round final2` | `BOTH PASS`（exit 0） | 同上（`run_check` 逐字输出） |
+
+- **检查执行时点**：HEAD = `2c945b6b1b556666feb78e6992633778c9a57d4d`（提交 A），工作区内容 = 本次交付（含本报告、日志、清单），即"双检跑在提交 A 之上、交付 B 内容之外"。提交 B 只增证据与日志文件，不改脚本与配置，故双检结论对提交 B 仍成立；三端 main 一致性另行单独核验并记录（见 §6）。
+- **C-24 加固经过（真实过程，不隐去失败）**：首轮 `final_check` 实际 `PASS=25`，`C-24` 因 GitHub 连接失败（`Failed to connect to github.com:443 after 21044 ms`）叠加 `([string]$gh).Substring(0,7)` 对空串抛 `InvalidOperation`，门禁未落盘，导致 `selfcheck` 的 `S-06`（声明 26 / 日志 25）FAIL。修法：`Short7` 安全截断 + 对 `140.82.113.4/112.4/114.4/121.4` 轮试（`-c` 值用变量承接，禁字面量内联）。修后复跑得 `local=2c945b6 gitea=2c945b6 github=2c945b6`，`C-24` PASS。
+
+  **首轮失败日志的处置（如实登记，不美化成"已保留"）**：首轮 `run_check.ps1 -Round final` 与本轮复跑共用同名文件 `logs\final_check.log`、`logs\final_selfcheck.log`，**复跑时被覆盖，未留副本**——这是本轮 runner 命名设计的缺陷（同名覆盖），不是删改证据。已按以下方式保全可核性：
+  1. 首轮原文关键行当时即摘录入本报告：`[PASS] C-23 …(tags=28 moved=)`、`fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21044 ms: Could not connect to server`、`InvalidOperation: …\scripts\check.ps1:192`。
+  2. 新增负向对照脚本 `scripts\repro_c24_fail.ps1`，按旧实现原样复现三条失效机制，运行日志 `logs\C24_FAIL_REPRO.log`（**明确标注为再现样本，不是原始失败轮日志**）：机制A 空串 `Substring` 抛 `MethodInvocationException`；机制B1 旧体 `2>$null` 丢弃 stderr → 空串 → 抛 `You cannot call a method on a null-valued expression`（与首轮现象一致）；机制B2 若误用 `2>&1` 则 git 报错文本会顶替哈希参与比对，输出 `github=fatal:` 假值。
+  3. 结论口径：**首轮失败"现象可复现、原始日志不可复原"**，验收时以 ①+② 为准；此后所有轮次一律用 `-Round <不同名>` 落盘，避免再次覆盖。
 
 ### 3.4 明确未验证（NOT TESTED，不得升级为 PASS）
 
@@ -145,3 +161,14 @@
 1. 先看 `CHECK.log` 的 `RESULT` 行与 `SELFCHECK.log`，再看 `EVIDENCE_MANIFEST.csv` 的哈希能否与你手算对上。
 2. 如果只关心"能不能用"：`pwsh -NoProfile -File "D:\G22_CENTER\05_Tools\Scripts\_tools\watch_ch01.ps1"`（要当真机验证才算 NOT TESTED 转 PASS，本任务不做）。
 3. 如果关心"为什么动生产"：§3.1 有落位唯一性论证，§4 末段有边界口径说明与一键回滚。
+
+
+
+---
+
+## 7. 门禁脚本改动与日志保全（第二轮补记）
+
+- `scripts\check.ps1` 在本轮第二轮被修改（`C-24` 加固 + `Short7`），因此 `EVIDENCE_MANIFEST.csv` / `SHA256SUMS.txt` / `FILE_INVENTORY.csv` 已按改后状态**重跑 `make_manifest.ps1` 刷新**（manifest 输出：evidence 18 行、sums 21 行、inventory 30 行）。
+- 交付根 `CHECK.log` = `logs\final2_check.log` 的副本，内容为双检通过那一轮（`-Round final2`）的真实输出；`logs\final_check.log`（同名轮的上一版）仅作对比保留。
+- `scripts\repro_c24_fail.ps1` + `logs\C24_FAIL_REPRO.log`：首轮失败的可复跑再现（非原始日志），配合 §3.3 的原文摘录构成失败证据链。
+
