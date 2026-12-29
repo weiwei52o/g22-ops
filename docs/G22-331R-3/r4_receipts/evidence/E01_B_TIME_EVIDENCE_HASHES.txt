@@ -1,0 +1,9 @@
+# G22-331R-4 E01  B 时点三件原始证据 hash/size 核对  captured=2026-12-29 15:42:44 +08:00 # source = D:\G22_CENTER\07_Deploy\G22-331R-3\logs  (正式交付原件，只读)
+final2_check.log | 2401 B | D:\G22_CENTER\07_Deploy\G22-331R-3\logs\final2_check.log | sha256=8A2D8B87A56E0093188714FC07785F74E7B830EE631EBEA160966BB5A581AC34 | mtime=2026-12-29 14:36:29
+  head-line: # G22-331R-3 check  host=7.6.4  started=2026-12-29T14:36:25 | # deliver=D:\G22_CENTER\07_Deploy\G22-331R-3 | # head=902c5c55d60e764c162afbcfe7de040ee241716f  base=154e49cfd21d53c94207857e68f09135dd50eed0
+final2_selfcheck.log | 1130 B | D:\G22_CENTER\07_Deploy\G22-331R-3\logs\final2_selfcheck.log | sha256=6FD446E319421FC44FC161722A506F06D8A4C8576B2025E07C5F35540C607887 | mtime=2026-12-29 14:36:29
+  head-line: # G22-331R-3 selfcheck  started=2026-12-29T14:36:29  check-log=D:\G22_CENTER\07_Deploy\G22-331R-3\logs\final2_check.log | [PASS] S-01  gate log exists and carries a RESULT line  (lines=28) | [PASS] S-02  gate log shows FAIL=0 and SKIP=0  (R
+final2_three_end.txt | 781 B | D:\G22_CENTER\07_Deploy\G22-331R-3\logs\final2_three_end.txt | sha256=60B2B40C9179C01D402378CB33329E14CF5EF26E7954B82990FDBD8930F09D81 | mtime=2026-12-29 14:36:24
+  head-line: # G22-331R-3 final receipt @ commit B (closure commit = final main)  captured=2026-12-29 14:36:24 +08:00 [local]  git rev-parse HEAD = 902c5c55d60e764c162afbcfe7de040ee241716f [gitea]  RAW ls-remote = 902c5c55d60e764c162afbcfe7de040ee241716
+# 旧 RECEIPTS.md  sha256=8688200FFEEC60077C37AA8A5191378E525114B17594C9C42C995B2FA802BB7F  size=3429
+# 旧 SHA256SUMS.txt sha256=EBAA6C427574EEF0D6ECE31B5A7EBBD565E7ED7E60C85D19A700F493095AD77C  size=1113

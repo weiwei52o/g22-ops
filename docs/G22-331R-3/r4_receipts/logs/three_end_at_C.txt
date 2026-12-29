@@ -1,0 +1,5 @@
+# G22-331R-4 three-end receipt @ commit C (B-time evidence commit)  captured=2026-12-29 15:43:19 +08:00 [local]  git rev-parse HEAD = 9ac1fd9831925cc64b44587d6cd5d575c7305f15 [gitea]  RAW ls-remote origin refs/heads/main = 9ac1fd9831925cc64b44587d6cd5d575c7305f15	refs/heads/main [github] API commits/main = 9ac1fd9831925cc64b44587d6cd5d575c7305f15  date=12/29/2026 07:42:56 [github] message = G22-331R-3 证据补齐(R-4)：B 时点 final2 三件原始日志原字节入仓 + RECEIPTS 区分 A/B 时点
+[github-contents@C] docs/G22-331R-3/logs/final2_check.log  size=2401  blob-sha=0fa71c8b8c507baeb099f15712faa8f280ab31b6
+[github-contents@C] docs/G22-331R-3/logs/final2_selfcheck.log  size=1130  blob-sha=3e065931cb9aba362294d102e65c169da5da6dfb
+[github-contents@C] docs/G22-331R-3/logs/final2_three_end.txt  size=781  blob-sha=55819073ffa9c31c05284453bf2bf728374ca9b4
+三端 main 一致 = YES
