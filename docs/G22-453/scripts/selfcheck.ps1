@@ -7,7 +7,7 @@ $Ev     = Join-Path $Root 'evidence'
 $Prod   = 'D:\G22_CENTER\01_Server\Production'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final-r3'
+$TagNew = 'g22-453-final-r5'
 
 $script:fail = 0
 $script:pass = 0
@@ -30,7 +30,7 @@ $evInCommit = ([regex]::Matches($filesInCommit,'docs/G22-453/evidence/E\d+.*')).
 T 'S03' 'HEAD 提交内含 13 件证据文件' ($evInCommit -eq 13) "count=$evInCommit"
 $tagSha = ((GitAt $Repo @('rev-list','-n','1',$TagNew)) -join '').Trim()
 T 'S04' '新 tag 存在且指向 HEAD' ($tagSha -eq $head -and $tagSha -match '^[0-9a-f]{40}$') "tag=$tagSha"
-foreach($old in @('g22-453-final-r2','g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
+foreach($old in @('g22-453-final-r4','g22-453-final-r3','g22-453-final-r2','g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
   $s = ((GitAt $Repo @('rev-list','-n','1',$old)) -join '').Trim()
   T ('S05.' + $old) "旧 tag $old 仍在且未指向 HEAD" ($s -match '^[0-9a-f]{40}$' -and $s -ne $head) "sha=$($s.Substring(0,8))"
 }

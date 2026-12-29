@@ -246,14 +246,14 @@
 | 门禁 | 结果 | 日志 |
 |---|---|---|
 | `check.ps1` | **51 条断言全 PASS，exit 0** | `CHECK.log` 段 `CHECK RUN`，逐条 `PASS/FAIL` + `CHECK_SUMMARY` + `EXITCODE` |
-| `selfcheck.ps1` | **28 条断言全 PASS，exit 0** | `CHECK.log` 段 `SELFCHECK RUN`，交付完整性 / 三端一致性 / 零写入复核 |
+| `selfcheck.ps1` | **29 条断言全 PASS，exit 0** | `CHECK.log` 段 `SELFCHECK RUN`，交付完整性 / 三端一致性 / 零写入复核 |
 | `seal.ps1` | 封版校验：22 项 SHA256 全 MATCH + tag 与三端 SHA + CHECK.log 自身快照 | `CHECK.log` 段 `SEAL` |
 | 退出码 | 三段均 `=0` | 任一非 0 不写 PASS |
 
-- 检查**执行时点**：`check` 在提交前的工作树上执行（该树与提交内容逐字节相同，由 selfcheck S20 复核）；`selfcheck` 在 `g22-453-final-r4` 打好之后执行，因此它能真实断言"新 tag 指向 HEAD + 三端一致"。
-- 提交链（442 格式见 `CHECK.log` 的 `GIT RECEIPT` 段）：`cea09dd`（452R-3 基线）→ `a7da758` → `2d2234f` → `676d14f` → `4d1b6ca` → **本轮 r4 收口提交**。
+- 检查**执行时点**：`check` 在提交前的工作树上执行（该树与提交内容逐字节相同，由 selfcheck S20 复核）；`selfcheck` 在 `g22-453-final-r5` 打好之后执行，因此它能真实断言"新 tag 指向 HEAD + 三端一致"。
+- 提交链（442 格式见 `CHECK.log` 的 `GIT RECEIPT` 段）：`cea09dd`（452R-3 基线）→ `a7da758` → `2d2234f` → `676d14f` → `4d1b6ca` → `8d8d023`（453R 首收口，tag `-r4`）→ **本轮 r5 收口提交**。
 - `CHECK.log` 属**追加型运行日志**，不纳入静态 `SHA256SUMS`（否则"写入即失配"），其完整性由两条独立证据保证：① 该文件已随 `docs/G22-453/` 提交进 Git（可从提交对象取回）；② `seal.ps1` 在封版时刻打印其 `SHA256` 快照并写入同日志末尾。
-- 未伪造：所有 FAIL 与修正过程（r1→r3 三次门禁自身缺陷修正）均保留在 `CHECK.log`，未删除、未改写。
+- 未伪造：所有 FAIL 与修正过程（r1→r5 五次门禁自身缺陷修正，含 selfcheck 计数 28→29 与目标 tag 变量同步）均保留在 `CHECK.log`，未删除、未改写。
 
 ---
 
