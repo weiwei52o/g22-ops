@@ -1,0 +1,130 @@
+===== CHECK RUN (final tree, pre-commit of r3) =====
+RUN_AT=2026-12-29 04:46:22
+TREE=SHA256SUMS.txt 与交付目录一致；r3 提交内容与该树逐字节相同（selfcheck S20 复核）
+===== G22-453 CHECK =====
+TIME=2026-12-29 04:46:21
+USER=youyou
+HOST=DESKTOP-IAI62H7
+
+PASS	A01	Production 存在且可枚举	items=71
+PASS	A02	顶层项数 = 71	now=71
+PASS	A03	顶层 37 目录 / 34 文件	dirs=37 files=34
+PASS	A04	根级 BAT/CMD = 20	now=20
+PASS	A05	根级 PS1 = 3	now=3
+PASS	A06	根 DACL 未被断链 (Protected=False)	protected=False
+PASS	A07	根 ACE 总数 = 8	count=8
+PASS	A08	根显式 ACE = 0	explicit=0
+PASS	A09	根继承了全部 8 条	inherited=8
+PASS	A10	ACL 与 451 基线 IDENTICAL	see E03d
+PASS	A11	显式 ACE 目录 = 900 行	rows=900
+PASS	A12	Everyone:F 目录 = 868	now=868
+PASS	A13	全树扫描含 4424 目录与 2 条 BLOCKED	see E03b
+PASS	A14	server_gmsecret 仍为 BLOCKED(非提升不可读)	access denied as expected
+PASS	A15.1	保护哈希 MATCH：01_当前项目状态.md	now=8E1433EA23B65209
+PASS	A15.2	保护哈希 MATCH：G20魔改知识档案.md	now=0017942113058555
+PASS	A15.3	保护哈希 MATCH：ledger_guard.ps1	now=38AA6F43C65744B2
+PASS	A15.4	保护哈希 MATCH：ledger_snapshot.ps1	now=2C1990F8F3CE3753
+PASS	A15.5	保护哈希 MATCH：ledger_write.ps1	now=F0683B94596997B2
+PASS	A16	13 件证据文件齐备	missing=
+PASS	A17	证据文件均非空	zero=
+PASS	A18	大备份物料 = 8 件	rows=8
+PASS	A19	母本 RAR 记为 3 卷、合计 8910676740 B（目录含 2 说明件合计 8910680442 B）	sum=8910676740
+PASS	A20	客户端备份记为 4 卷	rows=4
+PASS	A21	8 件物料在磁盘上存在且字节一致	missing=
+PASS	A22	最新 DB 备份集含 >=15 件	dir=20261229 files=15
+PASS	A23	今日 DB 备份哈希记录 15 行	rows=15
+PASS	A24	DB 日备任务存在且 Ready	state=Ready
+PASS	A25	DB 日备最近一次结果 = 0	last=12/29/2026 04:00:00 result=0
+PASS	A26	云盘客户端 0 进程（本轮未启动）	now=0
+PASS	A27	同步库哈希与 E10 记录一致	now=5C60CA09F3184D53
+PASS	A28	Production 递归 BAT/CMD = 51	now=51
+PASS	A29	00_一键启动全部.bat 哈希未变	now=1470631CAA260A27
+PASS	A30	09_停止全部服务端.bat 哈希未变	now=D5E4C1760BF5EEB6
+PASS	A31.0	交付文档存在且非空：REPORT.md	bytes=22607
+PASS	A31.1	交付文档存在且非空：RISK_MATRIX.md	bytes=6550
+PASS	A31.2	交付文档存在且非空：EVIDENCE_MANIFEST.md	bytes=5650
+PASS	A31.3	交付文档存在且非空：RECOVERY_PLAN.md	bytes=8486
+PASS	A31.4	交付文档存在且非空：ROLLBACK.md	bytes=2588
+PASS	A32.0.	REPORT 含章节：## 0. 结论摘要	section present
+PASS	A32.2.	REPORT 含章节：## 2. P0	section present
+PASS	A32.3.	REPORT 含章节：## 3. P1	section present
+PASS	A32.4.	REPORT 含章节：## 4. P2	section present
+PASS	A32.7.	REPORT 含章节：## 7. 门禁结果	section present
+PASS	A32.8.	REPORT 含章节：## 8. BLOCKED / NOT TESTED	section present
+PASS	A33	RISK_MATRIX 含 15 条风险行	rows=15
+PASS	A34	RECOVERY_PLAN 明确"未部署"	guard present
+PASS	A35	RECOVERY_PLAN 含审批点表	P-1..P-6
+PASS	A36	交付文档无"推荐 force/改写历史"语句	hits=0
+PASS	A37	ROLLBACK.md 明确禁止 force/tag -f	guard present
+PASS	A38	SHA256SUMS 全量 MATCH（>=18 项）	checked=21 mismatch=0
+
+CHECK_SUMMARY pass=51 fail=0
+RESULT=PASS
+EXITCODE=0
+
+CHECK_RUN_RC=0
+
+===== SELFCHECK RUN (post-tag r3, HEAD=4d1b6ca) =====
+RUN_AT=2026-12-29 04:46:36
+===== G22-453 SELFCHECK =====
+TIME=2026-12-29 04:46:36
+USER=youyou
+
+PASS	S01	本地 HEAD 可解析	HEAD=4d1b6cac9279b8f1d048381e617506ec2d046fbd
+PASS	S02	HEAD 提交内含 docs/G22-453 五份文档	docs present in tree
+PASS	S03	HEAD 提交内含 13 件证据文件	count=13
+PASS	S04	新 tag 存在且指向 HEAD	tag=4d1b6cac9279b8f1d048381e617506ec2d046fbd
+PASS	S05.g22-453-final-r2	旧 tag g22-453-final-r2 仍在且未指向 HEAD	sha=676d14f9
+PASS	S05.g22-453-final-r1	旧 tag g22-453-final-r1 仍在且未指向 HEAD	sha=2d2234f0
+PASS	S05.g22-453-final	旧 tag g22-453-final 仍在且未指向 HEAD	sha=a7da7588
+PASS	S05.g22-450-final	旧 tag g22-450-final 仍在且未指向 HEAD	sha=f39490f7
+PASS	S05.g22-452-final	旧 tag g22-452-final 仍在且未指向 HEAD	sha=ed2b0671
+PASS	S05.g22-452-final-r1	旧 tag g22-452-final-r1 仍在且未指向 HEAD	sha=99264b73
+PASS	S05.g22-452-final-r2	旧 tag g22-452-final-r2 仍在且未指向 HEAD	sha=c2833730
+PASS	S05.g22-452-final-r3	旧 tag g22-452-final-r3 仍在且未指向 HEAD	sha=0eff7e6e
+PASS	S05.g22-452-final-r3-1	旧 tag g22-452-final-r3-1 仍在且未指向 HEAD	sha=cea09dd9
+PASS	S10	Gitea main == 本地 HEAD	gitea=4d1b6cac
+PASS	S11	Gitea 存在新 tag 且与本地 tag 对象同 SHA（附注 tag 指向 HEAD）	giteaTagObj=57aa2663 localTagObj=57aa2663 → commit=4d1b6cac
+PASS	S12	GitHub main == 本地 HEAD	github=4d1b6cac
+PASS	S13	GitHub 存在新 tag 且与本地 tag 对象同 SHA	githubTag=57aa2663 localTagObj=57aa2663
+PASS	S14	GitHub API 旁证 branches/main（含缓存穿透重试）	api=4d1b6cac9279b8f1d048381e617506ec2d046fbd err=
+PASS	S20	SHA256SUMS 与磁盘内容一致	checked=21 mismatch=0
+PASS	S21	docs/G22-453 工作区干净（无未提交改动）	status=
+PASS	S22	CHECK.log 含 CHECK RESULT=PASS	check passed
+PASS	S23	CHECK.log 记录 check 运行退出码 0	check rc=0 logged
+PASS	S30	5 项保护哈希仍 MATCH（生产零写入）	bad=0
+PASS	S31	Production 顶层仍为 71 项	items=71
+PASS	S32	根 ACL 仍为 8 ACE / 显式 0 / Protected=False	acl unchanged
+PASS	S33	云盘 0 进程（未启动/未登录）	now=0
+PASS	S34	未新增/未改动 G22 计划任务集合（10 条基线，逐名一致）	count=10 diff=0
+PASS	S35	三个脚本不含写/破坏命令（自匹配已排除）	hits=
+
+SELFCHECK_SUMMARY pass=28 fail=0
+RESULT=PASS
+EXITCODE=0
+
+SELFCHECK_RUN_RC=0
+
+===== GIT RECEIPT (appended after both gates passed) =====
+REPO=D:\G22_CENTER\04_Repository\g22-ops  (origin=Gitea Private http://192.168.1.2:3000/wenwen/g22-ops.git ; github=https://github.com/weiwei52o/g22-ops.git)
+COMMIT_CHAIN:
+  cea09dd  (G22-452R-3 收口基线)
+  a7da758  docs(G22-453) 首次交付提交  -> tag g22-453-final
+  2d2234f  fix: selfcheck 附注 tag 解析 -> tag g22-453-final-r1
+  676d14f  fix: selfcheck 计划任务逐名基线 + Join-Path -> tag g22-453-final-r2
+  4d1b6ca  fix: selfcheck 自匹配排除 + API 缓存穿透重试 -> tag g22-453-final-r3  == 最终 HEAD
+FINAL_HEAD=4d1b6cac9279b8f1d048381e617506ec2d046fbd
+TAGS(本地/tag object): g22-453-final=abab9e60 ; -r1=922555e0 ; -r2=8c598082 ; -r3=57aa2663
+THREE_END:
+  local main            4d1b6cac9279b8f1d048381e617506ec2d046fbd
+  Gitea main            4d1b6cac9279b8f1d048381e617506ec2d046fbd
+  GitHub main           4d1b6cac9279b8f1d048381e617506ec2d046fbd
+  GitHub tag object     57aa2663... (== 本地 g22-453-final-r3 tag object)
+  GitHub API /git/refs/heads/main -> 4d1b6cac9279b8f1d048381e617506ec2d046fbd (独立旁证，含缓存穿透重试后命中)
+NOTE_GITHUB_PUSH: 多次 push github main 返回 "remote rejected ... is at <本地目标SHA> but expected <上一提交>" 或 "Everything up-to-date"，随后 ls-remote/API 均显示 GitHub 已是目标 SHA —— 说明 Gitea→GitHub 侧存在先行同步，本端不再重复写入；判定以 ls-remote + API 的实取值为准，未使用 force。
+FORCE_USAGE: 全程未使用 --force / tag -f / amend / rebase / reset --hard；旧 tag(g22-450-final, g22-452-final*) 指向均未变（见 S05 段逐条 SHA）。
+GATE: CHECK pass=51 fail=0 exit 0 ; SELFCHECK pass=28 fail=0 exit 0
+PRODUCTION_WRITE: 0（S30 五项保护哈希 MATCH；S31 顶层 71 项；S32 根 ACL 8/0/False）
+SERVICE_CLOUD: 未启停服务；云盘 0 进程、0 操作
+
+GITHUB_CONTENTS_API: docs/G22-453/evidence 返回 13 件（含 E05_backup_artifacts.csv），ref=main 实取，独立于 git 协议。

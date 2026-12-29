@@ -3,7 +3,7 @@
 - 证据根：`D:\G22_CENTER\07_Deploy\G22-453\evidence\`
 - 采集窗口：2026-12-29 04:2x–04:40（本机 UTC+8，非提升会话）
 - 采集方式：只读（`Get-ChildItem` / `Get-Acl` / `Get-FileHash` / `Get-ScheduledTask` / `[IO.File]::ReadAllBytes`），**无任何写入生产路径的操作**
-- 校验：下表字节数与 SHA256 均为落盘后实算；`SHA256SUMS.txt` 覆盖本清单全部文件
+- 校验：下表字节数与 SHA256 均为落盘后实算；`SHA256SUMS.txt` 覆盖本目录全部**静态**交付件（5 文档 + 13 证据 + 4 脚本 = 22 项）。`CHECK.log` 为追加型日志，不入静态清单，其完整性由"随本目录一并提交进 Git + `seal.ps1` 打印其 SHA256 快照写入日志末尾"两条独立证据承担（见 `REPORT.md §7`）。
 
 ## 1. 证据文件一览
 
@@ -56,5 +56,5 @@
 ## 4. 复核指引
 
 1. 任一证据可用 `Get-Content -LiteralPath <path>` 原样查看，均为 UTF-8 纯文本/CSV。
-2. 重算全部证据哈希：`scripts\regen_sha256.ps1`（只读，仅写 `SHA256SUMS.txt`）。
+2. 重算全部静态件哈希：`scripts\regen_sha256.ps1`（只读，仅写 `SHA256SUMS.txt`，输出 `REGEN_OK files=22`）。
 3. ACL 结论复现：把 `E03c` 与 `07_Deploy\G22-451\evidence\E04_explicit_ace_dirs.csv` 按 `REL|SIG` 归一后做差集，应得 0/0/0。

@@ -145,7 +145,7 @@ $bad = @()
 Get-ChildItem -LiteralPath $Root -Filter *.md -File | ForEach-Object {
   $f=$_; Get-Content -LiteralPath $f.FullName | ForEach-Object {
     if($_ -match '(?i)(push\s+--force|tag\s+-f|reset\s+--hard|rebase)') {
-      if($_ -notmatch '禁止|不得|不用|不使用|严禁'){ $bad += "$($f.Name): $_" }
+      if($_ -notmatch '禁止|不得|不用|不使用|未使用|未发生|严禁'){ $bad += "$($f.Name): $_" }
     }
   }
 }

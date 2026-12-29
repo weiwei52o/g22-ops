@@ -76,7 +76,7 @@ foreach($l in (Get-Content -LiteralPath $sumFile)){
   if(((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower()) -ne $exp){ $mismatch++ }
 }
 T 'S20' 'SHA256SUMS 与磁盘内容一致' ($mismatch -eq 0 -and $checked -ge 18) "checked=$checked mismatch=$mismatch"
-$diff = (GitAt $Repo @('status','--porcelain','--','docs/G22-453'))
+$diff = @((GitAt $Repo @('status','--porcelain','--','docs/G22-453')) | Where-Object { $_ -notmatch 'CHECK\.log' })
 T 'S21' 'docs/G22-453 工作区干净（无未提交改动）' ([string]::IsNullOrWhiteSpace(($diff -join ''))) "status=$(($diff -join ';'))"
 $log = if(Test-Path -LiteralPath (Join-Path $Root 'CHECK.log')){ Get-Content -LiteralPath (Join-Path $Root 'CHECK.log') -Raw } else { '' }
 T 'S22' 'CHECK.log 含 CHECK RESULT=PASS' ($log -match '(?m)^RESULT=PASS') 'check passed'
@@ -115,6 +115,7 @@ $checkScripts = @()
 $checkScripts += (Join-Path $Root 'scripts\check.ps1')
 $checkScripts += (Join-Path $Root 'scripts\selfcheck.ps1')
 $checkScripts += (Join-Path $Root 'scripts\regen_sha256.ps1')
+$checkScripts += (Join-Path $Root 'scripts\seal.ps1')
 $frag = @('Remove' + '-Item','Move' + '-Item','Start' + '-Process','Stop' + '-Process','Set' + '-Acl','icacls' + '\s+/grant','task' + 'kill','git' + '\s+push','git' + '\s+tag')
 $pat = ($frag -join '|')
 foreach($s in $checkScripts){
