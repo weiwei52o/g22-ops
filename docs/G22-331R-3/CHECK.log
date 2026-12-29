@@ -1,0 +1,44 @@
+# G22-331R-3 check  host=7.6.4  started=2026-12-29T14:35:57
+# deliver=D:\G22_CENTER\07_Deploy\G22-331R-3
+# head=b68243ccf1ac02f0b9149f41ba44b02a005298f3  base=154e49cfd21d53c94207857e68f09135dd50eed0
+[PASS] C-01  R-2 delivery files unchanged (SHA256SUMS 18/18) + REPORT/CHECK.log pinned  (lines=18 ok=18 bad=0)
+[PASS] C-02  production placed script == repo tools/watch_ch01.ps1 == pinned 91C9E111...  (prod=91C9E11 repo=91C9E11)
+[PASS] C-03  R-2 final receipt + post logs exist in repo HEAD tree at published paths with pinned hashes  (inTree=111 f3e=E83CF5F)
+[PASS] C-04  all 30 baseline tag objects unchanged locally (none moved/rebuilt)  (tags=30 moved=)
+[PASS] C-05  E01 raw echoes @154e49c (ls-remote line + API sha + verdict YES)
+[PASS] C-06  E02 records deliver=EXISTS, repo/GitHub @154e49c=ABSENT
+[PASS] C-07  154e49c parent=4ddd9e1 and 154e49c is ancestor of HEAD  (parent=4ddd9e1 anc=0 head=b68243c)
+[PASS] C-08  R-3 commits only touch docs/G22-331R-3/** + 3 R-2 log files (allows only additions)  (changed=18 outside=0)
+[PASS] C-09  R-2 mirror changes are additions under logs/ only (no M/D)  (r2changed=3 nonAdd=0)
+[PASS] C-10  tools/, docs/G22-331R-1/, TASKS.md, server_root/ untouched since 154e49c  (touched=0)
+[PASS] C-11  all required R-3 deliverables present  (missing=)
+[PASS] C-12  EVIDENCE_MANIFEST rows verify (exists + sha256)  (rows=5 bad=0)
+[PASS] C-13  SHA256SUMS.txt verifies every listed file  (lines=12 bad=0)
+[PASS] C-14  SHA256SUMS covers every non-volatile deliverable file  (files=17 expect=12 listed=12 missing=)
+[PASS] C-15  no R-3 script (except scanner check.ps1) contains a process/server control command  (scanned=3 bad=)
+[PASS] C-16  conflict duplicate is untracked, absent from HEAD tree  (tracked=0 untracked=1)
+[PASS] C-17  REPORT names 154e49c, raw echoes, CHECK.log, PASS/BLOCKED/NOT TESTED split
+[PASS] C-18  local = gitea = github main  (local=b68243c gitea=b68243c github=b68243c)
+[PASS] C-19  g22-331r1-final (60d897b) and g22-331r2-final (f68aa10) unchanged locally (and origin)  (r1=60d897b/60d897b r2=f68aa10/f68aa10)
+[PASS] C-20  no temp/stray files in R-3 deliverable  (stray=0)
+[PASS] C-21  GitHub main contains docs/G22-331R-2/logs/final_three_end.txt (778 B)
+[PASS] C-22  working tree clean (only untracked conflict duplicate)  (dirty=0 otherUntracked=0)
+
+RESULT  PASS=22  FAIL=0  SKIP=0  2026-12-29T14:36:02
+EXIT=0
+
+# G22-331R-3 selfcheck  started=2026-12-29T14:36:02  check-log=D:\G22_CENTER\07_Deploy\G22-331R-3\logs\final_check.log
+[PASS] S-01  gate log exists and carries a RESULT line  (lines=28)
+[PASS] S-02  gate log shows FAIL=0 and SKIP=0  (RESULT  PASS=22  FAIL=0  SKIP=0  2026-12-29T14:36:02)
+[PASS] S-03  SHA256SUMS verifies in full  (lines=12 bad=0)
+[PASS] S-04  checksum list covers every non-volatile file  (expect=12 listed=12 missing=)
+[PASS] S-05  no temporary/stray files in the delivery dir  (stray=0)
+[PASS] S-06  every gate id declared in check.ps1 appears in the log  (script=22 log=22)
+[PASS] S-07  evidence manifest rows verify  (rows=5 bad=0)
+[PASS] S-08  production placed script still has pinned hash 91C9E111...
+[PASS] S-09  G22-331R-2 delivery files still verify 18/18  (ok=18)
+[PASS] S-10  gate log PASS count equals declared gate count  (pass=22 ids=22)
+[PASS] S-11  gate log header HEAD equals current git HEAD  (log=b68243c now=b68243c)
+[PASS] S-12  repo has final_three_end.txt (pinned) and E01 raw echo says three-end YES  (repo=E83CF5F)
+
+SELFCHECK RESULT  PASS=12  FAIL=0  2026-12-29T14:36:02

@@ -1,0 +1,15 @@
+# G22-331R-3 selfcheck  started=2026-12-29T14:36:02  check-log=D:\G22_CENTER\07_Deploy\G22-331R-3\logs\final_check.log
+[PASS] S-01  gate log exists and carries a RESULT line  (lines=28)
+[PASS] S-02  gate log shows FAIL=0 and SKIP=0  (RESULT  PASS=22  FAIL=0  SKIP=0  2026-12-29T14:36:02)
+[PASS] S-03  SHA256SUMS verifies in full  (lines=12 bad=0)
+[PASS] S-04  checksum list covers every non-volatile file  (expect=12 listed=12 missing=)
+[PASS] S-05  no temporary/stray files in the delivery dir  (stray=0)
+[PASS] S-06  every gate id declared in check.ps1 appears in the log  (script=22 log=22)
+[PASS] S-07  evidence manifest rows verify  (rows=5 bad=0)
+[PASS] S-08  production placed script still has pinned hash 91C9E111...
+[PASS] S-09  G22-331R-2 delivery files still verify 18/18  (ok=18)
+[PASS] S-10  gate log PASS count equals declared gate count  (pass=22 ids=22)
+[PASS] S-11  gate log header HEAD equals current git HEAD  (log=b68243c now=b68243c)
+[PASS] S-12  repo has final_three_end.txt (pinned) and E01 raw echo says three-end YES  (repo=E83CF5F)
+
+SELFCHECK RESULT  PASS=12  FAIL=0  2026-12-29T14:36:02

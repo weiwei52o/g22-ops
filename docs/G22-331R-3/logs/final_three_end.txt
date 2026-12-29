@@ -1,0 +1,6 @@
+# G22-331R-3 receipt @ commit A (delivery commit)  captured=2026-12-29 14:35:55 +08:00
+[local]  git rev-parse HEAD = b68243ccf1ac02f0b9149f41ba44b02a005298f3
+[gitea]  RAW ls-remote origin refs/heads/main = b68243ccf1ac02f0b9149f41ba44b02a005298f3	refs/heads/main
+[github] API commits/main = b68243ccf1ac02f0b9149f41ba44b02a005298f3  date=12/29/2026 06:35:36
+[github] message = G22-331R-3 交付：补齐 R-2 最终提交(154e49c)三端回执与双检证据
+三端 main 一致 = YES
