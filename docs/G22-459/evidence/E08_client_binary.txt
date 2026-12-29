@@ -1,0 +1,40 @@
+G22-459 E08 客户端二进制可读字符串统计（用于判定 P3 边界）
+来源: D:\G22_CENTER\02_Client\Client\Client.exe
+
+ASCII 串数: 234777
+WIDE  串数: 24
+--- WIDE 串全文（数量极少，全部列出） ---
+  off=17522378  BINARY
+  off=17522392  TEXTURE
+  off=19560408   !"#$%&'()*+,-./01
+  off=19613160  VS_VERSION_INFO
+  off=19613252  StringFileInfo
+  off=19613288  040004b0
+  off=19613312  CompanyName
+  off=19613338  NEXON KOREA
+  off=19613368  FileDescription
+  off=19613402  Mabinogi
+  off=19613428  FileVersion
+  off=19613454  1.0.0.1
+  off=19613476  InternalName
+  off=19613502  Mabinogi.exe
+  off=19613536  LegalCopyright
+  off=19613566  Copyright (C) 2003
+  off=19613612  OriginalFilename
+  off=19613646  Mabinogi.exe
+  off=19613680  ProductName
+  off=19613706  Mabinogi
+  off=19613732  ProductVersion
+  off=19613762  1.0.0.1
+  off=19613784  VarFileInfo
+  off=19613816  Translation
+
+--- 关键字命中 ---
+  warp_scroll      ASCII=0    WIDE=0
+  beeswax          ASCII=0    WIDE=0
+  dungeon_select   ASCII=0    WIDE=0
+  prepareskill     ASCII=0    WIDE=0
+  TownBack         ASCII=0    WIDE=0
+  Traveler         ASCII=0    WIDE=0
+
+结论口径: Client.exe 为加壳/加密分发件，无可读关键字，客户端侧分支一律记为 BLOCKED 或 NOT TESTED。

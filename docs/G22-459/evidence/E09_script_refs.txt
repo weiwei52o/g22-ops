@@ -1,0 +1,18 @@
+G22-459 E09 服务端脚本/mint 中对 50003 与蜜蜡翅膀相关 ID 的引用（只读，限路径）
+
+===== D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Event\Skill =====
+文件数: 2
+  50003 -> 0 条
+  85033 -> 0 条
+  85034 -> 0 条
+  85101 -> 0 条
+
+===== D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc =====
+文件数: 10
+  50003 -> 0 条
+  85033 -> 1 条
+      youyou.mint:L56: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  85034 -> 1 条
+      youyou.mint:L57: npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+  85101 -> 0 条
+

@@ -1,0 +1,123 @@
+G22-459 E05 服务端二进制符号取证（MSVC RTTI 装饰名，ASCII 串）
+
+===== StandardD64.dll  ASCII 串数: 154186 =====
+  ItemDescription -> 81
+      ??0?$TSingleton@VCItemDescription@core@@@esl@@QEAA@AEBV01@@Z
+      ??0?$TSingleton@VCItemDescription@core@@@esl@@QEAA@XZ
+      ??0CItemDescription@core@@QEAA@AEBV01@@Z
+      ??0CItemDescription@core@@QEAA@XZ
+      ??0CItemDescription_@core@@QEAA@XZ
+      ??1?$TSingleton@VCItemDescription@core@@@esl@@UEAA@XZ
+  GetItemDescription -> 4
+      ?GetItemDescription@CItemDescription@core@@QEAAPEBUSItemDBDesc@@K@Z
+      ?GetItemDescription@CItemDescription@core@@QEAAPEBUSItemDBDesc@@V?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+      ?GetItemDescription@CItemDescription_@core@@QEAAPEBUSItemDBDesc@@K@Z
+      ?GetItemDescription@CItemDescription_@core@@QEAAPEBUSItemDBDesc@@V?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+  CheckFastStringID -> 15
+      ?CheckFastStringID@CItemDescription@core@@QEAA_NKPEB_W@Z
+      ?CheckFastStringID@CItemDescription@core@@QEAA_NKW4Value@ID@SItemDBDesc@@@Z
+      ?CheckFastStringID@CItemDescription@core@@SA_NAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@PEB_W@Z
+      ?CheckFastStringID@CItemDescription_@core@@QEAA_NKPEB_W@Z
+      ?CheckFastStringID@CItemDescription_@core@@SA_NAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@PEB_W@Z
+      ?CheckFastStringID@IItem@core@@QEBA_NPEB_W@Z
+  IsItemExist -> 2
+      ?IsItemExist@CItemDescription@core@@QEAA_NK@Z
+      ?IsItemExist@CItemDescription_@core@@QEAA_NK@Z
+  OpenTravelerMemo -> 4
+      ?stdapi_OpenTravelerMemo@ICommonAPI@core@@UEBAX_KAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+      ?stdapi_OpenTravelerMemo@core@@YAX_KAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+      .?AUcharacter_opentravelermemo@?A0xc143c27e@@
+      .?AUcharacter_opentravelermemo2@?A0xc143c27e@@
+  IsWarpScrollEnabled -> 1
+      ?IsWarpScrollEnabled@IStateMgr@core@@UEAA_NXZ
+  OnWarpProcessRequest -> 1
+      ?OnWarpProcessRequestEx@IDiscipleTransformComponent@core@@UEAAXAEAVCMessage@mint@@@Z
+  SetExpireTime -> 2
+      ?SetExpireTime@CQuestDescHeader@core@@QEAAXK@Z
+      ?SetExpireTime@IItem@core@@QEAAX_K@Z
+  CalcDailyExpire -> 1
+      ?CalcDailyExpire@IItem@core@@QEAAXXZ
+  IsExpired -> 10
+      ?IsExpired@IEchoStoneComponent@core@@QEBA_NXZ
+      ?IsExpired@IHousePocket@core@@UEBA_NXZ
+      ?IsExpired@IItem@core@@QEAA_N_K@Z
+      ?IsExpired@IItem@core@@QEBA_N_K@Z
+      ?IsExpired@IPfHousingComponent@core@@UEBA_NK@Z
+      ?IsExpired@IPfHousingHouse@core@@QEBA_NXZ
+  GetActionToPrepareSkill -> 2
+      ?GetActionToPrepareSkill@ISkillHandler@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+      ?GetActionToPrepareSkill@ISkillMgr@core@@UEAA?AW4EActionToPrepareSkill@2@GVCMessage@mint@@@Z
+  EWarpErrorCode -> 1
+      ?CheckEnableDGCWarp@IMyKnightsComponent@core@@MEBA_NAEAW4EWarpErrorCode@MyKnights@@_N@Z
+
+===== GameSystemD64.dll  ASCII 串数: 190170 =====
+  ItemDescription -> 18
+      )?GetItemDescription@CItemDescription@core@@QEAAPEBUSItemDBDesc@@K@Z
+      (?GetInstance@?$TSingleton@VCItemDescription@core@@@esl@@SAAEAVCItemDescription@core@@XZ
+      ??0?$TSingleton@VCItemDescription@core@@@esl@@QEAA@XZ
+      ??1?$TSingleton@VCItemDescription@core@@@esl@@UEAA@XZ
+      )?GetItemName@CItemDescription@core@@QEAA?BV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@K@Z
+      8?IsItemExist@CItemDescription@core@@QEAA_NK@Z
+  GetItemDescription -> 1
+      )?GetItemDescription@CItemDescription@core@@QEAAPEBUSItemDBDesc@@K@Z
+  CheckFastStringID -> 13
+      ?CheckFastStringID@IItem@core@@QEBA_NW4Value@ID@SItemDBDesc@@@Z
+      T?stdapi_CheckFastStringID@core@@YA_NKW4Value@ID@SItemDBDesc@@@Z
+      ?CheckFastStringID@IItem@core@@QEBA_NPEB_W@Z
+      ?CheckFastStringID@IProp@core@@QEBA_NPEB_W@Z
+      T?stdapi_CheckFastStringID@core@@YA_NAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@PEB_W@Z
+      T?stdapi_CheckFastStringID@core@@YA_NAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@0@Z
+  IsItemExist -> 1
+      8?IsItemExist@CItemDescription@core@@QEAA_NK@Z
+  OpenTravelerMemo -> 1
+      cW?stdapi_OpenTravelerMemo@ICommonAPI@core@@UEBAX_KAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+  IsWarpScrollEnabled -> 1
+      ;?IsWarpScrollEnabled@IStateMgr@core@@UEAA_NXZ
+  OnWarpProcessRequest -> 1
+      A?OnWarpProcessRequestEx@IDiscipleTransformComponent@core@@UEAAXAEAVCMessage@mint@@@Z
+  SetExpireTime -> 1
+      F?SetExpireTime@IItem@core@@QEAAX_K@Z
+  IsExpired -> 6
+      7?IsExpired@IEchoStoneComponent@core@@QEBA_NXZ
+      7?IsExpired@IItem@core@@QEAA_N_K@Z
+      7?IsExpired@IPfHousingHouse@core@@QEBA_NXZ
+      7?IsExpired@IItem@core@@QEBA_N_K@Z
+      7?IsExpired@IHousePocket@core@@UEBA_NXZ
+      7?IsExpiredComboCard@IComboCardComponent@core@@QEBA_N_K@Z
+  GetActionToPrepareSkill -> 1
+       ?GetActionToPrepareSkill@ISkillMgr@core@@UEAA?AW4EActionToPrepareSkill@2@GVCMessage@mint@@@Z
+  EWarpErrorCode -> 1
+      ?CheckEnableDGCWarp@IMyKnightsComponent@core@@MEBA_NAEAW4EWarpErrorCode@MyKnights@@_N@Z
+
+===== SkillD64.dll  ASCII 串数: 138076 =====
+  ItemDescription -> 7
+      *?GetJobItemDesc@CItemDescription@core@@QEAAAEBUJobItemDesc@@KE@Z
+      T?s_pInstanceBlock@?$TSingleton@VCItemDescription@core@@@esl@@0PEAEEA
+      ?CheckFastStringID@CItemDescription@core@@QEAA_NKPEB_W@Z
+      )?GetItemDescription@CItemDescription@core@@QEAAPEBUSItemDBDesc@@K@Z
+      )?GetItemName@CItemDescription@core@@QEAA?BV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@K@Z
+      ?CheckFastStringID@CItemDescription@core@@QEAA_NKW4Value@ID@SItemDBDesc@@@Z
+  GetItemDescription -> 1
+      )?GetItemDescription@CItemDescription@core@@QEAAPEBUSItemDBDesc@@K@Z
+  CheckFastStringID -> 10
+      T?stdapi_CheckFastStringID@core@@YA_NAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@PEB_W@Z
+      ?CheckFastStringID@IProp@core@@QEBA_NPEB_W@Z
+      T?stdapi_CheckFastStringID@core@@YA_NPEBUSItemDBDesc@@W4Value@ID@2@@Z
+      ?CheckFastStringID@IItem@core@@QEBA_NW4Value@ID@SItemDBDesc@@@Z
+      ?CheckFastStringID@CItemDescription@core@@QEAA_NKPEB_W@Z
+      T?stdapi_CheckFastStringID@core@@YA_NKW4Value@ID@SItemDBDesc@@@Z
+  SetExpireTime -> 1
+      F?SetExpireTime@IItem@core@@QEAAX_K@Z
+  IsExpired -> 2
+      7?IsExpired@IItem@core@@QEAA_N_K@Z
+      7?IsExpired@IItem@core@@QEBA_N_K@Z
+  GetActionToPrepareSkill -> 15
+      ?GetActionToPrepareSkill@CDarkbolt@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+      ?GetActionToPrepareSkill@CDashPunch@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+      ?GetActionToPrepareSkill@CDivineImpact@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+      ?GetActionToPrepareSkill@CDorchaSnatch@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+      ?GetActionToPrepareSkill@CDropKick@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+      ?GetActionToPrepareSkill@CDualGunAttack@core@@UEBA?AW4EActionToPrepareSkill@2@AEAUSSkillContext@2@VCMessage@mint@@@Z
+
+===== ServerBaseD64.dll  ASCII 串数: 2720 =====
+

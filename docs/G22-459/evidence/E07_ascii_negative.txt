@@ -1,0 +1,30 @@
+G22-459 E07 反证：服务端二进制在 ASCII 串中 0 命中，在 UTF-16 宽串中命中
+（说明：服务器以 CStringT<wchar_t> 宽字符字面量比较 itemdb 属性名与 Category 令牌，故 ASCII 扫描 0 命中属预期，不能据此断言"服务端不识别"）
+
+===== StandardD64.dll (ASCII=154186, WIDE=19070) =====
+  warp_scroll      ASCII=0    WIDE=1
+  beeswax          ASCII=0    WIDE=1
+  dungeon_select   ASCII=0    WIDE=1
+  Attr_ActionFlag  ASCII=0    WIDE=1
+  Mabi_Item        ASCII=0    WIDE=1
+  notTransServer   ASCII=0    WIDE=1
+  writelog_use     ASCII=0    WIDE=2
+
+===== GameSystemD64.dll (ASCII=190170, WIDE=26614) =====
+  warp_scroll      ASCII=0    WIDE=0
+  beeswax          ASCII=0    WIDE=0
+  dungeon_select   ASCII=0    WIDE=0
+  Attr_ActionFlag  ASCII=0    WIDE=0
+  Mabi_Item        ASCII=0    WIDE=0
+  notTransServer   ASCII=0    WIDE=0
+  writelog_use     ASCII=0    WIDE=0
+
+===== SkillD64.dll (ASCII=138076, WIDE=5020) =====
+  warp_scroll      ASCII=0    WIDE=0
+  beeswax          ASCII=0    WIDE=0
+  dungeon_select   ASCII=0    WIDE=0
+  Attr_ActionFlag  ASCII=0    WIDE=0
+  Mabi_Item        ASCII=0    WIDE=0
+  notTransServer   ASCII=0    WIDE=0
+  writelog_use     ASCII=0    WIDE=0
+

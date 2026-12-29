@@ -1,0 +1,18 @@
+G22-459 E03 SkillID 50003 静态定义
+来源: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\Skill\SkillInfo.xml
+
+文件字符数: 923355
+SkillID=50003 匹配数: 1
+<Skill SkillID="50003" SkillEngName="Hidden TownBack" SkillLocalName="_LT[xml.skillinfo.46]" SkillType="0" SkillCategory="51" Season="0" Version="1" DescName="TownBack_hidden" UIType="0" MaxStackNum="1" AutoStack="False" StackLimitTime="0" UseType="0" RaceBasic="1" BasicType="0" IsHidden="True" IsSpecialAction="False" LvZeroUsable="True" OnceALife="False" TransformType="0" ParentSkill="0" TargetRange="0" TargetPreparedType="0" ProcessTargetType="0" ImageFile="data/gfx/image/gui_icon_skill_000.dds" PositionX="7" PositionY="3" SkillDesc="_LT[xml.skillinfo.202]" DecreaseDuraByBrionac="0" AvailableRace="7" PublicSeason="1301" Public="0" Venturer="1" Knight="1" Wizard="1" Archer="1" Merchant="1" Alchemist="1" Fighter="1" Bard="1" PuppetMaster="1" travel="1" combat="1" magic="1" archery="1" commerce="1" battlealchemy="1" fight="1" music="1" puppet="1" lance="1" bless="1" transmutealchemy="1" cook="1" blacksmith="1" sewing="1" pharmacy="1" carpentry="1" dualgun="1" druid="1" boreadae="1" vate="1" masterchef="1. 중립스킬" treasurehunter="1. 중립스킬" ninja="1. 중립스킬" chainslash="1. 중립스킬" />
+
+--- 50001..50003 对照（同为 SkillCategory=51 的隐藏技能） ---
+<Skill SkillID="50001" SkillEngName="Hidden Enchant" SkillLocalName="_LT[xml.skillinfo.44]" SkillType="6" SkillCategory="51" Season="0" Version="1" DescName="Enchant_hidden" UIType="2" MaxStackNum="1" AutoStack="False" StackLimitTime="0" UseType="0" RaceBasic=
+<Skill SkillID="50002" SkillEngName="Hidden Resurrection" SkillLocalName="_LT[xml.skillinfo.45]" SkillType="0" SkillCategory="51" Season="0" Version="1" DescName="Resurrection_hidden" UIType="0" MaxStackNum="1" AutoStack="False" StackLimitTime="0" UseType="0" 
+<Skill SkillID="50003" SkillEngName="Hidden TownBack" SkillLocalName="_LT[xml.skillinfo.46]" SkillType="0" SkillCategory="51" Season="0" Version="1" DescName="TownBack_hidden" UIType="0" MaxStackNum="1" AutoStack="False" StackLimitTime="0" UseType="0" RaceBasi
+
+--- SkillLevelDescription.xml 中 50003 相关 ---
+命中数: 0
+
+--- 本地化: data/local/code/skill.china.txt 中 46/202 行 ---
+^46\s NOT_FOUND
+^202\s NOT_FOUND

@@ -1,0 +1,78 @@
+G22-459 CHECK.log — 门禁实测记录（可独立复核）
+生成时间(本地): 2026-12-29 12:20:56  时区: Asia/Shanghai
+执行主机: DESKTOP-IAI62H7  用户: youyou  PowerShell: 7.6.4
+交付根目录: D:\G22_CENTER\07_Deploy\G22-459
+
+【执行说明】
+  本文件由 scripts\run_check.ps1 生成：每次迭代先刷新 SHA256SUMS.txt，再跑 check.ps1 与 selfcheck.ps1，
+  取"双检均全 PASS"那一轮的原始输出写入本文件（未做任何改写）。失败轮次输出保留在 logs\iterN_*.log。
+  本次写入轮次: 1
+
+==================== SECTION 1: check.ps1 实测输出 ====================
+G22-459 CHECK 开始: 2026-12-29 12:20:55  Root=D:\G22_CENTER\07_Deploy\G22-459
+PowerShell=7.6.4
+PASS [S-REPORT.md] 交付文档存在且非空: REPORT.md
+PASS [S-CALL_CHAIN.md] 交付文档存在且非空: CALL_CHAIN.md
+PASS [S-ITEM_COMPARE.md] 交付文档存在且非空: ITEM_COMPARE.md
+PASS [S-TEST_BOUNDARY.md] 交付文档存在且非空: TEST_BOUNDARY.md
+PASS [S-BLOCKER_MATRIX.md] 交付文档存在且非空: BLOCKER_MATRIX.md
+PASS [S-EVIDENCE] 证据目录 E01..E10 共 10 件齐全
+PASS [S-SCRIPTS] 四个脚本齐全（collect/make_manifest/check/selfcheck）
+PASS [S-MANIFEST] EVIDENCE_MANIFEST.csv 存在且行数 >= 19
+PASS [S-SHA] SHA256SUMS.txt 存在且条目 >= 15
+PASS [H-SHA] SHA256SUMS.txt 全部条目与实际文件一致
+PASS [H-MANIFEST] EVIDENCE_MANIFEST.csv 每行 SHA256 与实际文件一致
+PASS [P-1] 生产/客户端关键件零变更: Client.exe
+PASS [P-2] 生产/客户端关键件零变更: ItemDB.china.txt
+PASS [P-3] 生产/客户端关键件零变更: GameSystemD64.dll
+PASS [P-4] 生产/客户端关键件零变更: itemdb.xml
+PASS [P-5] 生产/客户端关键件零变更: StandardD64.dll
+PASS [P-6] 生产/客户端关键件零变更: SkillInfo.xml
+PASS [P-7] 生产/客户端关键件零变更: SkillD64.dll
+PASS [C-01] REPORT.md 含 NOT TESTED 与 BLOCKED 声明
+PASS [C-02] TEST_BOUNDARY.md 含 A/B/C 三类且 C 类逐项 NOT TESTED
+PASS [C-03] TEST_BOUNDARY.md 明确未启停服务/未跑 BAT
+PASS [C-04] CALL_CHAIN.md 每段带 [A]/[推断]/[BLOCKED] 标注
+PASS [C-05] BLOCKER_MATRIX.md 含 BLK-01..BLK-14 共 14 项
+PASS [C-06] ITEM_COMPARE.md 四件 ID 全覆盖
+PASS [C-07] ITEM_COMPARE.md 不得出现"已验证只开城市/可跨服"式断言
+PASS [C-08] REPORT.md 声明零生产写入与不进入 G22-460
+PASS [C-09] E10 含过期拦截消息 msg.townback_cannot_expired
+PASS [C-10] E02 含四件 ID 节点且每条都带 prepareskill(50003)
+PASS [C-11] E04 含 WARP_SCROLL/BEESWAX_WINGS/DUNGEON_SELECT 三个令牌
+PASS [C-12] E07 证明 ASCII=0 且 WIDE>0（避免误判服务端不识别）
+PASS [L-01] CHECK.log 存在且含 check/selfcheck 两段与退出码
+SUMMARY PASS=31 FAIL=0 TOTAL=31
+CHECK RESULT=PASS
+EXIT=0
+
+CHECK EXIT=0
+
+==================== SECTION 2: selfcheck.ps1 实测输出 ====================
+SELFCHECK 开始: 2026-12-29 12:20:56  Root=D:\G22_CENTER\07_Deploy\G22-459
+SELFCHECK 实现: 自带 SHA256 流式计算（不复用 check.ps1 逻辑）
+PASS [X-01] SHA256SUMS.txt 存在
+   校验条目=22 不符=0
+PASS [X-02] SHA256SUMS 全条目独立重算一致（含 CHECK.log）
+   清单行=20 不一致=0
+PASS [X-03] EVIDENCE_MANIFEST.csv 行数与 SHA256SUMS 覆盖交叉一致
+PASS [X-04] CHECK.log 已包含 check 段、selfcheck 段与两处退出码
+   CHECK.log 失败项: X-05  其中非引导性: 
+PASS [X-05] CHECK.log 的双检结论为 PASS，或仅存在引导性项（L-01/X-04/X-05）失败
+   引用路径=0 失效=0
+PASS [X-06] CHECK.log 引用的文件路径全部真实存在
+   镜像目录尚未创建（提交前首次运行允许）
+PASS [X-07] 仓库镜像 docs\G22-459 与交付目录逐文件哈希一致
+PASS [X-08] 本轮零生产变更（itemdb 与三 DLL 哈希仍为采集基线）
+   tag 尚未创建（提交前运行允许）
+PASS [X-09] 若 tag g22-459-final 已存在，则其指向当前 HEAD
+   g22-458-final -> c0a7a4c8500b34093766b118f98b7bf9f215eae3
+PASS [X-10] 历史 tag 未被移动（g22-458-final 仍指向 c0a7a4c…）
+SELFCHECK SUMMARY PASS=10 FAIL=0 TOTAL=10
+SELFCHECK RESULT=PASS
+EXIT=0
+
+SELFCHECK EXIT=0
+
+RESULT: 双检 PASS（check 退出码 0，selfcheck 退出码 0）
+

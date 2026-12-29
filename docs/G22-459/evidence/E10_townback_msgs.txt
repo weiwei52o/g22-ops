@@ -1,0 +1,45 @@
+G22-459 E10 townback（回城/传送使用手册）相关本地化消息
+
+===== D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\local\code\skill.china.txt  (100618 B, C8C8907AF5CDBC5219F4B9B866716D1D3A4ACED92DEB4A4ECAF6DB0B0C9A4F4A) =====
+  L760: msg.townback_cannot_expired	不能够使用过了有效期限的物品。
+  L761: msg.townbackuse_ask_partyback	要与周围的组队成员一起移动吗？
+  L762: msg.townbackuse_ask_use	真的要移动吗？
+  L1286: useitemtownbackuse.1	这个翅膀在指定的区域才能使用。
+  L1287: useitemtownbackuse.2	在船上无法使用钥匙。
+  L1288: useitemtownbackuse.3	不能到达未挖掘的遗迹。
+  L1289: useitemtownbackuse.4	飞行中不能使用。
+  L1290: useitemtownbackuse.5	只能在商区使用。如果在商店内，请到外面使用。
+  L1291: useitemtownbackuse.6	影子世界中无法使用。
+  L1292: useitemtownbackuse.7	现在无法使用。
+  L1293: useitemtownbackuse.8	无法在农场使用。
+  L1294: useitemtownbackuse.9	运输模式下无法进行传送。
+  L1295: useitemtownbackuse.10	组员中有人处于运输模式下。
+  L1296: useitemtownbackuse.11	此道具无法在美容室使用.
+  L1297: useitemtownbackuse.12	현재 다른 워프가 진행 중입니다. 잠시 후 다시 시도해 주세요
+  L1298: useitemtownbackuse.13	현재 다른 워프가 진행 중입니다. 잠시 후 다시 시도해 주세요
+  L1299: useitemtownbackuse.14	只有新手才可使用。
+  L1300: useitemtownbackuse.15	该场所中无法使用。
+  L1301: useitemtownbackuse.invalid_region_group	해당 지역으로는 이동할 수 없습니다.
+
+===== D:\G22_CENTER\02_Client\Client\data\local\code\skill.china.txt  (100618 B, C8C8907AF5CDBC5219F4B9B866716D1D3A4ACED92DEB4A4ECAF6DB0B0C9A4F4A) =====
+  L760: msg.townback_cannot_expired	不能够使用过了有效期限的物品。
+  L761: msg.townbackuse_ask_partyback	要与周围的组队成员一起移动吗？
+  L762: msg.townbackuse_ask_use	真的要移动吗？
+  L1286: useitemtownbackuse.1	这个翅膀在指定的区域才能使用。
+  L1287: useitemtownbackuse.2	在船上无法使用钥匙。
+  L1288: useitemtownbackuse.3	不能到达未挖掘的遗迹。
+  L1289: useitemtownbackuse.4	飞行中不能使用。
+  L1290: useitemtownbackuse.5	只能在商区使用。如果在商店内，请到外面使用。
+  L1291: useitemtownbackuse.6	影子世界中无法使用。
+  L1292: useitemtownbackuse.7	现在无法使用。
+  L1293: useitemtownbackuse.8	无法在农场使用。
+  L1294: useitemtownbackuse.9	运输模式下无法进行传送。
+  L1295: useitemtownbackuse.10	组员中有人处于运输模式下。
+  L1296: useitemtownbackuse.11	此道具无法在美容室使用.
+  L1297: useitemtownbackuse.12	현재 다른 워프가 진행 중입니다. 잠시 후 다시 시도해 주세요
+  L1298: useitemtownbackuse.13	현재 다른 워프가 진행 중입니다. 잠시 후 다시 시도해 주세요
+  L1299: useitemtownbackuse.14	只有新手才可使用。
+  L1300: useitemtownbackuse.15	该场所中无法使用。
+  L1301: useitemtownbackuse.invalid_region_group	해당 지역으로는 이동할 수 없습니다.
+
+MISSING D:\G22_CENTER\02_Client\Client\data\local\skill.china.txt

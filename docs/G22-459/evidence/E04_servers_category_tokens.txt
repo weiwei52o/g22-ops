@@ -1,0 +1,221 @@
+G22-459 E04 服务端 StandardD64.dll 宽字串令牌表（Category/属性名）
+来源: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\StandardD64.dll
+
+宽串总数: 19070
+
+--- itemdb 文件路径令牌 ---
+  off=13845456  data/db/ItemDB.xml
+  off=13902512  data/db/SubSkill/SubSkillInfo.xml
+  off=15352376  data/db/skill/SkillInfo.xml
+
+===== 'WARP_SCROLL' 索引: 9014 =====
+   [9002] off=14389984  WAVEDEFENCE
+   [9003] off=14390016  WATER_FOR_THIRD_EAR
+   [9004] off=14390064  WATER_CYLINDER
+   [9005] off=14390104  WATER_CRYSTAL
+   [9006] off=14390144  WATER_CANNON_CYLINDER
+   [9007] off=14390200  WATERSPLASHSILK
+   [9008] off=14390240  WATERMELONSHERBET
+   [9009] off=14390288  WATERCANNON
+   [9010] off=14390320  WATERBALLOON_ATTACK
+   [9011] off=14390368  WATERBALLOON
+   [9012] off=14390400  WARRIOR_AXE
+   [9013] off=14390432  WARRANTY
+>> [9014] off=14390456  WARP_SCROLL
+   [9015] off=14390488  WAND_WEAPON_SKIN
+   [9016] off=14390528  WAND
+   [9017] off=14390544  WALNUT_PIE
+   [9018] off=14390576  WALNUT
+   [9019] off=14390592  WAITING_TICKET
+   [9020] off=14390632  VONGOLE
+   [9021] off=14390656  VOLCANO_CYLINDER
+   [9022] off=14390696  VIOLIN
+   [9023] off=14390712  VINEGAR_CHOCOLATE
+   [9024] off=14390760  VIDEO_TAPE
+   [9025] off=14390792  VEST
+   [9026] off=14390808  VERTICAL_LONG_BAG
+
+===== 'BEESWAX_WINGS' 索引: 6603 =====
+   [6595] off=14307088  BESIDES
+   [6596] off=14307112  BERCHED_WAND
+   [6597] off=14307144  BELFAST_WHISKY
+   [6598] off=14307184  BELFAST_SEAL
+   [6599] off=14307216  BEGINNERWARPBOOK
+   [6600] off=14307256  BEGINERS_SHORT_SWORD
+   [6601] off=14307312  BEGINERS_SHORT_BOW
+   [6602] off=14307360  BEFORE
+>> [6603] off=14307376  BEESWAX_WINGS
+   [6604] off=14307416  BEEFSTEAK
+   [6605] off=14307440  BEEF
+   [6606] off=14307456  BEAR_ROBE
+   [6607] off=14307480  BEAR_PILLOW
+   [6608] off=14307512  BEAR_KNUCKLE
+   [6609] off=14307544  BEAN_JAM
+   [6610] off=14307568  BEAN_CURD
+   [6611] off=14307592  BEAN
+
+===== 'DUNGEON_SELECT' 索引: 6988 =====
+   [6980] off=14320816  DYE_AMPUL
+   [6981] off=14320840  DYESTUFF
+   [6982] off=14320864  DYEABLE_PROP
+   [6983] off=14320896  DYEABLE
+   [6984] off=14320920  DUSTIN_SWORD
+   [6985] off=14320952  DUSTIN
+   [6986] off=14320968  DUST
+   [6987] off=14320984  DURABILITY_UPGRADE
+>> [6988] off=14321032  DUNGEON_SELECT
+   [6989] off=14321072  DUNGEON_REPORT
+   [6990] off=14321112  DUNGEON_PASS
+   [6991] off=14321144  DUNGEON_MEMOPAD
+   [6992] off=14321184  DUNGEON_GUIDE02
+   [6993] off=14321224  DUNGEON_GUIDE01
+   [6994] off=14321264  DUNGEON_GUIDE00
+   [6995] off=14321304  DUNGEON
+   [6996] off=14321328  DUNBARTON
+
+===== 'WRITELOG_USE' 索引: 8932 =====
+   [8926] off=14387320  YELLOW_SEASONING
+   [8927] off=14387360  YEAST
+   [8928] off=14387376  YARN
+   [8929] off=14387392  YANLINGDAO
+   [8930] off=14387424  XMASCAKE
+   [8931] off=14387448  XIYANGYANG
+>> [8932] off=14387480  WRITELOG_USE
+   [8933] off=14387512  WRITELOG_SEPARATED
+   [8934] off=14387560  WRITELOG_DESTROY_INVEN
+   [8935] off=14387616  WRITELOG_COMBINED
+   [8936] off=14387664  WOUND500
+   [8937] off=14387688  WOUND50
+   [8938] off=14387712  WOUND300
+
+===== 'NOTTRANSSERVER' 索引: 7982 =====
+   [7976] off=14355104  NOT_DROPABLEDESTROYABLE
+   [7977] off=14355168  NOT_DROPABLE
+   [7978] off=14355200  NOT_DESTROYABLE_EXPIRED
+   [7979] off=14355264  NOT_CHAINCASTING
+   [7980] off=14355304  NOT_CASE_DOLL_BAG
+   [7981] off=14355352  NOT_BLESS
+>> [7982] off=14355376  NOTTRANSSERVER
+   [7983] off=14355416  NOTTRANSSERVE
+   [7984] off=14355456  NORTHERN_FLAWLESS_SHIELD
+   [7985] off=14355520  NORTHERN_FLAWLESS_HAMMER
+   [7986] off=14355584  NORTHERN_FLAWLESS_BLADE
+   [7987] off=14355648  NORMAN
+   [7988] off=14355664  NORMAL_XYLOPHONE
+
+===== 'EXPIRING' 索引: 6885 =====
+   [6879] off=14317200  EXTRA_BAG
+   [6880] off=14317224  EXP_SCALE_PLUS
+   [6881] off=14317264  EXPRING
+   [6882] off=14317288  EXPLORATION
+   [6883] off=14317320  EXPLINK
+   [6884] off=14317344  EXPITING
+>> [6885] off=14317368  EXPIRING
+   [6886] off=14317392  EXPIRE_DATE
+   [6887] off=14317424  EXPIRATION_ELIMINATION_GEM
+   [6888] off=14317488  EXPIRATION_ELIMINATION
+   [6889] off=14317544  EXCLUSIVE_BAG
+   [6890] off=14317584  EWECA_SHADOW
+   [6891] off=14317616  EWECA_RED_UPGRADE_STONE
+
+===== 'Mabi_Item' 索引: 11831 =====
+   [11825] off=14729864  FactionList
+   [11826] off=14729912  Parentheses
+   [11827] off=14729952  File parsing failed - data/db/Faction.xml
+   [11828] off=14730056  core::CFactionDescMgr::StartUp
+   [11829] off=14730144  File load failed - data/db/Faction.xml
+   [11830] off=14730240  data/db/Faction.xml
+>> [11831] off=14730856  Mabi_Item
+   [11832] off=14731096  items
+   [11833] off=14731488  MaxDurabilityDown
+   [11834] off=14731536  OptionSet
+   [11835] off=14731880  MaxDurabilityDownList
+   [11836] off=14731936  OptionSetList
+   [11837] off=14732032  <EXPRESSION_OR>
+
+
+--- 属性名令牌块 15830..15910（itemdb 属性名 -> struct 字段名） ---
+  [15830] App_Color3
+  [15831] App_Color2
+  [15832] App_Color1
+  [15833] App_UseC4Layer
+  [15834] App_WearType
+  [15835] App_WeaponActionType
+  [15836] Inv_Shape
+  [15837] Inv_YSize
+  [15838] Inv_XSize
+  [15839] File_InvImage
+  [15840] File_WallMesh
+  [15841] File_FieldMesh
+  [15842] File_FemaleGiantMesh
+  [15843] File_GiantMesh
+  [15844] File_FemaleMesh
+  [15845] File_MaleMesh
+  [15846] Attr_RaceFilter
+  [15847] Attr_Grade
+  [15848] Attr_Type
+  [15849] Attr_ActionFlag
+  [15850] Price_Sell
+  [15851] Price_Buy
+  [15852] Bundle_Max
+  [15853] Bundle_Type
+  [15854] Text_Desc1
+  [15855] Text_Name1
+  [15856] Text_Name0
+  [15857] DB_StoreType
+  [15858] searchAuction_
+  [15859] auctionParentsCategory_
+  [15860] auctionCategory_
+  [15861] smartSearchFlag
+  [15862] strFoodEffectXML
+  [15863] fFoodToxic
+  [15864] byFoodLower
+  [15865] byFoodUpper
+  [15866] byFoodFatness
+  [15867] byFoodStamina
+  [15868] byFoodMana
+  [15869] byFoodLife
+  [15870] byFoodLuck
+  [15871] byFoodWill
+  [15872] byFoodDex
+  [15873] byFoodInt
+  [15874] byFoodStr
+  [15875] dwFoodAmountFlag
+  [15876] dwFoodAmount
+  [15877] dwFoodType
+  [15878] bFoodBlockUseFlag
+  [15879] strParBasicOption
+  [15880] dwParDownHitCount
+  [15881] dwParAttackSpeed
+  [15882] dwParEffectiveRange
+  [15883] dwParAttackBalance
+  [15884] dwParCriticalRate
+  [15885] dwParWAttackMax
+  [15886] dwParWAttackMin
+  [15887] dwParAttackMax
+  [15888] dwParAttackMin
+  [15889] dwParProtectRate
+  [15890] dwParDefense
+  [15891] dwParDurabilityMax
+  [15892] byParGemUpgradeMax
+  [15893] byParUpgradeMax
+  [15894] bParBlockUseFlag
+  [15895] cXMLData
+  [15896] strXML
+  [15897] strCreateCondition
+  [15898] dwAttrGrade
+  [15899] dwAttrActionFlag
+  [15900] dwBundleType
+  [15901] strItemWallMeshName
+  [15902] ucAppColor7
+  [15903] ucAppColor6
+  [15904] ucAppColor5
+  [15905] ucAppColor3
+  [15906] ucAppColor2
+  [15907] ucAppColor1
+  [15908] bUseC4Layer
+  [15909] dwAppWeaponActionType
+  [15910] dwAttrType
+
+--- Expire 相关消息令牌 ---
+  MC_CL_DESTROY_EXPIRED_ITEM_CONFIRM
