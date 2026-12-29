@@ -76,3 +76,17 @@ SELFCHECK EXIT=0
 
 RESULT: 双检 PASS（check 退出码 0，selfcheck 退出码 0）
 
+
+==================== 提交回执 ====================
+回执写入时间(本地): 2026-12-29 12:21:47  (时区 Asia/Shanghai)
+检查材料提交(本回执的父提交): 65cba34ac87f27f67bf8c81e60426227dc212616
+  内容: docs/G22-459 下 23 个文件（5 文档 + EVIDENCE_MANIFEST.csv + CHECK.log + SHA256SUMS.txt + evidence E01..E10 + scripts 4 件）
+  说明: 上文 SECTION 1/2 的实测输出即针对该提交中的文件集合生成；该轮 check/selfcheck 双退出码均为 0。
+推送核验（写入回执时点）:
+  Gitea  origin/main = 65cba34ac87f27f67bf8c81e60426227dc212616	refs/heads/main
+  GitHub github/main = 65cba34ac87f27f67bf8c81e60426227dc212616	refs/heads/main
+  三端一致: 是（均为检查材料提交）
+tag 约定:
+  本轮最终 tag 为 g22-459-final，annotated，锚定"回执提交"（即本回执所在提交，sha1 的子提交）。
+  历史 tag（g22-450-final / g22-452-final* / g22-453-final* / g22-454-final* / g22-455-final* / g22-456-final* / g22-457-final / g22-458-final）一律不移动、不覆盖、不 force。
+  未使用 force / amend / reset --hard。
