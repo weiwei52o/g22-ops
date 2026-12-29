@@ -1,0 +1,20 @@
+G22-460 E08 G22-459 承接结论（原文摘录，不改写）
+
+G22-459 REPORT.md  SHA256=0B38C296FF15813782B8871B345B9A06DE321AFD6270D32F4B219147116ADA4F
+G22-459 CALL_CHAIN.md  SHA256=48430772109A980FABB061EE54745FE725ADBE090B68286A19B817A0D6EEDCE9
+
+--- 从 459 REPORT.md 摘录的关键结论行（原样） ---
+L29: 3. **itemdb 中不存在服务端 `onuse` 字段**：全文 `onuse=` 出现 0 次，`onuse_client=` 出现 1,049 次（E02）。即这四个物品**没有服务端脚本入口**，只有客户端脚本入口。
+L28: `XML="<xml onuse_client="prepareskill(50003)" />"`。
+L41: → 85033 命中 `BEESWAX_WINGS` 但不含 `DUNGEON_SELECT`；85034 含 `DUNGEON_SELECT` 但不含 `BEESWAX_WINGS`；即**两件物品在服务端可区分的唯一静态差异是 Category 令牌集合**（外加 `Food_*` 字段仅 85034 有）。
+L29: 3. **itemdb 中不存在服务端 `onuse` 字段**：全文 `onuse=` 出现 0 次，`onuse_client=` 出现 1,049 次（E02）。即这四个物品**没有服务端脚本入口**，只有客户端脚本入口。
+L29: 3. **itemdb 中不存在服务端 `onuse` 字段**：全文 `onuse=` 出现 0 次，`onuse_client=` 出现 1,049 次（E02）。即这四个物品**没有服务端脚本入口**，只有客户端脚本入口。
+
+--- 从 459 CALL_CHAIN.md 摘录的锚点行（原样，取含 50003 / 分支 / notTransServer 的段落） ---
+L12: XML="<xml onuse_client="prepareskill(50003)" />"        [A] E02
+L15: prepareskill(50003)  ── 50003 = SkillID "Hidden TownBack"（隐藏回城技能）   [A] E03
+L126: - 63027：Category **不含 `notTransServer`**（全库四件中唯一），另含 `AuctionSearchFlag="korea;china;usa;taiwan;"`。`NOTTRANSSERVER` 令牌在 `StandardD64.dll` 存在 → "可跨服"差异有令牌层支撑；但**具体跨服行为未证** → `[推断]/[BLOCKED]`。
+L26: │  [BLOCKED] 客户端如何按 BEESWAX_WINGS / DUNGEON_SELECT 过滤列表  E08
+L109: - **客户端行为不可读**：`Client.exe` 19,628,592 B，SHA256 `188BFB0C…ED70`，ASCII 可读串 234,777 条但全部与关键字无关（`warp_scroll`/`beeswax`/`dungeon_select`/`prepareskill`/`TownBack`/`Traveler` 命中均 0），UTF-16 宽串仅 24 条。
+
+本轮用途: 460 只做“配置/价格/上架决策”，功能能力结论一律继承 459，不重新定性、不升级 PASS。

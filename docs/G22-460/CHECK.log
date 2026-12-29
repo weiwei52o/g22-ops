@@ -1,0 +1,72 @@
+G22-460 CHECK.log
+任务：蜜蜡翅膀商城配置方案调查（只读）
+生成时间: 2026-12-29 12:47:41 (Asia/Shanghai)
+性质：只读调查，未改生产、未启停服务、未跑 BAT、未入游戏
+
+[SECTION 1] check.ps1（门禁 31 项）EXIT=0
+=== G22-460 CHECK ===
+Root = D:\G22_CENTER\07_Deploy\G22-460
+UTC  = 2026-12-29 12:47:41
+
+[S] 交付物结构
+  [PASS] S-01  REPORT.md 存在且 >= 8000 B
+  [PASS] S-02  ITEM_COMPARISON.md 存在且 >= 4000 B
+  [PASS] S-03  BLOCKER_MATRIX.md 存在且 >= 3000 B
+  [PASS] S-04  ROLLBACK.md 存在且 >= 1500 B
+  [PASS] S-05  evidence 10 件齐全
+  [PASS] S-06  scripts 4 件齐全
+
+[H] 清单与哈希
+  [PASS] H-07  EVIDENCE_MANIFEST.csv >= 18 数据行
+  [PASS] H-08  SHA256SUMS.txt >= 20 行
+  [PASS] H-09  manifest 内每个 sha256 与文件实算一致
+  [PASS] H-10  SUMS 内每个 sha256 与文件实算一致
+
+[P] 生产零变更（基线哈希逐项复检）
+  [PASS] P-11  itemdb.xml(现役 ch1) 哈希未变
+  [PASS] P-12  NPC.xml(现役 ch1) 哈希未变
+  [PASS] P-13  NPCScriptLink_KOR.xml 哈希未变
+  [PASS] P-14  youyou.mint 哈希未变
+  [PASS] P-15  shangdian.mint 哈希未变
+  [PASS] P-16  ItemDB.china.txt(客户端) 哈希未变
+  [PASS] P-17  shangdian.mint(data_2025原版) 哈希未变
+  [PASS] P-18  StandardD64.dll(ch1) 哈希未变
+  [PASS] P-19  Client.exe 哈希未变
+
+[C] 口径与内容
+  [PASS] C-20  REPORT 含三问直答（Q1/Q2/Q3）
+  [PASS] C-21  REPORT 含四组价格区间（单张/小包/优质/整箱）
+  [PASS] C-22  REPORT 分层 A/B/C 且 C 类标 NOT TESTED、不写 PASS
+  [PASS] C-23  REPORT 标明 40000019 为技能F级激活币
+  [PASS] C-24  ITEM_COMPARISON 覆盖 7 个 ID
+  [PASS] C-25  ITEM_COMPARISON 含不可写结论段（防冒认）
+  [PASS] C-26  BLOCKER_MATRIX 含 BLK-01..BLK-12
+  [PASS] C-27  ROLLBACK 声明无生产回滚 + 产物清理方式
+  [PASS] C-28  E02/E03 四件原文与三基线对照
+  [PASS] C-29  E04/E07 商城条目与客户端文本证据
+  [PASS] C-30  E05/E06 价格矩阵与官方脚本证据
+  [PASS] C-31  E08/E09/E10 承接证据、引用矩阵、NPC 落位
+
+SUMMARY PASS=31 FAIL=0 TOTAL=31
+CHECK RESULT: PASS
+
+[SECTION 2] selfcheck.ps1（交付自检 10 项）EXIT=0
+=== G22-460 SELFCHECK ===
+Root = D:\G22_CENTER\07_Deploy\G22-460
+
+  [PASS] X-01  交付目录文件数符合预期（>=20 且无多余类型）
+  [PASS] X-02  manifest 分类计数 E=10 / S=5 / D=4
+  [PASS] X-03  manifest 所有 path 为绝对路径且存在
+  [PASS] X-04  文档无占位符（TODO / 待填 / XXX）
+  [PASS] X-05  10 件证据均 >= 800 B（无空壳证据）
+  [PASS] X-06  文档与证据数字一致（75 / 62 / 0 引用 / L223）
+  [PASS] X-07  无临时/垃圾文件（*.tmp / *.bak / ~* / _work*）
+  [PASS] X-08  仓库镜像 docs\G22-460 若存在则逐文件哈希一致
+  [PASS] X-09  历史 tag g22-459-final 未被移动（= d2781ae…）
+  [PASS] X-10  REPORT 写明停止点（不进入 G22-461）
+
+SUMMARY PASS=10 FAIL=0 TOTAL=10
+SELFCHECK RESULT: PASS
+
+[RESULT] 双检 PASS (check EXIT=0, selfcheck EXIT=0)  
+

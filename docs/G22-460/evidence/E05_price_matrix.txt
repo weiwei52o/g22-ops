@@ -1,0 +1,109 @@
+G22-460 E05 价格横向矩阵（warp 家族 + 商城标价 + 校准）
+
+itemdb 中 Category 含 warp_scroll 的 ID 数=86
+按 Price_Buy 分布:
+  Price_Buy=0       件数=20
+  Price_Buy=10      件数=1
+  Price_Buy=20      件数=3
+  Price_Buy=100     件数=4
+  Price_Buy=200     件数=11
+  Price_Buy=1000    件数=4
+  Price_Buy=3500    件数=1
+  Price_Buy=5000    件数=40
+  Price_Buy=50000   件数=2
+
+--- 关键对照件的官方标价 ---
+  85033  Price_Buy=0      Bundle_Max=1000  Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  85034  Price_Buy=0      Bundle_Max=1000  Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  85101  Price_Buy=5000   Bundle_Max=0     Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+  63027  Price_Buy=0      Bundle_Max=0     Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  85533  Price_Buy=0      Bundle_Max=1000  Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  85534  Price_Buy=0      Bundle_Max=1000  Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  63736  Price_Buy=5000   Bundle_Max=10    Category=/usable/warp_scroll/party_enable/expiring/
+  63001  Price_Buy=5000   Bundle_Max=5     Category=/usable/warp_scroll/party_enable/
+  91122  Price_Buy=5000   Bundle_Max=10    Category=/usable/warp_scroll/party_enable/
+  66023  Price_Buy=5000   Bundle_Max=1     Category=/usable/warp_scroll/for_beginner/recycle/destroyable/show_confirm/
+
+--- 现役商城条目 vs 官方 Price_Buy 校准（youyou.mint 全部 75 条） ---
+  L35   [0]药水与恢复      id=51001     count=1      标价=1000         Price_Buy=1000     标价/Official单价=1
+  L36   [0]药水与恢复      id=51002     count=1      标价=1500         Price_Buy=2800     标价/Official单价=0.54
+  L37   [0]药水与恢复      id=51003     count=1      标价=2000         Price_Buy=4400     标价/Official单价=0.45
+  L38   [0]药水与恢复      id=51004     count=1      标价=3000         Price_Buy=8000     标价/Official单价=0.38
+  L39   [0]药水与恢复      id=51006     count=1      标价=1000         Price_Buy=300      标价/Official单价=3.33
+  L40   [0]药水与恢复      id=51007     count=1      标价=1500         Price_Buy=900      标价/Official单价=1.67
+  L41   [0]药水与恢复      id=51011     count=1      标价=1000         Price_Buy=1000     标价/Official单价=1
+  L42   [0]药水与恢复      id=51012     count=1      标价=1500         Price_Buy=2800     标价/Official单价=0.54
+  L43   [0]药水与恢复      id=51021     count=1      标价=1500         Price_Buy=500      标价/Official单价=3
+  L44   [0]药水与恢复      id=51170     count=1      标价=20000        Price_Buy=100      标价/Official单价=200
+  L45   [0]药水与恢复      id=63000     count=5      标价=5000         Price_Buy=2000     标价/Official单价=2.5
+  L48   [1]便利与材料      id=63056     count=1      标价=10000        Price_Buy=0        标价/Official单价=n/a
+  L49   [1]便利与材料      id=60005     count=10     标价=3000         Price_Buy=1000     标价/Official单价=3
+  L50   [1]便利与材料      id=63002     count=100    标价=5000         Price_Buy=20       标价/Official单价=250
+  L51   [1]便利与材料      id=60006     count=10     标价=2000         Price_Buy=30       标价/Official单价=66.67
+  L52   [1]便利与材料      id=52003     count=10     标价=1500         Price_Buy=30       标价/Official单价=50
+  L56   [2]内文商城       id=85033     count=1000   标价=100000       Price_Buy=0        标价/Official单价=n/a
+  L57   [2]内文商城       id=85034     count=1000   标价=100000       Price_Buy=0        标价/Official单价=n/a
+  L58   [2]内文商城       id=85636     count=1      标价=500000       Price_Buy=0        标价/Official单价=n/a
+  L59   [2]内文商城       id=63206     count=1      标价=1000         Price_Buy=500      标价/Official单价=2
+  L60   [2]内文商城       id=85871     count=1      标价=10000        Price_Buy=10000    标价/Official单价=1
+  L61   [2]内文商城       id=51047     count=1      标价=10000        Price_Buy=10000    标价/Official单价=1
+  L62   [2]内文商城       id=85038     count=1      标价=5000000      Price_Buy=0        标价/Official单价=n/a
+  L63   [2]内文商城       id=91210     count=1      标价=100000       Price_Buy=1000     标价/Official单价=100
+  L64   [2]内文商城       id=85632     count=5      标价=100000       Price_Buy=0        标价/Official单价=n/a
+  L65   [2]内文商城       id=91562     count=1      标价=10000        Price_Buy=1000     标价/Official单价=10
+  L66   [2]内文商城       id=63068     count=1      标价=10000        Price_Buy=0        标价/Official单价=n/a
+  L67   [2]内文商城       id=63024     count=1      标价=50000        Price_Buy=0        标价/Official单价=n/a
+  L68   [2]内文商城       id=63069     count=1      标价=50000        Price_Buy=0        标价/Official单价=n/a
+  L69   [2]内文商城       id=63320     count=1      标价=50000        Price_Buy=0        标价/Official单价=n/a
+  L70   [2]内文商城       id=63730     count=1      标价=50000        Price_Buy=0        标价/Official单价=n/a
+  L71   [2]内文商城       id=63275     count=1      标价=50000        Price_Buy=0        标价/Official单价=n/a
+  L72   [2]内文商城       id=63059     count=1      标价=5000         Price_Buy=0        标价/Official单价=n/a
+  L73   [2]内文商城       id=85691     count=1      标价=10000000     Price_Buy=10000    标价/Official单价=1000
+  L74   [2]内文商城       id=92018     count=1      标价=10000000     Price_Buy=700      标价/Official单价=14285.71
+  L75   [2]内文商城       id=85692     count=10     标价=5000000      Price_Buy=10000    标价/Official单价=500
+  L76   [2]内文商城       id=85699     count=1      标价=1000000      Price_Buy=700      标价/Official单价=1428.57
+  L77   [2]内文商城       id=91469     count=1      标价=5000000      Price_Buy=10000    标价/Official单价=500
+  L78   [2]内文商城       id=85104     count=1      标价=5000000      Price_Buy=5000     标价/Official单价=1000
+  L79   [2]内文商城       id=85103     count=1      标价=100000       Price_Buy=5000     标价/Official单价=20
+  L80   [2]内文商城       id=85566     count=10     标价=100000000    Price_Buy=100000   标价/Official单价=1000
+  L81   [2]内文商城       id=85567     count=10     标价=150000000    Price_Buy=100000   标价/Official单价=1500
+  L82   [2]内文商城       id=85574     count=1      标价=2000000      Price_Buy=0        标价/Official单价=n/a
+  L83   [2]内文商城       id=85644     count=1      标价=100000       Price_Buy=10000    标价/Official单价=10
+  L84   [2]内文商城       id=63396     count=1      标价=100000       Price_Buy=10000    标价/Official单价=10
+  L85   [2]内文商城       id=63397     count=1      标价=1000000      Price_Buy=0        标价/Official单价=n/a
+  L86   [2]内文商城       id=91077     count=5      标价=100000       Price_Buy=0        标价/Official单价=n/a
+  L87   [2]内文商城       id=85665     count=5      标价=1000000      Price_Buy=0        标价/Official单价=n/a
+  L88   [2]内文商城       id=85664     count=1      标价=500000       Price_Buy=0        标价/Official单价=n/a
+  L89   [2]内文商城       id=85645     count=1      标价=5000000      Price_Buy=1000     标价/Official单价=5000
+  L90   [2]内文商城       id=85578     count=1      标价=1000000      Price_Buy=0        标价/Official单价=n/a
+  L91   [2]内文商城       id=91412     count=1      标价=10000000     Price_Buy=10000    标价/Official单价=1000
+  L92   [2]内文商城       id=85684     count=10     标价=10000000     Price_Buy=35000    标价/Official单价=285.71
+  L93   [2]内文商城       id=85685     count=100    标价=10000000     Price_Buy=10000    标价/Official单价=1000
+  L94   [2]内文商城       id=92019     count=1      标价=1000000      Price_Buy=700      标价/Official单价=1428.57
+  L95   [2]内文商城       id=91177     count=1      标价=1000000      Price_Buy=10000    标价/Official单价=100
+  L96   [2]内文商城       id=85630     count=1      标价=1000000      Price_Buy=0        标价/Official单价=n/a
+  L97   [2]内文商城       id=91074     count=1      标价=500000       Price_Buy=0        标价/Official单价=n/a
+  L98   [2]内文商城       id=86016     count=2      标价=5000000      Price_Buy=10000    标价/Official单价=500
+  L99   [2]内文商城       id=85993     count=10     标价=500000       Price_Buy=10000    标价/Official单价=50
+  L100  [2]内文商城       id=85991     count=10     标价=10000        Price_Buy=10000    标价/Official单价=1
+  L101  [2]内文商城       id=85992     count=10     标价=10000        Price_Buy=10000    标价/Official单价=1
+  L102  [2]内文商城       id=94144     count=1      标价=1000000      Price_Buy=10000    标价/Official单价=100
+  L103  [2]内文商城       id=94145     count=1      标价=1000000      Price_Buy=10000    标价/Official单价=100
+  L104  [2]内文商城       id=52351     count=1      标价=4000000      Price_Buy=10000    标价/Official单价=400
+  L105  [2]内文商城       id=52352     count=1      标价=4000000      Price_Buy=10000    标价/Official单价=400
+  L106  [2]内文商城       id=52353     count=1      标价=4000000      Price_Buy=10000    标价/Official单价=400
+  L107  [2]内文商城       id=52350     count=1      标价=10000000     Price_Buy=10000    标价/Official单价=1000
+  L108  [2]内文商城       id=93338     count=1      标价=100000000    Price_Buy=10000    标价/Official单价=10000
+  L109  [2]内文商城       id=93339     count=1      标价=100000000    Price_Buy=10000    标价/Official单价=10000
+  L112  [3]内文珍品       id=92392     count=1      标价=400000000    Price_Buy=10000    标价/Official单价=40000
+  L113  [3]内文珍品       id=92393     count=1      标价=2000000000   Price_Buy=1000     标价/Official单价=2000000
+  L114  [3]内文珍品       id=92394     count=1      标价=2000000000   Price_Buy=10000    标价/Official单价=200000
+  L115  [3]内文珍品       id=92395     count=1      标价=2000000000   Price_Buy=1000     标价/Official单价=2000000
+  L116  [3]内文珍品       id=92396     count=1      标价=1000000000   Price_Buy=1000     标价/Official单价=1000000
+
+--- 单张折价（蜜蜡翅膀四件 + 现役挂法） ---
+  85033 现役: count=1000 price=100000 → 单张 100 金（若货币为金）
+  85034 现役: count=1000 price=100000 → 单张 100 金（同上）
+  官方注释口径（pierrick.mint 注释块）: -id85033 -price2000 -b6 → 6 张 2000 → 单张约 333.33
+  85101 官方 Price_Buy=5000（Bundle_Max=0，不可叠）→ 官方单件标价 5000
+  63736（蓝色女神翅膀·符文石）官方 NPC 在售: count:1 与 count:10 两档，Price_Buy=5000 → 10 张 50000

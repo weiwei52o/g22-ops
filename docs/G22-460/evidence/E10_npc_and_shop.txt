@@ -1,0 +1,51 @@
+G22-460 E10 NPC 落位与商店实例（售卖入口是否真实存在于世界）
+
+NPC.xml SHA256=456B33A6B0D96EAFB55F3AB4BA596EB3F56F34F9970BB3C84EC58A08F796B5EE  NPCScriptLink_KOR.xml SHA256=771C96F1DE77098E447048EB0AE18FE2181EF2D0E37EB9B0D4EE8F902D65C444
+
+--- NPCScriptLink_KOR.xml：脚本绑定 ---
+L3784: <npc name="shangdian01" script="data/script/Zhengzong/shangdian.mint" />
+L3785: <npc name="shangdian02" script="data/script/Zhengzong/shangdian.mint" />
+L3786: <npc name="shangdian03" script="data/script/Zhengzong/shangdian.mint" />
+L3805: <npc name="youyou" script="data/script/Zhengzong/enternpc/youyou.mint" />
+
+=== NPC.xml _youyou (L39205) ===
+<npc name="_youyou">
+    <base race="10001" age="17" level="1" ap="7" title="" />
+    <scale height="1" fat="1.000000" upper="1.000000" lower="1.000000" />
+    <face id="3970" skincolor="19" eyetype="401" eyecolor="236" mouthtype="187" />
+    <hair id="3022" color="004070A0" />
+    <extra c1="00808080" c2="00808080" c3="00000000" />
+    <pos region="14" x="35323" y="36930" dir="30.0"/>
+
+=== NPC.xml _shangdian01 (L39068) ===
+<npc name="_shangdian01" localname="타르라크" feature="gfDramaIria">
+    <base race="4569" age="7" level="10" ap="2" />
+    <pos region="22" x="13553" y="38399" dir="3.006073" />
+    <items>
+    <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+    </items>
+    </npc>
+
+=== NPC.xml _shangdian02 (L39075) ===
+<npc name="_shangdian02" localname="타르라크" feature="gfDramaIria">
+    <base race="4569" age="7" level="10" ap="2" />
+    <pos region="22" x="38000" y="39600" dir="5.000000" />
+    <items>
+    <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+    </items>
+    </npc>
+
+=== NPC.xml _shangdian03 (L39082) ===
+<npc name="_shangdian03" localname="타르라크" feature="gfDramaIria">
+    <base race="4569" age="7" level="10" ap="2" />
+    <pos region="22" x="12586" y="14802" dir="5.000000" />
+    <items>
+    <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+    </items>
+    </npc>
+
+--- 商店实例名 ---
+  youyou.mint L8: me.CreateShop(`Shop_youyou`, true) → 固定实例名，单店
+  shangdian.mint L7-12: 按 region 1/14/31 生成 Shop_Test001 / Shop_Test002 / Shop_Test003
+
+注意: _shangdian01/02/03 三条 NPC 带 feature="gfDramaIria" 属性，_youyou 不带。feature 属性是否导致不刷出，静态无法定论 → 见 BLOCKER_MATRIX BLK-06。

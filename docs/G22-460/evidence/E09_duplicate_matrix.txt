@@ -1,0 +1,107 @@
+G22-460 E09 跨脚本引用矩阵（重复上架 / 冲突 / 无来源）
+
+--- 全部 mint 中对 85033 / 85034 / 85101 / 63027 的引用 ---
+=== 85033 ===
+  \Event\pc_event.mint:832: me.DoStript(`additemex(id:85033 count:3)`); //밀랍 날개 3개
+  \Event\pc_event.mint:1317: me.DoStript(`additemex(id:85033 count:3)`); //밀랍 날개 3개
+  \Event\pc_event.mint:1486: me.DoStript(`additemex(id:85033 count:3)`); //밀랍 날개 3개
+  \Event\Item\item91839.mint:33: `<item arg='id:85033 col1:808080 col2:808080 col3:808080 count:10' bundle='1' key='6' rate='100' coupon='0'/>`
+  \Korea\NPC\Variable\devilcat.mint:123: npcshop.AddItemEx(tabname, `id:85033 count:10 price:0`);		// 밀랍 날개 번들
+  \Zhengzong\shangdian.mint:47: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  \Zhengzong\enternpc\youyou.mint:56: npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+
+=== 85034 ===
+  \Event\Item\item93064.mint:44: player.DoStript(`additemex(id:85034 count:5 rewardview:true)`); // 던전 여신 밀랍의 날개
+  \Event\Item\item93065.mint:51: player.DoStript(`additemex(id:85034 count:10 rewardview:true)`); // 던전 여신의 밀랍 날개
+  \Korea\NPC\Variable\devilcat.mint:124: npcshop.AddItemEx(tabname, `id:85034 count:10 price:0`);		// 던전 밀랍 날개 번들
+  \Zhengzong\shangdian.mint:48: npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+  \Zhengzong\enternpc\youyou.mint:57: npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+
+=== 85101 ===
+  （0 命中）
+
+=== 63027 ===
+  \Event\pc_event.mint:17322: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);
+  \Event\pc_event.mint:17423: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);
+  \Event\pc_event.mint:17557: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);
+  \Event\pc_event.mint:17713: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);	//밀랍 날개, 던전 밀랍 날개, 친구소환캡슐. 금요일
+  \Event\pc_event.mint:17760: strGift.Add(`id:63027 expire:10080 count:2`);	//밀랍날개. 금요일
+  \Event\pc_event.mint:17792: strGift.Add(`id:63027 expire:10080 count:2`);	//밀랍날개. 금요일
+  \Event\pc_event.mint:17819: strGift.Add(`id:63027 expire:10080 count:2`);	//밀랍날개. 금요일
+  \Event\pc_event.mint:18040: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);	//밀랍 날개, 던전 밀랍 날개, 친구소환캡슐. 금요일
+  \Event\pc_event.mint:18084: strGift.Add(`id:63027 expire:10080 count:2`);	//밀랍날개. 금요일
+  \Event\pc_event.mint:18243: strGift.Add(`id:63027 expire:10080 count:2|id:63072 expire:10080 count:2|id:63073 expire:10080 count:2`);	//밀랍 날개, 던전 밀랍 날개, 친구소환캡슐. 금요일
+  \Event\pc_event.mint:18293: strGift.Add(`id:63027 expire:10080 count:2`);	//밀랍날개. 금요일
+  \Event\useitem_event.mint:162: case(100){itemString = `id:63027 expire:10080`; iCumRate += 40 ;}	//  0.9161704077  밀랍 날개
+  \Event\useitem_event.mint:659: case(134){itemString = `id:63027 expire:10080`; iCumRate += 32;}	//0.974124810 	밀랍 날개
+  \Event\useitem_event.mint:1139: case(104){itemString = `id:63027 expire:10080`; iCumRate += 40;} //0.9153318078 밀랍 날개
+  \Event\useitem_event.mint:1365: case(100){itemString = `id:63027 expire:10080`; iCumRate += 40;} //0.9161704077 밀랍 날개
+  \Event\useitem_event.mint:2063: case(134){itemString = `id:63027 expire:10080`; iCumRate += 32;} // 0.97412481밀랍 날개
+  \Event\Item\item91022.mint:484: case(144){itemString = `id:63027 expire:10080`; iCumRate += 22;}	//0.679012346 �ж� ����
+  \Event\Item\item91023.mint:211: case(175){itemString = `id:63027 expire:10080`; iCumRate += 25;} //0.7964319847 �г� ����
+  \Event\Item\item91025.mint:222: case(186){itemString = `id:63027 expire:10080`; iCumRate += 20;} //0.9629272990 2077�ж� ����
+  \Event\Item\item91032.mint:103: itemString = `id:63027 expire:43200`;	// �ж� ���� 4��
+  \Event\Item\item91035.mint:142: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91036.mint:140: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91037.mint:141: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91040.mint:141: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91048.mint:297: case(260){itemString = `id:63027  expire:10080`; iCumRate += 10;} //0.467508181�ж� ����
+  \Event\Item\item91048.mint:604: case(254){itemString = `id:63027 expire:10080`; iCumRate += 20;} //0.9514747859 20�ж� ����
+  \Event\Item\item91049.mint:291: case(225){itemString = `id:63027 expire:10080`; iCumRate += 25;} //0.905797101밀랍 날개
+  \Event\Item\item91054.mint:140: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91055.mint:254: case(216){itemString = `id:63027  expire:10080`; iCumRate += 20;} //0.9871668312 2026�ж� ����
+  \Event\Item\item91065.mint:278: case(106){itemString = `id:63027 expire:10080`; itemArray.Add(itemString);
+  \Event\Item\item91086.mint:293: case(254){itemString = `id:63027 expire:10080`; iCumRate += 20;} //0.9514747859 20�ж� ����
+  \Event\Item\item91105.mint:337: case(266){itemString = `id:63027  expire:10080`; iCumRate += 20;} //0.792079208�ж� ����
+  \Event\Item\item91142.mint:248: case(212){itemString = `id:63027  expire:10080 `; iCumRate += 25;} //0.9104151493 �ж� ����
+  \Event\Item\item91143.mint:248: case(212){itemString = `id:63027  expire:10080 `; iCumRate += 25;} //0.9104151493 �ж� ����
+  \Event\Item\item91155.mint:103: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91186.mint:103: itemString = `id:63027 expire:43200`;	// �ж� ���� 4��
+  \Event\Item\item91207.mint:103: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91214.mint:269: case(233){itemString = `id:63027  count:5`; iCumRate += 20;} //0.959232614�ж� ����
+  \Event\Item\item91223.mint:101: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91224.mint:207: case(169){itemString = `id:63027 expire:10080`; iCumRate += 24;}	//0.807265388 �ж� ����
+  \Event\Item\item91225.mint:181: case(144){itemString = `id:63027 expire:10080`; iCumRate += 22;} //0.680482524//0.679012346 �ж� ����
+  \Event\Item\item91226.mint:223: case(186){itemString = `id:63027  expire:10080`; iCumRate += 20;} //0.9629272990 �ж� ����
+  \Event\Item\item91227.mint:211: case(175){itemString = `id:63027  expire:10080`; iCumRate += 25;} //0.7964319847 �г� ����
+  \Event\Item\item91251.mint:109: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91258.mint:102: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91272.mint:102: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91278.mint:285: case(248){itemString = `id:63027  expire:10080`; iCumRate += 10;} //0.473709143�ж� ����
+  \Event\Item\item91278.mint:592: case(254){itemString = `id:63027 expire:10080`; iCumRate += 20;} //0.9514747859 20�ж� ����
+  \Event\Item\item91279.mint:292: case(225){itemString = `id:63027 expire:10080`; iCumRate += 25;} //0.905797101밀랍 날개
+  \Event\Item\item91281.mint:102: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91282.mint:102: itemString = `id:63027 expire:10080`;
+  \Event\Item\item91286.mint:141: case(36){itemString = `id:63027 expire:10080`; iCumRate +=200;} //5.681818182밀랍 날개
+  \Event\Item\item91288.mint:181: itemString = `id:63027 expire:43200`;	// 밀랍 날개 4개
+  \Event\Item\item91344.mint:138: itemString = `id:63027 expire:43200`;	// 밀랍 날개 4개
+  \Event\Item\item91889.mint:24: player.DoStript(`additemex(id:63027 count:5 rewardview:true)`); // 여날
+  \Event\Item\item91889.mint:25: player.DoStript(`additemex(id:63027 count:5 rewardview:true)`); // 던전 밀랍 날개
+  \Korea\NPC\Bangor\gilmore.mint:165: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Belfast\banhallen.mint:182: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Cobh\siobhanin.mint:128: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Dunbarton\walter.mint:235: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\EmainMacha\Galvin.mint:141: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Iria_Courcle\voight.mint:121: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\IRIA_ELF\Granites.mint:170: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Iria_Giant\Zeder.mint:166: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Iria_Human\effie.mint:152: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Iria_Zardine\kelpie.mint:154: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Taillteann\pierrick.mint:166: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Tara\ilsa.mint:142: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\TirChonaill\duncan.mint:9233: player.DoStript(`additemex(id:63027 expire:10080 rewardview:true)`); //밀랍날개
+  \Korea\NPC\TirChonaill\duncan.mint:9248: player.DoStript(`additemex(id:63027 expire:10080 rewardview:true)`); //밀랍날개
+  \Korea\NPC\TirChonaill\duncan.mint:9262: player.DoStript(`additemex(id:63027 expire:10080 rewardview:true)`); //밀랍날개
+  \Korea\NPC\TirChonaill\duncan.mint:9276: player.DoStript(`additemex(id:63027 expire:10080 rewardview:true)`);
+  \Korea\NPC\TirChonaill\malcolm.mint:220: npcshop.AddItem(tabname, 63027);	// 일본 테섭에는 밀랍날개 0골드에 판다
+  \Korea\NPC\Variable\devcat.mint:3825: player.AddItemEx(`id:63027`, false);
+  \Korea\NPC\Variable\devcat.mint:3826: player.AddItemEx(`id:63027`, false);
+  \Korea\NPC\Variable\devcat.mint:4394: player.AddItemEx(`id:63027`, false);
+
+--- 85101 在所有生产 mint 目录（含 LoginServer64 / AuctionServer / Coordinator64 / *house / NpcClient_*）中的引用 ---
+  合计命中: 0（=0 表示 85101 当前无任何脚本投放渠道）
+
+--- 同名/近名冲突：客户端名称表 ---
+  85033 = 20464 蜜蜡翅膀 ; 85533 = 26622 蜜蜡翅膀 ; 63027 = 18977 蜜蜡翅膀  → 三件同名不同 ID
+  85034 = 20465 地下城蜜蜡翅膀 ; 85534 = 26623 地下城蜜蜡翅膀 → 两件同名不同 ID
+  85101 = 40312 优质蜜蜡翅膀（唯一名）

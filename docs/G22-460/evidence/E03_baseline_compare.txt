@@ -1,0 +1,39 @@
+G22-460 E03 三基线对照（现役 ch1 / 2025原版 / G20母本）
+
+94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021  44076995  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml
+8560211C81E4B728DEF78553A480FD837FC59E9CBA9E3BE93469CE4CB96965D6  44077372  D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\itemdb.xml
+9908F4A0DD2311E15B8BF67A0ACEDEA3F199C0EC91B7ABDB06CB756C0D3FE2D8  40179600  D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\itemdb.xml
+
+=== 85033 ===
+  ch1现役    Price_Buy=0 Bundle_Max=1000 ActionFlag=3 Name0=Beeswax Wings
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  2025原版   Price_Buy=0 Bundle_Max=1000 ActionFlag=3 Name0=Beeswax Wings
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  G20母本    Price_Buy=0 Bundle_Max=1000 ActionFlag=3 Name0=Beeswax Wings
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+
+=== 85034 ===
+  ch1现役    Price_Buy=0 Bundle_Max=1000 ActionFlag=3 Name0=Dungeon Beeswax Wing
+           Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  2025原版   Price_Buy=0 Bundle_Max=1000 ActionFlag=3 Name0=Dungeon Beeswax Wing
+           Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  G20母本    Price_Buy=0 Bundle_Max=1000 ActionFlag=3 Name0=Dungeon Beeswax Wing
+           Category=/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+
+=== 85101 ===
+  ch1现役    Price_Buy=5000 Bundle_Max=0 ActionFlag=1 Name0=Premium Beeswax Wing
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+  2025原版   Price_Buy=5000 Bundle_Max=0 ActionFlag=1 Name0=Premium Beeswax Wing
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+  G20母本    Price_Buy=5000 Bundle_Max=0 ActionFlag=1 Name0=Premium Beeswax Wing
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+
+=== 63027 ===
+  ch1现役    Price_Buy=0 Bundle_Max=0 ActionFlag=1 Name0=Beeswax Wings
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  2025原版   Price_Buy=0 Bundle_Max=0 ActionFlag=1 Name0=Beeswax Wings
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  G20母本    Price_Buy=0 Bundle_Max=0 ActionFlag=1 Name0=Beeswax Wings
+           Category=/usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+
+说明: 三个基线在四个 ID 上 Category / Price_Buy / Bundle_Max / ActionFlag / Name0 完全一致 → 这四件 itemdb 定义不是魔改产物，可直接作为“官方口径”。

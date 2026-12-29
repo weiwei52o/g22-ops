@@ -1,0 +1,51 @@
+G22-460 E06 官方脚本证据（官方原文 / 历史注释 / 发放渠道）
+
+pierrick.mint SHA256=E58518D8451A424B35571C6E93724D0A910A9C1B79F705DCB79A02BC2324679F
+--- pierrick.mint L576-596（G9S1/G9S2 整块被 /* */ 注释，属官方历史配置，未启用） ---
+L576: 
+L577: /*
+L578: 			// G9S1
+L579: 			npcshop.AddItem(tabname, 63703 );	// 특제 염앰
+L580: 			npcshop.AddItem(tabname, 63704 );	// 특제 금속 염앰
+L581: 			npcshop.AddItem(tabname, 63705 );	// 긴급 탈출 B
+L582: 
+L583: 			// G9S2
+L584: 			npcshop.AddItem(tabname, `-id85035 -price2000`);	// 생산 실패 포션
+L585: 			npcshop.AddItem(tabname, `-id85036 -price2000`);	// 숙련의 포션
+L586: 			npcshop.AddItem(tabname, `-id85034 -price2000 -b6`);	// 던전 밀랍 날개 6묶음.
+L587: 			npcshop.AddItem(tabname, `-id85033 -price2000 -b6`);	// 밀랍 날개 6묶음.
+L588: 
+L589: 
+L590: 			// G10S1
+L591: 			if (	(IsTestServer() && GetVersion() == 1001 && GetLocale().LowerCase() == `korea`)
+L592: 				|| IsDevelopment()	)
+L593: 			{
+L594: 				npcshop.AddItem(tabname, `-id85038 -price2000`);		// 축복의 정령 리큐르
+L595: 				npcshop.AddItem(tabname, `-id85037 -price2000`);		// 무제한 통행증
+L596: 			}
+
+DungeonLobbyRock.mint SHA256=6ACB66FE92D501FA0B7AFFD193D0DC48448CE497B09D7EF41F4B1FB887615E6F  — 官方 NPC 在售的传送类对照（63736）
+L817: npcshop.AddItemEx(tabname,	`id:63736 count:1`); //푸른 여신의 날개 (풀나브론)
+L818: npcshop.AddItemEx(tabname,	`id:63736 count:10`); //푸른 여신의 날개 (풀나브론) 10개 번들
+L851: npcshop.AddItemEx(tabname,	`id:63736 count:1`); //푸른 여신의 날개 (풀나브론)
+L852: npcshop.AddItemEx(tabname,	`id:63736 count:10`); //푸른 여신의 날개 (풀나브론) 10개 번들
+
+devilcat.mint SHA256=66DB8FCEFE9B366F15B0AF53B61AB37AC29871B8FFB571705F5763973B7FA849  — GM/测试猫，免费发售 85033/85034/85533/85534
+L123: npcshop.AddItemEx(tabname, `id:85033 count:10 price:0`);		// 밀랍 날개 번들
+L124: npcshop.AddItemEx(tabname, `id:85034 count:10 price:0`);		// 던전 밀랍 날개 번들
+L312: npcshop.AddItemEx(tabname, `id:85533 count:10 price:0`);		// 밀랍 날개 번들
+L313: npcshop.AddItemEx(tabname, `id:85534 count:10 price:0`);		// 던전 밀랍 날개 번들
+L389: npcshop.AddItemEx(tabname, `id:85533 count:10 price:0 trade_count:2`);		// 밀랍 날개 번들
+L390: npcshop.AddItemEx(tabname, `id:85534 count:10 price:0 trade_count:2`);		// 던전 밀랍 날개 번들
+
+--- 官方“发放”渠道（不属商城，但决定物品是否本就该流通） ---
+  85033：data\script\Event\pc_event.mint L832 / L1317 / L1486 —— additemex(id:85033 count:3)（活动赠送）
+  85034：data\script\Event\Item\item93064.mint L44（count:5）、item93065.mint L51（count:10）
+  63027：data\script\Event\pc_event.mint L17322 等 —— id:63027 expire:10080 count:2（7 日限期）
+  85033 另见 Event\Item\item91839.mint L33（item arg id:85033 count:10，bundle=1）
+
+--- 商店条目支持 expire 参数的官方实证（证明“商店不给 expire ≠ 引擎不支持”） ---
+  Korea\NPC\Dunbarton\walter.mint L538: npcshop.AddItemEx(tabname,`id:60116 count:100 expire:10080`)
+  Korea\NPC\Dunbarton\subNPC\DungeonLobbyRock.mint L806-814: 通行证 id:6347x expire:10080
+  Korea\NPC\Variable\devilcat.mint L185: id:75498 expire:1440 price:0
+  → 现役 youyou.mint L56/L57 与 shangdian.mint L47/L48 均未写 expire，与上面官方写法形成对照。
