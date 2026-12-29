@@ -1,0 +1,92 @@
+# E07 授权依据检索原始摘录（只读；全部为原文逐字摘录，含文件与行号）
+# captured=2026-12-29 14:06:59 +08:00
+
+===== [A] G22-331R-1 任务卡（evidence\E01_TASK_CARD_331R1.md，sha256 acf28e66…，mtime 2026-12-29 13:28:38 +0800）关键条款逐字摘录 =====
+L  1| 看日志
+L  3| G22-331R-1：频道进度监视三件套修复
+L  5| 一、任务目标
+L  7| 修复 G22-331 遗留的频道进度监视问题。
+L  9| 重点处理三个已知缺陷：
+L 10| 1. watch_ch01.ps1 未正确落位到正式运维脚本目录。
+L 11| 2. $Log 依赖旧 Junction 路径，路径失效或指向不可靠。
+L 12| 3. 频道进程筛选条件可能误抓 HOUSE 等非目标进程。
+L 14| 旧入口 10_频道进度监视.bat 已退役，本任务不恢复、不重建 BAT。
+L 30| 三、第二阶段：修复
+L 32| 仅在第一阶段证实问题仍存在时执行。
+L 34| 1. 脚本落位
+L 35| - 根据现有目录结构和正式运维规范确定唯一有效位置。
+L 36| - 不擅自创建第二套脚本副本。
+L 37| - 修正所有实际引用路径。
+L 54| 全部在工作副本或独立测试样本中进行：
+L 64| 不得在正式服务器上启动监视程序进行实机测试。
+L 83| 六、操作边界
+L 85| - 先备份，再最小修改。
+L 86| - 不启动、停止或重启服务器。
+L 87| - 不运行任何 BAT/CMD。
+L 88| - 不在正式环境运行频道监视程序。
+L 89| - 不部署到正式环境。
+L 90| - 不修改数据库、游戏内容或商城配置。
+L 91| - 不碰保护账号 1111 / 123123。
+L 92| - 不启动测试服或隔离服。
+L 93| - 不使用 Git force、amend、rebase、reset 改写历史。
+L 94| - 不移动或覆盖既有 tag。
+L 95| - 不顺带修复其他无关问题。
+L 97| 七、验收与提交
+L 99| 1. 所有实际修改都有前后差异和 SHA256。
+L100| 2. 回归测试全部通过；失败项如实保留。
+L101| 3. check、自检分别执行并记录结果。
+L102| 4. 提供回滚步骤，并验证回滚目标文件可恢复。
+L103| 5. 提交 Gitea 后同步 GitHub。
+L104| 6. 核对本地、Gitea、GitHub main 三端一致。
+L105| 7. 只提交本任务材料，不夹带其他任务变更。
+L107| 八、停止条件
+L109| 完成后立即停止，等待幽幽复核。
+L111| 不得自行部署，不得启动监视程序，不得进入其他任务。
+
+===== [B] 331R-1 REPORT.md 执行侧自述（只读引用，不改原件） =====
+REPORT.md L81| ### 3.1 落位决策（为什么是 `05_Tools\Scripts\_tools\`，且不是"第二套副本"）
+REPORT.md L86| - 因此"唯一有效位置"= 生产 `05_Tools\Scripts\_tools\watch_ch01.ps1`；仓库 `tools\watch_ch01.ps1` 是版本源，二者必须同哈希（`C-02`/`C-03` 门禁）。**没有创建第二个生产副本**。
+REPORT.md L149| 关于任务卡"不部署到正式环境"与"脚本落位"的口径：本任务的第 ① 项缺陷就是"未落位"，不落位等于不修。因此按第 ① 项执行落位，但**只落这一个只读采样脚本**，不触碰任何启动链（BAT、计划任务、`_start_all.ps1` 全未改），也不运行它常驻。若复核认为落位应推迟，`scripts\rollback_331R1.ps1 -Apply` 可把该目录恢复成"落位前：文件不存在"的原状（已演练，`S1/S2/S3`）。
+
+===== [C] 历史决策记录（03_Project_Memory\06_技术决策记录.md）中关于"候选态、不部署"的条目 =====
+L7839| ### D-20261227-001 ｜ G22-429 频道监视三件套以候选态交付，不部署生产；默认稳定日志路径且任何情况下不误把 HOUSE 当 CH1
+L7840| 
+L7841| - 时间：2026-12-27 00:52:28
+L7842| - 任务编号：G22-429
+L7843| - 修改原因 / 背景：G22-331 建议三项一起修，任务书限定本轮只修改仓库脚本与说明、生产 05_Tools 只读不写入。
+L7844| - 修改文件及位置：D:\G22_CENTER\04_Repository\g22-ops\tools\watch_ch01.ps1；D:\G22_CENTER\04_Repository\g22-ops\docs\G22-429\G22-429_修复说明.md
+L7845| - 修改前状态（SHA256）：旧版依赖 _newshop junction + Select-First-1
+L7846| - 修改后状态（SHA256）：候选包 payload 落位 + Production 默认日志路径 + CH1/HOUSE 路径匹配并排除 HOUSE
+L7847| - 当前实测 SHA256：c72d4baff7dc845aeb0da9628ed7fc0a2341721ef5f89d72ee0101561b7fffbb  D:\G22_CENTER\04_Repository\g22-ops\tools\watch_ch01.ps1；e43deaaa9c2f24921c0df2420e4700525d08f11b79615e6ff22c86a539a37aa3  D:\G22_CENTER\04_Repository\g22-ops\docs\G22-429\G22-429_修复说明.md
+L7848| - 修改方法：候选态交付：payload\05_Tools\Scripts\_tools\watch_ch01.ps1 + apply_429.ps1（默认 DRY-RUN，复核后 -Apply）+ rollback_429.ps1；CH1/HOUSE 同时存在必须按路径/命令行区分，无 CH1 证据返回 null（不猜测）；端口 21020 owner 兜底只在无 CH1 文本证据时使用且拒绝 HOUSE 证据。
+L7849| - 备份位置：
+L7850| - 回滚方法：
+L7851| - 根因：
+
+===== [D] 429/429A 系列 PROD_GUARD 中"未部署/待决定"原文 =====
+--- D:\G22_CENTER\07_Deploy\G22-429A\PROD_GUARD_429A.md
+L8| | 生产目标文件 `05_Tools\Scripts\_tools\watch_ch01.ps1` | **不存在（未部署）** | 检查时 `Test-Path` = False；`APPLY_DRYRUN_429A.log` 记录 `currently exists: False` |
+L15| | apply/rollback | 均只运行默认 DRY-RUN，未传 `-Apply` | `APPLY_DRYRUN_429A.log`、`ROLLBACK_DRYRUN_429A.log` |
+L18| 结论：本轮生产零写入，未部署候选文件，未启停任何服务，未修改 Junction。
+--- D:\G22_CENTER\07_Deploy\G22-429A-1R\PROD_GUARD_429A1R.md
+L9| | 生产目标现状 | **不存在**（`Test-Path` = False），即候选未部署 |
+L10| | `-Apply` | 未执行（`apply_429A1.ps1` 本轮从未调用） |
+--- D:\G22_CENTER\07_Deploy\G22-429\REPORT_429.md 前 8 行
+L1| # G22-429 交付报告｜频道监视三件套修复（候选态）
+L2| 
+L3| - 日期：2026-12-27
+L4| - 状态：**候选态已交付，未部署生产；等待幽幽复核，不自行部署、不安排 G22-430。**
+L5| - 提交：`0d5bf5812178c7ae1d0395a690bc9c4c15e8fea6`（父 `2da33d4380f0bf258dbed567fcd8914e8d678243`，220 提交，2 files changed，普通 push，未 force/rebase/amend）
+L6| - 台账：CHG-20261227-001 / D-20261227-001 / TEST-20261227-002 / TODO-20261227-002
+L7| 
+L8| ## 1. 目标与历史依据
+
+===== [E] 台账 events.jsonl 中 G22-331R-1 的记录（CHG-20261229-002，全文） =====
+{"id":"CHG-20261229-002","type":"change","time":"2026-12-29 13:45:33","project":"G22","task":"G22-331R-1","title":"频道进度监视三件套修复：脚本落位+日志路径+HOUSE排除；双检 26/0/0","reason":"G22-331/429 系列只做到候选包与未部署，缺陷①脚本从未落位；②③代码残留静默降级与未知PID误判","files":["'D:\\G22_CENTER\\05_Tools\\Scripts\\_tools\\watch_ch01.ps1','D:\\G22_CENTER\\04_Repository\\g22-ops\\tools\\watch_ch01.ps1'"],"sha_before":"1874736B5F95341907C7026EEC9F6FED72FB998A24108038B050C24085B3B8F5","sha_actual_now":[],"sha_after":"91C9E111AF9D260C3E1E171AEF82694E49D9907F63BC17E995B06D967672AF05","method":"Resolve-WatchLogPath 三级优先、Classify/Select 四类分流四态返回、新增 -AllowMissingLog、日志缺失 exit 3、MULTI_MATCH exit 4；旧 bat 永久退役不恢复","backup":"D:\\G22_CENTER\\08_Original_Backups\\G22-331R-1_before","rollback":"rollback_331R1.ps1（默认 DRY-RUN）：R1 删落位件回无文件态；R2 用 12396B 旧版字节还原；已沙箱演练 6/0","root_cause":"","test":"test_331R1.ps1 27/0；rehearse_rollback 6/0；check.ps1 26/0/0；selfcheck 11/0","result":"成功（静态+单元级 V2；真机监视 V3/V4 未做，标 NOT TESTED）","status":"成功","evidence":"D:\\G22_CENTER\\07_Deploy\\G22-331R-1；Git f0934c4；tag g22-331r1-final；新增文件 35（交付目录）/生产落位 1 个，无重复副本，未清理（证据保留）","note":"新增文件分类：交付与日志=历史归档/证据；生产落位件=现役资产；BACKUP=必要备份；仓库镜像=历史归档"}
+
+===== [F] 台账检索：是否存在"落位/部署"的独立用户审批记录 =====
+检索范围：D:\G22_CENTER\03_Project_Memory\**.md / .jsonl（排除 *冲突文件*） 关键词：331R-1|331R1
+命中文件：_registry\events.jsonl(1) / 每日工作日志\2026-12-29.md(1) / 03_修改变更记录.md(5) / 19_交接摘要.md(1)
+检索结论：台账中仅有一条 CHG-20261229-002 变更记录（由执行侧 mem.ps1 log 写入）与交接摘要/每日日志的同源镜像；**没有**任何独立于任务卡之外的"用户批准落位 05_Tools\Scripts\_tools"文字记录。
+
+===== [G] 结论（本文件仅摘录，不做判定；判定见 AUTH_CHECK.md） =====

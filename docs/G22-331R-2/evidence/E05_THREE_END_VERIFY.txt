@@ -1,0 +1,43 @@
+# E05 三端 main 与 tag 的现时核验（R-1 收口提交 C 之后；只读）
+# captured_start=2026-12-29 14:09:04 +08:00  host=DESKTOP-IAI62H7
+
+## [1] 本地
+git rev-parse HEAD = f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+git rev-parse --abbrev-ref HEAD = main
+git rev-parse g22-331r1-final = 60d897b6af15c3127c7b00a39b1993edda015c33
+git rev-parse g22-331r1-final^{} = f68325d2329e6eeb42683fa555c20992c0a64a61
+git cat-file -t g22-331r1-final = tag
+
+## [2] Gitea origin  ls-remote（原始输出）
+command: git -C repo ls-remote origin refs/heads/main refs/tags/g22-331r1-final refs/tags/g22-331r1-final^{}
+RAW| f0934c47df17ac8fbc0bbcf64c4b1f82441df24c	refs/heads/main
+RAW| 60d897b6af15c3127c7b00a39b1993edda015c33	refs/tags/g22-331r1-final
+RAW| f68325d2329e6eeb42683fa555c20992c0a64a61	refs/tags/g22-331r1-final^{}
+origin main=f0934c47df17ac8fbc0bbcf64c4b1f82441df24c | tag object=60d897b6af15c3127c7b00a39b1993edda015c33 | peeled=f68325d2329e6eeb42683fa555c20992c0a64a61
+
+## [3] GitHub main （REST API 只读；ls-remote 直连多次超时，见 [5]）
+GET https://api.github.com/repos/weiwei52o/g22-ops/commits/main
+  sha        = f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+  committer.date = 12/29/2026 05:45:06  (UTC; = 2026-12-29 13:45:06 +08)
+  message    = G22-331R-1 收口证据：三端核验回执 E08 + 报告 §8
+
+## [4] GitHub tag（REST API）
+GET /repos/weiwei52o/g22-ops/git/ref/tags/g22-331r1-final
+  ref=refs/tags/g22-331r1-final  object.type=tag  object.sha=60d897b6af15c3127c7b00a39b1993edda015c33
+GET /repos/weiwei52o/g22-ops/git/tags/60d897b6af15c3127c7b00a39b1993edda015c33
+  tag=g22-331r1-final  object.type=commit  object.sha(commit)=f68325d2329e6eeb42683fa555c20992c0a64a61
+  tagger.date=12/29/2026 05:44:24  message=G22-331R-1 频道进度监视三件套修复：脚本落位+日志路径+HOUSE排除；双检 26/0/0 与 11/0/0
+
+## [5] GitHub git ls-remote 直连（4 IP 轮试，记录失败事实）
+ip=140.82.113.4 exit=128 ms=40335 out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Recv failure: Connection was reset
+ip=140.82.112.4 exit=128 ms=43947 out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Recv failure: Connection was reset
+ip=140.82.114.4 exit=128 ms=39360 out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Recv failure: Connection was reset
+ip=140.82.121.4 exit=128 ms=21174 out=fatal: unable to access 'https://github.com/weiwei52o/g22-ops.git/': Failed to connect to github.com:443 after 21096 ms: Could not connect to server
+
+## [6] 判定
+local main  = f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+origin main = f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+github main = f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+三端 main 一致 = YES
+tag 对象三端一致 = YES  (object=60d897b6af15c3127c7b00a39b1993edda015c33 -> commit=f68325d2329e6eeb42683fa555c20992c0a64a61)
+# captured_end=2026-12-29 14:11:34 +08:00

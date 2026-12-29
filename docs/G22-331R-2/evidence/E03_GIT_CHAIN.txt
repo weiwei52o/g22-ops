@@ -1,0 +1,154 @@
+# E03 Git 证据链原始输出（只读）
+# captured=2026-12-29 14:05:58 +08:00  host=DESKTOP-IAI62H7
+
+## [1] git rev-parse HEAD / branch
+f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+main
+
+## [2] git log -6  (format: %H | %P | A:author time | C:committer time | subject)
+f0934c47df17ac8fbc0bbcf64c4b1f82441df24c | f68325d2329e6eeb42683fa555c20992c0a64a61 | A:wenwen 2026-12-29T13:45:06+08:00 | C:wenwen 2026-12-29T13:45:06+08:00 | G22-331R-1 收口证据：三端核验回执 E08 + 报告 §8
+f68325d2329e6eeb42683fa555c20992c0a64a61 | 2c945b6b1b556666feb78e6992633778c9a57d4d | A:wenwen 2026-12-29T13:43:59+08:00 | C:wenwen 2026-12-29T13:43:59+08:00 | G22-331R-1 证据与双检回执（日志/清单/C-24 加固）
+2c945b6b1b556666feb78e6992633778c9a57d4d | eb6edc65444fce92c285ce25464d37af15765701 | A:wenwen 2026-12-29T13:37:30+08:00 | C:wenwen 2026-12-29T13:37:30+08:00 | G22-331R-1 频道进度监视三件套修复
+eb6edc65444fce92c285ce25464d37af15765701 | 1210870d45e45a46dc19faa70cd6557eebeb1726 | A:wenwen 2026-12-29T13:18:58+08:00 | C:wenwen 2026-12-29T13:18:58+08:00 | G22-460R-2: XML 统计交叉校验门禁补正（方法3 逐节点/HtmlDecode、方法4 独立 XmlReader、C-22 真读双方法结果不一致即 FAIL、A~D/F 样本与门禁级负向控制）
+1210870d45e45a46dc19faa70cd6557eebeb1726 | 325efdd19ccf34f483d8d89ce0bb71fd48ec6f9d | A:wenwen 2026-12-29T13:00:48+08:00 | C:wenwen 2026-12-29T13:00:48+08:00 | docs(G22-460R-1): 460 复核四项补正（onuse_client 1049/期限三层/价格候选/门禁编号统一）
+325efdd19ccf34f483d8d89ce0bb71fd48ec6f9d | d2781ae38f65e6fb5822f027cc06e66426802937 | A:wenwen 2026-12-29T12:47:52+08:00 | C:wenwen 2026-12-29T12:47:52+08:00 | docs(G22-460): 蜜蜡翅膀商城配置方案调查（只读）交付：REPORT/ITEM_COMPARISON/BLOCKER_MATRIX/ROLLBACK/清单/CHECK.log + 10 证据 + 5 脚本
+
+## [3] commits A/B/C 详情
+### 2c945b6b1b556666feb78e6992633778c9a57d4d
+commit=2c945b6b1b556666feb78e6992633778c9a57d4d
+parents=eb6edc65444fce92c285ce25464d37af15765701
+author=wenwen <wenwen@local> 2026-12-29T13:37:30+08:00
+committer=wenwen <wenwen@local> 2026-12-29T13:37:30+08:00
+subject=G22-331R-1 频道进度监视三件套修复
+body=1) watch_ch01.ps1 落位 05_Tools\Scripts\_tools（与 tools 同哈希 91C9E111…）
+2) 日志目录缺失改为硬失败 exit 3；-AllowMissingLog 降级时 logKB=N/A
+3) 进程四类分流：HOUSE 排除、多候选 MULTI_MATCH + exit 4 不再静默取首个
+4) TASKS P2-8 标完成、known-issues #7 标已修复、_deprecated README 补状态
+
+-- name-status:
+M	TASKS.md
+A	docs/G22-331R-1/BACKUP/watch_ch01.ps1_before
+A	docs/G22-331R-1/CHANGELOG.md
+A	docs/G22-331R-1/EVIDENCE_MANIFEST.csv
+A	docs/G22-331R-1/FILE_INVENTORY.csv
+A	docs/G22-331R-1/REPORT.md
+A	docs/G22-331R-1/ROLLBACK.md
+A	docs/G22-331R-1/SHA256SUMS.txt
+A	docs/G22-331R-1/evidence/E01_PROD_TOOLS_BEFORE.txt
+A	docs/G22-331R-1/evidence/E02_PROD_TOOLS_AFTER.txt
+A	docs/G22-331R-1/evidence/E03_PROCESSES_SNAPSHOT.txt
+A	docs/G22-331R-1/evidence/E04_RETIRED_BAT_STATUS.txt
+A	docs/G22-331R-1/evidence/E05_GIT_REFS.txt
+A	docs/G22-331R-1/evidence/E06_PROD_P_HASHES.txt
+A	docs/G22-331R-1/evidence/E07_DOC_BEFORE_HASHES.txt
+A	docs/G22-331R-1/payload/05_Tools/Scripts/_tools/watch_ch01.ps1
+A	docs/G22-331R-1/scripts/apply_331R1.ps1
+A	docs/G22-331R-1/scripts/capture_evidence.ps1
+A	docs/G22-331R-1/scripts/check.ps1
+A	docs/G22-331R-1/scripts/make_manifest.ps1
+A	docs/G22-331R-1/scripts/rollback_331R1.ps1
+A	docs/G22-331R-1/scripts/run_check.ps1
+A	docs/G22-331R-1/scripts/selfcheck.ps1
+A	docs/G22-331R-1/tests/rehearse_rollback_331R1.ps1
+A	docs/G22-331R-1/tests/test_331R1.ps1
+M	docs/known-issues/01-已知问题登记表.md
+M	server_root/_deprecated/README.md
+M	tools/watch_ch01.ps1
+
+### f68325d2329e6eeb42683fa555c20992c0a64a61
+commit=f68325d2329e6eeb42683fa555c20992c0a64a61
+parents=2c945b6b1b556666feb78e6992633778c9a57d4d
+author=wenwen <wenwen@local> 2026-12-29T13:43:59+08:00
+committer=wenwen <wenwen@local> 2026-12-29T13:43:59+08:00
+subject=G22-331R-1 证据与双检回执（日志/清单/C-24 加固）
+body=- 交付镜像补齐：CHECK.log、logs\（TEST/REHEARSE/final/final2/C24_FAIL_REPRO）
+- C-24 加固：Short7 安全截断 + 4 IP 轮试（修首轮空串 Substring 抛异常导致 Gate 未落盘、S-06 26/25 不一致）
+- 新增还原：scripts\repro_c24_fail.ps1（负向对照，非原始失败轮日志）
+- 双检实测：check PASS=26 FAIL=0 SKIP=0；selfcheck PASS=11 FAIL=0；run_check -Round final2 = BOTH PASS
+- 清单刷新：EVIDENCE_MANIFEST 19 行、SHA256SUMS 22 行、FILE_INVENTORY
+
+只读生产；未改 watch_ch01、ItemDB、数据库；未启停服务器；旧 tag 未动。
+
+-- name-status:
+M	docs/G22-331R-1/CHANGELOG.md
+A	docs/G22-331R-1/CHECK.log
+M	docs/G22-331R-1/EVIDENCE_MANIFEST.csv
+M	docs/G22-331R-1/FILE_INVENTORY.csv
+M	docs/G22-331R-1/REPORT.md
+M	docs/G22-331R-1/SHA256SUMS.txt
+A	docs/G22-331R-1/logs/C24_FAIL_REPRO.log
+A	docs/G22-331R-1/logs/REHEARSE_ROLLBACK_331R1.log
+A	docs/G22-331R-1/logs/REHEARSE_ROLLBACK_S08_rerun.log
+A	docs/G22-331R-1/logs/TEST_331R1.log
+A	docs/G22-331R-1/logs/TEST_331R1_S07_rerun.log
+A	docs/G22-331R-1/logs/final2_check.log
+A	docs/G22-331R-1/logs/final2_selfcheck.log
+A	docs/G22-331R-1/logs/final_check.log
+A	docs/G22-331R-1/logs/final_selfcheck.log
+M	docs/G22-331R-1/scripts/check.ps1
+A	docs/G22-331R-1/scripts/repro_c24_fail.ps1
+
+### f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+commit=f0934c47df17ac8fbc0bbcf64c4b1f82441df24c
+parents=f68325d2329e6eeb42683fa555c20992c0a64a61
+author=wenwen <wenwen@local> 2026-12-29T13:45:06+08:00
+committer=wenwen <wenwen@local> 2026-12-29T13:45:06+08:00
+subject=G22-331R-1 收口证据：三端核验回执 E08 + 报告 §8
+body=- 新增 evidence\E08_THREE_END_VERIFY.txt（local=gitea=github main=f68325d，tag 60d897b->f68325d）
+- REPORT §8 记录 A/B/C 提交链、tag 与时点口径（双检时点=A，三端核验时点=B）
+- 清单刷新（evidence 20 / sums 23 / inventory 35）
+- 不改脚本、不改生产、不动旧 tag
+
+-- name-status:
+M	docs/G22-331R-1/EVIDENCE_MANIFEST.csv
+M	docs/G22-331R-1/FILE_INVENTORY.csv
+M	docs/G22-331R-1/REPORT.md
+M	docs/G22-331R-1/SHA256SUMS.txt
+A	docs/G22-331R-1/evidence/E08_THREE_END_VERIFY.txt
+
+## [4] tag g22-331r1-final 对象
+rev-parse g22-331r1-final          = 60d897b6af15c3127c7b00a39b1993edda015c33
+rev-parse g22-331r1-final^{}       = f68325d2329e6eeb42683fa555c20992c0a64a61
+cat-file -t g22-331r1-final        = tag
+-- cat-file -p g22-331r1-final:
+object f68325d2329e6eeb42683fa555c20992c0a64a61
+type commit
+tag g22-331r1-final
+tagger wenwen <wenwen@local> 1798523064 +0800
+
+G22-331R-1 频道进度监视三件套修复：脚本落位+日志路径+HOUSE排除；双检 26/0/0 与 11/0/0
+
+## [5] 全部 tag 对象（含 g22-331r1-final）  格式: name | object | -> peeled commit
+count=29
+g22-331r1-final              | 60d897b6af15c3127c7b00a39b1993edda015c33 | -> f68325d2329e6eeb42683fa555c20992c0a64a61
+g22-449-final                | 8d1b4b7379f1a02ef374abe0c12bca90c8fac3ed | -> 8d1b4b7379f1a02ef374abe0c12bca90c8fac3ed
+g22-450-final                | f39490f78a5b0cbdd85ce0137840af23e165bd9a | -> f39490f78a5b0cbdd85ce0137840af23e165bd9a
+g22-452-final                | ed2b067183ccf69538bfb55b0adf412f5bafc2f7 | -> ed2b067183ccf69538bfb55b0adf412f5bafc2f7
+g22-452-final-r1             | 99264b73b9d666a16d9a60faf004662c9fee00b5 | -> 99264b73b9d666a16d9a60faf004662c9fee00b5
+g22-452-final-r2             | c283373095374a115446d4c85d98dd5a34e56c5e | -> c283373095374a115446d4c85d98dd5a34e56c5e
+g22-452-final-r3             | 0eff7e6eb50f9804c77bbc83f72cf40399f63cd6 | -> 0eff7e6eb50f9804c77bbc83f72cf40399f63cd6
+g22-452-final-r3-1           | cea09dd92013fb42188cd7b74c9bd290d9ba3952 | -> cea09dd92013fb42188cd7b74c9bd290d9ba3952
+g22-453-final                | abab9e60e7ac1396362402e37bb5a35af2268b45 | -> a7da75884296119efb0fbef5e23f649aa2f55fa7
+g22-453-final-r1             | 922555e0c7ba740553801b5c680f592dd1d340fd | -> 2d2234f056e21c1193d38ff1851be889d507153a
+g22-453-final-r2             | 8c5980822281508b9fbd2ec1d44c334ea5a7d6ca | -> 676d14f9cb7bc209375a26fae5cc65b87caa129d
+g22-453-final-r3             | 57aa26632d93859f80acd64a0a10a545e5a9b270 | -> 4d1b6cac9279b8f1d048381e617506ec2d046fbd
+g22-453-final-r4             | 6b45aa5a1e535bf742bc0215ca25c0ed9750d86d | -> 8d8d0230fb855ffdc5e1ff8dfb24bac4d55d8d3f
+g22-453-final-r5             | 1ea8f7ba097a69a32e66e24a4f475fee8b5b924e | -> e110d9502c2ae9ce6e499229e482f7ca4d31093f
+g22-453-final-r6             | debc88ef8bc463c0a8f2db954663ef45055717db | -> 66cd74c5eb3ec163092d7c7f0bc2097cfc123e9e
+g22-453-final-r7             | 3e786754e812bf53e5e8ecca277954e9c6ec4967 | -> 3cca661559cb0e8ba8665e94ec8a5d5ae22ab9a6
+g22-454-final                | cb0051994e99a401bc3f02fef4678b335a8ad8fb | -> d0f4ae11c53fec46056f52590a75486f7ee6343e
+g22-454-final-r1             | a55ab757c8957653f54d59b03c5f0b3e435b459b | -> 0ad1b09559cf7d55813c85f36b304de7191a581f
+g22-454-final-r2             | 4ed6b9553b591c29d45c649611ef3f766ae3b6dd | -> a42ddc028bca34d0a272de7489af0681a8d8fd1f
+g22-455-final                | dc8cba0437b88393826f3a0ede4f90418601de4d | -> 100946e4fb7d607932a8566a1c6ed0ce3511226c
+g22-455-final-r1             | ba9a5382c77825122d68d73d07bec0c85b41fe6e | -> 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+g22-456-final                | 2c27d9c245a8aee5a31b0603e5a2be1c488de1e9 | -> 37017bff4d290076d4df31e92e7a1c52febb188d
+g22-456-final-r1             | 62eef0c8365a8514bb8d8524ecb7dff64aa36479 | -> eb9754922577186c77aaca60df680ef8585b9f32
+g22-457-final                | ce2502561a9189df65d197b7b960f9ff395dcc50 | -> ce2502561a9189df65d197b7b960f9ff395dcc50
+g22-458-final                | c81db08588c76d097624990d4e048b26d19436bd | -> c0a7a4c8500b34093766b118f98b7bf9f215eae3
+g22-459-final                | 21c721187e14b10247756084e7217200aaeb384d | -> d2781ae38f65e6fb5822f027cc06e66426802937
+g22-460-final                | 7f0844ab65bb1d3b6b8bbd1b2ba33dda1b7211db | -> 325efdd19ccf34f483d8d89ce0bb71fd48ec6f9d
+g22-460r1-final              | a1e743f1ac6ab48b00d991194dbaf59fc318066f | -> 1210870d45e45a46dc19faa70cd6557eebeb1726
+g22-460r2-final              | a81cec335dcaf086d6ec152a1456955f17b444bb | -> eb6edc65444fce92c285ce25464d37af15765701
+
+## [6] git status --porcelain
+?? "tools/watch_ch01的冲突文件 2026-12-27 19：37：14.557948.ps1"
