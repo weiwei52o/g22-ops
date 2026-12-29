@@ -1,0 +1,33 @@
+# E08 三端 main 与 tag 核验回执（G22-331R-1）
+
+核验时刻：2026-12-29 13:44:54 +08:00
+本机：DESKTOP-IAI62H7 / client:582478:4316053213289242；仓库：D:\G22_CENTER\04_Repository\g22-ops
+
+| 端 | refs/heads/main |
+| --- | --- |
+| 本地 HEAD | f68325d2329e6eeb42683fa555c20992c0a64a61 |
+| Gitea origin | f68325d2329e6eeb42683fa555c20992c0a64a61 |
+| GitHub github | f68325d2329e6eeb42683fa555c20992c0a64a61 |
+
+三端一致：是
+
+## tag g22-331r1-final
+
+tag 对象：60d897b6af15c3127c7b00a39b1993edda015c33
+指向提交：f68325d2329e6eeb42683fa555c20992c0a64a61
+三端 tag 对象一致：是（local / origin / github 均返回 60d897b…）
+
+## 历史 tag
+
+既有 tag 总数：29（含本轮新增 g22-331r1-final；C-23 核验时 28 个全部对象未变）
+
+## 可复跑命令
+
+```
+& "C:\Program Files\Git\cmd\git.exe" -C D:\G22_CENTER\04_Repository\g22-ops rev-parse HEAD
+& "C:\Program Files\Git\cmd\git.exe" -C D:\G22_CENTER\04_Repository\g22-ops ls-remote origin refs/heads/main
+$opt = "http.curloptResolve=github.com:443:140.82.113.4"
+& "C:\Program Files\Git\cmd\git.exe" -C D:\G22_CENTER\04_Repository\g22-ops -c http.version=HTTP/1.1 -c $opt ls-remote github refs/heads/main
+```
+
+注：GitHub 直连不稳定，`-c` 值必须用变量承接；以字面量内联会被 git 当作子命令（历史教训）。

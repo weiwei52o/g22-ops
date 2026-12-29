@@ -172,3 +172,17 @@
 - 交付根 `CHECK.log` = `logs\final2_check.log` 的副本，内容为双检通过那一轮（`-Round final2`）的真实输出；`logs\final_check.log`（同名轮的上一版）仅作对比保留。
 - `scripts\repro_c24_fail.ps1` + `logs\C24_FAIL_REPRO.log`：首轮失败的可复跑再现（非原始日志），配合 §3.3 的原文摘录构成失败证据链。
 
+
+## 8. Git 收口与三端一致性
+
+| 项 | 值 |
+| --- | --- |
+| 提交 A（修复主体） | `2c945b6b1b556666feb78e6992633778c9a57d4d` |
+| 提交 B（证据/日志/C-24 加固） | `f68325d2329e6eeb42683fa555c20992c0a64a61` |
+| 本轮 tag | `g22-331r1-final` → tag 对象 `60d897b6af15c3127c7b00a39b1993edda015c33`，指向 `f68325d` |
+| Gitea main | `f68325d`（推送回执 `2c945b6..f68325d  main -> main`） |
+| GitHub main | `f68325d`（mirror 已同步；`push` 返回 `Everything up-to-date`） |
+
+- **旧 tag 未动**：C-23 实测 `tags=28 moved=`（28 个既有 tag 对象逐个比对无变化）；本轮新增 tag 后总数为 29。
+- **本文件随"提交 C"入库**：提交 C 只追加本节与 `evidence\E08_THREE_END_VERIFY.txt`、刷新三张清单，**不改任何脚本、脚本内容、生产文件**；因此 §3.3 双检结论与提交 C 的代码状态等价。
+- **时点口径（避免"把检查说成跑在最终提交上"）**：双检执行时点 = 提交 A（`2c945b6`）为 HEAD、工作区含交付内容；三端核验时点 = 提交 B 推送后（`f68325d`，见 `E08`）。提交 C 之后再跑一次 `ls-remote` 复核，回执留在会话终端输出，未再入库（避免"验证文件自身改变提交号"的循环）。
