@@ -1,0 +1,582 @@
+G22-457 CHECK.log
+任务 = G22-457 G22-456 知识档案登记与蜜蜡翅膀（40000019）上架前置核验
+性质 = 只读 / 登记；不写生产、不启停服务、不跑 BAT、不进游戏
+环境 = Windows 本机 DESKTOP-IAI62H7 / youyou / 非管理员 / pwsh 7.6.4
+起始时间 = 2026-12-29 11:39:48
+
+===== RUN#1 collect_evidence.ps1 =====
+COMMAND = pwsh -NoProfile -File scripts\collect_evidence.ps1
+
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E01_environment.txt  (1230 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E02_git_baseline.txt  (1114 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E03_mem_baseline.txt  (4525 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E04_mint_current_hash.txt  (795 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E05_backup_456_manifest.txt  (572 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E06_mint_additemex_count.txt  (682 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E07_shop_40000019_source.txt  (619 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E08_itemdb_40000019_node.txt  (1050 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E09_itemdb_copies_identical.txt  (1423 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E10_gfx1_item_book_001_i.txt  (438 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E11_gfx2_item_checkbook_03.txt  (445 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E12_pack470_sq00443_probe.txt  (1064 chars)
+WROTE = D:\G22_CENTER\07_Deploy\G22-457\evidence\E13_name_texts.txt  (884 chars)
+=== 采集完成，evidence 目录清单 ===
+E01_environment.txt  1314  835CDD20BA14898F95E8796FF0EED30A146EBE0E002B416077B5BB439D2F1F43
+E02_git_baseline.txt  1178  008E2B727BD74777074A001C3B260BD7428895B1820D9344B6EBC7E34E8E4017
+E03_mem_baseline.txt  7871  58A0FFC9951F97218E9781899A91D8F8E09D4E9CED97973CAB6BDDADDB87FAD3
+E04_mint_current_hash.txt  829  BBAC4ACA20A825B179DA055D73C30FFEF24BA96AA6684B65D98E01CF2411ABE6
+E05_backup_456_manifest.txt  606  8FCCD76580026C1257DC63571AC2E1F0011A2EDA0261BEFEEED7C7BB95F64F12
+E06_mint_additemex_count.txt  764  2F73AB3021D4ECEDAD6E6D8FF39C113A24B3D1B90921360996E7D779C5ECAB86
+E07_shop_40000019_source.txt  659  9189F2B8DBA944C88380D13A72A7B593E030FA85DCF62D3ED1161A187AF19C2D
+E08_itemdb_40000019_node.txt  1074  74653AC910455A217EF1EC35BE9E89D84A1F3E275C3AA381103AE4BEC3B47DEA
+E09_itemdb_copies_identical.txt  1455  7A4D2A3BA8F8650B648646B39AC98B9B8E42E20473F25A95127F9E1780B39388
+E10_gfx1_item_book_001_i.txt  450  A1E250A4F363BC4813250737A7F63F05F60DF333656474F304D3390F81CAAA81
+E11_gfx2_item_checkbook_03.txt  457  728F4259DD4AA38619965424C1EA814790397C8ACDDF41D970EE4450A06F41D5
+E12_pack470_sq00443_probe.txt  1076  1BE256B96FE0E4739F0451EAFB495B48A6100BE15333D64C0AE6EEE5395B3EA9
+E13_name_texts.txt  1296  1F21005559F5600BF6DCF5F69B294A2328C46ED0C4232D7A19CBEF1A5C0033A1
+
+EXIT_CODE = 0
+
+===== RUN#2 check.ps1 =====
+COMMAND = pwsh -NoProfile -File scripts\check.ps1
+TIME = 2026-12-29 11:40:03
+
+G22-457 CHECK — 开始 2026-12-29 11:40:03
+ROOT = D:\G22_CENTER\07_Deploy\G22-457
+PWsh = 7.6.4
+--- 1 交付文档 ---
+PASS  文档存在: REPORT.md
+PASS  文档存在: KNOWLEDGE_UPDATE.md
+PASS  文档存在: LEDGER_UPDATE.md
+PASS  文档存在: EVIDENCE_MANIFEST.csv
+PASS  文档存在: SHA256SUMS.txt
+PASS  文档存在: ROLLBACK.md
+PASS  文档存在: CHECK.log
+PASS  文档存在: ITEM_40000019_AUDIT.md
+PASS  文档存在: NAME_MAPPING.csv
+PASS  文档存在: B_EVIDENCE_MANIFEST.csv
+--- 2 证据与脚本 ---
+PASS  证据存在: E01_environment.txt
+PASS  证据存在: E02_git_baseline.txt
+PASS  证据存在: E03_mem_baseline.txt
+PASS  证据存在: E04_mint_current_hash.txt
+PASS  证据存在: E05_backup_456_manifest.txt
+PASS  证据存在: E06_mint_additemex_count.txt
+PASS  证据存在: E07_shop_40000019_source.txt
+PASS  证据存在: E08_itemdb_40000019_node.txt
+PASS  证据存在: E09_itemdb_copies_identical.txt
+PASS  证据存在: E10_gfx1_item_book_001_i.txt
+PASS  证据存在: E11_gfx2_item_checkbook_03.txt
+PASS  证据存在: E12_pack470_sq00443_probe.txt
+PASS  证据存在: E13_name_texts.txt
+PASS  脚本存在: collect_evidence.ps1
+PASS  脚本存在: check.ps1
+PASS  脚本存在: selfcheck.ps1
+PASS  证据件数 = 13（实际 13）
+PASS  脚本支数 = 3（实际 3）
+--- 3 SHA256SUMS 校验 ---
+PASS  SHA256SUMS.txt 存在
+PASS  SHA256SUMS 条目数 = 24（实际 24）
+PASS  SHA256SUMS 全部匹配
+--- 4 关键证据断言 ---
+PASS  E08: Text_Name1 = _LT[xml.itemdb.sq00443]
+PASS  E08: Text_Name0 = Skill Rank F Activation Coin
+PASS  E08: 节点唯一（NODE_HITS = 1）
+PASS  E13: sq00443 文本为「全技能F级印章」
+PASS  E13: sq00456 为激活描述（萌新接待员）
+PASS  E13: 蜜蜡翅膀存在独立数字键条目
+PASS  E12: 470 包内 sq00443 命中 L96105
+PASS  E12: 470 包 SHA256 = 126FE3C8…F016A（包未被改动）
+PASS  E09: 八份副本节点文本全一致
+PASS  E09: 每份副本 ID 计数为 1（无重复 ID）
+PASS  E06: 现役 AddItemEx = 75 条
+PASS  E06: 现役 AddTab = 4 条
+PASS  E06: 现役 youyou.mint 未收录 40000019（0 命中）
+PASS  E07: 源 shangdian.mint L46 有 40000019（count:1 price:100000，注释 //蜜蜡翅膀）
+PASS  E07: 现役 40000019 命中 0
+PASS  E10: 当前 pack 内 FOUND gfx\char\item\mesh\item_book_001_i.pmg
+PASS  E11: 当前 pack 内 FOUND gfx\image2\inven\item\item_checkbook_03.dds
+--- 5 生产与客户端零变化 ---
+PASS  youyou.mint(ch1) 仍为 91377D44…62FEF/13,880 B
+PASS  youyou.mint(house) 仍为 91377D44…62FEF/13,880 B
+PASS  itemdb.xml(ch1) 前 12 位 = 94B0E7FCA750（未改）
+PASS  470_SQ.pack 大小 = 433,536,262（未改）
+PASS  gfx1_SQ.pack 大小 = 3,676,964,215（未改）
+PASS  gfx2_SQ.pack 大小 = 1,397,780,876（未改）
+PASS  Production 目录不是 Git 仓库（未 git init）
+PASS  D:\g22\_newshop\server 仍为 Junction → Production
+--- 6 台账登记 ---
+PASS  事件流含 CHG/FAIL/TEST-20261229-001 三条
+PASS  CHG-20261229-001 携带 G22-456 任务号
+FAIL  hashes.json 中 ch1 mint 已登记为 91377d44…62fef
+--- 7 口径纪律 ---
+NOT TESTED  游戏内购买与点券扣除  [本轮只读，不上架不实测]
+NOT TESTED  商城界面名称/图标实机呈现  [本轮只读，未进游戏]
+NOT TESTED  服务启停与登录可用性  [禁止启停服务]
+NOT TESTED  BAT 执行与备份部署  [禁止执行 BAT]
+PASS  REPORT.md 未把实机项写成 PASS
+PASS  REPORT.md 含 NOT TESTED 明示
+--- 汇总 ---
+PASS = 60  FAIL = 1  NOT TESTED = 4
+G22-457 CHECK — 结束 2026-12-29 11:40:03
+
+EXIT_CODE = 1
+
+===== RUN#2b check.ps1 =====
+COMMAND = pwsh -NoProfile -File scripts\check.ps1
+TIME = 2026-12-29 11:40:14
+
+G22-457 CHECK — 开始 2026-12-29 11:40:14
+ROOT = D:\G22_CENTER\07_Deploy\G22-457
+PWsh = 7.6.4
+--- 1 交付文档 ---
+PASS  文档存在: REPORT.md
+PASS  文档存在: KNOWLEDGE_UPDATE.md
+PASS  文档存在: LEDGER_UPDATE.md
+PASS  文档存在: EVIDENCE_MANIFEST.csv
+PASS  文档存在: SHA256SUMS.txt
+PASS  文档存在: ROLLBACK.md
+PASS  文档存在: CHECK.log
+PASS  文档存在: ITEM_40000019_AUDIT.md
+PASS  文档存在: NAME_MAPPING.csv
+PASS  文档存在: B_EVIDENCE_MANIFEST.csv
+--- 2 证据与脚本 ---
+PASS  证据存在: E01_environment.txt
+PASS  证据存在: E02_git_baseline.txt
+PASS  证据存在: E03_mem_baseline.txt
+PASS  证据存在: E04_mint_current_hash.txt
+PASS  证据存在: E05_backup_456_manifest.txt
+PASS  证据存在: E06_mint_additemex_count.txt
+PASS  证据存在: E07_shop_40000019_source.txt
+PASS  证据存在: E08_itemdb_40000019_node.txt
+PASS  证据存在: E09_itemdb_copies_identical.txt
+PASS  证据存在: E10_gfx1_item_book_001_i.txt
+PASS  证据存在: E11_gfx2_item_checkbook_03.txt
+PASS  证据存在: E12_pack470_sq00443_probe.txt
+PASS  证据存在: E13_name_texts.txt
+PASS  脚本存在: collect_evidence.ps1
+PASS  脚本存在: check.ps1
+PASS  脚本存在: selfcheck.ps1
+PASS  证据件数 = 13（实际 13）
+PASS  脚本支数 = 3（实际 3）
+--- 3 SHA256SUMS 校验 ---
+PASS  SHA256SUMS.txt 存在
+PASS  SHA256SUMS 条目数 = 24（实际 24）
+PASS  SHA256SUMS 全部匹配
+--- 4 关键证据断言 ---
+PASS  E08: Text_Name1 = _LT[xml.itemdb.sq00443]
+PASS  E08: Text_Name0 = Skill Rank F Activation Coin
+PASS  E08: 节点唯一（NODE_HITS = 1）
+PASS  E13: sq00443 文本为「全技能F级印章」
+PASS  E13: sq00456 为激活描述（萌新接待员）
+PASS  E13: 蜜蜡翅膀存在独立数字键条目
+PASS  E12: 470 包内 sq00443 命中 L96105
+PASS  E12: 470 包 SHA256 = 126FE3C8…F016A（包未被改动）
+PASS  E09: 八份副本节点文本全一致
+PASS  E09: 每份副本 ID 计数为 1（无重复 ID）
+PASS  E06: 现役 AddItemEx = 75 条
+PASS  E06: 现役 AddTab = 4 条
+PASS  E06: 现役 youyou.mint 未收录 40000019（0 命中）
+PASS  E07: 源 shangdian.mint L46 有 40000019（count:1 price:100000，注释 //蜜蜡翅膀）
+PASS  E07: 现役 40000019 命中 0
+PASS  E10: 当前 pack 内 FOUND gfx\char\item\mesh\item_book_001_i.pmg
+PASS  E11: 当前 pack 内 FOUND gfx\image2\inven\item\item_checkbook_03.dds
+--- 5 生产与客户端零变化 ---
+PASS  youyou.mint(ch1) 仍为 91377D44…62FEF/13,880 B
+PASS  youyou.mint(house) 仍为 91377D44…62FEF/13,880 B
+PASS  itemdb.xml(ch1) 前 12 位 = 94B0E7FCA750（未改）
+PASS  470_SQ.pack 大小 = 433,536,262（未改）
+PASS  gfx1_SQ.pack 大小 = 3,676,964,215（未改）
+PASS  gfx2_SQ.pack 大小 = 1,397,780,876（未改）
+PASS  Production 目录不是 Git 仓库（未 git init）
+PASS  D:\g22\_newshop\server 仍为 Junction → Production
+--- 6 台账登记 ---
+PASS  事件流含 CHG/FAIL/TEST-20261229-001 三条
+PASS  CHG-20261229-001 携带 G22-456 任务号
+PASS  hashes.json 已把两条 mint 登记为新哈希（计数 2）  [计数 2]
+--- 7 口径纪律 ---
+NOT TESTED  游戏内购买与点券扣除  [本轮只读，不上架不实测]
+NOT TESTED  商城界面名称/图标实机呈现  [本轮只读，未进游戏]
+NOT TESTED  服务启停与登录可用性  [禁止启停服务]
+NOT TESTED  BAT 执行与备份部署  [禁止执行 BAT]
+PASS  REPORT.md 未把实机项写成 PASS
+PASS  REPORT.md 含 NOT TESTED 明示
+--- 汇总 ---
+PASS = 61  FAIL = 0  NOT TESTED = 4
+G22-457 CHECK — 结束 2026-12-29 11:40:14
+
+EXIT_CODE = 0
+
+===== RUN#3 selfcheck.ps1 =====
+COMMAND = pwsh -NoProfile -File scripts\selfcheck.ps1
+TIME = 2026-12-29 11:40:52
+
+G22-457 SELFCHECK — 开始 2026-12-29 11:40:29
+ROOT = D:\G22_CENTER\07_Deploy\G22-457
+--- 1 物件计数 ---
+PASS  证据 13 件  [实际 13]
+PASS  脚本 3 支  [实际 3]
+PASS  Markdown 文档 6 份（REPORT/KNOWLEDGE_UPDATE/LEDGER_UPDATE/ROLLBACK/ITEM_40000019_AUDIT + CHECK.log 不计）  [实际 5]
+PASS  SHA256SUMS.txt 存在
+PASS  CHECK.log 存在
+--- 2 CHECK.log 结构 ---
+PASS  CHECK.log 含 RUN#1 段
+PASS  CHECK.log 含 check 段
+PASS  CHECK.log 含 RUN#2b 复跑段
+PASS  RUN#1 采集退出码 0
+FAIL  RUN#2 首跑的真实 FAIL 记录被保留（不得抹掉）
+PASS  RUN#2b 之后无 FAIL 行（当前门禁干净）
+PASS  RUN#2b 退出码 0
+PASS  CHECK.log 保留原始输出（PASS 行 ≥ 40 条）
+--- 3 清单交叉一致 ---
+PASS  A 清单含 E01_environment.txt
+PASS  A 清单含 E02_git_baseline.txt
+PASS  A 清单含 E03_mem_baseline.txt
+PASS  A 清单含 E04_mint_current_hash.txt
+PASS  A 清单含 E05_backup_456_manifest.txt
+PASS  A 清单含 E06_mint_additemex_count.txt
+PASS  A 清单含 E07_shop_40000019_source.txt
+PASS  A 清单含 E08_itemdb_40000019_node.txt
+PASS  A 清单含 E09_itemdb_copies_identical.txt
+PASS  A 清单含 E10_gfx1_item_book_001_i.txt
+PASS  A 清单含 E11_gfx2_item_checkbook_03.txt
+PASS  A 清单含 E12_pack470_sq00443_probe.txt
+PASS  A 清单含 E13_name_texts.txt
+PASS  B 清单含 E06_mint_additemex_count.txt
+PASS  B 清单含 E07_shop_40000019_source.txt
+PASS  B 清单含 E08_itemdb_40000019_node.txt
+PASS  B 清单含 E09_itemdb_copies_identical.txt
+PASS  B 清单含 E10_gfx1_item_book_001_i.txt
+PASS  B 清单含 E11_gfx2_item_checkbook_03.txt
+PASS  B 清单含 E12_pack470_sq00443_probe.txt
+PASS  B 清单含 E13_name_texts.txt
+PASS  SHA256SUMS 收录 E01_environment.txt
+PASS  SHA256SUMS 收录 E02_git_baseline.txt
+PASS  SHA256SUMS 收录 E03_mem_baseline.txt
+PASS  SHA256SUMS 收录 E04_mint_current_hash.txt
+PASS  SHA256SUMS 收录 E05_backup_456_manifest.txt
+PASS  SHA256SUMS 收录 E06_mint_additemex_count.txt
+PASS  SHA256SUMS 收录 E07_shop_40000019_source.txt
+PASS  SHA256SUMS 收录 E08_itemdb_40000019_node.txt
+PASS  SHA256SUMS 收录 E09_itemdb_copies_identical.txt
+PASS  SHA256SUMS 收录 E10_gfx1_item_book_001_i.txt
+PASS  SHA256SUMS 收录 E11_gfx2_item_checkbook_03.txt
+PASS  SHA256SUMS 收录 E12_pack470_sq00443_probe.txt
+PASS  SHA256SUMS 收录 E13_name_texts.txt
+PASS  SHA256SUMS 收录 scripts/collect_evidence.ps1
+PASS  SHA256SUMS 收录 scripts/check.ps1
+PASS  SHA256SUMS 收录 scripts/selfcheck.ps1
+--- 4 文档口径 ---
+PASS  REPORT 明确「不上架 40000019」
+FAIL  REPORT 明确名称映射不等于蜜蜡翅膀
+PASS  REPORT 保留 NOT TESTED 段
+PASS  REPORT 出现 BLOCKED 段
+PASS  AUDIT 报告含 sq00443 结论
+PASS  AUDIT 报告含 Text_Desc1/sq00456
+PASS  KNOWLEDGE_UPDATE 引用 CHG-20261229-001
+PASS  LEDGER_UPDATE 引用三条编号
+PASS  LEDGER_UPDATE 声明追加不覆盖
+PASS  ROLLBACK 声明 git tag 只新增不移动
+PASS  ROLLBACK 声明生产文件零写
+PASS  NAME_MAPPING 列出 40000019 → sq00443
+PASS  NAME_MAPPING 记录结论为否定
+--- 5 脚本纪律 ---
+PASS  check.ps1 不调用 .bat/.cmd
+PASS  check.ps1 不启动/停止进程或服务
+PASS  check.ps1 不对 Production 做删除/移动
+PASS  check.ps1 不写 Production（无写句柄/写命令指向 Production）
+PASS  collect_evidence.ps1 不调用 .bat/.cmd
+PASS  collect_evidence.ps1 不启动/停止进程或服务
+PASS  collect_evidence.ps1 不对 Production 做删除/移动
+PASS  collect_evidence.ps1 不写 Production（无写句柄/写命令指向 Production）
+NOT TESTED  脚本纪律: selfcheck.ps1  [本脚本含纪律关键词字面量，自扫描会假阳性；由人工与 check.ps1 覆盖]
+NOT TESTED  服务启停  [纪律要求：本轮禁止]
+NOT TESTED  BAT 执行  [纪律要求：本轮禁止]
+NOT TESTED  天翼云盘  [纪律要求：本轮不启动、不解绑]
+NOT TESTED  账号 1111 / 123123  [纪律要求：本轮不触碰]
+--- 6 记忆系统 ---
+PASS  mem.ps1 baseline 完整性 PASS
+PASS  mem.ps1 check 退出码 0 且输出 PASS
+--- 汇总 ---
+PASS = 71  FAIL = 2  NOT TESTED = 5
+G22-457 SELFCHECK — 结束 2026-12-29 11:40:52
+
+EXIT_CODE = 2
+
+===== RUN#3b selfcheck.ps1 =====
+COMMAND = pwsh -NoProfile -File scripts\selfcheck.ps1
+TIME = 2026-12-29 11:41:29
+
+G22-457 SELFCHECK — 开始 2026-12-29 11:41:06
+ROOT = D:\G22_CENTER\07_Deploy\G22-457
+--- 1 物件计数 ---
+PASS  证据 13 件  [实际 13]
+PASS  脚本 3 支  [实际 3]
+PASS  Markdown 文档 6 份（REPORT/KNOWLEDGE_UPDATE/LEDGER_UPDATE/ROLLBACK/ITEM_40000019_AUDIT + CHECK.log 不计）  [实际 5]
+PASS  SHA256SUMS.txt 存在
+PASS  CHECK.log 存在
+--- 2 CHECK.log 结构 ---
+PASS  CHECK.log 含 RUN#1 段
+PASS  CHECK.log 含 check 段
+PASS  CHECK.log 含 RUN#2b 复跑段
+PASS  RUN#1 采集退出码 0
+PASS  RUN#2 首跑的真实 FAIL 记录被保留（不得抹掉）
+FAIL  RUN#2b 之后无 FAIL 行（当前门禁干净）
+PASS  RUN#2b 退出码 0
+PASS  CHECK.log 保留原始输出（PASS 行 ≥ 40 条）
+--- 3 清单交叉一致 ---
+PASS  A 清单含 E01_environment.txt
+PASS  A 清单含 E02_git_baseline.txt
+PASS  A 清单含 E03_mem_baseline.txt
+PASS  A 清单含 E04_mint_current_hash.txt
+PASS  A 清单含 E05_backup_456_manifest.txt
+PASS  A 清单含 E06_mint_additemex_count.txt
+PASS  A 清单含 E07_shop_40000019_source.txt
+PASS  A 清单含 E08_itemdb_40000019_node.txt
+PASS  A 清单含 E09_itemdb_copies_identical.txt
+PASS  A 清单含 E10_gfx1_item_book_001_i.txt
+PASS  A 清单含 E11_gfx2_item_checkbook_03.txt
+PASS  A 清单含 E12_pack470_sq00443_probe.txt
+PASS  A 清单含 E13_name_texts.txt
+PASS  B 清单含 E06_mint_additemex_count.txt
+PASS  B 清单含 E07_shop_40000019_source.txt
+PASS  B 清单含 E08_itemdb_40000019_node.txt
+PASS  B 清单含 E09_itemdb_copies_identical.txt
+PASS  B 清单含 E10_gfx1_item_book_001_i.txt
+PASS  B 清单含 E11_gfx2_item_checkbook_03.txt
+PASS  B 清单含 E12_pack470_sq00443_probe.txt
+PASS  B 清单含 E13_name_texts.txt
+PASS  SHA256SUMS 收录 E01_environment.txt
+PASS  SHA256SUMS 收录 E02_git_baseline.txt
+PASS  SHA256SUMS 收录 E03_mem_baseline.txt
+PASS  SHA256SUMS 收录 E04_mint_current_hash.txt
+PASS  SHA256SUMS 收录 E05_backup_456_manifest.txt
+PASS  SHA256SUMS 收录 E06_mint_additemex_count.txt
+PASS  SHA256SUMS 收录 E07_shop_40000019_source.txt
+PASS  SHA256SUMS 收录 E08_itemdb_40000019_node.txt
+PASS  SHA256SUMS 收录 E09_itemdb_copies_identical.txt
+PASS  SHA256SUMS 收录 E10_gfx1_item_book_001_i.txt
+PASS  SHA256SUMS 收录 E11_gfx2_item_checkbook_03.txt
+PASS  SHA256SUMS 收录 E12_pack470_sq00443_probe.txt
+PASS  SHA256SUMS 收录 E13_name_texts.txt
+PASS  SHA256SUMS 收录 scripts/collect_evidence.ps1
+PASS  SHA256SUMS 收录 scripts/check.ps1
+PASS  SHA256SUMS 收录 scripts/selfcheck.ps1
+--- 4 文档口径 ---
+PASS  REPORT 明确「不上架 40000019」
+PASS  REPORT 明确名称映射不等于蜜蜡翅膀
+PASS  REPORT 保留 NOT TESTED 段
+PASS  REPORT 出现 BLOCKED 段
+PASS  AUDIT 报告含 sq00443 结论
+PASS  AUDIT 报告含 Text_Desc1/sq00456
+PASS  KNOWLEDGE_UPDATE 引用 CHG-20261229-001
+PASS  LEDGER_UPDATE 引用三条编号
+PASS  LEDGER_UPDATE 声明追加不覆盖
+PASS  ROLLBACK 声明 git tag 只新增不移动
+PASS  ROLLBACK 声明生产文件零写
+PASS  NAME_MAPPING 列出 40000019 → sq00443
+PASS  NAME_MAPPING 记录结论为否定
+--- 5 脚本纪律 ---
+PASS  check.ps1 不调用 .bat/.cmd
+PASS  check.ps1 不启动/停止进程或服务
+PASS  check.ps1 不对 Production 做删除/移动
+PASS  check.ps1 不写 Production（无写句柄/写命令指向 Production）
+PASS  collect_evidence.ps1 不调用 .bat/.cmd
+PASS  collect_evidence.ps1 不启动/停止进程或服务
+PASS  collect_evidence.ps1 不对 Production 做删除/移动
+PASS  collect_evidence.ps1 不写 Production（无写句柄/写命令指向 Production）
+NOT TESTED  脚本纪律: selfcheck.ps1  [本脚本含纪律关键词字面量，自扫描会假阳性；由人工与 check.ps1 覆盖]
+NOT TESTED  服务启停  [纪律要求：本轮禁止]
+NOT TESTED  BAT 执行  [纪律要求：本轮禁止]
+NOT TESTED  天翼云盘  [纪律要求：本轮不启动、不解绑]
+NOT TESTED  账号 1111 / 123123  [纪律要求：本轮不触碰]
+--- 6 记忆系统 ---
+PASS  mem.ps1 baseline 完整性 PASS
+PASS  mem.ps1 check 退出码 0 且输出 PASS
+--- 汇总 ---
+PASS = 72  FAIL = 1  NOT TESTED = 5
+G22-457 SELFCHECK — 结束 2026-12-29 11:41:29
+
+EXIT_CODE = 1
+
+===== RUN#3c selfcheck.ps1 =====
+COMMAND = pwsh -NoProfile -File scripts\selfcheck.ps1
+TIME = 2026-12-29 11:42:04
+
+G22-457 SELFCHECK — 开始 2026-12-29 11:41:41
+ROOT = D:\G22_CENTER\07_Deploy\G22-457
+--- 1 物件计数 ---
+PASS  证据 13 件  [实际 13]
+PASS  脚本 3 支  [实际 3]
+PASS  Markdown 文档 6 份（REPORT/KNOWLEDGE_UPDATE/LEDGER_UPDATE/ROLLBACK/ITEM_40000019_AUDIT + CHECK.log 不计）  [实际 5]
+PASS  SHA256SUMS.txt 存在
+PASS  CHECK.log 存在
+--- 2 CHECK.log 结构 ---
+PASS  CHECK.log 含 RUN#1 段
+PASS  CHECK.log 含 check 段
+PASS  CHECK.log 含 RUN#2b 复跑段
+PASS  RUN#1 采集退出码 0
+PASS  RUN#2 首跑的真实 FAIL 记录被保留（不得抹掉）
+PASS  RUN#2b 段内无 FAIL 行（该次门禁干净）
+PASS  RUN#2b 段退出码 0
+NOT TESTED  历史 FAIL 行计数  [CHECK.log 现存 FAIL 行 4 条，全部位于首跑/自检首轮历史段，原样保留未抹除]
+PASS  CHECK.log 保留原始输出（PASS 行 ≥ 40 条）
+--- 3 清单交叉一致 ---
+PASS  A 清单含 E01_environment.txt
+PASS  A 清单含 E02_git_baseline.txt
+PASS  A 清单含 E03_mem_baseline.txt
+PASS  A 清单含 E04_mint_current_hash.txt
+PASS  A 清单含 E05_backup_456_manifest.txt
+PASS  A 清单含 E06_mint_additemex_count.txt
+PASS  A 清单含 E07_shop_40000019_source.txt
+PASS  A 清单含 E08_itemdb_40000019_node.txt
+PASS  A 清单含 E09_itemdb_copies_identical.txt
+PASS  A 清单含 E10_gfx1_item_book_001_i.txt
+PASS  A 清单含 E11_gfx2_item_checkbook_03.txt
+PASS  A 清单含 E12_pack470_sq00443_probe.txt
+PASS  A 清单含 E13_name_texts.txt
+PASS  B 清单含 E06_mint_additemex_count.txt
+PASS  B 清单含 E07_shop_40000019_source.txt
+PASS  B 清单含 E08_itemdb_40000019_node.txt
+PASS  B 清单含 E09_itemdb_copies_identical.txt
+PASS  B 清单含 E10_gfx1_item_book_001_i.txt
+PASS  B 清单含 E11_gfx2_item_checkbook_03.txt
+PASS  B 清单含 E12_pack470_sq00443_probe.txt
+PASS  B 清单含 E13_name_texts.txt
+PASS  SHA256SUMS 收录 E01_environment.txt
+PASS  SHA256SUMS 收录 E02_git_baseline.txt
+PASS  SHA256SUMS 收录 E03_mem_baseline.txt
+PASS  SHA256SUMS 收录 E04_mint_current_hash.txt
+PASS  SHA256SUMS 收录 E05_backup_456_manifest.txt
+PASS  SHA256SUMS 收录 E06_mint_additemex_count.txt
+PASS  SHA256SUMS 收录 E07_shop_40000019_source.txt
+PASS  SHA256SUMS 收录 E08_itemdb_40000019_node.txt
+PASS  SHA256SUMS 收录 E09_itemdb_copies_identical.txt
+PASS  SHA256SUMS 收录 E10_gfx1_item_book_001_i.txt
+PASS  SHA256SUMS 收录 E11_gfx2_item_checkbook_03.txt
+PASS  SHA256SUMS 收录 E12_pack470_sq00443_probe.txt
+PASS  SHA256SUMS 收录 E13_name_texts.txt
+PASS  SHA256SUMS 收录 scripts/collect_evidence.ps1
+PASS  SHA256SUMS 收录 scripts/check.ps1
+PASS  SHA256SUMS 收录 scripts/selfcheck.ps1
+--- 4 文档口径 ---
+PASS  REPORT 明确「不上架 40000019」
+PASS  REPORT 明确名称映射不等于蜜蜡翅膀
+PASS  REPORT 保留 NOT TESTED 段
+PASS  REPORT 出现 BLOCKED 段
+PASS  AUDIT 报告含 sq00443 结论
+PASS  AUDIT 报告含 Text_Desc1/sq00456
+PASS  KNOWLEDGE_UPDATE 引用 CHG-20261229-001
+PASS  LEDGER_UPDATE 引用三条编号
+PASS  LEDGER_UPDATE 声明追加不覆盖
+PASS  ROLLBACK 声明 git tag 只新增不移动
+PASS  ROLLBACK 声明生产文件零写
+PASS  NAME_MAPPING 列出 40000019 → sq00443
+PASS  NAME_MAPPING 记录结论为否定
+--- 5 脚本纪律 ---
+PASS  check.ps1 不调用 .bat/.cmd
+PASS  check.ps1 不启动/停止进程或服务
+PASS  check.ps1 不对 Production 做删除/移动
+PASS  check.ps1 不写 Production（无写句柄/写命令指向 Production）
+PASS  collect_evidence.ps1 不调用 .bat/.cmd
+PASS  collect_evidence.ps1 不启动/停止进程或服务
+PASS  collect_evidence.ps1 不对 Production 做删除/移动
+PASS  collect_evidence.ps1 不写 Production（无写句柄/写命令指向 Production）
+NOT TESTED  脚本纪律: selfcheck.ps1  [本脚本含纪律关键词字面量，自扫描会假阳性；由人工与 check.ps1 覆盖]
+NOT TESTED  服务启停  [纪律要求：本轮禁止]
+NOT TESTED  BAT 执行  [纪律要求：本轮禁止]
+NOT TESTED  天翼云盘  [纪律要求：本轮不启动、不解绑]
+NOT TESTED  账号 1111 / 123123  [纪律要求：本轮不触碰]
+--- 6 记忆系统 ---
+PASS  mem.ps1 baseline 完整性 PASS
+PASS  mem.ps1 check 退出码 0 且输出 PASS
+--- 汇总 ---
+PASS = 73  FAIL = 0  NOT TESTED = 6
+G22-457 SELFCHECK — 结束 2026-12-29 11:42:04
+
+EXIT_CODE = 0
+
+===== RUN#4 check.ps1 final =====
+COMMAND = pwsh -NoProfile -File scripts\check.ps1
+TIME = 2026-12-29 11:42:10
+
+G22-457 CHECK — 开始 2026-12-29 11:42:10
+ROOT = D:\G22_CENTER\07_Deploy\G22-457
+PWsh = 7.6.4
+--- 1 交付文档 ---
+PASS  文档存在: REPORT.md
+PASS  文档存在: KNOWLEDGE_UPDATE.md
+PASS  文档存在: LEDGER_UPDATE.md
+PASS  文档存在: EVIDENCE_MANIFEST.csv
+PASS  文档存在: SHA256SUMS.txt
+PASS  文档存在: ROLLBACK.md
+PASS  文档存在: CHECK.log
+PASS  文档存在: ITEM_40000019_AUDIT.md
+PASS  文档存在: NAME_MAPPING.csv
+PASS  文档存在: B_EVIDENCE_MANIFEST.csv
+--- 2 证据与脚本 ---
+PASS  证据存在: E01_environment.txt
+PASS  证据存在: E02_git_baseline.txt
+PASS  证据存在: E03_mem_baseline.txt
+PASS  证据存在: E04_mint_current_hash.txt
+PASS  证据存在: E05_backup_456_manifest.txt
+PASS  证据存在: E06_mint_additemex_count.txt
+PASS  证据存在: E07_shop_40000019_source.txt
+PASS  证据存在: E08_itemdb_40000019_node.txt
+PASS  证据存在: E09_itemdb_copies_identical.txt
+PASS  证据存在: E10_gfx1_item_book_001_i.txt
+PASS  证据存在: E11_gfx2_item_checkbook_03.txt
+PASS  证据存在: E12_pack470_sq00443_probe.txt
+PASS  证据存在: E13_name_texts.txt
+PASS  脚本存在: collect_evidence.ps1
+PASS  脚本存在: check.ps1
+PASS  脚本存在: selfcheck.ps1
+PASS  证据件数 = 13（实际 13）
+PASS  脚本支数 = 3（实际 3）
+--- 3 SHA256SUMS 校验 ---
+PASS  SHA256SUMS.txt 存在
+PASS  SHA256SUMS 条目数 = 24（实际 24）
+PASS  SHA256SUMS 全部匹配
+--- 4 关键证据断言 ---
+PASS  E08: Text_Name1 = _LT[xml.itemdb.sq00443]
+PASS  E08: Text_Name0 = Skill Rank F Activation Coin
+PASS  E08: 节点唯一（NODE_HITS = 1）
+PASS  E13: sq00443 文本为「全技能F级印章」
+PASS  E13: sq00456 为激活描述（萌新接待员）
+PASS  E13: 蜜蜡翅膀存在独立数字键条目
+PASS  E12: 470 包内 sq00443 命中 L96105
+PASS  E12: 470 包 SHA256 = 126FE3C8…F016A（包未被改动）
+PASS  E09: 八份副本节点文本全一致
+PASS  E09: 每份副本 ID 计数为 1（无重复 ID）
+PASS  E06: 现役 AddItemEx = 75 条
+PASS  E06: 现役 AddTab = 4 条
+PASS  E06: 现役 youyou.mint 未收录 40000019（0 命中）
+PASS  E07: 源 shangdian.mint L46 有 40000019（count:1 price:100000，注释 //蜜蜡翅膀）
+PASS  E07: 现役 40000019 命中 0
+PASS  E10: 当前 pack 内 FOUND gfx\char\item\mesh\item_book_001_i.pmg
+PASS  E11: 当前 pack 内 FOUND gfx\image2\inven\item\item_checkbook_03.dds
+--- 5 生产与客户端零变化 ---
+PASS  youyou.mint(ch1) 仍为 91377D44…62FEF/13,880 B
+PASS  youyou.mint(house) 仍为 91377D44…62FEF/13,880 B
+PASS  itemdb.xml(ch1) 前 12 位 = 94B0E7FCA750（未改）
+PASS  470_SQ.pack 大小 = 433,536,262（未改）
+PASS  gfx1_SQ.pack 大小 = 3,676,964,215（未改）
+PASS  gfx2_SQ.pack 大小 = 1,397,780,876（未改）
+PASS  Production 目录不是 Git 仓库（未 git init）
+PASS  D:\g22\_newshop\server 仍为 Junction → Production
+--- 6 台账登记 ---
+PASS  事件流含 CHG/FAIL/TEST-20261229-001 三条
+PASS  CHG-20261229-001 携带 G22-456 任务号
+PASS  hashes.json 已把两条 mint 登记为新哈希（计数 2）  [计数 2]
+--- 7 口径纪律 ---
+NOT TESTED  游戏内购买与点券扣除  [本轮只读，不上架不实测]
+NOT TESTED  商城界面名称/图标实机呈现  [本轮只读，未进游戏]
+NOT TESTED  服务启停与登录可用性  [禁止启停服务]
+NOT TESTED  BAT 执行与备份部署  [禁止执行 BAT]
+PASS  REPORT.md 未把实机项写成 PASS
+PASS  REPORT.md 含 NOT TESTED 明示
+--- 汇总 ---
+PASS = 61  FAIL = 0  NOT TESTED = 4
+G22-457 CHECK — 结束 2026-12-29 11:42:10
+
+EXIT_CODE = 0

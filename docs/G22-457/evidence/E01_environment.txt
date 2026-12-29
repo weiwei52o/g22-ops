@@ -1,0 +1,24 @@
+# E01 环境与工具（G22-457，只读采集）
+采集时间 = 2026-12-29 11:37:23
+PWshVersion = 7.6.4
+CurrentUser = youyou
+IsAdmin = False
+Machine = DESKTOP-IAI62H7
+EXISTS[D:\G22_CENTER\01_Server\Production] = True
+EXISTS[D:\G22_CENTER\01_Server\Production\GameServer64_ch1] = True
+EXISTS[D:\G22_CENTER\01_Server\Production\GameServer64_house] = True
+EXISTS[D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint] = True
+EXISTS[D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\enternpc\youyou.mint] = True
+EXISTS[D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml] = True
+EXISTS[D:\G22_CENTER\02_Client\Client\data\local\xml\ItemDB.china.txt] = True
+EXISTS[D:\G22_CENTER\02_Client\Client\package\470_SQ.pack] = True
+EXISTS[D:\G22_CENTER\02_Client\Client\package\gfx1_SQ.pack] = True
+EXISTS[D:\G22_CENTER\02_Client\Client\package\gfx2_SQ.pack] = True
+EXISTS[D:\G22_CENTER\03_Project_Memory\_backups\g22_456_20261229_110903] = True
+EXISTS[D:\G22_CENTER\04_Repository\g22-ops] = True
+PYTHON_ON_PATH = True
+SQLITE3_ON_PATH = False
+GIT_EXE_EXISTS = True
+REPO_IS_GIT = True
+PRODUCTION_IS_GIT = False
+ARCH_RULE = 不启停服务、不跑 BAT、不建测试服/隔离服（本轮适用范围见 REPORT.md）

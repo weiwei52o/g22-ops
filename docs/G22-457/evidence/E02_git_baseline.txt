@@ -1,0 +1,9 @@
+# E02 Git 基线（只读）
+REPO = D:\G22_CENTER\04_Repository\g22-ops
+HEAD = eb9754922577186c77aaca60df680ef8585b9f32
+HEAD_SUBJECT = G22-456 收口：CHECK.log 追加三端 SHA 回执（RUN#12）+ 门禁复跑 RUN#13/RUN#14（append-only，历史段字节零改动）
+TAG[g22-456-final] = 37017bff4d290076d4df31e92e7a1c52febb188d
+TAG[g22-456-final-r1] = eb9754922577186c77aaca60df680ef8585b9f32
+TAGS_G22_45X = g22-450-final, g22-452-final, g22-452-final-r1, g22-452-final-r2, g22-452-final-r3, g22-452-final-r3-1, g22-453-final, g22-453-final-r1, g22-453-final-r2, g22-453-final-r3, g22-453-final-r4, g22-453-final-r5, g22-453-final-r6, g22-453-final-r7, g22-454-final, g22-454-final-r1, g22-454-final-r2, g22-455-final, g22-455-final-r1, g22-456-final, g22-456-final-r1
+REMOTES = github	https://github.com/weiwei52o/g22-ops.git (fetch) | github	https://github.com/weiwei52o/g22-ops.git (push) | origin	http://192.168.1.2:3000/wenwen/g22-ops.git (fetch) | origin	http://192.168.1.2:3000/wenwen/g22-ops.git (push)
+STATUS_PORCELAIN = ?? "tools/watch_ch01\347\232\204\345\206\262\347\252\201\346\226\207\344\273\266 2026-12-27 19\357\274\23237\357\274\23214.557948.ps1"

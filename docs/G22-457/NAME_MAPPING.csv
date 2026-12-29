@@ -1,0 +1,3 @@
+item_id,source,text_name0,text_name1_key,name_key_text,text_desc1_key,desc_text,field_mesh,inv_image,active_shop_hits,source_shop_record,id_conflict,verdict
+40000019,"GameServer64_ch1\data\db\itemdb.xml L38179","Skill Rank F Activation Coin","_LT[xml.itemdb.sq00443]","全技能F级印章","_LT[xml.itemdb.sq00456]","交给[萌新接待员]NPC可以激活对应技能等级。","item_book_001_i","item_checkbook_03",0,"shangdian.mint L46: id:40000019 count:1 price:100000 //蜜蜡翅膀（注释误标）","无冲突（八端各1条、节点文本一致）","不成立：名称映射为技能F级印章而非蜜蜡翅膀，不得上架"
+蜜蜡翅膀,"ItemDB.china.txt 文本键（1164 等 24 条样本）","（本轮未定位到 ItemID）","数字键 1164/3945/4348/13290/…","蜜蜡翅膀 / 蜜蜡翅膀(网吧) / 地下城蜜蜡翅膀 等","（未取）","（未取）","（未取）","（未取）",0,"无","无","蜜蜡翅膀与 sq00443 无键空间交集，其 ItemID 需另案授权定位"

@@ -1,0 +1,34 @@
+# E09 八份 itemdb.xml 中 ID=40000019 节点文本一致性（ID 冲突核验）
+FILE = D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 94B0E7FCA750
+FILE = D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 94B0E7FCA750
+FILE = D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 3E0C39F3525A
+FILE = D:\G22_CENTER\01_Server\Production\NpcClient_ch1\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 3E0C39F3525A
+FILE = D:\G22_CENTER\01_Server\Production\NpcClient_house\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 8560211C81E4
+FILE = D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 308502D68A2B
+FILE = D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 3E0C39F3525A
+FILE = D:\G22_CENTER\01_Server\Production\publish\itemdb.xml
+  NODE_COUNT = 1
+  NODE_LEN = 797   NODE_EQUALS_REF = True
+  FILE_SHA256_12 = 8560211C81E4
+REF_LEN = 797

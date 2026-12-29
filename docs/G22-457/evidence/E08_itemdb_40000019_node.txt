@@ -1,0 +1,7 @@
+# E08 itemdb.xml 中 ID=40000019 的完整定义（权威来源）
+FILE = D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml
+SIZE = 44076995
+SHA256 = 94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021
+NODE_HITS = 1
+LINE = 38179
+RAW  = <Mabi_Item ID="40000019" DB_StoreType="1" Category="/item/" Text_Name0="Skill Rank F Activation Coin" Text_Name1="_LT[xml.itemdb.sq00443]" Text_Desc1="_LT[xml.itemdb.sq00456]" Bundle_Type="1" Bundle_Max="10" Price_Buy="1000" Price_Sell="0" Attr_ActionFlag="5" Attr_Type="1001" Attr_Grade="0" File_FieldMesh="item_book_001_i" File_InvImage="item_checkbook_03" Inv_XSize="1" Inv_YSize="1" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Par_UpgradeMax="0" Par_AttackSpeed="2" Par_DownHitCount="2" />

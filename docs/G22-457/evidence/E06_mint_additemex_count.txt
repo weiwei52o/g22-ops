@@ -1,0 +1,13 @@
+# E06 youyou.mint 商品与分类条目计数（G22-456 未改动商品结构之证据）
+FILE = D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint
+TOTAL_LINES = 151
+ADDITEMEX_COUNT = 75
+ADDTAB_COUNT = 4
+ADDITEMEX_LINES = 35,36,37,38,39,40,41,42,43,44,45,48,49,50,51,52,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,112,113,114,115,116
+ADDTAB_LINES = 13,14,15,16
+---- AddTab 原文 ----
+L13: npcshop.AddTab("[0]药水与恢复");
+L14: npcshop.AddTab("[1]便利与材料");
+L15: npcshop.AddTab("[2]内文商城");
+L16: npcshop.AddTab("[3]内文珍品");
+ADDITEMEX_40000019_HITS = 0
