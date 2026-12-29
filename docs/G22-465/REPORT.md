@@ -63,8 +63,9 @@
 |---|---|
 | 仓库 | `D:\G22_CENTER\04_Repository\g22-ops`（远程 `origin` = 内网 Gitea，`github` = GitHub 镜像） |
 | 文档提交 | `552ecf2eb0cbc0b6d716cb5752b4b6920813c45c`（父提交 `d75032125477e870b8e4a60f27bc2749e6c54f4b`） |
-| 日志提交 | `ca50cf4cef8c3b83ea99344dde7a9cdcf280ede5`（logs-only，父提交 = 文档提交） |
-| 三端 main | local = gitea = github = `ca50cf4cef8c3b83ea99344dde7a9cdcf280ede5`（一致） |
+| 后续小提交 | 回执段与清单同步、logs-only 追加（`ca50cf4`、`85827ae` …），均为普通新增提交 |
+| 最终 HEAD | 以 `logs\THREE_END.txt` 与 `logs\SELFCHECK.log` 记录的值为准（本文档不再重复，避免自我引用） |
+| 三端 main | local = gitea = github（以 `logs\THREE_END.txt` 记录的哈希三者相同为准） |
 | tag 总数 | 30（与基线相同，未新建、未移动） |
 | 提交方式 | 普通新增提交；未使用 force / reset / rebase / amend |
 
