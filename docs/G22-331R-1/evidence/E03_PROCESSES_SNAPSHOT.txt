@@ -1,0 +1,4 @@
+# G22-331R-1 process snapshot (read-only observation)
+# taken = 2026-12-29T13:34:23
+GameServer* count = 0
+pwsh count = 2

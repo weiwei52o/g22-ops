@@ -1,0 +1,13 @@
+# G22-331R-1 retired launcher status
+deprecated bat exists = True
+deprecated bat SHA256 = 2B33BFC7C3A421EC71FFFA87506E6E36974ABD93411727CF24741E4566C80E76
+deprecated bat bytes = 176
+production root copy exists = False
+production ch1 copy exists = False
+05_Tools copy exists = False
+--- bat content ---
+@echo off
+chcp 936 >nul
+title G22 - CH01 progress monitor
+echo Opening progress window...
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\g22\_tools\watch_ch01.ps1"

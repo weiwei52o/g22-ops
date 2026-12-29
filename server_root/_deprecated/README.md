@@ -36,11 +36,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "D:\g22\_tools\watch_ch01.ps
 - 它真正有用的场景是**单独双击 `06_主频道_CH1.bat`** 手动起 CH1 时——那时控制台块缓冲、8-10 分钟不出字，容易误判卡死。
 - 218 行不到的采样逻辑，重写成本极低。
 
-### 结论与后续（待批准，本轮不动生产）
+### 结论与后续
 
-**不纳入有效启动入口**。要恢复，需要成对做两件事：
+**不纳入有效启动入口**。要恢复，本来需要成对做两件事：①把 `tools/watch_ch01.ps1` 落位到 `D:\G22_CENTER\05_Tools\Scripts\_tools\watch_ch01.ps1` 并把 `$Log` 改到 `D:\G22_CENTER\01_Server\Production\GameServer64_ch1\Log`；②回填本 bat 到生产根目录。
 
-1. 把 `tools/watch_ch01.ps1` 落位到 `D:\G22_CENTER\05_Tools\Scripts\_tools\watch_ch01.ps1`，并把脚本内 `$Log` 改为 `D:\G22_CENTER\01_Server\Production\GameServer64_ch1\Log`；
-2. 回填 `10_频道进度监视.bat` 到生产根目录，bat 内路径写成新的 `_tools` 位置。
+**2026-12-29 状态更新（G22-331R-1）**：
 
-两件都做之前，这个 bat 留在本目录，不要复制回生产。
+- ①**已完成**。`05_Tools\Scripts\_tools\watch_ch01.ps1` 已落位，与仓库 `tools/watch_ch01.ps1` 逐字节相同（18,783 B，SHA256 `91C9E111AF9D260C3E1E171AEF82694E49D9907F63BC17E995B06D967672AF05`）。脚本内 `$Log` 默认解析为 Production 绝对路径，不再依赖任何旧树 / junction；日志目录缺失时直接 `exit 3` 并打印 `[error]`（不再静默计 0）。
+- ②**不做，且不再做**。本 bat 属退役入口，G22-331R-1 明确不恢复、不新建 BAT。上面"第 3 条断点"描述的是 2,117 B 旧版脚本的行为，现行版本已不成立。
+- 现在要手动监视 CH1 启动进度，直接跑（不经过本 bat）：
+
+```
+pwsh -NoProfile -File "D:\G22_CENTER\05_Tools\Scripts\_tools\watch_ch01.ps1"
+```
+
+本目录这份 bat 保留为历史记录，**不要复制回生产**。

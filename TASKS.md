@@ -26,7 +26,7 @@
 
 | # | 事项 | 说明 |
 | --- | --- | --- |
-| 8 | G22-331 频道监视三件套修复 | `watch_ch01.ps1` 未落位 `05_Tools\Scripts\_tools`、`$Log` 依赖 junction、取进程可能误抓 HOUSE；**三条要一起改**，硬期限＝junction 退役前 |
+| 8 | ~~G22-331 频道监视三件套修复~~ **已完成（G22-331R-1，2026-12-29）** | `watch_ch01.ps1` 已落位 `05_Tools\Scripts\_tools`（与仓库 `tools/watch_ch01.ps1` 同哈希 `91C9E111…`）；`$Log` 改为 Production 绝对路径、缺失即 `exit 3`；HOUSE 显式排除、多候选 `MULTI_MATCH` + `exit 4` 不再猜。详见 `docs/G22-331R-1/` |
 | 9 | 台账补 `Git: <short-hash>` 字段 | G22-326 遗留；需动 `03_Project_Memory`（与仓库无关），建议单独立项 |
 | 10 | 8 个 4 MB `deploy/**/*.xml` 的长期处理 | 现状：历史保留、以后不再入库；彻底瘦身需 `git rm --cached`（需单独批准） |
 | 11 | `deploy/G22-289/apply.log`、`verify.log` 已入库与 `*.log` 规则冲突 | 历史遗留，未移除（G22-342 复核后维持不处理） |
