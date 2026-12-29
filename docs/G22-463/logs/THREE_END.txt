@@ -7,3 +7,15 @@ C1 = b8ef57278563821f27ca2adb14616a1b2652ee7f（内容提交，推送后实测�
   equal  : True  (三处逐字比对一致)
 
 后续 logs-only 提交（CHECK.log/回执/本文件）不改变内容树；其自身一致性见下一段追加。
+
+C2 = 
+d8710ab0bd63a94f8bc6be9e327e1e4416fdf50d
+（logs-only 提交，推送后实测）
+  origin : 
+d8710ab0bd63a94f8bc6be9e327e1e4416fdf50d	refs/heads/main
+  github : 
+d8710ab0bd63a94f8bc6be9e327e1e4416fdf50d	refs/heads/main
+  equal  : 
+True
+
+说明：本文件所在提交为 C3（logs-only），C3 自身三端一致性在推送后由交付回复记录实测值。

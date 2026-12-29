@@ -17,3 +17,7 @@ push #2 GitHub (github = https://github.com/weiwei52o/g22-ops.git)
   local  HEAD            : b8ef57278563821f27ca2adb14616a1b2652ee7f
   origin refs/heads/main : b8ef57278563821f27ca2adb14616a1b2652ee7f	refs/heads/main
   github refs/heads/main : b8ef57278563821f27ca2adb14616a1b2652ee7f	refs/heads/main
+
+push #3/#4 增补（C2 logs-only）
+  b8ef572..d8710ab  main -> main  (origin)
+  b8ef572..d8710ab  main -> main  (github)
