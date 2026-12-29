@@ -1,0 +1,16 @@
+G22-455 执行环境与边界（只读取证）
+生成时间: 2026-12-29 10:07:22 +08:00
+主机: DESKTOP-IAI62H7  用户: youyou
+PowerShell: 7.6.4
+IsInRole(Administrator) = False
+生产根: D:\G22_CENTER\01_Server\Production
+
+[本轮动作边界]
+  未执行任何 .bat；未启动/停止任何服务；未写入生产目录；未改 ACL；未改数据库；
+  未触碰账号 1111 / 123123；未启动天翼云盘；未改 Git 历史、未移动既有 tag。
+
+[服务进程]
+  NO_SERVER_PROCESS（无 GameServer/Coordinator/LoginServer/NpcClient/Auction/XMLDB 进程）
+
+[监听端口 11000/11001/11002/11020/11021/21000/21001/12000/12001]
+  NONE_LISTENING

@@ -1,0 +1,136 @@
+幽幽 NPC 外观与名称键取证
+
+==== _youyou  (NPC.xml L39205)
+   39205: <npc name="_youyou">
+   39206: <base race="10001" age="17" level="1" ap="7" title="" />
+   39207: <scale height="1" fat="1.000000" upper="1.000000" lower="1.000000" />
+   39208: <face id="3970" skincolor="19" eyetype="401" eyecolor="236" mouthtype="187" />
+   39209: <hair id="3022" color="004070A0" />
+   39210: <extra c1="00808080" c2="00808080" c3="00000000" />
+   39211: <pos region="14" x="35323" y="36930" dir="30.0"/>
+   39212: <items>
+   39213: <item id="2200418" pocket="5" x="0" y="0" figure="0" bundle="0" col1="ff000000" col2="ffffffff" col3="ffffffff " />
+   39214: <item id="2400190" pocket="7" x="0" y="0" figure="0" bundle="0" col1="ff000000" col2="ffffffff" col3="ffffffff" />
+   39215: <item id="2120300" pocket="8" x="0" y="0" figure="0" bundle="0" col1="ffffffff" col2="00000000" col3="ffffffff" />
+   39216: </items>
+   39217: </npc>
+   39218: <npc name="_riki_upgrade">
+==== _wushi  (NPC.xml L39192)
+   39192: <npc name="_wushi">
+   39193: <base race="10001" age="17" level="1" ap="7" title="" />
+   39194: <scale height="1" fat="1.000000" upper="1.000000" lower="1.000000" />
+   39195: <face id="3970" skincolor="19" eyetype="401" eyecolor="236" mouthtype="187" />
+   39196: <hair id="3022" color="004070A0" />
+   39197: <extra c1="00808080" c2="00808080" c3="00000000" />
+   39198: <pos region="22" x="38200" y="39600" dir="30.0"/>
+   39199: <items>
+   39200: <item id="2200418" pocket="5" x="0" y="0" figure="0" bundle="0" col1="ff000000" col2="ffffffff" col3="ffffffff " />
+   39201: <item id="2400190" pocket="7" x="0" y="0" figure="0" bundle="0" col1="ff000000" col2="ffffffff" col3="ffffffff" />
+   39202: <item id="2120300" pocket="8" x="0" y="0" figure="0" bundle="0" col1="ffffffff" col2="00000000" col3="ffffffff" />
+   39203: </items>
+   39204: </npc>
+   39205: <npc name="_youyou">
+==== _xinshou  (NPC.xml L39089)
+   39089: <npc name="_xinshou" feature="gfDramaIria">
+   39090: <base race="10002" title="0" />
+   39091: <pos region="1" x="13240" y="38398" dir="0" />
+   39092: <scale height="1.02" fat="1" upper="1" lower="1" />
+   39093: <face id="4900" skincolor="15" eyetype="15" eyecolor="47" mouthtype="0" />
+   39094: <hair id="4021" color="00A64742" />
+   39095: <extra c1="808080" c2="808080" c3="808080" />
+   39096: <items>
+   39097: <item id="15057" pocket="5" x="0" y="0" figure="0" bundle="0" col1="D4D0D6" col2="535556" col3="393839" />
+   39098: <item id="17066" pocket="7" x="0" y="0" figure="0" bundle="0" col1="535556" col2="EEE9ED" col3="EEE9ED" />
+   39099: <item id="18391" pocket="8" x="0" y="0" figure="0" bundle="0" col1="000000" col2="A861AA" col3="74B4FF" />
+   39100: </items>
+   39101: </npc>
+   39102: <npc name="_duanzaoshi1">
+==== _shangdian01  (NPC.xml L39068)
+   39068: <npc name="_shangdian01" localname="타르라크" feature="gfDramaIria">
+   39069: <base race="4569" age="7" level="10" ap="2" />
+   39070: <pos region="22" x="13553" y="38399" dir="3.006073" />
+   39071: <items>
+   39072: <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+   39073: </items>
+   39074: </npc>
+   39075: <npc name="_shangdian02" localname="타르라크" feature="gfDramaIria">
+   39076: <base race="4569" age="7" level="10" ap="2" />
+   39077: <pos region="22" x="38000" y="39600" dir="5.000000" />
+   39078: <items>
+   39079: <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+   39080: </items>
+   39081: </npc>
+==== _shangdian02  (NPC.xml L39075)
+   39075: <npc name="_shangdian02" localname="타르라크" feature="gfDramaIria">
+   39076: <base race="4569" age="7" level="10" ap="2" />
+   39077: <pos region="22" x="38000" y="39600" dir="5.000000" />
+   39078: <items>
+   39079: <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+   39080: </items>
+   39081: </npc>
+   39082: <npc name="_shangdian03" localname="타르라크" feature="gfDramaIria">
+   39083: <base race="4569" age="7" level="10" ap="2" />
+   39084: <pos region="22" x="12586" y="14802" dir="5.000000" />
+   39085: <items>
+   39086: <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+   39087: </items>
+   39088: </npc>
+==== _shangdian03  (NPC.xml L39082)
+   39082: <npc name="_shangdian03" localname="타르라크" feature="gfDramaIria">
+   39083: <base race="4569" age="7" level="10" ap="2" />
+   39084: <pos region="22" x="12586" y="14802" dir="5.000000" />
+   39085: <items>
+   39086: <item id="100020" pocket="10" x="0" y="0" figure="0" bundle="0" col1="808080" col2="808080" col3="808080" />
+   39087: </items>
+   39088: </npc>
+   39089: <npc name="_xinshou" feature="gfDramaIria">
+   39090: <base race="10002" title="0" />
+   39091: <pos region="1" x="13240" y="38398" dir="0" />
+   39092: <scale height="1.02" fat="1" upper="1" lower="1" />
+   39093: <face id="4900" skincolor="15" eyetype="15" eyecolor="47" mouthtype="0" />
+   39094: <hair id="4021" color="00A64742" />
+   39095: <extra c1="808080" c2="808080" c3="808080" />
+
+==== NpcInfo.xml 关键行
+  L3914: <NpcInfo ID="7300" GeneralName="shangdian01" LocalName="_LT[xml.npcinfo.10034]" DisplayNameType="all" Town="Variable" />
+  L3915: <NpcInfo ID="7301" GeneralName="shangdian02" LocalName="_LT[xml.npcinfo.10034]" DisplayNameType="all" Town="Variable" />
+  L3916: <NpcInfo ID="7302" GeneralName="shangdian03" LocalName="_LT[xml.npcinfo.10034]" DisplayNameType="all" Town="Variable" />
+  L3917: <NpcInfo ID="7303" GeneralName="xinshou" LocalName="_LT[xml.npcinfo.469]" DisplayNameType="name_only" Town="Variable" />
+  L3962: <NpcInfo ID="7348" GeneralName="youyou" LocalName="幽幽" DisplayNameType="all" Town="Variable" />
+
+==== Race 10001（_youyou 使用的 race）
+  Race ID="10001"
+  ClassName="HumanFemale"
+  Gender="1"
+  Appearance="0"
+  DefaultMesh="female_underwear_bss"
+  Framework="female_framework"
+  StringID="/pc/human/female/vehicle/"
+  Equipment="true"
+  EquipmentVisible="true"
+
+==== 娜儿（Nao）race 全集
+  ID=1  Nao_Default
+  ID=33  Nao_Summer
+  ID=35  Nao_Kimono
+  ID=41  Nao_Ferghus
+  ID=122  Nao_SuccubusKristell
+  ID=318  Nao_Soccer
+  ID=391  Nao_Hanbok
+
+==== _youyou 三件外观道具（itemdb）
+  2200418  key=xml.itemdb.mainequip2527  name0=Special Casual Techwear Wear for Women
+  2400190  key=xml.itemdb.mainequip2818  name0=Casual Techwear Shoes for Women
+  2120300  key=xml.itemdb.mainequip2493  name0=Casual Techwear Wig for Women
+
+==== 客户端 npcinfo.china.txt（D:\G22_CENTER\02_Client\Client\data\local\xml\npcinfo.china.txt）
+  size=71648  sha256=C9ACBFF1F304DC0BBA4E5319F1F0C0B7682E22CE1A20F2D247D2E5EC9D746D59
+  L467: 469	莱恩
+  L3260: 10033	内文
+  L3261: 10034	娜儿
+  「幽幽」在该表命中数 = 0
+
+==== 名称字面量风险评估
+  7348 的 LocalName 为字面量「幽幽」；引用文档：docs\G22-322B（把 7348 列为“已生效实例”）；
+  同时 docs\G22-322\知识_洛奇pack等长原地补丁与本地化名称表.md §5 记载“字面量中文不会被客户端解析、会回落到该 NPC 默认名（本轮表现为娜儿）”。
+  两种口径冲突 → 实机显示必须以截图判定（本轮 NOT TESTED）。

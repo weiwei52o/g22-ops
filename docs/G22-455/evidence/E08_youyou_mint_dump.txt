@@ -1,0 +1,152 @@
+现役 youyou.mint: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint size=13896  mtime=2026-12-23 21:53:20  sha256=8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2 
+   1: //NPC初始化
+   2: server void OnLogin(character me)
+   3: {
+   4: 	me.Echo("幽幽登录了");
+   5: 
+   6: 	// G22-295B：独立商店，实例名固定 Shop_youyou，不沿用内文的按区域商店名
+   7: 	shop npcshop;
+   8: 	npcshop = me.CreateShop(`Shop_youyou`, true);
+   9: 	if (!npcshop.IsNull())
+  10: 	{
+  11: 		me.Echo("生成幽幽商店成功");
+  12: 
+  13: 		npcshop.AddTab("[0]药水与恢复");
+  14: 		npcshop.AddTab("[1]便利与材料");
+  15: 		npcshop.AddTab("[2]内文商城");
+  16: 		npcshop.AddTab("[3]内文点卷");
+  17: 	}
+  18: 	else
+  19: 	{
+  20: 		me.Echo("生成幽幽商店失败");
+  21: 	}
+  22: 
+  23: 	me.SetPulseInterval(30, 40);
+  24: }
+  25: 
+  26: server void OnPulse(character me)
+  27: {
+  28: 
+  29: }
+  30: 
+  31: // G22-295B：商品独立配置，不引用 shangdian.mint
+  32: server void OnChangeShopDay(character me, shop npcshop)
+  33: {
+  34: 	string  tabname = "[0]药水与恢复";
+  35: 	npcshop.AddItemEx(tabname, `id:51001 count:1 price:1000`);	//生命药水 10 点
+  36: 	npcshop.AddItemEx(tabname, `id:51002 count:1 price:1500`);	//生命药水 30 点
+  37: 	npcshop.AddItemEx(tabname, `id:51003 count:1 price:2000`);	//生命药水 50 点
+  38: 	npcshop.AddItemEx(tabname, `id:51004 count:1 price:3000`);	//生命药水 100 点
+  39: 	npcshop.AddItemEx(tabname, `id:51006 count:1 price:1000`);	//魔法药水 10 点
+  40: 	npcshop.AddItemEx(tabname, `id:51007 count:1 price:1500`);	//魔法药水 30 点
+  41: 	npcshop.AddItemEx(tabname, `id:51011 count:1 price:1000`);	//体力药水 10 点
+  42: 	npcshop.AddItemEx(tabname, `id:51012 count:1 price:1500`);	//体力药水 30 点
+  43: 	npcshop.AddItemEx(tabname, `id:51021 count:1 price:1500`);	//生命魔法药水 10 点
+  44: 	npcshop.AddItemEx(tabname, `id:51170 count:1 price:20000`);	//生命药水 500 点
+  45: 	npcshop.AddItemEx(tabname, `id:63000 count:5 price:5000`);	//凤凰羽毛
+  46: 
+  47: 	tabname = "[1]便利与材料";
+  48: 	npcshop.AddItemEx(tabname, `id:63056 count:1 price:10000`);	//远程铁匠铺修理券
+  49: 	npcshop.AddItemEx(tabname, `id:60005 count:10 price:3000`);	//绷带
+  50: 	npcshop.AddItemEx(tabname, `id:63002 count:100 price:5000`);	//木柴
+  51: 	npcshop.AddItemEx(tabname, `id:60006 count:10 price:2000`);	//粗线团
+  52: 	npcshop.AddItemEx(tabname, `id:52003 count:10 price:1500`);	//铁钉
+  53: 
+  54: 	// ===== 以下为「内文」商店（_shangdian01/02/03）全部商品迁移 =====
+  55: 	tabname = "[2]内文商城";
+  56: 	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  57: 	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+  58: 	npcshop.AddItemEx(tabname, `id:85636 count:1 price:500000`);   //修理保护药水
+  59: 	npcshop.AddItemEx(tabname, `id:63206 count:1 price:1000`);   //修理保护药水
+  60: 	npcshop.AddItemEx(tabname, `id:85871 count:1 price:10000`);   //修理保护药水
+  61: 	npcshop.AddItemEx(tabname, `id:51047 count:1 price:10000`);   //修理保护药水
+  62: 	npcshop.AddItemEx(tabname, `id:85038 count:1 price:5000000`);   //修理保护药水
+  63: 	npcshop.AddItemEx(tabname, `id:91210 count:1 price:100000`);   //修理保护药水
+  64: 	npcshop.AddItemEx(tabname, `id:85632 count:5 price:100000`);   //修理保护药水
+  65: 	npcshop.AddItemEx(tabname, `id:91562 count:1 price:10000`);   //修理保护药水
+  66: 	npcshop.AddItemEx(tabname, `id:63068 count:1 price:10000`);   //修理保护药水
+  67: 	npcshop.AddItemEx(tabname, `id:63024 count:1 price:50000`);   //染色药水
+  68: 	npcshop.AddItemEx(tabname, `id:63069 count:1 price:50000`);   //金属染色药水
+  69: 	npcshop.AddItemEx(tabname, `id:63320 count:1 price:50000`);   //宠物染色药水
+  70: 	npcshop.AddItemEx(tabname, `id:63730 count:1 price:50000`);   //乐器染色药水
+  71: 	npcshop.AddItemEx(tabname, `id:63275 count:1 price:50000`);   //moxing染色药水
+  72: 	npcshop.AddItemEx(tabname, `id:63059 count:1 price:5000`);   //修理保护药水
+  73: 	npcshop.AddItemEx(tabname, `id:85691 count:1 price:10000000`);   //修理保护药水
+  74: 	npcshop.AddItemEx(tabname, `id:92018 count:1 price:10000000`);   //修理保护药水
+  75: 	npcshop.AddItemEx(tabname, `id:85692 count:10 price:5000000`);   //魔法释放保护药水
+  76: 	npcshop.AddItemEx(tabname, `id:85699 count:1 price:1000000`);   //组合卡复活卷 30日
+  77: 	npcshop.AddItemEx(tabname, `id:91469 count:1 price:5000000`);   //黑龙气息 可染冰龙
+  78: 	npcshop.AddItemEx(tabname, `id:85104 count:1 price:5000000`);   //忘却的秘药
+  79: 	npcshop.AddItemEx(tabname, `id:85103 count:1 price:100000`);   //提升装备熟练度的生锈锤子
+  80: 	npcshop.AddItemEx(tabname, `id:85566 count:10 price:100000000`);   //高级鉴定工具
+  81: 	npcshop.AddItemEx(tabname, `id:85567 count:10 price:150000000`);   //格瑞德尼的鉴定工具
+  82: 	npcshop.AddItemEx(tabname, `id:85574 count:1 price:2000000`);   //复原之精灵药水
+  83: 	npcshop.AddItemEx(tabname, `id:85644 count:1 price:100000`);   //角色名/聊天文字颜色变更药水
+  84: 	npcshop.AddItemEx(tabname, `id:63396 count:1 price:100000`);   //角色名/聊天文字颜色变更药水
+  85: 	npcshop.AddItemEx(tabname, `id:63397 count:1 price:1000000`);   //角色名/聊天文字颜色变更药水
+  86: 	npcshop.AddItemEx(tabname, `id:91077 count:5 price:100000`);   //世界频道号角
+  87: 	npcshop.AddItemEx(tabname, `id:85665 count:5 price:1000000`);   //集结号角
+  88: 	npcshop.AddItemEx(tabname, `id:85664 count:1 price:500000`);   //强效精灵武器修复药
+  89: 	npcshop.AddItemEx(tabname, `id:85645 count:1 price:5000000`);   //铁匠改造 复原工具
+  90: 	npcshop.AddItemEx(tabname, `id:85578 count:1 price:1000000`);   //铁匠改造 复原工具
+  91: 	npcshop.AddItemEx(tabname, `id:91412 count:1 price:10000000`);   //铁匠改造 复原工具
+  92: 	npcshop.AddItemEx(tabname, `id:85684 count:10 price:10000000`);   //铁匠改造 复原工具
+  93: 	npcshop.AddItemEx(tabname, `id:85685 count:100 price:10000000`);   //铁匠改造 复原工具
+  94: 	npcshop.AddItemEx(tabname, `id:92019 count:1 price:1000000`);   //铁匠改造 复原工具
+  95: 	npcshop.AddItemEx(tabname, `id:91177 count:1 price:1000000`);   //铁匠改造 复原工具
+  96: 	npcshop.AddItemEx(tabname, `id:85630 count:1 price:1000000`);   //铁匠改造 复原工具
+  97: 	npcshop.AddItemEx(tabname, `id:91074 count:1 price:500000`);   //铁匠改造 复原工具
+  98: 	npcshop.AddItemEx(tabname, `id:86016 count:2 price:5000000`);   //铁匠改造 复原工具
+  99: 	npcshop.AddItemEx(tabname, `id:85993 count:10 price:500000`);   //铁匠改造 复原工具
+ 100: 	npcshop.AddItemEx(tabname, `id:85991 count:10 price:10000`);   //铁匠改造 复原工具
+ 101: 	npcshop.AddItemEx(tabname, `id:85992 count:10 price:10000`);   //铁匠改造 复原工具
+ 102: 	npcshop.AddItemEx(tabname, `id:94144 count:1 price:1000000`);
+ 103: 	npcshop.AddItemEx(tabname, `id:94145 count:1 price:1000000`);
+ 104: 	npcshop.AddItemEx(tabname, `id:52351 count:1 price:4000000`);
+ 105: 	npcshop.AddItemEx(tabname, `id:52352 count:1 price:4000000`);
+ 106: 	npcshop.AddItemEx(tabname, `id:52353 count:1 price:4000000`);
+ 107: 	npcshop.AddItemEx(tabname, `id:52350 count:1 price:10000000`);
+ 108: 	npcshop.AddItemEx(tabname, `id:93338 count:1 price:100000000`);
+ 109: 	npcshop.AddItemEx(tabname, `id:93339 count:1 price:100000000`);
+ 110: 
+ 111: 	tabname = "[3]内文点卷";
+ 112: 	npcshop.AddItemEx(tabname, `id:92392 count:1 price:400000000`);
+ 113: 	npcshop.AddItemEx(tabname, `id:92393 count:1 price:2000000000`);
+ 114: 	npcshop.AddItemEx(tabname, `id:92394 count:1 price:2000000000`);
+ 115: 	npcshop.AddItemEx(tabname, `id:92395 count:1 price:2000000000`);
+ 116: 	npcshop.AddItemEx(tabname, `id:92396 count:1 price:1000000000`);
+ 117: }
+ 118: 
+ 119: server void OnTalk(character me, character player, item giftItem)
+ 120: {
+ 121: 	if (player.IsPet())
+ 122: 	{
+ 123: 		player.EndTalk(me, "");
+ 124: 		return;
+ 125: 	}
+ 126: 
+ 127: 	string _desc = "";
+ 128: 	_desc += "这里是骑士团过往的一段回忆。<br/>";
+ 129: 	_desc += "踏入其中，便能见到留在回忆里的同伴，接受他们留下的历练。<br/>";
+ 130: 	_desc += "也可以看看我备着的一些日常用品。<br/>";
+ 131: 	_desc += "<button title='商店' keyword='@shop' />";
+ 132: 	_desc += "<button title='离开' keyword='@bye' />";
+ 133: 
+ 134: 	player.ShowTalkMessage(me, _desc);
+ 135: 	string _select = player.SelectInTalk();
+ 136: 
+ 137: 	if (_select == `@shop`)
+ 138: 	{
+ 139: 		player.ShowTalkMessage(me, "需要些什么呢？");
+ 140: 		player.OpenNPCShop(me);
+ 141: 		return;
+ 142: 	}
+ 143: 	if (_select == `@bye`)
+ 144: 	{
+ 145: 		player.EndTalk(me, "");
+ 146: 		return;
+ 147: 	}
+ 148: 
+ 149: 	player.EndTalk(me, "");
+ 150: }
+ 151: 

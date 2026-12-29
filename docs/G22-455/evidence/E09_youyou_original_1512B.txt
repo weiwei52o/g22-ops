@@ -1,0 +1,44 @@
+历史备份（改造前原版，含「进入回忆」入口）: D:\G22_CENTER\03_Project_Memory\_backups\20261223_125918\youyou.mint
+size=1512  mtime=2026-12-21 22:25:56  sha256=9E7581490911F8F962A2714B6A1C604F0997C1FD4685D98C1FBCDD404FE58208
+
+   1: //NPC初始化
+   2: server void OnLogin(character me)
+   3: {
+   4: 	me.Echo("幽幽登录了");
+   5: 	me.SetPulseInterval(30, 40);
+   6: }
+   7: server void OnPulse(character me)
+   8: {
+   9: 
+  10: }
+  11: 
+  12: server void OnTalk(character me, character player, item giftItem)
+  13: {
+  14: 	if (player.IsPet())
+  15: 	{
+  16: 		player.EndTalk(me, "");
+  17: 		return;
+  18: 	}
+  19: 
+  20: 	string _desc = "";
+  21: 	_desc += "这里是骑士团过往的一段回忆。<br/>";
+  22: 	_desc += "踏入其中，便能见到留在回忆里的同伴，接受他们留下的历练。<br/>";
+  23: 	_desc += "<button title='进入回忆' keyword='@enter' />";
+  24: 	_desc += "<button title='离开' keyword='@bye' />";
+  25: 
+  26: 	player.ShowTalkMessage(me, _desc);
+  27: 	string _select = player.SelectInTalk();
+  28: 
+  29: 	if (_select == `@enter`)
+  30: 	{
+  31: 		player.Move(4038, 4653, 3599);
+  32: 	}
+  33: 	else if (_select == `@bye`)
+  34: 	{
+  35: 		player.EndTalk(me, "");
+  36: 		return;
+  37: 	}
+  38: 
+  39: 	player.EndTalk(me, "");
+  40: }
+  41: 

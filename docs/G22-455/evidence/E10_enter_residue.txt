@@ -1,0 +1,20 @@
+「进入回忆」入口残留核查
+
+[现役 youyou.mint]
+  @enter 命中 = 0
+  player.Move( 命中 = 0
+  title='进入回忆' 命中 = 0
+  按钮清单（OnTalk 内 title= 取值）:
+    title=商店  <=  _desc += "<button title='商店' keyword='@shop' />";
+    title=离开  <=  _desc += "<button title='离开' keyword='@bye' />";
+
+[历史原版（E09）对照]
+  _desc += "<button title='进入回忆' keyword='@enter' />";
+  if (_select == `@enter`)
+  player.Move(4038, 4653, 3599);
+
+[其它 Zhengzong 脚本中的 @enter（不作为本 NPC 残留，仅登记）]
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\questnpc.mint hits=3
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\dungeonnpc\stakehunter1.mint hits=6
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\dungeonnpc\stakehunter2.mint hits=6
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\witchgate.mint hits=2

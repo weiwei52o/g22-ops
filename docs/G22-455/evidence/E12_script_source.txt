@@ -1,0 +1,27 @@
+幽幽商店实现与 shangdian.mint 来源核查
+
+[shangdian.mint 所有现役副本]
+  D:\G22_CENTER\01_Server\Production\AuctionServer\data\script\Zhengzong\shangdian.mint  size=19140  mtime=2025-08-29 18:47:13  sha256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  AddItemEx_occurrences=63
+  D:\G22_CENTER\01_Server\Production\Coordinator64\data\script\Zhengzong\shangdian.mint  size=19140  mtime=2025-08-29 18:47:13  sha256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  AddItemEx_occurrences=63
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\shangdian.mint  size=19140  mtime=2025-08-29 18:47:13  sha256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  AddItemEx_occurrences=63
+  D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\shangdian.mint  size=19140  mtime=2025-08-29 18:47:13  sha256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  AddItemEx_occurrences=63
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data\script\Zhengzong\shangdian.mint  size=71768  mtime=2024-07-15 22:39:27  sha256=1CFE6EE84A11B85ADBD339FDC2CBECE023194472BFEFBB5CC2924EBFB1680A8D  AddItemEx_occurrences=320
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\script\Zhengzong\shangdian.mint  size=71188  mtime=2024-03-02 02:09:06  sha256=BE8664E44D2C8B951E9932247397D47C19C034FAADBBBC2251FB39C0FFFF528B  AddItemEx_occurrences=317
+
+[youyou.mint 所有副本]
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint  size=13896  mtime=2026-12-23 21:53:20  sha256=8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+  D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\enternpc\youyou.mint  size=13896  mtime=2026-12-23 21:53:20  sha256=8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+
+[NPCScriptLink_KOR.xml 绑定]
+  L3784: <npc name="shangdian01" script="data/script/Zhengzong/shangdian.mint" />
+  L3785: <npc name="shangdian02" script="data/script/Zhengzong/shangdian.mint" />
+  L3786: <npc name="shangdian03" script="data/script/Zhengzong/shangdian.mint" />
+  L3805: <npc name="youyou" script="data/script/Zhengzong/enternpc/youyou.mint" />
+
+[data\db 下是否存在 Shop_youyou / Shop_Test 静态条目（证明商店纯脚本实现）]
+  none（0 命中）
+
+[商店 API 与货币通道（静态）]
+  CreateShop(`Shop_youyou`, true) 于 OnLogin；AddTab ×4；AddItemEx 仅 id/count/price 三参数；OpenNPCShop(me) 于 @shop 分支。
+  无 stock/limit/currency 字段 → 无限库存、无购买次数限制；价格一律按金币 price 结算（「[3]内文点卷」只是 tab 名，不是点券扣款通道）。
+  参考：docs\G22-273（“AddItemEx 仅 3 个参数，货币全部为金币”）。

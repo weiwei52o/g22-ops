@@ -1,0 +1,45 @@
+G22-455 商店脚本静态核对汇总
+生成时间: 2026-12-29 10:04:18
+
+[源脚本 shangdian.mint] D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\shangdian.mint
+  npcshop.AddItemEx 行数 = 62 ; 生效 = 60 ; 注释 = 2
+  tab [0]商城 : 行=57 生效=55
+  tab [1]点卷 : 行=5 生效=5
+  非 npcshop 调用(player.*) = 0 行: 
+
+[现役 youyou.mint] D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint
+  npcshop.AddItemEx 行数 = 75 ; 生效 = 75
+  tab [0]药水与恢复 : 行=11 生效=11
+  tab [1]便利与材料 : 行=5 生效=5
+  tab [2]内文商城 : 行=54 生效=54
+  tab [3]内文点卷 : 行=5 生效=5
+
+[对账状态统计]
+  COMMENTED_BOTH = 2
+  MATCH = 59
+  MISSING_IN_SHOP = 1
+  ONLY_IN_SHOP = 16
+
+[非 MATCH 明细]
+  51001 | 生命药水 10 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1000
+  51002 | 生命药水 30 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1500
+  51003 | 生命药水 50 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@2000
+  51004 | 生命药水 100 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@3000
+  51006 | 魔法药水 10 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1000
+  51007 | 魔法药水 30 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1500
+  51011 | 体力药水 10 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1000
+  51012 | 体力药水 30 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1500
+  51021 | 生命魔法药水 10 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@1500
+  51170 | 生命药水 500 点 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=1x@20000
+  52003 | 铁钉 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[1]便利与材料 shop=10x@1500
+  60005 | 绷带 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[1]便利与材料 shop=10x@3000
+  60006 | 粗线团 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[1]便利与材料 shop=10x@2000
+  63000 | 凤凰羽毛 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[0]药水与恢复 shop=5x@5000
+  63002 | 木柴 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[1]便利与材料 shop=100x@5000
+  63056 | 远程铁匠铺修理券 | ONLY_IN_SHOP | srcTab= src=x@ | shopTab=[1]便利与材料 shop=1x@10000
+  91751 | 白龙召唤卷轴封印纸 | COMMENTED_BOTH | srcTab=[0]商城 src=x@ | shopTab= shop=x@
+  91761 | 黑龙召唤卷轴封印纸 | COMMENTED_BOTH | srcTab=[0]商城 src=x@ | shopTab= shop=x@
+  40000019 | [KEY_OTHER:xml.itemdb.sq00443] | MISSING_IN_SHOP | srcTab=[0]商城 src=1x@100000 | shopTab= shop=x@
+
+[名称解析风险项]
+  40000019 | key=xml.itemdb.sq00443 | name0=Skill Rank F Activation Coin | [KEY_OTHER:xml.itemdb.sq00443]
