@@ -1,1 +1,8 @@
-local  main = fa376cb78b8075dcbd6ead7b721342727dc18f2f gitea origin/main = fa376cb78b8075dcbd6ead7b721342727dc18f2f github github/main = fa376cb78b8075dcbd6ead7b721342727dc18f2f 一致 = True
+# G22-465 三端一致性（核对时点 HEAD = a1ac5dfea02a8d3e12b9093462c309b3208d193a）
+local  main          = a1ac5dfea02a8d3e12b9093462c309b3208d193a
+gitea  origin/main   = a1ac5dfea02a8d3e12b9093462c309b3208d193a
+github github/main   = a1ac5dfea02a8d3e12b9093462c309b3208d193a
+三者相同 = 
+True
+tag 总数 = 30（未新建/未移动）
+说明：此后如仍有 logs-only 提交，提交号会变，但不改变三端 identical 的结论；代码与文档提交不变。
