@@ -1,0 +1,29 @@
+# E03 R-2 integrity re-verified (delivery dir) + files in commit 154e49c  captured=2026-12-29 14:33:03 +08:00
+[delivery] verify D:\G22_CENTER\07_Deploy\G22-331R-2\SHA256SUMS.txt
+result: ok=18 bad=0  ()
+[delivery] key file hashes:
+REPORT.md  12697  49EE6F3CE4114B9063B85234D448120E0BE7520F480FD34064D2C19107E2AE6F
+CHECK.log  3325  BBA5F20734DA0EE884A41148E11A4F163B449A5DEE3A573C20F8CD1B60311507
+EVIDENCE_MANIFEST.csv  1554  C097931306B47B9B4EDB66108A6D9CD96CAD2C60BD550F7BD2807DAC7632F8F1
+SHA256SUMS.txt  1623  9580EA7D6332FFFE26AEC2DF384566D3CC3BDB091BC4F6AE9F7A89AB5A1F7C8E
+scripts\check.ps1  16238  0337C410A32039E26B83B4FCB24A44AE02320EF470F751EB8241758553348601
+scripts\selfcheck.ps1  6088  11532D800EF3F5F7B935C4F8F00B3208243FB1F380C45A709B161BCEDDF4945A
+logs\final_three_end.txt  778  E83CF5F3C282046C1A5255949A1C4C7AAD35BF5B26B9A0730F4D24A977FFBA61
+[repo] git show --stat --format="%H %ci %s" 154e49c (name list)
+154e49cfd21d53c94207857e68f09135dd50eed0 2026-12-29 14:18:29 +0800 G22-331R-2 收口：双检日志(含 run1/run2 失败留档)+CHECK.log+REPORT §4/§6+清单刷新(C-09/C-14/C-15 修正)
+
+A	docs/G22-331R-2/CHECK.log
+M	docs/G22-331R-2/EVIDENCE_MANIFEST.csv
+M	docs/G22-331R-2/REPORT.md
+M	docs/G22-331R-2/SHA256SUMS.txt
+M	docs/G22-331R-2/evidence/E09_NEW_FILES_SHA256.txt
+A	docs/G22-331R-2/logs/final3_check.log
+A	docs/G22-331R-2/logs/final3_selfcheck.log
+A	docs/G22-331R-2/logs/final4_check.log
+A	docs/G22-331R-2/logs/final4_selfcheck.log
+A	docs/G22-331R-2/logs/run1_parsefail_check.log
+A	docs/G22-331R-2/logs/run1_parsefail_selfcheck.log
+A	docs/G22-331R-2/logs/run2_c15fail_check.log
+A	docs/G22-331R-2/logs/run2_c15fail_selfcheck.log
+M	docs/G22-331R-2/scripts/check.ps1
+M	docs/G22-331R-2/scripts/selfcheck.ps1

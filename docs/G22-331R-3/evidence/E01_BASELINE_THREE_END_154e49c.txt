@@ -1,0 +1,20 @@
+# E01 baseline three-end main @154e49c (raw echoes, read-only)  captured=2026-12-29 14:32:44 +08:00
+[local] git rev-parse HEAD
+154e49cfd21d53c94207857e68f09135dd50eed0
+[local] git status --porcelain
+?? "tools/watch_ch01的冲突文件 2026-12-27 19：37：14.557948.ps1"
+[gitea] git ls-remote origin refs/heads/main  (RAW)
+154e49cfd21d53c94207857e68f09135dd50eed0	refs/heads/main
+[github] GET https://api.github.com/repos/weiwei52o/g22-ops/commits/main  (RAW JSON subset: sha, message, date)
+sha=154e49cfd21d53c94207857e68f09135dd50eed0
+G22-331R-2 收口：双检日志(含 run1/run2 失败留档)+CHECK.log+REPORT §4/§6+清单刷新(C-09/C-14/C-15 修正)
+committer.date=12/29/2026 06:18:29
+[gitea] git ls-remote origin refs/tags/g22-331r2-final refs/tags/g22-331r1-final  (RAW)
+60d897b6af15c3127c7b00a39b1993edda015c33	refs/tags/g22-331r1-final
+f68325d2329e6eeb42683fa555c20992c0a64a61	refs/tags/g22-331r1-final^{}
+f68aa106413280d0df66f165e9f0e5c7adc6dbb2	refs/tags/g22-331r2-final
+4ddd9e1660c0031b36756fe2107fdf5f999eea32	refs/tags/g22-331r2-final^{}
+local=154e49cfd21d53c94207857e68f09135dd50eed0
+gitea=154e49cfd21d53c94207857e68f09135dd50eed0
+github=154e49cfd21d53c94207857e68f09135dd50eed0
+三端 main 一致 = YES

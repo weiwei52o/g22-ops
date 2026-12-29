@@ -1,0 +1,30 @@
+# E02 R-2 referenced logs\final_three_end.txt existence check (delivery dir vs repo/GitHub @154e49c)  captured=2026-12-29 14:32:55 +08:00
+[delivery] D:\G22_CENTER\07_Deploy\G22-331R-2\logs\ final_three_end.txt
+exists=True length=778 mtime=2026-12-29 14:19:22 sha256=E83CF5F3C282046C1A5255949A1C4C7AAD35BF5B26B9A0730F4D24A977FFBA61
+--- deliver dir logs listing:
+final_three_end.txt  778  E83CF5F3C282046C1A5255949A1C4C7AAD35BF5B26B9A0730F4D24A977FFBA61
+final3_check.log  2319  55D7E0097AF7C774C5E0BCE74A18824D5320C3558EAE63CFF98DDE6A839EF6F9
+final3_selfcheck.log  1005  D43E512D146D6949F3423204FAFBFF9B8C6DC8B4B0D00E9435B429601D1E3718
+final4_check.log  2319  2CAD4FBA89DD2F6755D7CFF58D9C153A1418A40A22D0272EB5DFA7005C7D847B
+final4_selfcheck.log  1005  B0BBD79806E24A55568D026559B1E435D81B2CF347B84F5EEEA3FB8D93F15C13
+post_check.log  2319  DA93B17498A257236749399CC0165E5733A83F138FCC785431877CFD84006ECF
+post_selfcheck.log  1003  EE64D58188FE5413160C771A85D957553BA4D3F279B44D8EFB821E95B1A9AC98
+run1_parsefail_check.log  494  3803D4508A2D37B147CA264D8C0465F19E4053833DBB321C02BF9E373888E899
+run1_parsefail_selfcheck.log  943  3148C42C21F66B57A3762F61FF5B2D0B99D463A9B5769AB2480EC051782284D3
+run2_c15fail_check.log  2290  2F7DCDB6112200AB6F35934A5830F166C7F63EB8A1FDD5BBD1A505E015627633
+run2_c15fail_selfcheck.log  1004  DEE28BECED13453E39DA50C9AA79BFF470D34DB3E11074E36A5CF7969815477D
+[repo] git ls-tree -r HEAD -- docs/G22-331R-2/logs  (HEAD=154e49c)
+100644 blob 971d994c3a2383081a4c96dfd6f5353fc578b6e0	docs/G22-331R-2/logs/final3_check.log
+100644 blob bc0923f8f239c38b9a240bfce936af448d129047	docs/G22-331R-2/logs/final3_selfcheck.log
+100644 blob 254a8f5dac283504d5cb7969929597582b0d5c14	docs/G22-331R-2/logs/final4_check.log
+100644 blob ce1a9f234c385e19db59f60a80b5f67d2b390c40	docs/G22-331R-2/logs/final4_selfcheck.log
+100644 blob 79a9af6f7f561d49f5173ecebb0df755f00d8fce	docs/G22-331R-2/logs/run1_parsefail_check.log
+100644 blob 431e569102e6d0b95bcc45a02ae655c7aa4b5611	docs/G22-331R-2/logs/run1_parsefail_selfcheck.log
+100644 blob 420228f2b4b9eb4a9f022aedb89a98f90ca411db	docs/G22-331R-2/logs/run2_c15fail_check.log
+100644 blob c9d0be3b91fa35d1bcd78d0f92fba1c4cf023c5b	docs/G22-331R-2/logs/run2_c15fail_selfcheck.log
+[repo] git cat-file -e HEAD:docs/G22-331R-2/logs/final_three_end.txt ; exitcode:
+128  (nonzero = not in HEAD tree)
+[github] GET /repos/weiwei52o/g22-ops/contents/docs/G22-331R-2/logs?ref=154e49c
+names=final3_check.log,final3_selfcheck.log,final4_check.log,final4_selfcheck.log,run1_parsefail_check.log,run1_parsefail_selfcheck.log,run2_c15fail_check.log,run2_c15fail_selfcheck.log
+final_three_end.txt present on GitHub @154e49c = False
+[cone] deliver dir: EXISTS ; repo HEAD(154e49c): ABSENT ; GitHub @154e49c: ABSENT -> 本任务按原字节补齐进仓库（不改字节、不补造历史回显）
