@@ -1,0 +1,9 @@
+measure,count,first_sample
+bare_item_decl,2329,Race191730.mint:83
+continue_kw,54,2004002Queen.mint:204
+break_kw,3107,season1episode0.mint:51
+item_cast_getvalue,554,Dungeon_Minigame_CatchingTail.mint:1498
+object_list_getitemlist,167,20201013_season.mint:889
+endtalk_me,10928,730126_DiceOfDestiny.mint:1961
+server_int_def,282,Dungeon_Minigame_CatchingTail.mint:1345
+null_literal,3164,712000_UCD_AlbanTrainingCenter.mint:24

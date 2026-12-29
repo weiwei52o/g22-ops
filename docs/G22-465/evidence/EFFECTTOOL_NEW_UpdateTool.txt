@@ -1,0 +1,51 @@
+server int UpdateTool(character me, character player, string _data, int _iskorea)
+{
+	// 先把新手册要写入的完整数据算出来，再动原手册：删除后若新建失败，用下面算好的值重建
+	string _damagedata = "0=:0:";
+	string _leftdata,_rigtdata;
+	int _find = _data.Find("|117|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|123|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|124|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|125|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|137|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|153|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	
+	string _usedata = _damagedata + "," + _data;
+	string _mied = GetToolMied(_damagedata, _data, _iskorea);
+	
+	// 显式删除 1 件并核对返回：返回 <1 表示没有删到，直接中止，绝不动第二件手册
+	int _oldremoved = player.RemoveItemCls(30000011, 1);
+	if (_oldremoved < 1)
+	{
+		player.EndTalk(me, "Error");
+		return 0;
+	}
+	
+	item _item = player.AddItemEx("id:30000011", false);
+	if (_item.IsNull())
+	{
+		// 新建失败：删除已释放原手册那块 2x2 原位，用原 SCORE 串重建一本等价手册
+		item _back = player.AddItemEx("id:30000011", false);
+		if (_back.IsNull())
+		{
+			player.EndTalk(me, "手册更新失败，请联系GM");
+			return 0;
+		}
+		_back.SetExtraDesc(_mied);
+		_back.SetString("SCORE", _usedata);
+		player.InventorySynchItem(_back);
+		player.EndTalk(me, "手册更新失败，请重新打开");
+		return 0;
+	}
+	
+	_item.SetExtraDesc(_mied);
+	_item.SetString("SCORE", _usedata);
+	player.InventorySynchItem(_item);
+	return 1;
+}

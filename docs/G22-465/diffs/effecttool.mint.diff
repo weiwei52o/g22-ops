@@ -1,0 +1,88 @@
+warning: in the working copy of 'effecttool_before.lf.mint', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'effecttool_after.lf.mint', LF will be replaced by CRLF the next time Git touches it
+diff --git a/effecttool_before.lf.mint b/effecttool_after.lf.mint
+index b335b77..81b7aa8 100644
+--- a/effecttool_before.lf.mint
++++ b/effecttool_after.lf.mint
+@@ -31,7 +31,27 @@ server void OnTalk(character me, character player, item giftItem)
+ 	
+ 	string _data = _item.GetString("SCORE") + "";
+ 	int _find = _data.Find(",");
+-	if (_find < 0){_item = UpdateTool(me, player, _data, _iskorea);}
++	if (_find < 0)
++	{
++		if (UpdateTool(me, player, _data, _iskorea) < 1){return;}
++		// 更新后重新取一次手册句柄，绝不沿用函数返回值，避免空句柄流入后续特效流程
++		object_list _updlist = player.GetItemList(30000011);
++		int _updsize = _updlist.GetSize();
++		int _picked = 0;
++		int _idx = 0;
++		item _newtool;
++		while (_idx < _updsize)
++		{
++			_newtool = (item)_updlist.GetValue(_idx);
++			_idx++;
++			if (_newtool.IsNull()){continue;}
++			if (!_newtool.IsValid()){continue;}
++			string _sc = _newtool.GetString("SCORE") + "";
++			if (_sc.Find(",") > -1){_picked = 1;break;}
++		}
++		if (_picked < 1){player.EndTalk(me, "Error");return;}
++		_item = _newtool;
++	}
+ 	
+ 	string _desc = "";
+ 	_desc += "　";
+@@ -465,10 +485,9 @@ server string GetWordNick(int _index)
+ 	return 1;
+ }
+ //置换手册
+-server item UpdateTool(character me, character player, string _data, int _iskorea)
++server int UpdateTool(character me, character player, string _data, int _iskorea)
+ {
+-	player.RemoveItemCls(30000011);
+-
++	// 先把新手册要写入的完整数据算出来，再动原手册：删除后若新建失败，用下面算好的值重建
+ 	string _damagedata = "0=:0:";
+ 	string _leftdata,_rigtdata;
+ 	int _find = _data.Find("|117|");
+@@ -485,13 +504,37 @@ server item UpdateTool(character me, character player, string _data, int _iskore
+ 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+ 	
+ 	string _usedata = _damagedata + "," + _data;
++	string _mied = GetToolMied(_damagedata, _data, _iskorea);
++	
++	// 显式删除 1 件并核对返回：返回 <1 表示没有删到，直接中止，绝不动第二件手册
++	int _oldremoved = player.RemoveItemCls(30000011, 1);
++	if (_oldremoved < 1)
++	{
++		player.EndTalk(me, "Error");
++		return 0;
++	}
+ 	
+ 	item _item = player.AddItemEx("id:30000011", false);
+-	string _mied = GetToolMied(_damagedata, _data, _iskorea);
++	if (_item.IsNull())
++	{
++		// 新建失败：删除已释放原手册那块 2x2 原位，用原 SCORE 串重建一本等价手册
++		item _back = player.AddItemEx("id:30000011", false);
++		if (_back.IsNull())
++		{
++			player.EndTalk(me, "手册更新失败，请联系GM");
++			return 0;
++		}
++		_back.SetExtraDesc(_mied);
++		_back.SetString("SCORE", _usedata);
++		player.InventorySynchItem(_back);
++		player.EndTalk(me, "手册更新失败，请重新打开");
++		return 0;
++	}
++	
+ 	_item.SetExtraDesc(_mied);
+ 	_item.SetString("SCORE", _usedata);
+ 	player.InventorySynchItem(_item);
+-	return _item;
++	return 1;
+ }
+ server string GetToolMied(string _damagedata, string _effectdata, int _iskorea)
+ {

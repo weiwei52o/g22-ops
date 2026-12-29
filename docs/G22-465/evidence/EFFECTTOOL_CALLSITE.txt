@@ -1,0 +1,69 @@
+=== 调用点 before (生产 line 34，1 行) ===
+<TAB>if (_find < 0){_item = UpdateTool(me, player, _data, _iskorea);}
+
+=== 调用点 after (候选 line 34-54) ===
+<TAB>if (_find < 0)
+<TAB>{
+<TAB><TAB>if (UpdateTool(me, player, _data, _iskorea) < 1){return;}
+<TAB><TAB>// 更新后重新取一次手册句柄，绝不沿用函数返回值，避免空句柄流入后续特效流程
+<TAB><TAB>object_list _updlist = player.GetItemList(30000011);
+<TAB><TAB>int _updsize = _updlist.GetSize();
+<TAB><TAB>int _picked = 0;
+<TAB><TAB>int _idx = 0;
+<TAB><TAB>item _newtool;
+<TAB><TAB>while (_idx < _updsize)
+<TAB><TAB>{
+<TAB><TAB><TAB>_newtool = (item)_updlist.GetValue(_idx);
+<TAB><TAB><TAB>_idx++;
+<TAB><TAB><TAB>if (_newtool.IsNull()){continue;}
+<TAB><TAB><TAB>if (!_newtool.IsValid()){continue;}
+<TAB><TAB><TAB>string _sc = _newtool.GetString("SCORE") + "";
+<TAB><TAB><TAB>if (_sc.Find(",") > -1){_picked = 1;break;}
+<TAB><TAB>}
+<TAB><TAB>if (_picked < 1){player.EndTalk(me, "Error");return;}
+<TAB><TAB>_item = _newtool;
+<TAB>}
+<TAB>
+<TAB>string _desc = "";
+<TAB>_desc += "　";
+<TAB>_desc += "<button title='特效激活' keyword='@addgo'/>";
+<TAB>_desc += "<button title='武器赋予特效' keyword='@weapon'/>";
+<TAB>_desc += "<button title='未激活特效' keyword='@need'/>";
+<TAB>_desc += "<button title='皮肤激活' keyword='@nums'/>";
+<TAB>_desc += "<button title='设置伤害皮肤' keyword='@setword'/>";
+<TAB>_desc += "<button title='未激活皮肤' keyword='@needword'/>";
+<TAB>_desc += "<button title='特效纹章' keyword='@totem'/>";
+<TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>if (_iskorea > 0)
+<TAB>{
+<TAB><TAB>_desc = "　";
+<TAB><TAB>_desc += "<button title='효과 활성화' keyword='@addgo'/>";
+<TAB><TAB>_desc += "<button title='무기 부여 특효' keyword='@weapon'/>";
+<TAB><TAB>_desc += "<button title='비활성화 보기' keyword='@need'/>";
+<TAB><TAB>_desc += "<button title='문자 활성화' keyword='@nums'/>";
+<TAB><TAB>_desc += "<button title='데미지 문자 설정' keyword='@setword'/>";
+<TAB><TAB>_desc += "<button title='비활성화 문자' keyword='@needword'/>";
+<TAB><TAB>_desc += "<button title='특수 효과 문장' keyword='@totem'/>";
+<TAB><TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>}
+<TAB>int _open = 1;
+<TAB>string _select;
+<TAB>while(_open > 0)
+<TAB>{
+<TAB><TAB>player.ShowTalkMessage(me, _desc);
+<TAB><TAB>_select = player.SelectInTalk();
+<TAB><TAB>if (_select == `@end`){break;}
+<TAB><TAB>
+<TAB><TAB>if (_select == `@addgo`){_open = AddEffect(me, player, _item);}
+<TAB><TAB>if (_select == `@weapon`){_open = WeaponEffect(me, player, _item);}
+<TAB><TAB>if (_select == `@need`){_open = NeedEffect(me, player, _item);}
+<TAB><TAB>if (_select == `@nums`){_open = AddWord(me, player, _item);}
+<TAB><TAB>if (_select == `@setword`){_open = SetupDamageWord(me, player, _item);}
+<TAB><TAB>if (_select == `@needword`){_open = ShowDamageWord(me, player, _item);}
+<TAB><TAB>if (_select == `@totem`){if (AddTotem(me, player, _data) < 1){return;}_open = 0;}
+<TAB>}
+
+=== 说明 ===
+1. UpdateTool 返回类型 item -> int：失败一律返回 0，且在函数内已 EndTalk，调用方直接 return。
+2. 调用方不再使用 UpdateTool 返回值，改从 GetItemList(30000011) 重新取句柄并按 SCORE 含逗号挑出刚更新的那本。
+3. 因此候选件中不存在任何 null 字面量（mint 全库 return null;/x = null; 均为 0 处）。

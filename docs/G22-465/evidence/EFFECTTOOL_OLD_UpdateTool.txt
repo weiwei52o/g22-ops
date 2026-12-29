@@ -1,0 +1,28 @@
+server item UpdateTool(character me, character player, string _data, int _iskorea)
+{
+	player.RemoveItemCls(30000011);
+
+	string _damagedata = "0=:0:";
+	string _leftdata,_rigtdata;
+	int _find = _data.Find("|117|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|123|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|124|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|125|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|137|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|153|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	
+	string _usedata = _damagedata + "," + _data;
+	
+	item _item = player.AddItemEx("id:30000011", false);
+	string _mied = GetToolMied(_damagedata, _data, _iskorea);
+	_item.SetExtraDesc(_mied);
+	_item.SetString("SCORE", _usedata);
+	player.InventorySynchItem(_item);
+	return _item;
+}
