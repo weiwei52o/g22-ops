@@ -1,0 +1,69 @@
+path=D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\itemnpc\effecttool.mint
+size=43816
+mtime=2026-12-24 14:36:22
+sha256=0B19F77CF467F0F001EF974C5E281229AF51DDACD2117C4F5ADED97A1FF75084
+encoding=UTF-8 BOM
+charOffset=17151
+----
+server item UpdateTool(character me, character player, string _data, int _iskorea)
+{
+	player.RemoveItemCls(30000011);
+
+	string _damagedata = "0=:0:";
+	string _leftdata,_rigtdata;
+	int _find = _data.Find("|117|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|123|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|124|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|125|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|137|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|153|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	
+	string _usedata = _damagedata + "," + _data;
+	
+	item _item = player.AddItemEx("id:30000011", false);
+	string _mied = GetToolMied(_damagedata, _data, _is
+---- caller (line34) ----
+
+//////////////////////////////////////////////////////////////////////////////////
+server void OnLogin(character me)
+{
+	me.Echo("");
+	me.SetPulseInterval(30, 40);
+}
+//////////////////////////////////////////////////////////////////////////////////
+server void OnPulse(character me)
+{
+    
+}
+//////////////////////////////////////////////////////////////////////////////////
+server void OnTalk(character me, character player, item giftItem)
+{
+	if (player.IsPet())
+	{
+		player.EndTalk(me, "");
+		return;
+	}
+	
+	if (player.GetItemNoWithClassId(30000011) < 1){player.EndTalk(me, "");return;}
+
+	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+	string _temp1,_temp2;
+	
+	object_list cItemList = player.GetItemList(30000011);
+	int _size = cItemList.GetSize();if (_size < 1){player.EndTalk(me, "Error");return;}
+	item _item = (item)cItemList.GetValue(0);
+	if (!_item.IsValid()){player.EndTalk(me, "Error");return;}
+	
+	string _data = _item.GetString("SCORE") + "";
+	int _find = _data.Find(",");
+	if (_find < 0){_item = UpdateTool(me, player, _data, _iskorea);}
+	
+	string _desc = "";
+	_desc += "　";
+	_desc += "<button title='特效激活' keyword='@ad

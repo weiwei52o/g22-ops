@@ -1,0 +1,11 @@
+# G22-462 DungeonDB referenced-script existence check (ch1)
+# scriptIndexFiles=8424 at 2026-12-29 19:05:57
+DungeonDB.xml|bytes=1391270|mtime=2019-08-23 14:06:21|refs=83|missing=1
+  MISSING|G2_37_Bangor_Bari_gfMainStream2012Part1.mint
+DungeonDB2.xml|bytes=6461304|mtime=2026-12-15 10:35:32|refs=316|missing=0
+DungeonDB3.xml|bytes=284540|mtime=2026-12-19 21:24:34|refs=648|missing=5
+  MISSING|701018_AbbNeaghTest.mint
+  MISSING|701019_SkathaTest.mint
+  MISSING|701020_BelfastTest.mint
+  MISSING|731015_Samhain_ShipBattle.mint
+  MISSING|780320_G21_Nightmare_of_Llywelyn.mint

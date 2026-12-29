@@ -1,0 +1,9 @@
+# G22-462 shutdown/stop evidence probe at 2026-12-29 19:06:48
+portOwner|18085|pid=4|proc=System
+portOwner|15819|pid=4252|proc=GameViewerServer
+dmpCount=1
+  dmp|2026-12-24 00:38:40|99734|GameServer64_ch1\Dump\mabi_cngame.dmp
+appErrorEventsAfter16:00=0
+  noti|NpcClient_ch3\Log\Common\npc00320261229.noti|25094|2026-12-29 18:37:16
+  noti|NpcClient_ch2\Log\Common\npc00220261229.noti|23816|2026-12-29 18:37:13
+  noti|NpcClient_ch3\Log\Common\npc00320261227.noti|118852|2026-12-27 19:27:54

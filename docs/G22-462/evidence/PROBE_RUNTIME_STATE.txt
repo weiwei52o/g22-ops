@@ -1,0 +1,30 @@
+# G22-462 runtime state probe (read-only) at 2026-12-29 19:06:22
+processTotal=200
+serverLikeProcessCount=0
+listenPortsIn11000-21999=2
+  listen|:::18085
+  listen|127.0.0.1:15819
+portCheck|13001|NOLISTEN
+portCheck|21000|NOLISTEN
+portCheck|15001|NOLISTEN
+portCheck|21020|NOLISTEN
+portCheck|11031|NOLISTEN
+portCheck|8002|NOLISTEN
+portCheck|7189|NOLISTEN
+log|CH1.log|NOT_EXISTS
+log|HOUSE.log|NOT_EXISTS
+log|LoginServer.log|NOT_EXISTS
+log|AuctionServer.log|NOT_EXISTS
+log|Coordinator.log|NOT_EXISTS
+logOldCount=13
+  logOld|Auction.log.old|730|12/27/2026 19:28:06
+  logOld|NpcClient_ch3.log.old|1146534|12/27/2026 19:28:05
+  logOld|NpcClient_ch2.log.old|1146449|12/27/2026 19:28:05
+  logOld|NpcClient_ch1.log.old|1147187|12/27/2026 19:28:05
+  logOld|HOUSE.log.old|142675|12/27/2026 19:28:05
+todayTouchedTotal=51
+  recent|2026-12-29 18:44:29|LoginServer64\BLOG\20261229\blog.mabinogi.2026122918
+  recent|2026-12-29 18:37:16|NpcClient_ch3\Log\Common\npc00320261229.noti
+  recent|2026-12-29 18:37:13|NpcClient_ch2\Log\Common\npc00220261229.noti
+  recent|2026-12-29 18:28:21|NpcClient_ch3\Log\Common\npc00320261229.cri
+  recent|2026-12-29 17:48:20|NpcClient_ch2\Log\Common\npc00220261229.cri

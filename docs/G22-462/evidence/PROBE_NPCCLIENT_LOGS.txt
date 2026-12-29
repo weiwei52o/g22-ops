@@ -1,0 +1,4 @@
+# G22-462 NpcClient log probe (12-27 .log.old) at 2026-12-29 19:07:10
+NpcClient_ch1.log.old|bytes=1147187|mtime=2026-12-27 19:28:05|lines~51107|region=0|region22=0|failedToEnter=0|LoginFailed=22838|LoginFailed7=22838
+NpcClient_ch2.log.old|bytes=1146449|mtime=2026-12-27 19:28:05|lines~50952|region=0|region22=0|failedToEnter=0|LoginFailed=22766|LoginFailed7=22765
+NpcClient_ch3.log.old|bytes=1146534|mtime=2026-12-27 19:28:05|lines~51251|region=0|region22=0|failedToEnter=0|LoginFailed=22902|LoginFailed7=22902
