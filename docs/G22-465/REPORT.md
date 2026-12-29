@@ -57,6 +57,18 @@
 
 `REPORT.md`、`R2_TRANSACTION_REVIEW.md`、`EFFECTTOOL_CANDIDATE.md`、`BLOCKED_ITEMS.md`、`CANDIDATE_MANIFEST.csv`、`EVIDENCE_MANIFEST.csv`、`SHA256SUMS.txt`；`candidate\{ch1,house}\effecttool.mint`、`rollback\{ch1,house}\effecttool.mint`、`diffs\effecttool.mint.diff`、`evidence\*`、`tools\*`、`logs\*`。
 
-## 六、边界遵守
+## 六、Git 回执
 
+| 项 | 值 |
+|---|---|
+| 仓库 | `D:\G22_CENTER\04_Repository\g22-ops`（远程 `origin` = 内网 Gitea，`github` = GitHub 镜像） |
+| 文档提交 | `552ecf2eb0cbc0b6d716cb5752b4b6920813c45c`（父提交 `d75032125477e870b8e4a60f27bc2749e6c54f4b`） |
+| 日志提交 | `ca50cf4cef8c3b83ea99344dde7a9cdcf280ede5`（logs-only，父提交 = 文档提交） |
+| 三端 main | local = gitea = github = `ca50cf4cef8c3b83ea99344dde7a9cdcf280ede5`（一致） |
+| tag 总数 | 30（与基线相同，未新建、未移动） |
+| 提交方式 | 普通新增提交；未使用 force / reset / rebase / amend |
+
+仓库副本只收文档、diff、evidence、tools、logs；`.mint` 二进制按 G22-463 惯例不入仓库，字节保真以 `SHA256SUMS.txt` 与 `CANDIDATE_MANIFEST.csv` 为准。
+
+## 七、边界遵守
 未部署、未回滚、未启停或重启服务器、未运行 BAT/CMD、未进游戏、未建测试服/隔离服；未修改生产文件、数据库、配置、商城、NPC、`FieldQuestServer.xml`；未触碰保护账号 `1111`/`123123`；Git 未使用 force/reset/rebase/amend；未删除 G419-05 尾分号；未同步 ItemDropType 或 ItemDB/Auction 三表；正式服停止事件结论保持 UNKNOWN，未扩查。
