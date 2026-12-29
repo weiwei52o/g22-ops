@@ -580,3 +580,14 @@ PASS = 61  FAIL = 0  NOT TESTED = 4
 G22-457 CHECK — 结束 2026-12-29 11:42:10
 
 EXIT_CODE = 0
+
+===== RUN#5 git_push_receipt ====
+time            : 2026-12-29 11:48:31
+local HEAD      : b6133bbdf35e89e26306c2075377989208c5f052  (docs/G22-457 共 26 件入库)
+gitea main      : b6133bbdf35e89e26306c2075377989208c5f052  (ls-remote origin refs/heads/main)
+github main     : b6133bbdf35e89e26306c2075377989208c5f052  (API repos/weiwei52o/g22-ops git/refs/heads/main)
+delivery files  : 26 件入库副本与交付副本逐件 SHA256 一致（0 差异）；logs\\ 3 件（collect_1.log/collect_2.log/run_gate.ps1）为工作日志，未入库
+tag plan        : g22-457-final -> 本段所在提交（tag 在建标签时创建，推送后另核验；不得移动 g22-457* 之外的任何既有 tag）
+forbidden used  : force=0  amend=0  rebase=0  reset--hard=0  tag-move=0
+note            : 本段写入后创建 tag 并推送；推送后的三端一致性以 ls-remote / API 实际返回值核验
+===== END RUN#5 =====
