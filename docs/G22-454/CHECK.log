@@ -108,3 +108,27 @@ SELFCHECK RESULT = PASS
 
 
 POST-LOG REVERIFY: CHECK EXIT_CODE=0 / SELFCHECK EXIT_CODE=0 / TIME=2026-12-29 09:27:00
+
+================================================================
+G22-454 GIT RECEIPT & 独立核验（GitHub API 旁证）
+TIME            = 
+2026-12-29 09:36:10 +08:00
+COMMIT_SUBJECT  = docs(G22-454): 正式服务器 BAT 缺失调查与恢复准备（只读）
+LOCAL_HEAD      = 
+d0f4ae11c53fec46056f52590a75486f7ee6343e
+GITEA_MAIN      = 
+d0f4ae11c53fec46056f52590a75486f7ee6343e
+GITEA_TAG_OBJ   = 
+cb0051994e99a401bc3f02fef4678b335a8ad8fb
+GITHUB_MAIN_API = 
+d0f4ae11c53fec46056f52590a75486f7ee6343e
+GITHUB_TAG_OBJ  = 
+cb0051994e99a401bc3f02fef4678b335a8ad8fb
+GITHUB_TAG_COMMIT_API = 
+d0f4ae11c53fec46056f52590a75486f7ee6343e
+FOUR_WAY_MATCH  = 
+True
+NOTE            = 判定依据为 ls-remote 实取值 + GitHub REST API（commits/main 与 git/ref/tags），不采用 "Everything up-to-date" 作为成功依据。
+PUSH_RECIPE     = -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.112.4（github.com:443 多次 reset 后由该 IP 成功）
+
+边界复核：生产零写入（Production 今日 0 文件改写）、服务零启停（进程 0 / 端口 0）、未执行任何 BAT、未动 ACL/数据库/计划任务、未启动或登录天翼云盘、未触碰 1111 / 123123、未建测试服或隔离实例。
