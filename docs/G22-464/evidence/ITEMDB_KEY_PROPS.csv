@@ -1,0 +1,8 @@
+"id","name","bundle_type","bundle_max","xsize","ysize","category"
+"30000011","Effect Tool","0","0","2","2","/item/usable/script_keep_bundle/not_holyfire/not_given/not_dropable/"
+"40000041","Star Mineral","1","50000","2","2","/item/cailiao/"
+"40000042","Relic","1","50000","1","1","/item/not_holyfire/not_given/cailiao/"
+"40100013","Key for Chests","0","0","2","2","/item/cailiao/"
+"50100950","Box","1","10000","2","2","/usable/script_keep_bundle/no_hotkey/writelog_use/"
+"51070","Wish Memo","1","10","1","1","/usable/readable/event/wish_memo/"
+"60010031","Box","1","10000","2","2","/usable/script_keep_bundle/no_hotkey/writelog_use/"

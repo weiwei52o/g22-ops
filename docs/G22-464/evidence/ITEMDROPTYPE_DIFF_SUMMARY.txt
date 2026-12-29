@@ -1,0 +1,25 @@
+# ItemDropType.xml 三版对照（只读）
+生成时间: 2026-12-29 20:19:23
+
+## 行集与字段
+Coordinator64 : 行数=1216  属性计数=Condition=3 Drop1=1453 Drop1Rate=1454 Drop2=1288 Drop2Rate=1444 Drop3=911 Drop3Rate=1419 Feature=307 Rebalanced=1453 TypeID=1454
+GameServer64  : 行数=1216  属性计数=Condition=3 Drop1=1453 Drop1Rate=1454 Drop2=1288 Drop2Rate=1444 Drop3=911 Drop3Rate=1419 Feature=307 Rebalanced=1453 TypeID=1454
+LoginServer64 : 行数=1216  属性计数=Condition=3 Drop1=1453 Drop1Rate=1454 Drop2=1288 Drop2Rate=1444 Drop3=911 Drop3Rate=1419 Feature=307 Rebalanced=1453 TypeID=1454
+
+仅 Coordinator 有的 TypeID: 0 
+仅 GameServer 有的 TypeID: 0 
+同 TypeID 但属性取值不同: 771 条
+差异属性分布: Drop3=771 Drop3Rate=686
+
+## 差异样本（前 4 个 TypeID）
+TypeID=1
+  Drop3
+    Coordinator: (id:50100950);(id:40013 col1:e8e8e8 col2:e8e8e8 col3:e8e8e8);(id:40014 col1:e8e8e8 col2:e8e8e8 col3:e8e8e8)
+    GameServer : (id:60010031);(id:40013 col1:e8e8e8 col2:e8e8e8 col3:e8e8e8);(id:40014 col1:e8e8e8 col2:e8e8e8 col3:e8e8e8)
+TypeID=2
+  Drop3
+    Coordinator: (id:50100950);(id:46001 col1:202020 col2:e8e8e8 col3:e8e8e8)
+    GameServer : (id:60010031);(id:46001 col1:202020 col2:e8e8e8 col3:e8e8e8)
+
+## 说明
+行集相同、字段集合相同，差异集中在 Drop3/Drop3Rate 等掉落内容与概率取值；本文件仅为字段级对照，不构成同步决定。

@@ -1,0 +1,43 @@
+server item UpdateTool(character me, character player, string _data, int _iskorea)
+{
+	player.RemoveItemCls(30000011);
+
+	string _damagedata = "0=:0:";
+	string _leftdata,_rigtdata;
+	int _find = _data.Find("|117|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|123|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|124|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|125|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|137|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	_find = _data.Find("|153|");
+	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+	
+	string _usedata = _damagedata + "," + _data;
+	
+	item _item = player.AddItemEx("id:30000011", false);
+	string _mied = GetToolMied(_damagedata, _data, _iskorea);
+	_item.SetExtraDesc(_mied);
+	_item.SetString("SCORE", _usedata);
+	player.InventorySynchItem(_item);
+	return _item;
+}
+server string GetToolMied(string _damagedata, string _effectdata, int _iskorea)
+{
+	string _desc = "";
+	
+	meta_array _dmglist = SplitString(_damagedata, ":");
+	int _count1 = _dmglist.GetSize() - 2;
+	meta_array _efflist = SplitString(_effectdata, "|");
+	int _count2 = _efflist.GetSize();
+	int _total = _count1 + _count2;
+	
+	_desc = "<color=5>";
+	if (_total > 200){_desc += "对深渊族追加伤害增加40%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 40%\n";}}
+	else if (_total > 140){_desc += "对深渊族追加伤害增加30%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 30%\n";}}
+	else if (_total > 100){_desc += "对深渊族追加伤害增加20%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 20%\n";}}
+	else

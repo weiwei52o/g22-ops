@@ -1,0 +1,170 @@
+# effecttool.mint UpdateTool 调用面与空间影响（只读）
+生成时间: 2026-12-29 20:22:08
+
+## 1. 全库 30000011 引用分布
+script\dungeon2\comDamage.mint:838: cItemList = _player.GetItemList(30000011);
+script\Puzzle\comDamage.mint:838: cItemList = _player.GetItemList(30000011);
+script\Zhengzong\itemnpc\effecttool.mint:22: if (player.GetItemNoWithClassId(30000011) < 1){player.EndTalk(me, "");return;}
+script\Zhengzong\itemnpc\effecttool.mint:27: object_list cItemList = player.GetItemList(30000011);
+script\Zhengzong\itemnpc\effecttool.mint:470: player.RemoveItemCls(30000011);
+script\Zhengzong\itemnpc\effecttool.mint:489: item _item = player.AddItemEx("id:30000011", false);
+script\Zhengzong\jinjienpc.mint:268: if (player.GetItemNoWithClassId(30000011) < 1)
+script\Zhengzong\jinjienpc.mint:281: if (player.GetItemNoWithClassId(30000011) < 1)
+script\Zhengzong\jinjienpc.mint:342: if (player.GetItemNoWithClassId(30000011) > 0){player.EndTalk(me, "Error");return;}
+script\Zhengzong\jinjienpc.mint:344: item _item = player.AddItemEx("id:30000011", true);
+
+## 2. effecttool.mint 关键行（定义 + 调用点上下文）
+   19: 		return;
+   20: 	}
+   21: 	
+   22: 	if (player.GetItemNoWithClassId(30000011) < 1){player.EndTalk(me, "");return;}
+   23: 
+   24: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+   25: 	string _temp1,_temp2;
+   26: 	
+   27: 	object_list cItemList = player.GetItemList(30000011);
+   28: 	int _size = cItemList.GetSize();if (_size < 1){player.EndTalk(me, "Error");return;}
+   29: 	item _item = (item)cItemList.GetValue(0);
+   30: 	if (!_item.IsValid()){player.EndTalk(me, "Error");return;}
+   31: 	
+   32: 	string _data = _item.GetString("SCORE") + "";
+   33: 	int _find = _data.Find(",");
+   34: 	if (_find < 0){_item = UpdateTool(me, player, _data, _iskorea);}
+   35: 	
+   36: 	string _desc = "";
+   37: 	_desc += "　";
+  110: 	item cItem = player.FindItem(_itemdata.GetQuadWord());
+  111: 	if (cItem.IsNull()){player.EndTalk(me, "Error");return 0;}
+  112: 	
+  113: 	string _tempdata = _item.GetString("SCORE") + "";
+  114: 	meta_array _templist = SplitString(_tempdata, ",");
+  115: 	int _size = _templist.GetSize();
+  116: 	string _damagedata = "";if (_size > 0){_damagedata = (string)_templist.Get(0);}
+  129: 	player.DestroyItem(_itemcheck);
+  130: 	
+  131: 	string _usedata = _damagedata + ToString(_useindex) + ":," + _effectdata;
+  132: 	_item.SetString("SCORE", _usedata);
+  133: 	string _mied = GetToolMied(_damagedata + ToString(_useindex) + ":", _effectdata, _iskorea);
+  134: 	_item.SetExtraDesc(_mied);
+  135: 	player.InventorySynchItem(_item);
+  144: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  145: 	string _temp1,_temp2;
+  146: 	
+  147: 	string _tempdata = _item.GetString("SCORE") + "";
+  148: 	meta_array _templist = SplitString(_tempdata, ",");
+  149: 	int _size = _templist.GetSize();
+  150: 	string _damagedata = "";if (_size > 0){_damagedata = (string)_templist.Get(0);}
+  196: 	}
+  197: 	
+  198: 	string _usedata = _damagedata + _enddata + "," + _effectdata;
+  199: 	_item.SetString("SCORE", _usedata);
+  200: 	string _mied = GetToolMied(_damagedata + _enddata, _effectdata, _iskorea);
+  201: 	_item.SetExtraDesc(_mied);
+  202: 	player.InventorySynchItem(_item);
+  211: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  212: 	string _temp1,_temp2;
+  213: 	
+  214: 	string _tempdata = _item.GetString("SCORE") + "";
+  215: 	meta_array _templist = SplitString(_tempdata, ",");
+  216: 	int _size = _templist.GetSize();
+  217: 	_tempdata = "";if (_size > 0){_tempdata = (string)_templist.Get(0);}
+  274: 	if (_kindid < 0 || _kindid > 20){player.EndTalk(me, "Error");return 0;}
+  275: 
+  276: 	string _usedata = ToString(_kindid) + "=" + _data + "," + _effectdata;
+  277: 	_item.SetString("SCORE", _usedata);
+  278: 	player.InventorySynchItem(_item);
+  279: 	
+  280: 	dungeon2 _dungeon = player.FindDungeon2();
+  293: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  294: 	string _temp1,_temp2;
+  295: 	
+  296: 	string _tempdata = _item.GetString("SCORE") + "";
+  297: 	meta_array _templist = SplitString(_tempdata, ",");
+  298: 	int _size = _templist.GetSize();
+  299: 	_tempdata = "";if (_size > 0){_tempdata = (string)_templist.Get(0);}
+  465: 	return 1;
+  466: }
+  467: //置换手册
+  468: server item UpdateTool(character me, character player, string _data, int _iskorea)
+  469: {
+  470: 	player.RemoveItemCls(30000011);
+  471: 
+  489: 	item _item = player.AddItemEx("id:30000011", false);
+  490: 	string _mied = GetToolMied(_damagedata, _data, _iskorea);
+  491: 	_item.SetExtraDesc(_mied);
+  492: 	_item.SetString("SCORE", _usedata);
+  493: 	player.InventorySynchItem(_item);
+  494: 	return _item;
+  495: }
+  520: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  521: 	string _temp1,_temp2;
+  522: 	
+  523: 	string _tempdata = _item.GetString("SCORE") + "";
+  524: 	meta_array _templist = SplitString(_tempdata, ",");
+  525: 	int _size = _templist.GetSize();
+  526: 	string _data = "";if (_size > 1){_data = (string)_templist.Get(1);}
+  581: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  582: 	string _temp1,_temp2;
+  583: 
+  584: 	string _tempdata = _item.GetString("SCORE") + "";
+  585: 	meta_array _templist = SplitString(_tempdata, ",");
+  586: 	int _size = _templist.GetSize();
+  587: 	string _data = "";if (_size > 1){_data = (string)_templist.Get(1);}
+  742: 	item cItem = player.FindItem(_itemdata.GetQuadWord());
+  743: 	if (cItem.IsNull()){player.EndTalk(me, "Error");return 0;}
+  744: 	
+  745: 	string _tempdata = _item.GetString("SCORE") + "";
+  746: 	meta_array _templist = SplitString(_tempdata, ",");
+  747: 	int _size = _templist.GetSize();
+  748: 	string _damagedata = "";if (_size > 0){_damagedata = (string)_templist.Get(0);}
+  765: 	
+  766: 	string _frt = "";if (_size < 2){_frt = "|";}
+  767: 	string _usedata = _damagedata + "," + _frt + _effectdata + ToString(_useindex) + "|";
+  768: 	_item.SetString("SCORE", _usedata);
+  769: 	string _mied = GetToolMied(_damagedata, _effectdata + ToString(_useindex) + "|", _iskorea);
+  770: 	_item.SetExtraDesc(_mied);
+  771: 	player.InventorySynchItem(_item);
+  780: 	int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  781: 	string _temp1,_temp2;
+  782: 	
+  783: 	string _tempdata = _item.GetString("SCORE") + "";
+  784: 	meta_array _templist = SplitString(_tempdata, ",");
+  785: 	int _size = _templist.GetSize();
+  786: 	string _damagedata = "";if (_size > 0){_damagedata = (string)_templist.Get(0);}
+  837: 	
+  838: 	string _frt = "";if (_size < 1){_frt = "|";}
+  839: 	string _usedata = _damagedata + "," + _frt + _effectdata + _enddata;
+  840: 	_item.SetString("SCORE", _usedata);
+  841: 	string _mied = GetToolMied(_damagedata, _effectdata + _enddata, _iskorea);
+  842: 	_item.SetExtraDesc(_mied);
+  843: 	player.InventorySynchItem(_item);
+
+## 3. UpdateTool 函数原文（server item 段，逐行）
+  468: server item UpdateTool(character me, character player, string _data, int _iskorea)
+  469: {
+  470: 	player.RemoveItemCls(30000011);
+  471: 
+  472: 	string _damagedata = "0=:0:";
+  473: 	string _leftdata,_rigtdata;
+  474: 	int _find = _data.Find("|117|");
+  475: 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+  476: 	_find = _data.Find("|123|");
+  477: 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+  478: 	_find = _data.Find("|124|");
+  479: 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+  480: 	_find = _data.Find("|125|");
+  481: 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+  482: 	_find = _data.Find("|137|");
+  483: 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+  484: 	_find = _data.Find("|153|");
+  485: 	if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+  486: 	
+  487: 	string _usedata = _damagedata + "," + _data;
+  488: 	
+  489: 	item _item = player.AddItemEx("id:30000011", false);
+  490: 	string _mied = GetToolMied(_damagedata, _data, _iskorea);
+  491: 	_item.SetExtraDesc(_mied);
+  492: 	_item.SetString("SCORE", _usedata);
+  493: 	player.InventorySynchItem(_item);
+  494: 	return _item;
+  495: }

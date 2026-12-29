@@ -1,0 +1,132 @@
+diff --git a/R1-463/prop_event.mint b/R2/prop_event.mint
+--- a/R1-463/prop_event.mint
++++ b/R2/prop_event.mint
+@@ -3979,7 +3979,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 			return;
+ 		}
+ 
+-		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
++		// 아이템 삭제：显式数量并按返回值核对实扣数；扣不足则把已扣的签补回，不发放奖励
++		int _removed = me.RemoveItemCls(_itemClassId, 30);
++		if (_removed < 30)
++		{
++			if (_removed > 0){me.AddItemEx("id:"+ToString(_itemClassId)+" count:"+ToString(_removed), false);}
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(1000);
+@@ -4050,13 +4057,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 		}
+ 
+ 		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
++		// 선물 지급：发放失败时按 30 张签原数补回（删签释放的同尺寸空位足以容纳补回）
+ 		item _gift = me.AddItemEx(`id:`+giftId+` count:`+ToString(count)+` rewardview:true`, true);
+ 		if (_gift.IsNull())
+ 		{
++			me.AddItemEx("id:"+ToString(_itemClassId)+" count:30", false);
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+-		me.RemoveItemCls(_itemClassId, 30);
+ 	}
+ 	else if (IsCurrentEvent(`newyear2008japan`) && IsFeatureEnable(`gfAutumnEvent2013`) && GetLocale().LowerCase()==`usa`) //소원나무 쪽지 교환수량 변경(미국)
+ 	{
+@@ -4066,7 +4074,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 			return;
+ 		}
+ 
+-		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
++		// 아이템 삭제：显式数量并按返回值核对实扣数；扣不足则把已扣的签补回，不发放奖励
++		int _removed = me.RemoveItemCls(_itemClassId, 15);
++		if (_removed < 15)
++		{
++			if (_removed > 0){me.AddItemEx("id:"+ToString(_itemClassId)+" count:"+ToString(_removed), false);}
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(1000);
+@@ -4137,13 +4152,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 		}
+ 
+ 		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
++		// 선물 지급：发放失败时按 15 张签原数补回（删签释放的同尺寸空位足以容纳补回）
+ 		item _gift = me.AddItemEx(`id:`+giftId+` count:`+ToString(count)+` rewardview:true`, true);
+ 		if (_gift.IsNull())
+ 		{
++			me.AddItemEx("id:"+ToString(_itemClassId)+" count:15", false);
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+-		me.RemoveItemCls(_itemClassId, 15);
+ 	}
+ 	else if (IsFeatureEnable(`gfAutumnEvent2013`)) //한국 가을 나무 이벤트 피쳐가 켜져있으면 보상 리스트와 쪽지 개수를 다르게 적용
+ 	{
+@@ -4153,7 +4169,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 			return;
+ 		}
+ 
+-		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
++		// 아이템 삭제：显式数量并按返回值核对实扣数；扣不足则把已扣的签补回，不发放奖励
++		int _removed = me.RemoveItemCls(_itemClassId, 30);
++		if (_removed < 30)
++		{
++			if (_removed > 0){me.AddItemEx("id:"+ToString(_itemClassId)+" count:"+ToString(_removed), false);}
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(1000);
+@@ -4224,13 +4247,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 		}
+ 
+ 		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
++		// 선물 지급：发放失败时按 30 张签原数补回（删签释放的同尺寸空位足以容纳补回）
+ 		item _gift = me.AddItemEx(`id:`+giftId+` count:`+ToString(count)+` rewardview:true`, true);
+ 		if (_gift.IsNull())
+ 		{
++			me.AddItemEx("id:"+ToString(_itemClassId)+" count:30", false);
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+-		me.RemoveItemCls(_itemClassId, 30);
+ 	}
+ 	else
+ 	{
+@@ -4240,7 +4264,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 			return;
+ 		}
+ 
+-		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
++		// 아이템 삭제：显式数量并按返回值核对实扣数；扣不足则把已扣的签补回，不发放奖励
++		int _removed = me.RemoveItemCls(_itemClassId, 50);
++		if (_removed < 50)
++		{
++			if (_removed > 0){me.AddItemEx("id:"+ToString(_itemClassId)+" count:"+ToString(_removed), false);}
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(200);
+@@ -4259,13 +4290,14 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 			giftId = 51071;			// 오미쿠지
+ 		}
+ 
+-		item _gift = me.AddItemEx(`id:`+ToString(giftId)+` count:1 rewardview:true`, true);
++		// 선물 지급：发放失败时按 50 张签原数补回
++		item _gift = me.AddItemEx("id:"+ToString(giftId)+" count:1 rewardview:true", true);
+ 		if (_gift.IsNull())
+ 		{
++			me.AddItemEx("id:"+ToString(_itemClassId)+" count:50", false);
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+-		me.RemoveItemCls(_itemClassId, 50);
+ 
+ 		me.ShowCaption(["event.prop_event.300"]);
+ 	}

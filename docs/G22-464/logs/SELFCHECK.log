@@ -1,0 +1,5 @@
+# G22-464 SELFCHECK  2026-12-29 20:26:38  SkipGit=True
+[PASS] G0 交付目录 SHA256SUMS 自洽 :: 异常=无
+[PASS] G0b 仓库副本 9 件齐备 :: 缺失=无
+
+RESULT(SkipGit): PASS=2 FAIL=0

@@ -1,0 +1,73 @@
+diff --git a/R1-463/comReward.mint b/R2/comReward.mint
+--- a/R1-463/comReward.mint
++++ b/R2/comReward.mint
+@@ -1087,18 +1087,25 @@ server void RewardMessage(character _player, int _needcount, int _keyid)
+ {
+ 	int _iskorea = 0;if (_player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+ 	string _temp1,_temp2;
+-	//已存在钥匙
++	//已持有钥匙：显式删除 1 把旧钥匙，再建 1 把带锁钥匙；建失败则按原样补回旧钥匙
+ 	if (_player.GetItemNoWithClassId(_keyid) > 0)
+ 	{
+-		_player.RemoveItemCls(_keyid);
+-		item _newkey = _player.AddItemEx("id:"+ToString(_keyid)+" lock:chest", false);
+-		if (_newkey.IsNull())
++		int _oldremoved = _player.RemoveItemCls(_keyid, 1);
++		if (_oldremoved > 0)
+ 		{
+-			//原钥匙已删除：立即补回不加锁的原钥匙，避免丢道具（补回后若仍失败，行为等同改动前）
+-			_player.AddItemEx("id:"+ToString(_keyid), false);
+-			_temp1 = "背包已满\n无法转换钥匙";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n열쇠를 변환할 수 없습니다";}
+-			_player.ShowCaptionEx(_temp1, "region", 9000, 0);
+-			return;
++			item _newkey = _player.AddItemEx("id:"+ToString(_keyid)+" lock:chest", false);
++			if (_newkey.IsNull())
++			{
++				//删除已释放 2x2 空位，同尺寸补回应可容纳；补回结果单独核对，不再对钥匙做二次删改
++				item _oldback = _player.AddItemEx("id:"+ToString(_keyid), false);
++				_temp1 = "背包已满\n无法转换钥匙";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n열쇠를 변환할 수 없습니다";}
++				if (_oldback.IsNull())
++				{
++					_temp1 = "背包已满\n无法转换钥匙，请联系GM";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n열쇠 변환 실패";}
++				}
++				_player.ShowCaptionEx(_temp1, "region", 9000, 0);
++				return;
++			}
+ 		}
+ 	}
+ 	
+@@ -1109,7 +1116,7 @@ server void RewardMessage(character _player, int _needcount, int _keyid)
+ 		_player.ShowCaptionEx(_temp1, "region", 9000, 0);
+ 		return;
+ 	}
+-	//创建钥匙
++	//先建钥匙：空位不足时在建钥匙阶段失败，不消耗矿石
+ 	item _castkey = _player.AddItemEx("id:"+ToString(_keyid)+" lock:chest", false);
+ 	if (_castkey.IsNull())
+ 	{
+@@ -1117,11 +1124,23 @@ server void RewardMessage(character _player, int _needcount, int _keyid)
+ 		_player.ShowCaptionEx(_temp1, "region", 9000, 0);
+ 		return;
+ 	}
++	//扣矿石：显式数量，并按返回值核对实扣数
+ 	int _removed = _player.RemoveItemCls(40000041, _needcount);
+ 	if (_removed < _needcount)
+ 	{
+-		//材料实扣不足（并发/异常）：回收刚创建的钥匙，保证"不扣材料不给钥匙"
+-		_player.RemoveItemCls(_keyid);
++		//实扣不足：先回收本次新建的 1 把钥匙（释放 2x2 空位），再按差额补回矿石
++		int _keyremoved = _player.RemoveItemCls(_keyid, 1);
++		if (_keyremoved > 0)
++		{
++			int _short = _needcount - _removed;
++			if (_short > 0){item _oreback = _player.AddItemEx("id:40000041 count:"+ToString(_short), false);}
++			_temp1 = "背包已满\n铸造失败，材料已退回";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n주조 실패, 재료 반환";}
++			_player.ShowCaptionEx(_temp1, "region", 9000, 0);
++			return;
++		}
++		//钥匙回收失败：保留已扣材料对应的钥匙，不再补矿，避免"既给钥匙又退矿"
++		_temp1 = "背包已满\n铸造异常，请重试";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n주조 오류";}
++		_player.ShowCaptionEx(_temp1, "region", 9000, 0);
+ 		return;
+ 	}
+ 	_temp1 = "已消耗";if (_iskorea > 0){_temp1 = "소모됨";}

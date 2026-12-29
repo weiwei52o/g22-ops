@@ -1,0 +1,120 @@
+# RemoveItemCls 语义与相关 API 证据（只读扫描）
+生成时间: 2026-12-29 20:25:00
+扫描范围: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data 下 *.mint（递归）
+
+## 1. 调用形态统计
+mint 文件数 = 8608
+RemoveItemCls 单参调用 = 2900
+RemoveItemCls 双参调用 = 1998
+双参且接收/判断返回值（赋值或 if 条件）= 353
+item.IsNull() 调用 = 5754
+item.IsValid() 调用 = 3293
+
+## 2. 单参调用的官方注释（说明作者意图为“全部删除”，但不等于证明运行时语义）
+701009_CastleEp1Alchemist.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+701010_CastleEp2Ghost.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+701011_CastleEp3Fomor.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+701012_CastlePuzzleCollect.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+701013_CastleTutorial.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+701017_CastleEp4Spider.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730000_TutorialShadowTest.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730006_NewbieDungeon_Lv3_1.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730007_NewbieDungeon_Lv3_2.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730008_NewbieDungeon_Lv3_3.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730009_NewbieDungeon_Lv3_4.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730010_NewbieDungeon_Lv3_5.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730011_NewbieDungeon_Lv4_1.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730102_EventCastleSpider.mint :: cChar.RemoveItemCls(70169); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+730103_EventClaimhSolas.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+780422_G22_Castling.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거
+792003_MedalOfAlchemist.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+793014_Nuadha_Final.mint :: cChar.RemoveItemCls(75444); // 스톤헨지의 조각은 이제 필요없으니 모두 제거
+794020_FindFirstPolio.mint :: cChar.RemoveItemCls(70028); // 전에 받은 보물상자 열쇠를 모두 제거한다.
+item76493.mint :: player.RemoveItemCls(76494); // 두근 두근 기다림의 코인 모두 삭제
+item76493.mint :: player.RemoveItemCls(76494); // 두근 두근 기다림의 코인 모두 삭제
+game_event.mint :: me.RemoveItemCls(76020); //남아있는 입장권을 모두 삭제하고
+portal_condition.mint :: _me.RemoveItemCls(75222); // 들고 있는 드래곤의 표식 아이템을 모두 없애주자.
+aeira.mint :: player.RemoveItemCls(52044); //플레타의 비밀상점 이용권을 모두 제거함
+vena.mint :: player.RemoveItemCls(40102); // 연습용 숏 보우를 모두 삭제한다.
+pierrick.mint :: player.RemoveItemCls(40273); // 바이올렛 모두 삭제해주기
+pierrick.mint :: player.RemoveItemCls(40272); // 바이올렛 모두 삭제해주기
+spring_2018_hydie.mint :: player.RemoveItemCls(73289); //쪽지 현재 가진 수량 모두 제거
+spring_2018_hydie.mint :: player.RemoveItemCls(73289); //쪽지 현재 가진 수량 모두 제거
+spring_2018_hydie.mint :: player.RemoveItemCls(73289); //쪽지 현재 가진 수량 모두 제거
+
+## 3. 双参返回实扣数的样本（前 25 条）
+20201013_season.mint :: if (hascount > 0){_player.RemoveItemCls(701002, hascount);}
+730108_EventCastle.mint :: if (me.RemoveItemCls(chestkey, 1) == 1)
+730117_AgainEventCastle.mint :: if (me.RemoveItemCls(chestkey, 1) == 1)
+730118_HalloweenEvent2013.mint :: if (_me.RemoveItemCls(keyId, 1) != 1)
+780502_G22_LostRuins.mint :: if (me.RemoveItemCls(_chestkey, 1) == 1)
+781500_BridgeOfAvalon.mint :: if (_player.RemoveItemCls(passNum, 1) == 1)
+781501_BurnTheBridges.mint :: if (_player.RemoveItemCls(passNum, 1) == 1)
+781502_KnightsOfTheRound.mint :: if (_player.RemoveItemCls(passNum, 1) == 1)
+781503_GateKeeper.mint :: if (_player.RemoveItemCls(passNum, 1) == 1)
+781504_Counterattack.mint :: if (_player.RemoveItemCls(passNum, 1) == 1)
+781505_SiegeWeapon.mint :: if (_player.RemoveItemCls(passNum, 1) == 1)
+item73211.mint :: if (player.RemoveItemCls(50118, 1) > 0)
+item91534.mint :: if(player.RemoveItemCls(75510,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75509,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75508,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75507,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75506,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75505,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75504,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75503,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75502,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75510,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75509,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75508,1) == 1)
+item91534.mint :: if(player.RemoveItemCls(75507,1) == 1)
+
+## 4. 二进制签名（count 为必需形参，脚本侧缺省值无法静态证明）
+SkillD64.dll :: ?stdapi_RemoveItemCls@core@@YAKPEAVICharacter@1@KK_N1AEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+SkillD64.dll :: RemoveItemCls 出现次数=1
+StandardD64.dll :: ?stdapi_RemoveItemCls@ICommonAPI@core@@UEBAKPEAVICharacter@2@KK_N1AEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+StandardD64.dll :: ?stdapi_RemoveItemCls@core@@YAKPEAVICharacter@1@KK_N1AEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+StandardD64.dll :: RemoveItemCls 出现次数=3
+
+## 5. 是否存在按实例删除/按实例计数的 API
+RemoveItem(/DeleteItem/SetItemCount/GetItemCount/GetItemID/GetInstanceID 合计命中 = 0（0 表示库内无实例级删除、无数量设置 API）
+
+## 6. ItemDropType / CItemDropMgr 使用面（静态）
+===== GameServer64_ch1
+  GameServer(x64).exe  ItemDropMgr=0 ItemDropType=0 GameSystemD64=2  bytes=1667584
+  GameSystemD64.dll  ItemDropMgr=9 ItemDropType=0 GameSystemD64=2  bytes=23561216
+  StandardD64.dll  ItemDropMgr=34 ItemDropType=0 GameSystemD64=0  bytes=21319168
+  -- 目录内 GameSystemD64.dll 存在 = True
+===== Coordinator64
+  StandardD64.dll  ItemDropMgr=34 ItemDropType=0 GameSystemD64=0  bytes=21319168
+  -- 目录内 GameSystemD64.dll 存在 = False
+===== AuctionServer
+  StandardD64.dll  ItemDropMgr=34 ItemDropType=0 GameSystemD64=0  bytes=21319168
+  -- 目录内 GameSystemD64.dll 存在 = False
+===== LoginServer64
+  StandardD64.dll  ItemDropMgr=34 ItemDropType=0 GameSystemD64=0  bytes=21319168
+  -- 目录内 GameSystemD64.dll 存在 = False
+
+CItemDropMgr 符号样本（StandardD64.dll，定义方）:
+  ??0?$TSingleton@VCItemDropMgr@core@@@esl@@QEAA@AEBV01@@Z
+  ??0?$TSingleton@VCItemDropMgr@core@@@esl@@QEAA@XZ
+  ??0CItemDropMgr@core@@QEAA@AEBV01@@Z
+  ??0CItemDropMgr@core@@QEAA@XZ
+  ??1?$TSingleton@VCItemDropMgr@core@@@esl@@UEAA@XZ
+  ??1CItemDropMgr@core@@UEAA@XZ
+  ??4?$TSingleton@VCItemDropMgr@core@@@esl@@QEAAAEAV01@AEBV01@@Z
+  ??4CItemDropMgr@core@@QEAAAEAV01@AEBV01@@Z
+GameSystemD64.dll（GameServer 侧唯一使用者）符号样本:
+  ?J?StartUp@CItemDropMgr@core@@QEAA_NAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@_N@Z
+  ?s_pInstanceBlock@?$TSingleton@VCItemDropMgr@core@@@esl@@0PEAEEA
+  ?ResetItemRandom@CItemDropMgr@core@@QEAAXXZ
+  ?RemoveGroupRateFactor@CItemDropMgr@core@@QEAAXXZ
+  ?>?ModifyItemRandom@CItemDropMgr@core@@QEAAXKAEBV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@@Z
+  ?F?SetGroupRateFactor@CItemDropMgr@core@@QEAAXMMM@Z
+  ?.?GetRandomDropItem@CItemDropMgr@core@@QEAA?AV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@KM@Z
+  ?.?GetRandomDropItem@CItemDropMgr@core@@QEAA?AV?$CStringT@_WVunicode_string_trait@esl@@Vunicode_string_implement@2@@esl@@_KKM@Z
+
+## 7. 结论口径
+- 双参 RemoveItemCls(classId, count) 返回实扣数，在 353 处（宽松口径，含赋值与 if 条件）官方脚本中被用作条件判断，可作前置/后置核对依据。
+- 单参 RemoveItemCls(classId) 的删除数量（1 件 / 全部）无法由数据与静态二进制证明；官方注释中出现“모두 제거한다”（全部移除）用法，但注释不能代替语义。
+- 因此本次修订候选一律改用双参显式数量，彻底不依赖单参语义。
