@@ -1,0 +1,1 @@
+05b_商城_Redis_CashShop.bat:25: echo Window can be closed. To stop, run 09_StopAll.bat

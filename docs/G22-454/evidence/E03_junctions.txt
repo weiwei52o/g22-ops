@@ -1,0 +1,8 @@
+NpcClient_ch3\BlackCipher	->	D:\g22\_newshop\server\NpcClient_ch1\BlackCipher
+NpcClient_ch3\ChinaIA	->	D:\g22\_newshop\server\NpcClient_ch1\ChinaIA
+NpcClient_ch3\package	->	D:\g22\_newshop\server\NpcClient_ch1\package
+NpcClient_ch3\System	->	D:\g22\_newshop\server\NpcClient_ch1\System
+wwwroot\web\img	->	D:\g22\_newshop\server\wwwroot\web\book\img
+wwwroot\web\Launcher	->	D:\g22\_newshop\server\_master\Launcher
+wwwroot\web\updates	->	D:\g22\_newshop\server\_master\updates
+wwwroot\web\book\china	->	D:\g22\_newshop\server\wwwroot\web\china

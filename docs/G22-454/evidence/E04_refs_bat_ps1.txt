@@ -1,0 +1,9 @@
+_bind_affinity.ps1	双击 99_绑定CPU核心.bat
+_start_all.ps1	_bind_affinity.ps1
+_start_all.ps1	_start_login.ps1
+_start_all.ps1	或 powershell -File _start_all.ps1
+_start_all.ps1	双击 00_一键启动全部.bat
+00_一键启动全部.bat	D:\G22_CENTER\01_Server\Production\_start_all.ps1
+05b_商城_Redis_CashShop.bat	run 09_StopAll.bat
+91_频道诊断_带控制台日志.bat	dp093_diag_inner.bat
+99_绑定CPU核心.bat	D:\G22_CENTER\01_Server\Production\_bind_affinity.ps1

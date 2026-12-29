@@ -1,0 +1,691 @@
+===== _bind_affinity.ps1 (6321 B) =====
+param(
+    [int]$WaitSeconds = 180,
+    [int]$Port = 11022
+)
+
+# G22 服务端 CPU 核心绑定（6 核：0-5）
+# 用法：服务端全部启动完成后，双击 99_绑定CPU核心.bat，或直接运行本脚本
+# 2026-12-07 CHG-20261207-009：
+#   1) 先等 NPC 连上 11022 再绑，避免 _start_all 启动 8 秒后 NPC 还没连上就全部跳过；
+#   2) NPC 按所在目录（NpcClient_ch1/ch2/ch3）分核，不再按 PID 顺序，重启后也稳定。
+# 2026-12-07 CHG-20261207-010：
+#   改为“边连边绑”：每个 NPC 一旦连上 11022 就立即绑核，不再等三个全齐才一起绑；
+#   某个 NPC 起不来时，已连上的不会被拖到 180 秒后才绑。默认超时仍为 180 秒。
+$ErrorActionPreference = 'SilentlyContinue'
+$out = @()
+$bound = @{}
+$fallbackIndex = 0
+
+# 核0 (0x1)：5 个轻量辅助服
+foreach ($n in 'XMLDB','Authenticator_Console','MabiMessengerServer','Coordinator','LoginServer2') {
+    foreach ($p in Get-Process -Name $n) {
+        try { $p.ProcessorAffinity = [IntPtr]1; $out += "$n [$($p.Id)] -> 核0 (0x1)" } catch { $out += "$n [$($p.Id)] 失败" }
+    }
+}
+
+# GameServer：按监听端口区分，主线监听 21020/11022，房服监听 11031/11033
+foreach ($p in Get-Process -Name 'GameServer(x64)') {
+    $ports = (Get-NetTCPConnection -OwningProcess $p.Id -State Listen | Select-Object -ExpandProperty LocalPort) -join ','
+    if ($ports -match '21020|11022') {
+        try { $p.ProcessorAffinity = [IntPtr]::new([int64]0x18); $out += "GameServer主线 [$($p.Id)] 端口($ports) -> 核3,4 (0x18)" } catch { $out += "主线绑定失败" }
+    } elseif ($ports -match '11031|11033') {
+        try { $p.ProcessorAffinity = [IntPtr]::new([int64]0x20); $out += "GameServer房服 [$($p.Id)] 端口($ports) -> 核5 (0x20)" } catch { $out += "房服绑定失败" }
+    } else {
+        $out += "GameServer [$($p.Id)] 端口($ports) 无法判定，跳过"
+    }
+}
+
+# 按可执行文件所在目录映射，避免按 PID 排序导致 ch1/ch2/ch3 每次跑到不同核
+function Get-NpcTarget($proc) {
+    $exe = $null
+    try { $exe = $proc.Path } catch {}
+    if (-not $exe) {
+        try { $exe = (Get-CimInstance Win32_Process -Filter "ProcessId=$($proc.Id)" -ErrorAction SilentlyContinue).ExecutablePath } catch {}
+    }
+    if ($exe -match 'NpcClient_ch1') { return @{ Mask = 2; Label = '核1 (0x2)' } }
+    if ($exe -match 'NpcClient_ch2') { return @{ Mask = 4; Label = '核2 (0x4)' } }
+    if ($exe -match 'NpcClient_ch3') { return @{ Mask = 1; Label = '核0 (0x1)' } }
+    if ($exe -match 'NpcClient_house') { return @{ Mask = 4; Label = '核2 (0x4)' } }
+    return $null
+}
+
+function Get-NpcSnapshot([int]$ListenPort) {
+    $main = @(); $house = @()
+    foreach ($p in @(Get-Process -Name 'ClientD' -ErrorAction SilentlyContinue)) {
+        $rports = @(Get-NetTCPConnection -OwningProcess $p.Id -State Established -ErrorAction SilentlyContinue | Select-Object -ExpandProperty RemotePort)
+        if ($rports -contains $ListenPort) { $main += $p }
+        elseif ($rports -contains 11033) { $house += $p }
+    }
+    [pscustomobject]@{ Main = @($main); House = @($house) }
+}
+
+function Bind-NpcSnapshot($snap) {
+    $masks  = @(2,4,1)
+    $labels = @('核1 (0x2)','核2 (0x4)','核0 (0x1)')
+    $boundNow = 0
+    foreach ($p in @($snap.Main)) {
+        $key = [string]$p.Id
+        if ($script:bound.ContainsKey($key)) { continue }
+        $target = Get-NpcTarget $p
+        if (-not $target) {
+            $idx = [Math]::Min($script:fallbackIndex,2)
+            $target = @{ Mask = $masks[$idx]; Label = $labels[$idx] }
+            $script:fallbackIndex++
+        }
+        try {
+            $p.ProcessorAffinity = [IntPtr]$target.Mask
+            $script:out += "NPC-CH[$($p.Id)] ($($p.Path)) -> $($target.Label)"
+            $script:bound[$key] = $true
+            $boundNow++
+        } catch {
+            $script:out += "NPC-CH[$($p.Id)] 绑定失败"
+        }
+    }
+    foreach ($p in @($snap.House)) {
+        $key = 'house:' + [string]$p.Id
+        if ($script:bound.ContainsKey($key)) { continue }
+        try {
+            $p.ProcessorAffinity = [IntPtr]4
+            $script:out += "NPC-HOUSE [$($p.Id)] -> 核2 (0x4)"
+            $script:bound[$key] = $true
+            $boundNow++
+        } catch {
+            $script:out += "NPC-HOUSE [$($p.Id)] 绑定失败"
+        }
+    }
+    return $boundNow
+}
+
+$deadline = (Get-Date).AddSeconds([Math]::Max(0, $WaitSeconds))
+$snap = Get-NpcSnapshot -ListenPort $Port
+$boundNow = Bind-NpcSnapshot $snap
+$count = @($snap.Main).Count
+$lastCount = $count
+
+if ($count -gt 0) {
+    Write-Host ("[绑核] 启动时已连接 {0}/3，已绑定 {1} 个" -f $count, $boundNow)
+}
+if ($count -lt 3 -and $WaitSeconds -gt 0) {
+    Write-Host ("[等待] NPC 连接 $Port：当前 {0}/3，已连上的先绑，最多等 {1} 秒 ..." -f $count, $WaitSeconds)
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Seconds 5
+        $snap = Get-NpcSnapshot -ListenPort $Port
+        $boundNow = Bind-NpcSnapshot $snap
+        $count = @($snap.Main).Count
+        if ($count -ne $lastCount) {
+            Write-Host ("[绑核] NPC 连接 {0}/3，本轮新绑定 {1} 个" -f $count, $boundNow)
+            $lastCount = $count
+        }
+        if ($count -ge 3) { break }
+    }
+    $snap = Get-NpcSnapshot -ListenPort $Port
+    $boundNow = Bind-NpcSnapshot $snap
+    $count = @($snap.Main).Count
+    if ($count -lt 3) {
+        Write-Host ("[超时] 只连上 {0}/3 个 NPC，已连上的均已绑定；未连上的保持未绑定" -f $count)
+    }
+}
+
+Write-Host '===== 绑定结果 ====='
+$out | ForEach-Object { Write-Host $_ }
+
+Write-Host ''
+Write-Host '===== 当前实际亲和性 ====='
+Get-Process -Name 'GameServer(x64)','ClientD','Coordinator','LoginServer2','XMLDB','MabiMessengerServer','Authenticator_Console' |
+    Where-Object { $_.WorkingSet64 -gt 10MB } |
+    ForEach-Object {
+        $m = [int64]$_.ProcessorAffinity
+        $cs = @(); for ($i = 0; $i -lt 8; $i++) { if ($m -band ([int64]1 -shl $i)) { $cs += $i } }
+        [pscustomobject]@{ PID = $_.Id; 进程 = $_.ProcessName; 掩码 = ('0x{0:X}' -f $m); 核心 = ($cs -join ','); MB = [math]::Round($_.WorkingSet64/1MB) }
+    } | Sort-Object 核心 | Format-Table -AutoSize
+Write-Host '对照：核0=0x1 核1=0x2 核2=0x4 核3,4=0x18 核5=0x20'
+
+
+===== _start_all.ps1 (6202 B) =====
+# G22 一键启动（无窗口后台，日志写 D:\G22_CENTER\01_Server\Production\_logs）
+# 用法：双击 00_一键启动全部.bat，或 powershell -File _start_all.ps1
+$ErrorActionPreference = 'Continue'
+$root = 'D:\G22_CENTER\01_Server\Production'
+$log  = 'D:\G22_CENTER\01_Server\Production\_logs'
+New-Item -ItemType Directory -Force -Path $log | Out-Null
+
+function Test-Port([int]$p) {
+    [bool](Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue)
+}
+function Wait-Port([int]$p, [int]$sec, [string]$name) {
+    $t = 0
+    while ($t -lt $sec) {
+        if (Test-Port $p) { Write-Host ("[OK]   {0} 端口 {1} 已监听 (用时 {2}s)" -f $name, $p, $t); return $true }
+        Start-Sleep -Seconds 2; $t += 2
+    }
+    Write-Host ("[警告] {0} 端口 {1} 在 {2}s 内未监听" -f $name, $p, $sec)
+    return $false
+}
+function Start-Svc([string]$name, [string]$dir, [string]$exe, [string[]]$argList) {
+    $wd = Join-Path $root $dir
+    $out = Join-Path $log ($name + '.log')
+    if (Test-Path $out) { Move-Item $out ($out + '.old') -Force -ErrorAction SilentlyContinue }
+    if ($argList) {
+        # [CHG-20261208-003] 必须拼成单串再传：PS5.1 用数组传参时会给每个元素再套引号，
+        # 把 setting:"file://..." 拆坏，登录服会卡成 11MB 僵尸（进程在、21000 不开）
+        $joined = ($argList -join ' ')
+        Start-Process -FilePath (Join-Path $wd $exe) -ArgumentList $joined -WorkingDirectory $wd `
+            -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError ($log + '\' + $name + '.err.log')
+    } else {
+        Start-Process -FilePath (Join-Path $wd $exe) -WorkingDirectory $wd `
+            -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError ($log + '\' + $name + '.err.log')
+    }
+    Write-Host ("[启动] {0}  ({1})" -f $name, $exe)
+}
+
+Write-Host '========== G22 服务端启动 =========='
+$feat = 'setting:"file://data/features.xml=Regular, China"'
+
+# 1 数据服
+Start-Svc 'XMLDB' 'DB_XMLServer' 'XMLDB.exe' @()
+Wait-Port 13001 40 '数据服XMLDB' | Out-Null
+
+# 1.5 登录服（紧接数据服启动；必须先于协调服：协调服启动时同步连 21000，连不上直接退出）
+# [CHG-20261208-002] 顺序修正：登录服提前，避免协调服自杀导致 GameServer 连不上而退出
+# [CHG-20261208-004] 登录服由独立 powershell 进程启动（_start_login.ps1），隔离句柄继承问题
+for ($i = 1; $i -le 3; $i++) {
+    & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root '_start_login.ps1')
+    if (Test-Port 21000) { Write-Host '[OK]   登录服 21000 就绪'; break }
+    Write-Host ("[兜底] 登录服第 {0} 次启动失败，重试 ..." -f $i)
+    Start-Sleep -Seconds 5
+}
+
+# 2 消息服
+Start-Svc 'Messenger' 'MessengerServer' 'MabiMessengerServer.exe' @()
+Wait-Port 8002 40 '消息服' | Out-Null
+
+# 3 认证服
+Start-Svc 'Authenticator' 'Authenticator' 'Authenticator_Console.exe' @()
+Wait-Port 15001 40 '认证服' | Out-Null
+
+# 3.5 拍卖行（必须先于协调服启动，协调服启动时会主动连 11700）
+# [CHG-20261130-046]
+Start-Svc 'Auction' 'AuctionServer' 'Auction.exe' @('setting:"file://data/features.xml=Regular, China"')
+Wait-Port 11700 45 '拍卖服' | Out-Null
+
+# 5 协调服
+Start-Svc 'Coordinator' 'Coordinator64' 'Coordinator.exe' @($feat)
+Wait-Port 11110 60 '协调服' | Out-Null
+
+# 5 商城后台（Redis + CashShop）
+Start-Svc 'Redis' 'Redis-x64-3.2.100' 'redis-server.exe' @('redis.conf')
+Start-Sleep -Seconds 3
+Start-Svc 'CashShop' 'publish' 'MabinogiCashShop.exe' @()
+Wait-Port 7189 40 '商城' | Out-Null
+
+# 6 主线 GameServer（冷启动 8-10 分钟，不等端口）
+Start-Svc 'CH1' 'GameServer64_ch1' 'GameServer(x64).exe' @($feat)
+# 7 房屋 GameServer
+Start-Svc 'HOUSE' 'GameServer64_house' 'GameServer(x64).exe' @($feat)
+
+# 8 登录服已提前启动（见步骤 4，顺序修正 CHG-20261208-002）
+Start-Sleep -Seconds 3
+
+# 9 等两个 GameServer 开端口后再起 NPC 客端
+Write-Host '[等待] 主线服 21020 / 房屋服 11031 ...'
+$max = 900; $t = 0
+while ($t -lt $max -and -not ((Test-Port 21020) -and (Test-Port 11031))) { Start-Sleep -Seconds 5; $t += 5 }
+
+# [CHG-20261206-031] NPC 客户端按账号三分，消除单进程 51 区域内存溢出：
+#   ch1(npc001)=group1  ch2(npc002)=group2  ch3(npc003)=group3+group4+openerinnland
+# 账号 npc001/npc002/npc003 均在 mabinogi.dbo.account（flag=-1, authority=6）
+if (Test-Port 21020) {
+    Start-Svc 'NpcClient_ch1' 'NpcClient_ch1' 'ClientD.exe' @('code:1215','logip:127.0.0.1','logport:21000',$feat,'render:no')
+    Start-Sleep -Seconds 6
+    Start-Svc 'NpcClient_ch2' 'NpcClient_ch2' 'ClientD.exe' @('code:1215','logip:127.0.0.1','logport:21000',$feat,'render:no')
+    Start-Sleep -Seconds 6
+    Start-Svc 'NpcClient_ch3' 'NpcClient_ch3' 'ClientD.exe' @('code:1215','logip:127.0.0.1','logport:21000',$feat,'render:no')
+} else { Write-Host '[跳过] 主线服未开 21020，NPC 客端未启动' }
+# [CHG-20261130-045] 房客端默认关闭：实测 3379 次 EnterRegion 全失败 0 成功，
+# 房屋组 group1 LoadField="false" 不加载野外，房客端对房屋频道无任何贡献（仅占 1.7G + 1 核）。
+# 如将来需在房屋刷怪/开副本（须同时把 ChannelInfo group1 改 LoadField="true"），把下面开关改 $true。
+$ENABLE_HOUSE_NPC = $false
+if ($ENABLE_HOUSE_NPC -and (Test-Port 11031)) {
+    Start-Svc 'NpcClient_house' 'NpcClient_house' 'ClientD.exe' @('code:1215','logip:127.0.0.1','logport:21000',$feat,'render:no')
+} else { Write-Host '[跳过] 房客端已关闭（房屋组 LoadField=false，无需 NPC 客端）' }
+
+Start-Sleep -Seconds 8
+Write-Host '[绑核] 按端口重新分配 CPU 核心 ...'
+& (Join-Path $root '_bind_affinity.ps1')
+
+Write-Host ''
+Write-Host '========== 启动完成，端口总览 =========='
+foreach ($p in 13001, 8002, 15001, 11110, 7189, 21000, 21020, 11022, 11031, 11033) {
+    $c = Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue
+    Write-Host ("{0,-6} {1}" -f $p, $(if ($c) { "LISTEN  PID=$($c[0].OwningProcess)" } else { "未监听" }))
+}
+
+
+===== _start_login.ps1 (3385 B) =====
+# G22 登录服专用启动器
+# [CHG-20261208-002] WMI Win32_Process.Create 会打坏 setting:"file://..." 参数，改用 Start-Process 单串传参。
+# [CHG-20261208-006] 冷启动实测：XMLDB 刚起 6 秒时登录服首访数据库会被拖住，120s 内不监听，
+#                   而每次重试又会 Stop-Process 掉还活着的实例，形成"自杀式重试"。
+#                   修正：先等 XMLDB 工作集稳定 20s；已有实例先给 60s 自行监听再决定是否回收；
+#                   监听窗口由 120s 放宽到 300s。
+# 注意：本文件必须保存为 UTF-8 with BOM，否则 Windows PowerShell 5.1 按 GBK 解码会把中文注释后的语句吞掉。
+$root = 'D:\G22_CENTER\01_Server\Production'
+$wd   = Join-Path $root 'LoginServer64'
+$log  = 'D:\G22_CENTER\01_Server\Production\_logs'
+New-Item -ItemType Directory -Force -Path $log | Out-Null
+
+if (Get-NetTCPConnection -LocalPort 21000 -State Listen -ErrorAction SilentlyContinue) {
+    Write-Host '[跳过] 21000 已在监听'
+    exit 0
+}
+
+# 1) 等 XMLDB 工作集稳定（说明它已把初始表加载完）
+$stable = 0
+$last   = -1
+for ($t = 0; $t -lt 300; $t += 5) {
+    $xp = Get-Process XMLDB -ErrorAction SilentlyContinue
+    if (-not $xp) { Start-Sleep -Seconds 5; continue }
+    $mb = [int]($xp.WorkingSet64 / 1MB)
+    if (($mb -eq $last) -and ($mb -gt 20)) { $stable += 5 } else { $stable = 0 }
+    $last = $mb
+    if ($stable -ge 20) { break }
+    Start-Sleep -Seconds 5
+}
+Write-Host ("[就绪] XMLDB 工作集 {0}MB" -f $last)
+
+# 2) 已有实例但尚未监听：先给 60 秒，不要立刻杀
+if (Get-Process LoginServer2 -ErrorAction SilentlyContinue) {
+    Write-Host '[等待] 已有 LoginServer2 进程，给 60s 自行监听'
+    for ($t = 0; $t -lt 60; $t += 3) {
+        Start-Sleep -Seconds 3
+        if (Get-NetTCPConnection -LocalPort 21000 -State Listen -ErrorAction SilentlyContinue) {
+            Write-Host '[OK]   已有实例已监听 21000'
+            exit 0
+        }
+    }
+    Write-Host '[回收] 60s 仍未监听，结束旧进程'
+    Get-Process LoginServer2 -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep -Seconds 5
+}
+
+$argstr = 'setting:"file://data/features.xml=Regular, China" sublocale:ServerGroup09'
+# [CHG-20261210-005] 冷启动僵死定位：-WindowStyle Hidden + 两个 -RedirectStandard* 会让进程卡在 ntdll
+#   syscall 桩（内存10MB / CPU 0s / 21000 不监听 / 日志0字节 / 线程1~2）。改为独立可见控制台、不做重定向后
+#   7 秒即监听 21000（412MB / CPU 6.8s）。控制台内容用附加控制台方式取证，见 D:\G22_CENTER\05_Tools\Utilities\RE_Tools\_out\login_console_dump.txt。
+$p = Start-Process -FilePath (Join-Path $wd 'LoginServer2.exe') -ArgumentList $argstr -WorkingDirectory $wd -PassThru
+Write-Host ("[启动] 登录服 PID={0}" -f $p.Id)
+
+for ($t = 0; $t -lt 300; $t += 3) {
+    Start-Sleep -Seconds 3
+    if (Get-NetTCPConnection -LocalPort 21000 -State Listen -ErrorAction SilentlyContinue) {
+        Write-Host ("[OK]   登录服 21000 已监听 (用时 {0}s)" -f $t)
+        exit 0
+    }
+    if ($p.HasExited) {
+        Write-Host ("[失败] 登录服进程已退出 ExitCode={0}" -f $p.ExitCode)
+        exit 1
+    }
+}
+Write-Host '[警告] 登录服 300s 内未监听 21000'
+exit 1
+
+
+===== 00_一键启动全部.bat (239 B) =====
+@echo off
+chcp 936 >nul
+title G22 - 00 һ������ȫ��
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\G22_CENTER\01_Server\Production\_start_all.ps1"
+echo.
+echo ȫ����ɡ������� 10 ����Զ��رգ�����Ҫ���������
+timeout 10 >nul
+
+===== 01_数据服_XMLDB.bat (342 B) =====
+@echo off
+title G22 - 01 XMLDB (13001)
+cd /d D:\G22_CENTER\01_Server\Production\DB_XMLServer
+netstat -ano | findstr ":13001" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 13001 already listening & exit /b )
+echo Starting XMLDB ... (keep this window open)
+start /b /affinity 1 /wait "XMLDB" "XMLDB.exe"
+echo XMLDB exited.
+
+===== 02_消息服_Messenger.bat (368 B) =====
+@echo off
+title G22 - 02 Messenger (8002)
+cd /d D:\G22_CENTER\01_Server\Production\MessengerServer
+netstat -ano | findstr ":8002" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 8002 already listening & exit /b )
+echo Starting MabiMessengerServer ...
+start /b /affinity 1 /wait "MabiMessengerServer" "MabiMessengerServer.exe"
+echo Messenger exited.
+
+===== 03_认证服_Authenticator.bat (367 B) =====
+@echo off
+title G22 - 03 Authenticator (15001)
+cd /d D:\G22_CENTER\01_Server\Production\Authenticator
+netstat -ano | findstr ":15001" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 15001 already listening & exit /b )
+echo Starting Authenticator ...
+start /b /affinity 1 /wait "Authenticator" "Authenticator_Console.exe"
+echo Authenticator exited.
+
+===== 04_登录服_LoginServer.bat (426 B) =====
+@echo off
+title G22 - 04 LoginServer (21000)
+cd /d D:\G22_CENTER\01_Server\Production\LoginServer64
+netstat -ano | findstr ":21000" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 21000 already listening & exit /b )
+echo Starting LoginServer2 ...
+start /b /affinity 1 /wait "LoginServer2" "LoginServer2.exe" setting:"file://data/features.xml=Regular, China" sublocale:ServerGroup09
+echo LoginServer exited.
+
+===== 04b_拍卖行_Auction.bat (479 B) =====
+@echo off
+title G22 - 04 Auction (11700) - WILL POP 811 DIALOGS
+cd /d D:\G22_CENTER\01_Server\Production\AuctionServer
+netstat -ano | findstr ":11700" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 11700 already listening & exit /b )
+echo Starting Auction. Expect "unknown feature type : 811" dialogs - click OK, the process continues.
+start "G22-Auction" /AFFINITY 1 /WAIT "Auction.exe" setting:"file://data/features.xml=Regular, China"
+echo Auction exited.
+
+===== 05_协调服_Coordinator.bat (399 B) =====
+@echo off
+title G22 - 05 Coordinator (11110)
+cd /d D:\G22_CENTER\01_Server\Production\Coordinator64
+netstat -ano | findstr ":11110" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 11110 already listening & exit /b )
+echo Starting Coordinator ...
+start /b /affinity 1 /wait "Coordinator" "Coordinator.exe" setting:"file://data/features.xml=Regular, China"
+echo Coordinator exited.
+
+===== 05b_商城_Redis_CashShop.bat (959 B) =====
+@echo off
+title G22 - 05b Shop (Redis 8379 + CashShop 7189)
+echo === G22 CashShop Components ===
+
+cd /d D:\G22_CENTER\01_Server\Production\Redis-x64-3.2.100
+netstat -ano | findstr ":8379" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] Redis 8379 already listening ) else (
+  echo Starting Redis ...
+  start /min "G22-Redis" redis-server.exe redis.conf >nul 2>&1
+  timeout /t 2 >nul
+)
+
+cd /d D:\G22_CENTER\01_Server\Production\publish
+netstat -ano | findstr ":7189" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] CashShop 7189 already listening ) else (
+  echo Starting CashShop ...
+  start /min "G22-CashShop" MabinogiCashShop.exe >nul 2>&1
+  timeout /t 3 >nul
+)
+
+echo.
+echo Shop backend : http://rd.343499.xyz:7189/
+echo Player web   : http://rd.343499.xyz:18085/webshop/Login.aspx
+echo.
+echo Window can be closed. To stop, run 09_StopAll.bat
+echo.
+echo Press any key to close this window ...
+pause >nul
+
+===== 06_主频道_CH1.bat (479 B) =====
+@echo off
+title G22 - 06 CH01 (21020/11022)
+cd /d D:\G22_CENTER\01_Server\Production\GameServer64_ch1
+netstat -ano | findstr ":21020" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 21020 already listening - CH01 is up & exit /b )
+echo Starting CH01. Self-check takes 3-8 min, no console output, do NOT kill it.
+start "G22-CH01" /AFFINITY 18 "GameServer(x64).exe" setting:"file://data/features.xml=Regular, China"
+echo CH01 launched in its own window.
+timeout 3 >nul
+
+===== 07_房屋服_HOUSE.bat (467 B) =====
+@echo off
+title G22 - 07 HOUSE (11031/11033)
+cd /d D:\G22_CENTER\01_Server\Production\GameServer64_house
+netstat -ano | findstr ":11031" | findstr "LISTENING" >nul
+if not errorlevel 1 ( echo [SKIP] 11031 already listening - HOUSE is up & exit /b )
+echo Starting HOUSE. Self-check takes 3-8 min, do NOT kill it.
+start "G22-HOUSE" /AFFINITY 20 "GameServer(x64).exe" setting:"file://data/features.xml=Regular, China"
+echo HOUSE launched in its own window.
+timeout 3 >nul
+
+===== 08_NPC客端_CH1.bat (337 B) =====
+@echo off
+title G22 - 08 NpcClient CH01
+cd /d D:\G22_CENTER\01_Server\Production\NpcClient_ch1
+echo Starting NpcClient CH01 (needs 21000 + 11022 up) ...
+start "G22-NPC" /LOW /AFFINITY 2 ClientD.exe code:1215 logip:127.0.0.1 logport:21000 setting:"file://data/features.xml=Regular, China" render:no
+echo NpcClient launched.
+timeout 3 >nul
+
+===== 08b_NPC客端_HOUSE.bat (354 B) =====
+@echo off
+title G22 - 08b NpcClient HOUSE
+cd /d D:\G22_CENTER\01_Server\Production\NpcClient_house
+echo Starting NpcClient HOUSE (needs 21000 + 11033 up) ...
+start "G22-NPC-HOUSE" /LOW /AFFINITY 4 ClientD.exe code:1215 logip:127.0.0.1 logport:21000 setting:"file://data/features.xml=Regular, China" render:no
+echo NpcClient HOUSE launched.
+timeout 3 >nul
+
+===== 08c_NPC客端_CH2.bat (348 B) =====
+@echo off
+title G22 - 08c NpcClient CH02
+cd /d D:\G22_CENTER\01_Server\Production\NpcClient_ch2
+echo Starting NpcClient CH02 (needs 21000 + 11022 up) ...
+start "G22-NPC-CH2" /LOW /AFFINITY 4 ClientD.exe code:1215 logip:127.0.0.1 logport:21000 setting:"file://data/features.xml=Regular, China" render:no
+echo NpcClient CH02 launched.
+timeout 3 >nul
+
+
+===== 08d_NPC客端_CH3.bat (348 B) =====
+@echo off
+title G22 - 08d NpcClient CH03
+cd /d D:\G22_CENTER\01_Server\Production\NpcClient_ch3
+echo Starting NpcClient CH03 (needs 21000 + 11022 up) ...
+start "G22-NPC-CH3" /LOW /AFFINITY 1 ClientD.exe code:1215 logip:127.0.0.1 logport:21000 setting:"file://data/features.xml=Regular, China" render:no
+echo NpcClient CH03 launched.
+timeout 3 >nul
+
+
+===== 09_停止全部服务端.bat (384 B) =====
+@echo off
+chcp 936 >nul
+title G22 - ֹͣȫ��
+echo ����ֹͣ G22 ȫ������� ...
+for %%N in ("GameServer(x64).exe" "ClientD.exe" "LoginServer2.exe" "Coordinator.exe" "MabinogiCashShop.exe" "redis-server.exe" "Auction.exe" "XMLDB.exe" "MabiMessengerServer.exe" "Authenticator_Console.exe") do taskkill /F /T /IM %%N >nul 2>&1
+echo ��ɡ�AbioticFactorServer δ��Ӱ�졣
+timeout 3 >nul
+
+===== 91_频道诊断_带控制台日志.bat (204 B) =====
+@echo off
+cd /d "%~dp0"
+start "G22-CH01-DIAG" /AFFINITY 18 /wait cmd /c "%~dp093_diag_inner.bat"
+echo.
+echo ==== ����̨��� ====
+type "D:\G22_CENTER\01_Server\Production\_logs\ch1_console.log"
+echo.
+
+===== 93_diag_inner.bat (299 B) =====
+@echo off
+cd /d "D:\G22_CENTER\01_Server\Production\GameServer64_ch1"
+"GameServer(x64).exe" setting:"file://data/features.xml=Regular, China" > "D:\G22_CENTER\01_Server\Production\_logs\ch1_console.log" 2>&1
+echo [EXIT %ERRORLEVEL%] >> "D:\G22_CENTER\01_Server\Production\_logs\ch1_console.log"
+
+
+===== 99_绑定CPU核心.bat (210 B) =====
+@echo off
+chcp 936 >nul
+title G22 - 99 ��CPU����
+cd /d D:\G22_CENTER\01_Server\Production
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\G22_CENTER\01_Server\Production\_bind_affinity.ps1"
+echo.
+
+===== 清空日志.bat (3981 B) =====
+:: 删除当前目录及所有子目录下的 .log 文件
+del /s /f /q *.log
+
+:: 删除当前目录及所有子目录下的 .mdmp 文件
+del /s /f /q *.mdmp
+
+:: 删除当前目录及所有子目录下的 errorlog.txt
+del /s /f /q errorlog.txt
+
+:: 删除当前目录及所有子目录下的 errorlog_*_*.txt
+del /s /f /q errorlog_*_*.txt
+
+:: 删除当前目录及所有子目录下的 exceptionlog.txt
+del /s /f /q exceptionlog.txt
+
+:: 删除当前目录及所有子目录下的 exceptionlog_*_*.txt
+del /s /f /q exceptionlog_*_*.txt
+
+:: GameServer64_ch1\Log 目录文件拆分
+del /s /f /q .\GameServer64_ch1\Log\*.txt
+del /s /f /q .\GameServer64_ch1\Log\*.cri
+del /s /f /q .\GameServer64_ch1\Log\*.init
+del /s /f /q .\GameServer64_ch1\Log\*.noti
+del /s /f /q .\GameServer64_ch1\Log\*.error
+
+:: GameServer64_house\Log 目录文件拆分
+del /s /f /q .\GameServer64_house\Log\*.txt
+del /s /f /q .\GameServer64_house\Log\*.cri
+del /s /f /q .\GameServer64_house\Log\*.init
+del /s /f /q .\GameServer64_house\Log\*.noti
+del /s /f /q .\GameServer64_house\Log\*.error
+
+:: LoginServer64\Log 目录文件拆分
+del /s /f /q .\LoginServer64\Log\*.txt
+del /s /f /q .\LoginServer64\Log\*.cri
+del /s /f /q .\LoginServer64\Log\*.init
+del /s /f /q .\LoginServer64\Log\*.noti
+del /s /f /q .\LoginServer64\Log\*.error
+
+:: LoginServer64\CharacterDBLog 目录文件拆分
+del /s /f /q .\LoginServer64\CharacterDBLog\*.txt
+del /s /f /q .\LoginServer64\CharacterDBLog\*.cri
+del /s /f /q .\LoginServer64\CharacterDBLog\*.init
+del /s /f /q .\LoginServer64\CharacterDBLog\*.noti
+del /s /f /q .\LoginServer64\CharacterDBLog\*.error
+
+:: LoginServer64\INVALIDIPAUTHLOG 目录文件拆分
+del /s /f /q .\LoginServer64\INVALIDIPAUTHLOG\*.txt
+del /s /f /q .\LoginServer64\INVALIDIPAUTHLOG\*.cri
+del /s /f /q .\LoginServer64\INVALIDIPAUTHLOG\*.init
+del /s /f /q .\LoginServer64\INVALIDIPAUTHLOG\*.noti
+del /s /f /q .\LoginServer64\INVALIDIPAUTHLOG\*.error
+
+:: LoginServer64\IPAUTHLOG 目录文件拆分
+del /s /f /q .\LoginServer64\IPAUTHLOG\*.txt
+del /s /f /q .\LoginServer64\IPAUTHLOG\*.cri
+del /s /f /q .\LoginServer64\IPAUTHLOG\*.init
+del /s /f /q .\LoginServer64\IPAUTHLOG\*.noti
+del /s /f /q .\LoginServer64\IPAUTHLOG\*.error
+
+:: LoginServer64\IPCHECKLOG 目录文件拆分
+del /s /f /q .\LoginServer64\IPCHECKLOG\*.txt
+del /s /f /q .\LoginServer64\IPCHECKLOG\*.cri
+del /s /f /q .\LoginServer64\IPCHECKLOG\*.init
+del /s /f /q .\LoginServer64\IPCHECKLOG\*.noti
+del /s /f /q .\LoginServer64\IPCHECKLOG\*.error
+
+:: NpcClient_ch1\Log 目录文件拆分
+del /s /f /q .\NpcClient_ch1\Log\*.txt
+del /s /f /q .\NpcClient_ch1\Log\*.cri
+del /s /f /q .\NpcClient_ch1\Log\*.init
+del /s /f /q .\NpcClient_ch1\Log\*.noti
+del /s /f /q .\NpcClient_ch1\Log\*.error
+
+:: NpcClient_house\Log 目录文件拆分
+del /s /f /q .\NpcClient_house\Log\*.txt
+del /s /f /q .\NpcClient_house\Log\*.cri
+del /s /f /q .\NpcClient_house\Log\*.init
+del /s /f /q .\NpcClient_house\Log\*.noti
+del /s /f /q .\NpcClient_house\Log\*.error
+
+:: AuctionServer\Log 目录文件拆分
+del /s /f /q .\AuctionServer\Log\*.txt
+del /s /f /q .\AuctionServer\Log\*.cri
+del /s /f /q .\AuctionServer\Log\*.init
+del /s /f /q .\AuctionServer\Log\*.noti
+del /s /f /q .\AuctionServer\Log\*.error
+
+:: aura\log 目录文件拆分
+del /s /f /q .\aura\log\*.txt
+del /s /f /q .\aura\log\*.cri
+del /s /f /q .\aura\log\*.init
+del /s /f /q .\aura\log\*.noti
+del /s /f /q .\aura\log\*.error
+
+:: Coordinator64\log 目录文件拆分
+del /s /f /q .\Coordinator64\log\*.txt
+del /s /f /q .\Coordinator64\log\*.cri
+del /s /f /q .\Coordinator64\log\*.init
+del /s /f /q .\Coordinator64\log\*.noti
+del /s /f /q .\Coordinator64\log\*.error
+
+:: DB_XMLServer\log 目录文件拆分
+del /s /f /q .\DB_XMLServer\log\*.txt
+del /s /f /q .\DB_XMLServer\log\*.cri
+del /s /f /q .\DB_XMLServer\log\*.init
+del /s /f /q .\DB_XMLServer\log\*.noti
+del /s /f /q .\DB_XMLServer\log\*.error
+
+===== Mabinogi_Server_Port_Rules.bat (6230 B) =====
+@echo off
+chcp 65001 > nul
+echo ==============================================
+echo  洛奇服务端端口规则（按需优化版）
+echo ==============================================
+echo.
+
+:: 仅需入站规则（外部→服务器）
+echo 正在设置入站规则...
+netsh advfirewall firewall add rule name="登录服务器端口_12021_TCP" dir=in action=allow protocol=TCP localport=12021 enable=yes description="客户端登录连接端口（仅入站）"
+netsh advfirewall firewall add rule name="网页服务端口_8080_TCP" dir=in action=allow protocol=TCP localport=8080 enable=yes description="Chronicle网页功能端口（仅入站�?
+netsh advfirewall firewall add rule name="网页服务端口_8081_TCP" dir=in action=allow protocol=TCP localport=8081 enable=yes description="网页备用端口（仅入站�?
+netsh advfirewall firewall add rule name="网页服务端口_80_TCP" dir=in action=allow protocol=TCP localport=80 enable=yes description="PASSPORT网页服务端口（仅入站�?
+netsh advfirewall firewall add rule name="登录服务主端口_21000_TCP" dir=in action=allow protocol=TCP localport=21000 enable=yes description="登录主入口端口（仅入站）"
+
+:: 仅需出站规则（服务器→外部）
+echo 正在设置仅出站规�?..
+netsh advfirewall firewall add rule name="Redis服务端口_6379_TCP" dir=out action=allow protocol=TCP localport=6379 enable=yes description="游戏服务连接Redis（仅出站�?
+
+:: 需双向规则（入�?出站�?
+echo 正在设置双向通信规则...
+:: 入站
+netsh advfirewall firewall add rule name="协调服务器端口_11100_TCP_in" dir=in action=allow protocol=TCP localport=11100 enable=yes description="协调服务双向通信（入站）"
+netsh advfirewall firewall add rule name="数据库服务器端口_13001_TCP_in" dir=in action=allow protocol=TCP localport=13001 enable=yes description="数据库响应请求（入站�?
+netsh advfirewall firewall add rule name="认证服务器端口_15001_TCP_in" dir=in action=allow protocol=TCP localport=15001 enable=yes description="认证服务响应验证（入站）"
+netsh advfirewall firewall add rule name="拍卖系统端口_11700_TCP_in" dir=in action=allow protocol=TCP localport=11700 enable=yes description="拍卖服务接收请求（入站）"
+netsh advfirewall firewall add rule name="道具商城端口_11200_TCP_in" dir=in action=allow protocol=TCP localport=11200 enable=yes description="商城接收请求（入站）"
+netsh advfirewall firewall add rule name="前端服务端口_11002_TCP_in" dir=in action=allow protocol=TCP localport=11002 enable=yes description="前端服务接收请求（入站）"
+netsh advfirewall firewall add rule name="游戏服务端口_21020_TCP_in" dir=in action=allow protocol=TCP localport=21020 enable=yes description="游戏世界交互（入站）"
+netsh advfirewall firewall add rule name="游戏NPC端口_11022_TCP_in" dir=in action=allow protocol=TCP localport=11022 enable=yes description="NPC交互（入站）"
+netsh advfirewall firewall add rule name="房屋服务端口_11031_TCP_in" dir=in action=allow protocol=TCP localport=11031 enable=yes description="房屋服务接收请求（入站）"
+netsh advfirewall firewall add rule name="房屋NPC端口_11033_TCP_in" dir=in action=allow protocol=TCP localport=11033 enable=yes description="房屋NPC交互（入站）"
+netsh advfirewall firewall add rule name="信使服务端口_8002_TCP_in" dir=in action=allow protocol=TCP localport=8002 enable=yes description="信使服务接收消息（入站）"
+netsh advfirewall firewall add rule name="客户端日志端口_11000_TCP_in" dir=in action=allow protocol=TCP localport=11000 enable=yes description="接收客户端日志（入站�?
+
+:: 出站
+netsh advfirewall firewall add rule name="协调服务器端口_11100_TCP_out" dir=out action=allow protocol=TCP localport=11100 enable=yes description="协调服务双向通信（出站）"
+netsh advfirewall firewall add rule name="数据库服务器端口_13001_TCP_out" dir=out action=allow protocol=TCP localport=13001 enable=yes description="服务连接数据库（出站�?
+netsh advfirewall firewall add rule name="认证服务器端口_15001_TCP_out" dir=out action=allow protocol=TCP localport=15001 enable=yes description="登录服务请求认证（出站）"
+netsh advfirewall firewall add rule name="拍卖系统端口_11700_TCP_out" dir=out action=allow protocol=TCP localport=11700 enable=yes description="拍卖数据同步（出站）"
+netsh advfirewall firewall add rule name="道具商城端口_11200_TCP_out" dir=out action=allow protocol=TCP localport=11200 enable=yes description="商城数据同步（出站）"
+netsh advfirewall firewall add rule name="前端服务端口_11002_TCP_out" dir=out action=allow protocol=TCP localport=11002 enable=yes description="前端数据同步（出站）"
+netsh advfirewall firewall add rule name="游戏服务端口_21020_TCP_out" dir=out action=allow protocol=TCP localport=21020 enable=yes description="游戏世界数据同步（出站）"
+netsh advfirewall firewall add rule name="游戏NPC端口_11022_TCP_out" dir=out action=allow protocol=TCP localport=11022 enable=yes description="NPC状态同步（出站�?
+netsh advfirewall firewall add rule name="房屋服务端口_11031_TCP_out" dir=out action=allow protocol=TCP localport=11031 enable=yes description="房屋数据同步（出站）"
+netsh advfirewall firewall add rule name="房屋NPC端口_11033_TCP_out" dir=out action=allow protocol=TCP localport=11033 enable=yes description="房屋NPC状态同步（出站�?
+netsh advfirewall firewall add rule name="信使服务端口_8002_TCP_out" dir=out action=allow protocol=TCP localport=8002 enable=yes description="信使服务发送消息（出站�?
+netsh advfirewall firewall add rule name="客户端日志端口_11000_TCP_out" dir=out action=allow protocol=TCP localport=11000 enable=yes description="日志转发（出站）"
+
+echo.
+echo ==============================================
+echo 所有端口规则设置完成！
+echo 按通信方向优化，减少冗余规则，提升安全性�?
+echo ==============================================
+

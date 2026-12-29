@@ -1,0 +1,23 @@
+_bind_affinity.ps1	6321	-ErrorAction SilentlyContinue).Exe=MISSING
+_start_all.ps1	6202	Auction.exe=EXISTS(AuctionServer\Auction.exe) | Authenticator_Console.exe=EXISTS(Authenticator\Authenticator_Console.exe) | ClientD.exe=EXISTS(NpcClient_ch1\ClientD.exe) | Coordinator.exe=EXISTS(Coordinator64\Coordinator.exe) | GameServer(x64).exe=EXISTS(GameServer64_ch1\GameServer(x64).exe) | MabiMessengerServer.exe=EXISTS(MessengerServer\MabiMessengerServer.exe) | MabinogiCashShop.exe=EXISTS(publish\MabinogiCashShop.exe) | powershell.exe=MISSING | redis-server.exe=EXISTS(Redis-x64-3.2.100\redis-server.exe) | XMLDB.exe=EXISTS(DB_XMLServer\XMLDB.exe)
+_start_login.ps1	3385	LoginServer2.exe=EXISTS(LoginServer64\LoginServer2.exe)
+00_一键启动全部.bat	239	
+01_数据服_XMLDB.bat	342	XMLDB.exe=EXISTS(DB_XMLServer\XMLDB.exe)
+02_消息服_Messenger.bat	368	MabiMessengerServer.exe=EXISTS(MessengerServer\MabiMessengerServer.exe)
+03_认证服_Authenticator.bat	367	Authenticator_Console.exe=EXISTS(Authenticator\Authenticator_Console.exe)
+04_登录服_LoginServer.bat	426	LoginServer2.exe=EXISTS(LoginServer64\LoginServer2.exe)
+04b_拍卖行_Auction.bat	479	Auction.exe=EXISTS(AuctionServer\Auction.exe)
+05_协调服_Coordinator.bat	399	Coordinator.exe=EXISTS(Coordinator64\Coordinator.exe)
+05b_商城_Redis_CashShop.bat	959	MabinogiCashShop.exe=EXISTS(publish\MabinogiCashShop.exe) | redis-server.exe=EXISTS(Redis-x64-3.2.100\redis-server.exe)
+06_主频道_CH1.bat	479	GameServer(x64).exe=EXISTS(GameServer64_ch1\GameServer(x64).exe)
+07_房屋服_HOUSE.bat	467	GameServer(x64).exe=EXISTS(GameServer64_ch1\GameServer(x64).exe)
+08_NPC客端_CH1.bat	337	AFFINITY 2 ClientD.exe=MISSING
+08b_NPC客端_HOUSE.bat	354	AFFINITY 4 ClientD.exe=MISSING
+08c_NPC客端_CH2.bat	348	AFFINITY 4 ClientD.exe=MISSING
+08d_NPC客端_CH3.bat	348	AFFINITY 1 ClientD.exe=MISSING
+09_停止全部服务端.bat	384	Auction.exe=EXISTS(AuctionServer\Auction.exe) | Authenticator_Console.exe=EXISTS(Authenticator\Authenticator_Console.exe) | ClientD.exe=EXISTS(NpcClient_ch1\ClientD.exe) | Coordinator.exe=EXISTS(Coordinator64\Coordinator.exe) | GameServer(x64).exe=EXISTS(GameServer64_ch1\GameServer(x64).exe) | LoginServer2.exe=EXISTS(LoginServer64\LoginServer2.exe) | MabiMessengerServer.exe=EXISTS(MessengerServer\MabiMessengerServer.exe) | MabinogiCashShop.exe=EXISTS(publish\MabinogiCashShop.exe) | redis-server.exe=EXISTS(Redis-x64-3.2.100\redis-server.exe) | XMLDB.exe=EXISTS(DB_XMLServer\XMLDB.exe)
+91_频道诊断_带控制台日志.bat	204	
+93_diag_inner.bat	299	GameServer(x64).exe=EXISTS(GameServer64_ch1\GameServer(x64).exe)
+99_绑定CPU核心.bat	210	
+清空日志.bat	3981	
+Mabinogi_Server_Port_Rules.bat	6230	
