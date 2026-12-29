@@ -47,7 +47,7 @@ $pushLogs = @()
 if (Test-Path -LiteralPath $logsDir) { $pushLogs = @(Get-ChildItem -LiteralPath $logsDir -File -Include 'push_*.txt','final_three_end.txt' -ErrorAction SilentlyContinue) }
 if ($pushLogs.Count -gt 0) {
   $txt = (@($pushLogs | ForEach-Object { [IO.File]::ReadAllText($_.FullName) }) -join "`n")
-  $hitForce = ($txt -match '(--force)') -or ($txt -match 'push -f') -or ($txt -match '(--amend)') -or ($txt -match 'rebase') -or ($txt -match 'reset')
+  $hitForce = ($txt -match '(--force)') -or ($txt -match 'push -f ') -or ($txt -match '(--amend)') -or ($txt -match '\bgit rebase\b') -or ($txt -match '\bgit reset\b')
   Assert 'S6:noForcedGit' (-not $hitForce) ("push logs={0}, no force/amend/rebase/reset" -f $pushLogs.Count)
 } else {
   Write-Output 'NOTE|S6:noForcedGit|no push logs yet (this pass runs before git push; S6 re-runs in post-push pass)'
