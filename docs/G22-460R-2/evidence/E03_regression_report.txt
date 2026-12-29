@@ -1,0 +1,58 @@
+G22-460R-2 回归测试报告（A~D/F 正向样本 + 负向控制）
+执行时间: 2026-12-29 13:18:30 (Asia/Shanghai)
+原则: 原始证据与生产文件只读；样本仅位于 460R-2\tests\samples；失败记录不删除、不改写成 PASS
+
+一、正向样本（方法3 与 方法4 必须四维度一致且等于期望值）
+-- 样本 A（单节点单属性 + &quot; 实体）脚本退出码=0
+  [PASS] S-A.1  M3/M4 一致=True verdict=CONSISTENT
+  [PASS] S-A.2  M3 节点数=1 期望=1
+  [PASS] S-A.3  M4 节点数=1 期望=1
+  [PASS] S-A.4  M3 含XML属性=1 期望=1
+  [PASS] S-A.5  M4 含XML属性=1 期望=1
+  [PASS] S-A.6  onuse_client M3=1 M4=1 期望=1
+  [PASS] S-A.7  onuse M3=0 M4=0 期望=0
+-- 样本 B（同一行两个节点（按行计数会漏第 2 个））脚本退出码=0
+  [PASS] S-B.1  M3/M4 一致=True verdict=CONSISTENT
+  [PASS] S-B.2  M3 节点数=2 期望=2
+  [PASS] S-B.3  M4 节点数=2 期望=2
+  [PASS] S-B.4  M3 含XML属性=2 期望=2
+  [PASS] S-B.5  M4 含XML属性=2 期望=2
+  [PASS] S-B.6  onuse_client M3=1 M4=1 期望=1
+  [PASS] S-B.7  onuse M3=1 M4=1 期望=1
+-- 样本 C（&quot; 正常计数 + 注释内诱饵不计）脚本退出码=0
+  [PASS] S-C.1  M3/M4 一致=True verdict=CONSISTENT
+  [PASS] S-C.2  M3 节点数=1 期望=1
+  [PASS] S-C.3  M4 节点数=1 期望=1
+  [PASS] S-C.4  M3 含XML属性=1 期望=1
+  [PASS] S-C.5  M4 含XML属性=1 期望=1
+  [PASS] S-C.6  onuse_client M3=1 M4=1 期望=1
+  [PASS] S-C.7  onuse M3=0 M4=0 期望=0
+-- 样本 D（UTF-8 BOM + encoding="utf-16" 错配声明）脚本退出码=0
+  [PASS] S-D.1  M3/M4 一致=True verdict=CONSISTENT
+  [PASS] S-D.2  M3 节点数=1 期望=1
+  [PASS] S-D.3  M4 节点数=1 期望=1
+  [PASS] S-D.4  M3 含XML属性=1 期望=1
+  [PASS] S-D.5  M4 含XML属性=1 期望=1
+  [PASS] S-D.6  onuse_client M3=1 M4=1 期望=1
+  [PASS] S-D.7  onuse M3=0 M4=0 期望=0
+-- 样本 F（FoodEffectXML 后缀诱饵（本轮真实缺陷））脚本退出码=0
+  [PASS] S-F.1  M3/M4 一致=True verdict=CONSISTENT
+  [PASS] S-F.2  M3 节点数=2 期望=2
+  [PASS] S-F.3  M4 节点数=2 期望=2
+  [PASS] S-F.4  M3 含XML属性=1 期望=1
+  [PASS] S-F.5  M4 含XML属性=1 期望=1
+  [PASS] S-F.6  onuse_client M3=1 M4=1 期望=1
+  [PASS] S-F.7  onuse M3=0 M4=0 期望=0
+
+二、生产原始证据复算（不得修改原始证据）
+  [PASS] P-1  主统计结果与生产 itemdb 哈希一致且双方法一致; sha_ok=True 原因=
+
+三、负向控制（必须判不通过）
+  [PASS] N-1  注入不一致 -> ok=False 原因=onuse_client 不一致: M3=1049 M4=1048
+  [PASS] N-2  缺 onuse 字段 -> ok=False 原因=方法4 结果缺失字段: onuse
+  [PASS] N-3  输入哈希不符 -> ok=False 原因=输入 SHA256 不符: JSON=0000000000000000000000000000000000000000000000000000000000000000 实际=94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021
+  [PASS] N-4  结果文件缺失 -> ok=False 原因=统计结果文件缺失: D:\G22_CENTER\07_Deploy\G22-460R-2\tests\tmp\NOT_EXIST.json
+  [PASS] N-5  解析异常 -> ok=False 原因=统计结果 JSON 解析异常: Conversion from JSON failed with error: Unexpected end when reading token. Path 'methods'.
+
+汇总: PASS=41 FAIL=0
+RESULT: PASS

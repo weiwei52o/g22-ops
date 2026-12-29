@@ -1,0 +1,37 @@
+{
+  "input": "D:\\G22_CENTER\\01_Server\\Production\\GameServer64_ch1\\data\\db\\itemdb.xml",
+  "sha256": "94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021",
+  "generated": "2026-12-29 13:18:30",
+  "methods": {
+    "M3": {
+      "name": "M3_node_split_entity_decode",
+      "nodes": 40402,
+      "nodes_with_xml": 18500,
+      "onuse_client": 1049,
+      "onuse": 0
+    },
+    "M4": {
+      "name": "M4_xmlreader_dom",
+      "nodes": 40402,
+      "nodes_with_xml": 18500,
+      "onuse_client": 1049,
+      "onuse": 0
+    }
+  },
+  "fields": {
+    "onuse_client": {
+      "M3": 1049,
+      "M4": 1049,
+      "match": true
+    },
+    "onuse": {
+      "M3": 0,
+      "M4": 0,
+      "match": true
+    }
+  },
+  "nodes_match": true,
+  "nodes_with_xml_match": true,
+  "consistent": true,
+  "verdict": "CONSISTENT"
+}

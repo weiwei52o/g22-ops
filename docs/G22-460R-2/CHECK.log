@@ -1,0 +1,192 @@
+==============================================================
+G22-460R-2 CHECK  Round=6   2026-12-29 13:18:27 (Asia/Shanghai)
+Root = D:\G22_CENTER\07_Deploy\G22-460R-2
+==============================================================
+
+[0] 原始失败日志归集
+  归集完成: D:\G22_CENTER\07_Deploy\G22-460R-2\evidence\E01_r1_failure_logs.txt 字节=7783
+  退出码 = 0
+
+[1] 生产 itemdb 双方法统计（方法3 逐节点 / 方法4 XmlReader）
+  G22-460R-2 E02 XML 统计（方法 3 逐节点 / 方法 4 XmlReader，双方法交叉校验）
+  生成时间: 2026-12-29 13:18:30 (Asia/Shanghai)
+  输入文件: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml
+  输入 SHA256: 94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021
+  
+  --- 编码与转义处理说明 ---
+    前 3 字节: EF BB BF
+    读取方式: StreamReader(UTF-8) 自动跳过 BOM；文件内 encoding 声明不参与解码（避免 utf-16 声明误导）
+    属性值处理: XML="..." 内部为 HTML 转义文本，取属性值后 HtmlDecode 反转义再判定字段
+  
+  --- 方法 3: M3_node_split_entity_decode（逐节点切分，允许节点跨行/一行多节点） ---
+    节点数 = 40402    含 XML 属性节点数 = 18500
+    onuse_client = 1049
+    onuse        = 0
+  
+  --- 方法 4: M4_xmlreader_dom（XmlReader 独立解析） ---
+    节点数 = 40402    含 XML 属性节点数 = 18500
+    onuse_client = 1049
+    onuse        = 0
+  
+  --- 交叉校验 ---
+    M3 与 M4 四个维度全部一致: 节点数 / 含XML属性节点数 / onuse_client / onuse
+    VERDICT: CONSISTENT
+    本次基准记录: onuse_client = 1049，onuse = 0，节点数 = 40402
+    说明: 上述基准仅作记录，门禁 C-22 的通过条件是"两种方法逐字段一致 + 输入哈希匹配"，不是"等于某个数字"。
+  EXIT=0 (CONSISTENT)
+  退出码 = 0
+
+[2] 回归测试 A/B/C/D/F + 负向控制 N-1..N-5
+  G22-460R-2 回归测试报告（A~D/F 正向样本 + 负向控制）
+  执行时间: 2026-12-29 13:18:30 (Asia/Shanghai)
+  原则: 原始证据与生产文件只读；样本仅位于 460R-2\tests\samples；失败记录不删除、不改写成 PASS
+  
+  一、正向样本（方法3 与 方法4 必须四维度一致且等于期望值）
+  -- 样本 A（单节点单属性 + &quot; 实体）脚本退出码=0
+    [PASS] S-A.1  M3/M4 一致=True verdict=CONSISTENT
+    [PASS] S-A.2  M3 节点数=1 期望=1
+    [PASS] S-A.3  M4 节点数=1 期望=1
+    [PASS] S-A.4  M3 含XML属性=1 期望=1
+    [PASS] S-A.5  M4 含XML属性=1 期望=1
+    [PASS] S-A.6  onuse_client M3=1 M4=1 期望=1
+    [PASS] S-A.7  onuse M3=0 M4=0 期望=0
+  -- 样本 B（同一行两个节点（按行计数会漏第 2 个））脚本退出码=0
+    [PASS] S-B.1  M3/M4 一致=True verdict=CONSISTENT
+    [PASS] S-B.2  M3 节点数=2 期望=2
+    [PASS] S-B.3  M4 节点数=2 期望=2
+    [PASS] S-B.4  M3 含XML属性=2 期望=2
+    [PASS] S-B.5  M4 含XML属性=2 期望=2
+    [PASS] S-B.6  onuse_client M3=1 M4=1 期望=1
+    [PASS] S-B.7  onuse M3=1 M4=1 期望=1
+  -- 样本 C（&quot; 正常计数 + 注释内诱饵不计）脚本退出码=0
+    [PASS] S-C.1  M3/M4 一致=True verdict=CONSISTENT
+    [PASS] S-C.2  M3 节点数=1 期望=1
+    [PASS] S-C.3  M4 节点数=1 期望=1
+    [PASS] S-C.4  M3 含XML属性=1 期望=1
+    [PASS] S-C.5  M4 含XML属性=1 期望=1
+    [PASS] S-C.6  onuse_client M3=1 M4=1 期望=1
+    [PASS] S-C.7  onuse M3=0 M4=0 期望=0
+  -- 样本 D（UTF-8 BOM + encoding="utf-16" 错配声明）脚本退出码=0
+    [PASS] S-D.1  M3/M4 一致=True verdict=CONSISTENT
+    [PASS] S-D.2  M3 节点数=1 期望=1
+    [PASS] S-D.3  M4 节点数=1 期望=1
+    [PASS] S-D.4  M3 含XML属性=1 期望=1
+    [PASS] S-D.5  M4 含XML属性=1 期望=1
+    [PASS] S-D.6  onuse_client M3=1 M4=1 期望=1
+    [PASS] S-D.7  onuse M3=0 M4=0 期望=0
+  -- 样本 F（FoodEffectXML 后缀诱饵（本轮真实缺陷））脚本退出码=0
+    [PASS] S-F.1  M3/M4 一致=True verdict=CONSISTENT
+    [PASS] S-F.2  M3 节点数=2 期望=2
+    [PASS] S-F.3  M4 节点数=2 期望=2
+    [PASS] S-F.4  M3 含XML属性=1 期望=1
+    [PASS] S-F.5  M4 含XML属性=1 期望=1
+    [PASS] S-F.6  onuse_client M3=1 M4=1 期望=1
+    [PASS] S-F.7  onuse M3=0 M4=0 期望=0
+  
+  二、生产原始证据复算（不得修改原始证据）
+    [PASS] P-1  主统计结果与生产 itemdb 哈希一致且双方法一致; sha_ok=True 原因=
+  
+  三、负向控制（必须判不通过）
+    [PASS] N-1  注入不一致 -> ok=False 原因=onuse_client 不一致: M3=1049 M4=1048
+    [PASS] N-2  缺 onuse 字段 -> ok=False 原因=方法4 结果缺失字段: onuse
+    [PASS] N-3  输入哈希不符 -> ok=False 原因=输入 SHA256 不符: JSON=0000000000000000000000000000000000000000000000000000000000000000 实际=94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021
+    [PASS] N-4  结果文件缺失 -> ok=False 原因=统计结果文件缺失: D:\G22_CENTER\07_Deploy\G22-460R-2\tests\tmp\NOT_EXIST.json
+    [PASS] N-5  解析异常 -> ok=False 原因=统计结果 JSON 解析异常: Conversion from JSON failed with error: Unexpected end when reading token. Path 'methods'.
+  
+  汇总: PASS=41 FAIL=0
+  RESULT: PASS
+  退出码 = 0
+
+[3] 门禁级负向控制（注入不一致 -> check.ps1 必须 FAIL）
+  注入样本: D:\G22_CENTER\07_Deploy\G22-460R-2\tests\samples\E_injected_mismatch.json（仅 onuse_client 一字段不同: M3=1049 / M4=1048）
+  注入样本 SHA256: B770EE59ECDCA89159042814EA74B923702E9081555DAB538353F6EA1CBEA914
+  check.ps1 退出码 = 1（期望 1）
+  GATE_BLOCKED: 门禁成功拦截不一致统计（C-22 FAIL，退出码 1）
+  RESULT: PASS（负向控制生效）
+  完整输出见 logs\round6_gate_negative.log 与 evidence\E04_gate_negative_control.txt
+  退出码 = 0（0 = 门禁成功拦截）
+
+[4] 生成 EVIDENCE_MANIFEST.csv 与 SHA256SUMS.txt
+  manifest 行数 = 36  (E=22 S=11 D=3)
+  scripts\*.ps1 实际条数 = 11
+  退出码 = 0
+
+[5] 门禁检查 check.ps1
+  ============================================================
+  G22-460R-2 门禁检查  2026-12-29 13:18:34 (Asia/Shanghai)
+  Root: D:\G22_CENTER\07_Deploy\G22-460R-2
+  StatsJson: D:\G22_CENTER\07_Deploy\G22-460R-2\evidence\E02_xml_stats_v2.json
+  ============================================================
+  
+  -- SECTION 1: 脚本完整性 --
+    [PASS] S-01  xml_stats.ps1 存在且非空 字节=7757
+    [PASS] S-02  xml_consistency.ps1 存在且非空 字节=3074
+    [PASS] S-03  make_samples.ps1 存在且非空 字节=3732
+    [PASS] S-04  regress_xml_stats.ps1 存在且非空 字节=6778
+    [PASS] S-05  gate_negative_control.ps1 存在且非空 字节=2023
+    [PASS] S-06  probe_foodeffect_attr.ps1 存在且非空 字节=2601
+    [PASS] S-07  collect_prev_logs.ps1 存在且非空 字节=1436
+    [PASS] S-08  make_manifest.ps1 存在且非空 字节=3267
+    [PASS] S-09  check.ps1 存在且非空 字节=10720
+    [PASS] S-10  selfcheck.ps1 存在且非空 字节=4639
+    [PASS] S-11  run_check.ps1 存在且非空 字节=3531
+  
+  -- SECTION 2: C-22 XML 统计交叉校验（真读两方法结果） --
+    [PASS] C-22  双方法一致性判定 ok=True sha_ok=True M3[节点=40402,含XML=18500,client=1049,use=0] M4[节点=40402,含XML=18500,client=1049,use=0]
+    [PASS] C-23  文本记录 client/onuse/nodes=1049/0/40402 与 JSON(M4)=1049/0/40402 一致
+  
+  -- SECTION 3: 回归测试与负向控制 --
+    [PASS] C-24  回归报告存在且 RESULT: PASS，覆盖 A/B/C/D/F 与 N-1..N-5，无 FAIL 行
+    [PASS] C-25  测试样本 6 件齐备; 缺失=
+    [PASS] C-26  门禁级负向控制：注入不一致后 check.ps1 退出码 1 且 C-22 FAIL（见 evidence\E04_gate_negative_control.txt）
+    [PASS] C-27  xml_stats.ps1 方法3 为逐节点切分（无 ReadAllLines 行级残留，含 HtmlDecode）
+    [PASS] C-28  xml_stats.ps1 方法4 为独立 XmlReader 解析实现
+    [PASS] C-29  check.ps1 全文不含字面基准数字 1049（C-22 不依赖固定数字作通过条件）
+  
+  -- SECTION 4: 清单与哈希 --
+    [PASS] C-30  manifest S 行=11 实际 scripts\*.ps1=11
+    [PASS] C-31  manifest 每行文件均存在; 行数=36 缺失=
+    [PASS] C-32  SHA256SUMS 覆盖 manifest 全部行且逐项匹配; 条数=36 异常=
+    [PASS] C-33  manifest 无生产路径条目; 命中=
+  
+  -- SECTION 5: 文档口径 --
+    [PASS] C-34  REPORT.md 存在且含任务号与交叉校验章节
+    [PASS] C-35  REPORT.md 不含确定性口径违禁词; 命中=
+    [PASS] C-36  REPORT.md 保留 BLOCKED / NOT TESTED 标记
+    [PASS] C-37  ROLLBACK.md 存在，P 编号段为 P-1x 且无 P-01 字面
+  
+  -- SECTION 6: 生产只读基线（P-11..P-19） --
+    [PASS] P-11  零变更核对 字节=44076995 哈希一致=True
+    [PASS] P-12  零变更核对 字节=4305540 哈希一致=True
+    [PASS] P-13  零变更核对 字节=753940 哈希一致=True
+    [PASS] P-14  零变更核对 字节=13880 哈希一致=True
+    [PASS] P-15  零变更核对 字节=19140 哈希一致=True
+    [PASS] P-16  零变更核对 字节=8593132 哈希一致=True
+    [PASS] P-17  零变更核对 字节=71188 哈希一致=True
+    [PASS] P-18  零变更核对 字节=21319168 哈希一致=True
+    [PASS] P-19  零变更核对 字节=19628592 哈希一致=True
+  
+  SUMMARY PASS=36 FAIL=0
+  RESULT: PASS
+
+[6] 自检 selfcheck.ps1
+  ============================================================
+  G22-460R-2 自检  2026-12-29 13:18:34 (Asia/Shanghai)
+  ============================================================
+    [PASS] X-01  check.ps1 存在且非空
+    [PASS] X-02  检查项编号条数=16 重复=
+    [PASS] X-03  selfcheck.ps1 存在
+    [PASS] X-04  CHECK.log 存在 字节=10525
+    [PASS] X-05  最新门禁日志 round6_check.log 为 PASS 且无 FAIL 行
+    [PASS] X-06  manifest S 行=11 scripts 实际=11
+    [PASS] X-07  SHA256SUMS 条数=36 manifest 行数=36
+    [PASS] X-08  SHA256SUMS 无生产路径条目; 命中=
+    [PASS] X-09  REPORT.md 引用 evidence\ 与 scripts\ 相对路径
+    [PASS] X-10  全部脚本语法解析通过; 异常=
+  
+  SUMMARY PASS=10 FAIL=0
+  RESULT: PASS
+
+--------------------------------------------------------------
+退出码汇总: 归集=0 统计=0 回归=0 负向控制=0 清单=0 门禁=0 自检=0
+ROUND6 RESULT: PASS

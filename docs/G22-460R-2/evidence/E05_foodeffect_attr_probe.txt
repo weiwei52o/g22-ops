@@ -1,0 +1,19 @@
+G22-460R-2 E05 属性名误命中取证（只读）
+输入: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml
+输入 SHA256: 94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021
+
+节点数(<Mabi_Item ... />): 40402
+字面 XML= 出现次数: 19466
+字面 XML="": 110
+
+--- 含 XML 字样的属性名 ---
+  FoodEffectXML = 856
+  XML = 18610
+
+--- 属性正则节点命中数对比 ---
+  无边界  XML="..." 命中节点: 19340  （会把 FoodEffectXML 当 XML）
+  有边界  [ \t]XML="..." 命中节点: 18610
+  差值: 730  <- 460R-2 首版方法3 多算的节点数来源
+
+--- XmlReader 独立口径（含非空 XML 属性的节点数） ---
+  非空 XML 属性节点数: 18500

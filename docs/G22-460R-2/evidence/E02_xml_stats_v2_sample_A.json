@@ -1,0 +1,37 @@
+{
+  "input": "D:\\G22_CENTER\\07_Deploy\\G22-460R-2\\tests\\samples\\A_single_node_single_attr.xml",
+  "sha256": "B3D51FFE300A24BE86CE52B67DC1C63E2FA12C39F9615FCC4333D6221D541554",
+  "generated": "2026-12-29 13:18:31",
+  "methods": {
+    "M3": {
+      "name": "M3_node_split_entity_decode",
+      "nodes": 1,
+      "nodes_with_xml": 1,
+      "onuse_client": 1,
+      "onuse": 0
+    },
+    "M4": {
+      "name": "M4_xmlreader_dom",
+      "nodes": 1,
+      "nodes_with_xml": 1,
+      "onuse_client": 1,
+      "onuse": 0
+    }
+  },
+  "fields": {
+    "onuse_client": {
+      "M3": 1,
+      "M4": 1,
+      "match": true
+    },
+    "onuse": {
+      "M3": 0,
+      "M4": 0,
+      "match": true
+    }
+  },
+  "nodes_match": true,
+  "nodes_with_xml_match": true,
+  "consistent": true,
+  "verdict": "CONSISTENT"
+}

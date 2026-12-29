@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+<Mabi_Item ID="900002" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" /><Mabi_Item ID="900003" XML="&lt;xml onuse=&quot;sample_b&quot; /&gt;" />
+</Items>

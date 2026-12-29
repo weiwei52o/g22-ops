@@ -1,0 +1,25 @@
+G22-460R-2 E02 XML 统计（方法 3 逐节点 / 方法 4 XmlReader，双方法交叉校验）
+生成时间: 2026-12-29 13:18:32 (Asia/Shanghai)
+输入文件: D:\G22_CENTER\07_Deploy\G22-460R-2\tests\samples\C_entity_escape_decoy_comment.xml
+输入 SHA256: 81D0EA53C599307CB935CEB9BBF01D8E5F5E527B9A52A77DBB68431D329FD9C9
+
+--- 编码与转义处理说明 ---
+  前 3 字节: 3C 3F 78
+  读取方式: StreamReader(UTF-8) 自动跳过 BOM；文件内 encoding 声明不参与解码（避免 utf-16 声明误导）
+  属性值处理: XML="..." 内部为 HTML 转义文本，取属性值后 HtmlDecode 反转义再判定字段
+
+--- 方法 3: M3_node_split_entity_decode（逐节点切分，允许节点跨行/一行多节点） ---
+  节点数 = 1    含 XML 属性节点数 = 1
+  onuse_client = 1
+  onuse        = 0
+
+--- 方法 4: M4_xmlreader_dom（XmlReader 独立解析） ---
+  节点数 = 1    含 XML 属性节点数 = 1
+  onuse_client = 1
+  onuse        = 0
+
+--- 交叉校验 ---
+  M3 与 M4 四个维度全部一致: 节点数 / 含XML属性节点数 / onuse_client / onuse
+  VERDICT: CONSISTENT
+  本次基准记录: onuse_client = 1，onuse = 0，节点数 = 1
+  说明: 上述基准仅作记录，门禁 C-22 的通过条件是"两种方法逐字段一致 + 输入哈希匹配"，不是"等于某个数字"。

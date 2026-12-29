@@ -1,0 +1,23 @@
+{
+  "input": "INJECTED: 人工构造的不一致样本（非真实统计结果）",
+  "sha256": "94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021",
+  "generated": "2026-12-29 13:13:38",
+  "methods": {
+    "M3": {
+      "name": "M3_node_split_entity_decode",
+      "nodes": 40402,
+      "nodes_with_xml": 18500,
+      "onuse_client": 1049,
+      "onuse": 0
+    },
+    "M4": {
+      "name": "M4_xmlreader_dom",
+      "nodes": 40402,
+      "nodes_with_xml": 18500,
+      "onuse_client": 1048,
+      "onuse": 0
+    }
+  },
+  "consistent": true,
+  "verdict": "INJECTED_MISMATCH"
+}

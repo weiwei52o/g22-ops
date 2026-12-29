@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+<Mabi_Item ID="900006" FoodEffectXML="&lt;xml onuse=&quot;food_only&quot; /&gt;" />
+<Mabi_Item ID="900007" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" />
+</Items>

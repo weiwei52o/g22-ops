@@ -1,0 +1,17 @@
+G22-460R-2 E04 门禁级负向控制（人为制造方法3/方法4 统计差异）
+执行时间: 2026-12-29 13:18:33 (Asia/Shanghai)
+注入样本: D:\G22_CENTER\07_Deploy\G22-460R-2\tests\samples\E_injected_mismatch.json（仅 onuse_client 一字段不同: M3=1049 / M4=1048）
+注入样本 SHA256: B770EE59ECDCA89159042814EA74B923702E9081555DAB538353F6EA1CBEA914
+
+check.ps1 退出码 = 1（期望 1）
+EXIT=1
+C-22 输出行:
+  -- SECTION 2: C-22 XML 统计交叉校验（真读两方法结果） --
+    [FAIL] C-22  双方法一致性判定 ok=False sha_ok=True 原因=onuse_client 不一致: M3=1049 M4=1048 M3[节点=40402,含XML=18500,client=1049,use=0] M4[节点=40402,含XML=18500,client=1048,use=0]
+    [PASS] C-26  门禁级负向控制：注入不一致后 check.ps1 退出码 1 且 C-22 FAIL（见 evidence\E04_gate_negative_control.txt）
+    [PASS] C-29  check.ps1 全文不含字面基准数字 1049（C-22 不依赖固定数字作通过条件）
+
+GATE_BLOCKED: 门禁成功拦截不一致统计（C-22 FAIL，退出码 1）
+RESULT: PASS（负向控制生效）
+
+说明: 本次为故意失败运行，其内层日志见 logs\gate_negative_control_inner.log；该次 FAIL 属预期结果，不计入正式双检。
