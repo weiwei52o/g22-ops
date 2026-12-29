@@ -1,0 +1,35 @@
+# G22-462 CHECK start 2026-12-29 19:10:20
+# BaseDir=D:\G22_CENTER\07_Deploy\G22-462
+# Prod=D:\G22_CENTER\01_Server\Production (read-only)
+PASS|G1:REPORT.md|REPORT.md size=31197
+PASS|G1:OPEN_ISSUES.csv|OPEN_ISSUES.csv size=7143
+PASS|G1:NEXT_FIX_PLAN.md|NEXT_FIX_PLAN.md size=13124
+PASS|G1:BLOCKED_ITEMS.md|BLOCKED_ITEMS.md size=5611
+PASS|G1:EVIDENCE_MANIFEST.csv|EVIDENCE_MANIFEST.csv size=3069
+PASS|G2:rows|OPEN_ISSUES rows=22
+PASS|G2:cols|rows with !=12 columns=0
+PASS|G3:evidence|evidence files=11
+PASS|G4:zeroWrite|prod files modified >= 19:00 = 0
+PASS|G5:r3_12files|targets matching R3 AfterSHA256 = 12/12
+PASS|G7:fieldquest|FieldQuestServer.xml = 17312B / B37DBC9E...DF704B
+PASS|G8:itemdb|itemdb files unchanged = 10/10
+PASS|G9:noServerProc|server-like processes = 0 (0 expected: task did not start any)
+# G22-462 CHECK end 2026-12-29 19:10:24 FAIL=0
+# G22-462 SELFCHECK start 2026-12-29 19:10:24
+PASS|S1:manifest|manifest rows=15
+PASS|S2:hashMatch|hash mismatches=0
+PASS|S3:sums|sums lines=15 manifest=15
+PASS|S4:HASH_TABLE.csv|evidence file registered: HASH_TABLE.csv
+PASS|S4:LIVE_DEPLOY_STATE.csv|evidence file registered: LIVE_DEPLOY_STATE.csv
+PASS|S4:PROBE_API_STATS.txt|evidence file registered: PROBE_API_STATS.txt
+PASS|S4:PROBE_DUNGEONDB_MISSING.txt|evidence file registered: PROBE_DUNGEONDB_MISSING.txt
+PASS|S4:PROBE_ITEMDB_VERSIONS.txt|evidence file registered: PROBE_ITEMDB_VERSIONS.txt
+PASS|S4:PROBE_NPCCLIENT_LOGS.txt|evidence file registered: PROBE_NPCCLIENT_LOGS.txt
+PASS|S4:PROBE_RUNTIME_STATE.txt|evidence file registered: PROBE_RUNTIME_STATE.txt
+PASS|S4:PROBE_SHUTDOWN.txt|evidence file registered: PROBE_SHUTDOWN.txt
+PASS|S4:SRC_comReward_RewardMessage.txt|evidence file registered: SRC_comReward_RewardMessage.txt
+PASS|S4:SRC_effecttool_UpdateTool.txt|evidence file registered: SRC_effecttool_UpdateTool.txt
+PASS|S4:SRC_prop_event_OnExchangeWishToGift.txt|evidence file registered: SRC_prop_event_OnExchangeWishToGift.txt
+PASS|S5:status|rows with non-standard status=0
+NOTE|S6:noForcedGit|no push logs yet (this pass runs before git push; S6 re-runs in post-push pass)
+# G22-462 SELFCHECK end 2026-12-29 19:10:24 FAIL=0
