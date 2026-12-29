@@ -1,0 +1,18 @@
+G22-458 E01 环境与基线
+COLLECT_TIME   = 2026-12-29 12:01:20
+HOST           = DESKTOP-IAI62H7  USER=youyou
+PS_VERSION     = 7.6.4
+PWD_PROD       = D:\G22_CENTER\01_Server\Production  EXISTS=True
+PWD_CLIENT     = D:\G22_CENTER\02_Client\Client  EXISTS=True
+GIT_EXE        = C:\Program Files\Git\cmd\git.exe  EXISTS=True
+REPO           = D:\G22_CENTER\04_Repository\g22-ops
+GIT_HEAD       = ce2502561a9189df65d197b7b960f9ff395dcc50
+GIT_TAG_457    = ce2502561a9189df65d197b7b960f9ff395dcc50
+GIT_STATUS     =
+  ?? "tools/watch_ch01\347\232\204\345\206\262\347\252\201\346\226\207\344\273\266 2026-12-27 19\357\274\23237\357\274\23214.557948.ps1"
+ITEMDB_FILES   = 12
+CLIENT_PACKS   =
+  package\470_SQ.pack  433536262  2026-12-27 15:12:00
+  package\gfx1_SQ.pack  3676964215  2026-12-05 20:45:15
+  package\gfx2_SQ.pack  1397780876  2026-12-05 15:01:35
+  package\material1_SQ.pack  773728445  2026-11-27 12:58:43

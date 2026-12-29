@@ -1,0 +1,20 @@
+﻿主键ID,中文名(文本键),英文名Name0,Category路径,Price_Buy,Bundle_Max,背包尺寸,InvImage,FieldMesh,ActionFlag,expire字段,交易/转移限制,功能分组
+63027,蜜蜡翅膀(18977),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/,0,0,1x3,item_goddess_wing_2,item_goddess_wing,1,无,无,城市版-经典
+63038,蜜蜡翅膀(网吧)(18988),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/,0,0,1x3,item_goddess_wing_2,item_goddess_wing,3,无,无,城市版-网吧渠道
+63042,天天送礼 蜜蜡翅膀(18992),Advanced Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/,0,0,1x2,item_goddess_wing_2,item_goddess_wing,1,无,无,城市版-天天送礼渠道
+63294,밀랍 날개(50871),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/,0,1000,1x3,item_goddess_wing_2,item_goddess_wing,1,无,无,城市版-韩文名(中文端不匹配)
+63494,蜜蜡翅膀 S(60762),Beeswax Wings S,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/party_enable/,0,1000,1x3,item_goddess_wing_2,item_goddess_wing,14,无,trade_limit=1 + notTransServer + party_enable,城市版-组队版(限交易1次)
+85025,蜜蜡翅膀(20456;日服节点45052),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/,0,0,1x3,item_goddess_wing_2,item_goddess_wing,3,日服节点 expire=10080,notTransServer,城市版-日服双节点
+85033,蜜蜡翅膀(20464),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/,0,1000,1x3,item_goddess_wing_2,item_goddess_wing,3,无,notTransServer,城市版-本轮首选
+85101,优质蜜蜡翅膀(40312),Premium Beeswax Wing,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/,5000,0,1x2,item_goddess_wing_2,item_dungeon_wing_i,1,无,notTransServer,优质版(城市+地下城通用)
+85533,蜜蜡翅膀(26622;51526),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/,0,1000,1x3,item_goddess_wing_2,item_goddess_wing,14,无,trade_limit=1 + notTransServer,城市版-限交易1次
+85589,蜜蜡翅膀(活动)(35655),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/,0,1000,1x3,item_goddess_wing_2,item_goddess_wing,12,expire=43200,notTransServer,城市版-活动期限
+85627,蜜蜡翅膀(38397),Beeswax Wings,/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/,0,1000,1x3,item_goddess_wing_2,item_goddess_wing,5,无,notTransServer + 描述标"不可交易",城市版-描述标不可交易
+63072,地下城蜜蜡翅膀(19022),Dungeon Beeswax Wing,/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/,0,0,1x3,item_dungeon_wing,item_dungeon_wing_i,1,无,无,地下城版-经典
+63081,地下城蜜蜡翅膀(19031),Dungeon Beeswax Wing,/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/,0,0,1x3,item_dungeon_wing,item_dungeon_wing_i,3,无,无,地下城版-经典
+85026,地下城蜜蜡翅膀(20457),Dungeon Beeswax Wing,/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/,0,0,1x3,item_dungeon_wing,item_dungeon_wing_i,3,无,notTransServer,地下城版
+85034,地下城蜜蜡翅膀(20465),Dungeon Beeswax Wing,/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/,0,1000,1x3,item_dungeon_wing,item_dungeon_wing_i,3,无,notTransServer,地下城版-与原脚本L48一致
+85534,地下城蜜蜡翅膀(26623;51527),Dungeon Beeswax Wing,/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/,0,1000,1x3,item_dungeon_wing,item_dungeon_wing_i,14,无,trade_limit=1 + notTransServer,地下城版-限交易1次
+85597,地下城蜜蜡翅膀(活动)(35923),Dungeon Beeswax Wing,/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/,0,1000,1x3,item_dungeon_wing,item_dungeon_wing_i,12,expire=43200,notTransServer,地下城版-活动期限
+95067,圣域蜜蜡翅膀(49438),Nemeton Beeswax Wings,/usable/script/no_hotkey/quest_item/not_dropable/,0,0,1x3,item_goddess_wing_2,item_goddess_wing,2,无,not_dropable(feature=gfDramaIriaS2),任务道具-非商店出售
+90600,蜜蜡(67819),Beeswax,/item/wax/food/cooking/,500,100,1x1,item_beeswax,item_c4_cera_i,0,无,无,原料-非翅膀

@@ -1,0 +1,66 @@
+G22-458 E13 itemdb 重复 ID 统计与 文本键->ID 反向映射（只读）
+来源 = D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml
+文件 SIZE = 44076995
+Mabi_Item 节点总数 = 40402
+独立 ID 数 = 38102
+出现次数>1 的 ID 个数 = 1873
+重复导致的多余节点数 = 2300
+
+=== 一、蜜蜡翅膀家族 19 个 ID 的节点重复情况 ===
+ID=63027  节点数=1
+ID=63038  节点数=1
+ID=63042  节点数=1
+ID=63072  节点数=1
+ID=63081  节点数=1
+ID=63294  节点数=1
+ID=63494  节点数=1
+ID=85025  节点数=2
+    Locale=korea  Name1=xml.itemdb.20456  ActionFlag=3  Bundle_Max=0  XML=&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+    Locale=japan  Name1=xml.itemdb.45052  ActionFlag=3  Bundle_Max=0  XML=&lt;xml onuse_client=&quot;prepareskill(50003)&quot;  expire=&quot;10080&quot;/&gt;
+ID=85026  节点数=1
+ID=85033  节点数=1
+ID=85034  节点数=1
+ID=85101  节点数=1
+ID=85533  节点数=2
+    Locale=korea  Name1=xml.itemdb.26622  ActionFlag=14  Bundle_Max=1000  XML=&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+    Locale=  Name1=xml.itemdb.51526  ActionFlag=14  Bundle_Max=1000  XML=&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+ID=85534  节点数=2
+    Locale=korea  Name1=xml.itemdb.26623  ActionFlag=14  Bundle_Max=1000  XML=&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+    Locale=  Name1=xml.itemdb.51527  ActionFlag=14  Bundle_Max=1000  XML=&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+ID=85589  节点数=1
+ID=85597  节点数=1
+ID=85627  节点数=1
+ID=90600  节点数=1
+ID=95067  节点数=1
+
+=== 二、家族内 名称键 与 描述键 的反向映射（键 -> 使用它的 ID）===
+18977  ->  63027
+18988  ->  63038
+18992  ->  63042
+19022  ->  63072
+19031  ->  63081
+20456  ->  85025
+45052  ->  85025
+20457  ->  85026
+20464  ->  85033
+20465  ->  85034
+26622  ->  85533
+51526  ->  85533
+26623  ->  85534
+51527  ->  85534
+35655  ->  85589
+35923  ->  85597
+38397  ->  85627
+40312  ->  85101
+60762  ->  63494
+50871  ->  63294
+49438  ->  95067
+67819  ->  90600
+1164  ->  NO_REFERENCE
+
+=== 三、Category 含 beeswax_wings 的全部 ID（判据=路径族，非中文名）===
+命中 ID 数（去重） = 11
+63027, 63038, 63042, 63294, 63494, 85025, 85033, 85101, 85533, 85589, 85627
+
+=== 四、Category 含 dungeon_select 但含 beeswax_wings 的地下城族（补充：dungeon_select 全量计数）===
+dungeon_select 类道具节点数 = 8

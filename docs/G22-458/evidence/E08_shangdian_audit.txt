@@ -1,0 +1,96 @@
+G22-458 E08 shangdian.mint 注释一致性审计（只读；P4 误标追踪）
+PATH = D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\shangdian.mint
+SIZE = 19140  ENCODING = UTF-16LE+BOM  SHA256 = 7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB
+LINES = 286  AddTab = 2  AddItemEx = 63
+
+=== 一、L40–L60 原文 ===
+L40	}
+L41	
+L42	
+L43	server void OnChangeShopDay(character me, shop npcshop)
+L44	{
+L45	    string  tabname = "[0]商城";
+L46		npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+L47		npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+L48		npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+L49		npcshop.AddItemEx(tabname, `id:85636 count:1 price:500000`);   //修理保护药水
+L50		npcshop.AddItemEx(tabname, `id:63206 count:1 price:1000`);   //修理保护药水
+L51		npcshop.AddItemEx(tabname, `id:85871 count:1 price:10000`);   //修理保护药水
+L52		npcshop.AddItemEx(tabname, `id:51047 count:1 price:10000`);   //修理保护药水
+L53		npcshop.AddItemEx(tabname, `id:85038 count:1 price:5000000`);   //修理保护药水
+L54		npcshop.AddItemEx(tabname, `id:91210 count:1 price:100000`);   //修理保护药水
+L55		npcshop.AddItemEx(tabname, `id:85632 count:5 price:100000`);   //修理保护药水
+L56		npcshop.AddItemEx(tabname, `id:91562 count:1 price:10000`);   //修理保护药水
+L57		npcshop.AddItemEx(tabname, `id:63068 count:1 price:10000`);   //修理保护药水
+L58		npcshop.AddItemEx(tabname, `id:63024 count:1 price:50000`);   //染色药水
+L59		npcshop.AddItemEx(tabname, `id:63069 count:1 price:50000`);   //金属染色药水
+L60		npcshop.AddItemEx(tabname, `id:63320 count:1 price:50000`);   //宠物染色药水
+
+=== 二、逐条解析（行号 / tab / id / count / price / 实际名称 / 注释 / 判定）===
+L46	[0]商城	40000019	count=1	price=100000	实际=Skill Rank F Activation Coin	键=sq00443	注释=//蜜蜡翅膀	MISMATCH
+L47	[0]商城	85033	count=1000	price=100000	实际=蜜蜡翅膀	键=20464	注释=//蜜蜡翅膀	MATCH
+L48	[0]商城	85034	count=1000	price=100000	实际=地下城蜜蜡翅膀	键=20465	注释=//地下城蜜蜡翅膀	MATCH
+L49	[0]商城	85636	count=1	price=500000	实际=生产失败药水	键=39158	注释=//修理保护药水	MISMATCH
+L50	[0]商城	63206	count=1	price=1000	实际=迷你药水	键=25025	注释=//修理保护药水	MISMATCH
+L51	[0]商城	85871	count=1	price=10000	实际=身高调整药水	键=51235	注释=//修理保护药水	MISMATCH
+L52	[0]商城	51047	count=1	price=10000	实际=迪恩药水	键=18093	注释=//修理保护药水	MISMATCH
+L53	[0]商城	85038	count=1	price=5000000	实际=精灵祝福药水	键=26684	注释=//修理保护药水	MISMATCH
+L54	[0]商城	91210	count=1	price=100000	实际=物品栏钥匙(30天)	键=29428	注释=//修理保护药水	MISMATCH
+L55	[0]商城	85632	count=5	price=100000	实际=大容量圣水	键=84270	注释=//修理保护药水	MISMATCH
+L56	[0]商城	91562	count=1	price=10000	实际=衣装栏位使用券(30天)	键=39489	注释=//修理保护药水	MISMATCH
+L57	[0]商城	63068	count=1	price=10000	实际=高速采集药水	键=84112	注释=//修理保护药水	MISMATCH
+L58	[0]商城	63024	count=1	price=50000	实际=染色药水	键=18974	注释=//染色药水	MATCH
+L59	[0]商城	63069	count=1	price=50000	实际=金属染色药水	键=19019	注释=//金属染色药水	MATCH
+L60	[0]商城	63320	count=1	price=50000	实际=宠物染色安瓿	键=52187	注释=//宠物染色药水	MISMATCH
+L61	[0]商城	63730	count=1	price=50000	实际=乐器涂色喷雾剂	键=44412	注释=//乐器染色药水	MISMATCH
+L62	[0]商城	63275	count=1	price=50000	实际=模型染色药水	键=40579	注释=//moxing染色药水	MISMATCH
+L63	[0]商城	63059	count=1	price=5000	实际=战斗力弱化药水	键=19009	注释=//修理保护药水	MISMATCH
+L64	[0]商城	85691	count=1	price=10000000	实际=修理保护药水	键=39314	注释=//修理保护药水	MATCH
+L65	[0]商城	92018	count=1	price=10000000	实际=释放卷有效期解除卷轴	键=33021	注释=//修理保护药水	MISMATCH
+L66	[0]商城	85692	count=10	price=5000000	实际=魔法释放保护药水	键=39315	注释=//魔法释放保护药水 	MATCH
+L67	[0]商城	85699	count=1	price=1000000	实际=组合卡复活券(30天)	键=33034	注释=//组合卡复活卷 30日	MISMATCH
+L68	[0]商城	91469	count=1	price=5000000	实际=黑龙的气息	键=36377	注释=//黑龙气息 可染冰龙 	MISMATCH
+L69	[0]商城	85104	count=1	price=5000000	实际=忘却秘药	键=71612	注释=//忘却的秘药	MISMATCH
+L70	[0]商城	85103	count=1	price=100000	实际=提升装备熟练度的生锈锤子	键=40314	注释=//提升装备熟练度的生锈锤子	MATCH
+L71	[0]商城	85566	count=10	price=100000000	实际=高级鉴定工具	键=34108	注释=//高级鉴定工具	MATCH
+L72	[0]商城	85567	count=10	price=150000000	实际=格瑞德尼的鉴定工具	键=34109	注释=//格瑞德尼的鉴定工具	MATCH
+L73	[0]商城	85574	count=1	price=2000000	实际=复原之精灵药水	键=34660	注释=//复原之精灵药水	MATCH
+L74	[0]商城	85644	count=1	price=100000	实际=角色名/聊天文字颜色变更药水	键=39171	注释=//角色名/聊天文字颜色变更药水	MATCH
+L75	[0]商城	63396	count=1	price=100000	实际=扎布吉尔的乐谱集(10)	键=84347	注释=//角色名/聊天文字颜色变更药水	MISMATCH
+L76	[0]商城	63397	count=1	price=1000000	实际=发型固定颜色染色药水	键=60464	注释=//角色名/聊天文字颜色变更药水	MISMATCH
+L77	[0]商城	91077	count=5	price=100000	实际=世界频道号角	键=20631	注释=//世界频道号角	MATCH
+L78	[0]商城	85665	count=5	price=1000000	实际=集结号角	键=20622	注释=//集结号角	MATCH
+L79	[0]商城	85664	count=1	price=500000	实际=强效经典精灵武器修复药	键=20621	注释=//强效精灵武器修复药	MISMATCH
+L80	[0]商城	85645	count=1	price=5000000	实际=铁匠改造 复原工具	键=39172	注释=//铁匠改造 复原工具	MATCH
+L81	[0]商城	85578	count=1	price=1000000	实际=伙伴专用解除药水	键=36786	注释=//铁匠改造 复原工具	MISMATCH
+L82	[0]商城	91412	count=1	price=10000000	实际=伙伴属性修炼工具	键=40922	注释=//铁匠改造 复原工具	MISMATCH
+L83	[0]商城	85684	count=10	price=10000000	实际=组合卡生成券	键=33100	注释=//铁匠改造 复原工具	MISMATCH
+L84	[0]商城	85685	count=100	price=10000000	实际=组合卡变更券	键=83587	注释=//铁匠改造 复原工具	MISMATCH
+L85	[0]商城	92019	count=1	price=1000000	实际=组合卡延长券(30天)	键=33033	注释=//铁匠改造 复原工具	MISMATCH
+L86	[0]商城	91177	count=1	price=1000000	实际=好运降临魔力药(2小时)	键=39247	注释=//铁匠改造 复原工具	MISMATCH
+L87	[0]商城	85630	count=1	price=1000000	实际=盖亚的魔坛	键=38886	注释=//铁匠改造 复原工具		MISMATCH
+L88	[0]商城	91761	count=1	price=250000000	实际=黑龙召唤卷轴封印纸	键=42711	注释=//铁匠改造 复原工具	MISMATCH
+L89	[0]商城	91751	count=1	price=250000000	实际=白龙召唤卷轴封印纸	键=42600	注释=//铁匠改造 复原工具	MISMATCH
+L90	[0]商城	91074	count=1	price=500000	实际=战斗经验药水(30分钟)	键=39228	注释=//铁匠改造 复原工具	MISMATCH
+L91	[0]商城	86016	count=2	price=5000000	实际=见习骑士额外领进券	键=57271	注释=//铁匠改造 复原工具	MISMATCH
+L92	[0]商城	85993	count=10	price=500000	实际=立即完成训练指令书	键=55479	注释=//铁匠改造 复原工具	MISMATCH
+L93	[0]商城	85991	count=10	price=10000	实际=重逢的纸条	键=55477	注释=//铁匠改造 复原工具	MISMATCH
+L94	[0]商城	85992	count=10	price=10000	实际=真诚的纸条	键=55478	注释=//铁匠改造 复原工具	MISMATCH
+L95	[0]商城	94144	count=1	price=1000000	实际=战术装备栏使用券(30天)	键=61597	注释=	NO_COMMENT
+L96	[0]商城	94145	count=1	price=1000000	实际=战术装备栏升级券	键=61598	注释=	NO_COMMENT
+L97	[0]商城	52351	count=1	price=4000000	实际=浪漫农场扩展券(1阶段)	键=62402	注释=	NO_COMMENT
+L98	[0]商城	52352	count=1	price=4000000	实际=浪漫农场扩展券(2阶段)	键=62403	注释=	NO_COMMENT
+L99	[0]商城	52353	count=1	price=4000000	实际=浪漫农场扩展券(3阶段)	键=62404	注释=	NO_COMMENT
+L100	[0]商城	52350	count=1	price=10000000	实际=浪漫农场转移券	键=62400	注释=	NO_COMMENT
+L101	[0]商城	93338	count=1	price=100000000	实际=伙伴好感度增加药水(30)	键=56392	注释=	NO_COMMENT
+L102	[0]商城	93339	count=1	price=100000000	实际=伙伴压力减少药水(100)	键=56393	注释=	NO_COMMENT
+L105	[1]点卷	92392	count=1	price=400000000	实际=伊维卡的结晶珠	键=48639	注释=	NO_COMMENT
+L106	[1]点卷	92393	count=1	price=2000000000	实际=冬之女王的水晶	键=48647	注释=	NO_COMMENT
+L107	[1]点卷	92394	count=1	price=2000000000	实际=卡拉杰克的宝物箱	键=48785	注释=	NO_COMMENT
+L108	[1]点卷	92395	count=1	price=2000000000	实际=火焰之翼扭蛋券	键=48791	注释=	NO_COMMENT
+L109	[1]点卷	92396	count=1	price=1000000000	实际=翠光热时间水晶球	键=48792	注释=	NO_COMMENT
+
+统计：解析条数 = 62   注释与实际名称不一致(MISMATCH) = 35
+
+=== 三、未被解析规则命中的 AddItemEx 行（如实列出，避免漏项）===
+未命中行数 = 0

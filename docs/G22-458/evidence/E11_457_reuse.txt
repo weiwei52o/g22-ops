@@ -1,0 +1,47 @@
+G22-458 E11 复用 G22-457 已采集证据（不重复取证，只引用哈希与结论）
+D:\G22_CENTER\07_Deploy\G22-457\evidence\E08_itemdb_40000019_node.txt  SIZE=1074  SHA256=74653AC910455A217EF1EC35BE9E89D84A1F3E275C3AA381103AE4BEC3B47DEA
+D:\G22_CENTER\07_Deploy\G22-457\evidence\E13_name_texts.txt  SIZE=1296  SHA256=1F21005559F5600BF6DCF5F69B294A2328C46ED0C4232D7A19CBEF1A5C0033A1
+D:\G22_CENTER\07_Deploy\G22-457\ITEM_40000019_AUDIT.md  SIZE=7483  SHA256=E4FD221AC35499D05D80625287E22A87F8749406C93D54AE6A7BE3DC923BE3F8
+D:\G22_CENTER\07_Deploy\G22-457\SHA256SUMS.txt  SIZE=2283  SHA256=C473B58A4737EAF6404146A3CE3AE694415D76A96B5664E0C2B4CD92CC2A6E77
+
+=== 457 结论原文摘录（ITEM_40000019_AUDIT.md 判定段）===
+# G22-457 审计报告：ItemID `40000019` 名称映射与「蜜蜡翅膀」归属
+
+- 对象：`40000019`（`shangdian.mint` L46 注释写为「蜜蜡翅膀」）
+- 方法：只读取证。不启服、不进游戏、不改文件
+- 判定：**该 ItemID 的名称映射不是「蜜蜡翅膀」，上架前置不成立**
+
+---
+
+## 1. 一手定义（服务端权威）
+
+来源：`D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml`，第 38179 行，唯一命中（`NODE_HITS = 1`），文件 44,076,995 B / SHA256 前缀 `94B0E7FCA750`。证据：`evidence\E08_itemdb_40000019_node.txt`。
+
+```
+<Mabi_Item ID="40000019" DB_StoreType="1" Category="/item/"
+  Text_Name0="Skill Rank F Activation Coin"
+  Text_Name1="_LT[xml.itemdb.sq00443]"
+  Text_Desc1="_LT[xml.itemdb.sq00456]"
+  Bundle_Type="1" Bundle_Max="10" Price_Buy="1000" Price_Sell="0"
+  Attr_ActionFlag="5" Attr_Type="1001" Attr_Grade="0"
+  File_FieldMesh="item_book_001_i" File_InvImage="item_checkbook_03"
+  Inv_XSize="1" Inv_YSize="1" … />
+```
+
+要点：
+
+- 英文名 `Skill Rank F Activation Coin` —— 技能 **F 级激活币**。
+- 名称键 `sq00443`，描述键 `sq00456`。
+- 地面模型 `item_book_001_i`（书本类），图标 `item_checkbook_03`（票据/券类）——**不是翅膀类模型或图标**。
+- `Price_Buy=1000`：这是**NPC 商店默认售价字段**，与 `shangdian.mint` 里的 `price:100000` 不是同一个东西（后者是脚本 `AddItemEx` 的售价参数）。
+
+## 2. 名称键 → 真实中文文本
+
+| 键 | 文本 | 来源 |
+| --- | --- | --- |
+| `sq00443` | `全技能F级印章` | 松散表 `ItemDB.china.txt` L96105；`470_SQ.pack` 解码件同键同值（`E12`） |
+| `sq00456` | `交给[萌新接待员]NPC可以激活对应技能等级。\n<color=3>-NPC:[萌新接待员]` | 松散表 L96118 |
+
+**这是整件事的转折点**：`sq00443` 不是「蜜蜡翅膀」的任何变体，它就是「全技能F级印章」。用「名称键已具备」来论证「蜜蜡翅膀可上架」，等于把键当成名。
+
+470 包内定位（`E12`）：`local\xml\ItemDB.china.txt`，`flag=0x01 seed=1342058323 off=429938318 cs=1,930,091 us=8,593,625`，段 MD5 `8ECAE038BF08BE4271365F859874A805`，解码 SHA256 `053AF0C5…C563F`，`NEEDLE(sq00443)_HITS = 1` → `L96105: s

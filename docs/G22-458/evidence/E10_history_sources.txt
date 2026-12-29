@@ -1,0 +1,91 @@
+G22-458 E10 shangdian.mint 全副本与 40000019 全库出现位置（只读）
+
+=== 一、shangdian*.mint 全部副本（含 data_2025原版 / MagicPacker 母本）===
+D:\G22_CENTER\01_Server\Production\AuctionServer\data\script\Zhengzong\shangdian.mint  SIZE=19140  MTIME=2025-08-29 18:47:13  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB
+  AddItemEx=63  含40000019=YES
+  蜜蜡翅膀注释行 = 2
+D:\G22_CENTER\01_Server\Production\Coordinator64\data\script\Zhengzong\shangdian.mint  SIZE=19140  MTIME=2025-08-29 18:47:13  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB
+  AddItemEx=63  含40000019=YES
+  蜜蜡翅膀注释行 = 2
+D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\shangdian.mint  SIZE=19140  MTIME=2025-08-29 18:47:13  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB
+  AddItemEx=63  含40000019=YES
+  蜜蜡翅膀注释行 = 2
+D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\shangdian.mint  SIZE=19140  MTIME=2025-08-29 18:47:13  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB
+  AddItemEx=63  含40000019=YES
+  蜜蜡翅膀注释行 = 2
+D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\script\Zhengzong\shangdian.mint  SIZE=71188  MTIME=2024-03-02 02:09:06  SHA256=BE8664E44D2C8B951E9932247397D47C19C034FAADBBBC2251FB39C0FFFF528B
+  AddItemEx=317  含40000019=YES
+  蜜蜡翅膀注释行 = 2
+D:\G22_CENTER\01_Server\Production\LoginServer64\data\script\Zhengzong\shangdian.mint  SIZE=71768  MTIME=2024-07-15 22:39:27  SHA256=1CFE6EE84A11B85ADBD339FDC2CBECE023194472BFEFBB5CC2924EBFB1680A8D
+  AddItemEx=320  含40000019=YES
+  蜜蜡翅膀注释行 = 2
+
+=== 一之二、各副本中「蜜蜡翅膀/地下城蜜蜡翅膀」相关行原文（定位注释来源）===
+--- D:\G22_CENTER\01_Server\Production\AuctionServer\data\script\Zhengzong\shangdian.mint
+  L46	npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+  L47	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  L48	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+--- D:\G22_CENTER\01_Server\Production\Coordinator64\data\script\Zhengzong\shangdian.mint
+  L46	npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+  L47	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  L48	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+--- D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\shangdian.mint
+  L46	npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+  L47	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  L48	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+--- D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\shangdian.mint
+  L46	npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+  L47	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  L48	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+--- D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\script\Zhengzong\shangdian.mint
+  L119	npcshop.AddItemEx(tabname, `id:53045 count:1 price:5000000`);   //地下城蜜蜡翅膀
+  L120	npcshop.AddItemEx(tabname, `id:63158 count:1 price:1000000`);   //地下城蜜蜡翅膀
+  L122	npcshop.AddItemEx(tabname, `id:51046 count:1 price:10000`);   //地下城蜜蜡翅膀
+  L123	npcshop.AddItemEx(tabname, `id:53363 count:1 price:100000`);   //地下城蜜蜡翅膀
+  L124	npcshop.AddItemEx(tabname, `id:53364 count:1 price:100000`);   //地下城蜜蜡翅膀
+  L125	npcshop.AddItemEx(tabname, `id:85580 count:1 price:500000`);   //地下城蜜蜡翅膀
+  L126	npcshop.AddItemEx(tabname, `id:91341 count:1 price:10000000`);   //地下城蜜蜡翅膀
+  L127	npcshop.AddItemEx(tabname, `id:65051 count:1 price:200000`);   //地下城蜜蜡翅膀
+  L128	npcshop.AddItemEx(tabname, `id:63039 count:1 price:10000`);   //地下城蜜蜡翅膀
+  L129	npcshop.AddItemEx(tabname, `id:55068 count:1 price:5000000`);   //地下城蜜蜡翅膀
+  L130	npcshop.AddItemEx(tabname, `id:61009 count:1 price:5000`);   //地下城蜜蜡翅膀
+  L131	npcshop.AddItemEx(tabname, `id:63064 count:5 price:520`);   //地下城蜜蜡翅膀
+  L132	npcshop.AddItemEx(tabname, `id:51169 count:1 price:100000`);   //地下城蜜蜡翅膀
+  L133	npcshop.AddItemEx(tabname, `id:63714 count:20 price:50000`);   //地下城蜜蜡翅膀
+  L223	npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+  L224	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  L225	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+--- D:\G22_CENTER\01_Server\Production\LoginServer64\data\script\Zhengzong\shangdian.mint
+  L122	npcshop.AddItemEx(tabname, `id:53045 count:1 price:5000000`);   //地下城蜜蜡翅膀
+  L123	npcshop.AddItemEx(tabname, `id:63158 count:1 price:1000000`);   //地下城蜜蜡翅膀
+  L125	npcshop.AddItemEx(tabname, `id:51046 count:1 price:10000`);   //地下城蜜蜡翅膀
+  L126	npcshop.AddItemEx(tabname, `id:53363 count:1 price:100000`);   //地下城蜜蜡翅膀
+  L127	npcshop.AddItemEx(tabname, `id:53364 count:1 price:100000`);   //地下城蜜蜡翅膀
+  L128	npcshop.AddItemEx(tabname, `id:85580 count:1 price:500000`);   //地下城蜜蜡翅膀
+  L129	npcshop.AddItemEx(tabname, `id:91341 count:1 price:10000000`);   //地下城蜜蜡翅膀
+  L130	npcshop.AddItemEx(tabname, `id:65051 count:1 price:200000`);   //地下城蜜蜡翅膀
+  L131	npcshop.AddItemEx(tabname, `id:63039 count:1 price:10000`);   //地下城蜜蜡翅膀
+  L132	npcshop.AddItemEx(tabname, `id:55068 count:1 price:5000000`);   //地下城蜜蜡翅膀
+  L133	npcshop.AddItemEx(tabname, `id:61009 count:1 price:5000`);   //地下城蜜蜡翅膀
+  L134	npcshop.AddItemEx(tabname, `id:63064 count:5 price:520`);   //地下城蜜蜡翅膀
+  L135	npcshop.AddItemEx(tabname, `id:51169 count:1 price:100000`);   //地下城蜜蜡翅膀
+  L136	npcshop.AddItemEx(tabname, `id:63714 count:20 price:50000`);   //地下城蜜蜡翅膀
+  L226	npcshop.AddItemEx(tabname, `id:40000019 count:1 price:100000`);   //蜜蜡翅膀
+  L227	npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀
+  L228	npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀
+
+=== 二、40000019 在 script 层的全部出现位置 ===
+AuctionServer\data\script\Zhengzong\shangdian.mint  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  次数=1
+Coordinator64\data\script\Zhengzong\shangdian.mint  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  次数=1
+GameServer64_ch1\data\script\Zhengzong\shangdian.mint  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  次数=1
+GameServer64_ch1\data\script\Zhengzong\xinshou.mint  SHA256=1827BA03A72252479C1FBE5F054EC833430B6139E9AECBE6B48BBED0711EAF37  次数=1
+GameServer64_house\data\script\Zhengzong\shangdian.mint  SHA256=7F5E94AE6FE8E4CE2C7F8B2AF76ABED55ACF6A81F4D02D21E83F6082C7127DBB  次数=1
+GameServer64_house\data\script\Zhengzong\xinshou.mint  SHA256=1827BA03A72252479C1FBE5F054EC833430B6139E9AECBE6B48BBED0711EAF37  次数=1
+LoginServer64\data\script\Zhengzong\shangdian.mint  SHA256=1CFE6EE84A11B85ADBD339FDC2CBECE023194472BFEFBB5CC2924EBFB1680A8D  次数=1
+LoginServer64\data_2025原版\script\Zhengzong\shangdian.mint  SHA256=BE8664E44D2C8B951E9932247397D47C19C034FAADBBBC2251FB39C0FFFF528B  次数=1
+含 40000019 的 mint 文件数 = 8
+
+=== 三、原始压缩包 / 归档中的 shangdian（只读枚举文件名，不解包不写盘）===
+D:\G22_CENTER\07_Archives\BuildArtifacts\_dump\GameServer(x64).exe.22112.dmp  2934694478  2026-12-18 20:39:22
+D:\G22_CENTER\07_Archives\BuildArtifacts\_dump\GameServer(x64).exe.33108.dmp  2925743472  2026-12-21 21:02:15
+D:\G22_CENTER\07_Archives\launcher_backups_20261203\20261203_launcher_127\updates_server.txt  842  2026-12-03 17:27:03

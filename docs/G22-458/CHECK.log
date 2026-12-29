@@ -1,0 +1,78 @@
+# G22-458 CHECK.log（实测输出，未修饰）
+# 生成时间 = 2026-12-29 12:06:01
+# 执行环境 = Microsoft Windows NT 10.0.19045.0 / PowerShell 7.6.4
+# 交付目录 = D:\G22_CENTER\07_Deploy\G22-458
+# 说明：本文件由 scripts\run_check.ps1 顺序调用 scripts\check.ps1 与 scripts\selfcheck.ps1 生成，逐项结果与退出码原样保留。
+
+[CMD] & 'C:\Users\youyou\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\pwsh\pwsh.exe' -NoProfile -ExecutionPolicy Bypass -File "D:\G22_CENTER\07_Deploy\G22-458\scripts\check.ps1" 2>&1
+----- CHECK OUTPUT BEGIN -----
+=== G22-458 CHECK 开始 ===
+TIME=2026-12-29 12:06:01
+PASS  C01  | 交付目录存在
+PASS  C02  | 9 份交付文档齐备（9）
+PASS  C03  | 全部文档非空（>200B）
+PASS  C04  | 证据件数 = 13
+PASS  C05  | 脚本齐备（6 个）
+PASS  C06  | SHA256SUMS 全部匹配，条目 = 27
+PASS  C07  | ITEM_CANDIDATES 数据行 = 19
+PASS  C08  | 候选表含全部关键 ID
+PASS  C09  | 候选表不含 40000019（非翅膀）
+PASS  C10  | ITEM_CANDIDATES 列数 = 13（主键 + 12 属性）
+PASS  C11  | NAME_MAPPING 标明 1164 无引用
+PASS  C12  | E13 独立 ID = 38102
+PASS  C13  | E13 1164 无引用
+PASS  C14  | E04 1164 引用计数 = 0
+PASS  C15  | E08 含 L46/L47/L48 三行原文
+PASS  C16  | E08 MISMATCH = 35
+PASS  C17  | E07 youyou AddItemEx = 75
+PASS  C18  | E06 四条精确路径 FOUND（命中 4）
+PASS  C19  | E10 含 2024 原版副本
+PASS  C20  | E12 含公开资料三条
+PASS  C21  | REPORT A12 = NOT TESTED
+PASS  C22  | REPORT 85025 双节点 = BLOCKED
+PASS  C23  | REPORT 保留 NOT TESTED / BLOCKED
+PASS  C24  | REPORT 声明未升级结论
+PASS  C25  | itemdb 未改动（哈希与 E03 一致）
+PASS  C26  | youyou.mint 未改动
+PASS  C27  | shangdian.mint 未改动
+PASS  C28  | youyou.mint 现场 AddItemEx 仍 = 75（无新增商品）
+INFO  C29  Production 下 .bat 文件数 = 49（仅计数，不执行）
+=== G22-458 CHECK 汇总: PASS=28  FAIL=0 ===
+CHECK RESULT=PASS
+----- CHECK OUTPUT END -----
+CHECK EXIT=0
+
+[CMD] & 'C:\Users\youyou\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\pwsh\pwsh.exe' -NoProfile -ExecutionPolicy Bypass -File "D:\G22_CENTER\07_Deploy\G22-458\scripts\selfcheck.ps1" 2>&1
+----- SELFCHECK OUTPUT BEGIN -----
+=== G22-458 SELFCHECK 开始 ===
+TIME=2026-12-29 12:06:02
+PASS  S01  | CHECK.log 存在
+PASS  S02  | CHECK.log 含 check 段
+PASS  S03  | CHECK.log 记录 check PASS 且退出码 0
+PASS  S04  | CHECK.log 中 C 段 PASS 条数 = 28
+PASS  S05  | CHECK.log 无 FAIL 行
+PASS  S06  | 9 文档 + CHECK.log 全部位于交付目录（10）
+PASS  S07  | CHECK.log 未散落到其它目录
+PASS  S08  | manifest 行数 = 29（表头+证据13+文档8+脚本6+CHECK.log）
+PASS  S09  | SHA256SUMS 条目 = 27（文档8+证据13+脚本6）
+PASS  S10-REPORT  | REPORT 推荐 85033 一致
+PASS  S10-AUDIT  | AUDIT 推荐 85033 一致
+PASS  S10-PROPOSAL  | PROPOSAL 推荐 85033 一致
+PASS  S11  | REPORT/PROPOSAL 地下城版 85034 一致
+PASS  S12  | 三份文档均说明 40000019 非翅膀
+PASS  S13  | 95067 任务道具禁止上架口径一致
+PASS  S14  | ROLLBACK 声明历史 tag 不动
+PASS  S15  | ROLLBACK 声明本轮零变更
+PASS  S16  | 方案类文档声明不实施
+PASS  S17  | 公开资料边界声明存在
+PASS  S18  | 抽查 4 件哈希与登记一致
+PASS  S19  | check.ps1 为交付目录内同一份（哈希与登记一致）
+=== G22-458 SELFCHECK 汇总: PASS=21  FAIL=0 ===
+SELFCHECK RESULT=PASS
+----- SELFCHECK OUTPUT END -----
+SELFCHECK EXIT=0
+
+结论：CHECK EXIT=0，SELFCHECK EXIT=0；任一非 0 则本轮门禁不通过。
+
+# SELF_SHA256（本行追加前的全文哈希）= 262204742462AABED7F2DF0B218D799DE22A0AE24FAA1B750B097EBFBB255A08
+# SELF_SHA256_DATE = 2026-12-29 12:06:02

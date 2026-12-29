@@ -1,0 +1,25 @@
+G22-458 E06 候选图标与地面模型资源存在性（只读包头索引，不解包、不改包）
+说明：按子串回溯完整条目名（条目名在包头为 Latin1 明文）
+
+=== 资源族: item_goddess_wing  （普通蜜蜡翅膀 InvImage=item_goddess_wing_2 / FieldMesh=item_goddess_wing）===
+PACK = gfx1(模型)  gfx1_SQ.pack  SIZE=3676964215  MTIME=2026-12-05 20:45:15
+  ENTRY = gfx\char\item\mesh\item_goddess_wing.pmg   -> FOUND
+PACK = gfx2(图片)  gfx2_SQ.pack  SIZE=1397780876  MTIME=2026-12-05 15:01:35
+  ENTRY = gfx\image\item_goddess_wing.dds   -> FOUND
+  ENTRY = gfx\image\item_goddess_wing_2.dds   -> FOUND
+PACK = material1(材质)  material1_SQ.pack  SIZE=773728445  MTIME=2026-11-27 12:58:43
+  RESULT = NOT_FOUND
+
+=== 资源族: item_dungeon_wing  （地下城蜜蜡翅膀 InvImage=item_dungeon_wing / FieldMesh=item_dungeon_wing_i）===
+PACK = gfx1(模型)  gfx1_SQ.pack  SIZE=3676964215  MTIME=2026-12-05 20:45:15
+  ENTRY = gfx\char\item\mesh\item_dungeon_wing_i.pmg   -> FOUND
+PACK = gfx2(图片)  gfx2_SQ.pack  SIZE=1397780876  MTIME=2026-12-05 15:01:35
+  ENTRY = gfx\image\item_dungeon_wing.dds   -> FOUND
+PACK = material1(材质)  material1_SQ.pack  SIZE=773728445  MTIME=2026-11-27 12:58:43
+  RESULT = NOT_FOUND
+
+=== 精确路径核对（按 itemdb 里的资源名拼标准目录）===
+NEEDLE = gfx\char\item\mesh\item_goddess_wing.pmg  PACK = gfx1_SQ.pack  RESULT = FOUND (1)
+NEEDLE = gfx\image\item_goddess_wing_2.dds  PACK = gfx2_SQ.pack  RESULT = FOUND (1)
+NEEDLE = gfx\char\item\mesh\item_dungeon_wing_i.pmg  PACK = gfx1_SQ.pack  RESULT = FOUND (1)
+NEEDLE = gfx\image\item_dungeon_wing.dds  PACK = gfx2_SQ.pack  RESULT = FOUND (1)

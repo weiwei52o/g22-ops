@@ -1,0 +1,269 @@
+G22-458 E03 候选节点原文（来源 D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml）
+文件 SHA256 = 94B0E7FCA750C8873F9F98904EA832F2A08634377527A9901BAF117B5F58C021  SIZE = 44076995
+
+===== ID = 63027 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.18977]   (键=18977 → 中文=蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.21650]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  Price_Buy  = 0   Price_Sell = 
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 1000   Attr_ActionFlag = 1   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="63027" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.18977]" Text_Desc1="_LT[xml.itemdb.21650]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Attr_ActionFlag="1" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" AuctionSearchFlag="korea;china;usa;taiwan;" />
+
+===== ID = 63038 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.18988]   (键=18988 → 中文=蜜蜡翅膀(网吧))
+  Text_Desc1 = _LT[xml.itemdb.21661]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  Price_Buy  = 0   Price_Sell = 
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 1000   Attr_ActionFlag = 3   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="63038" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.18988]" Text_Desc1="_LT[xml.itemdb.21661]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Attr_ActionFlag="3" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+
+===== ID = 63042 =====
+  Text_Name0 = Advanced Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.18992]   (键=18992 → 中文=天天送礼 蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.21665]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  Price_Buy  = 0   Price_Sell = 
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 1000   Attr_ActionFlag = 1   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x2
+  RAW_NODE   =
+  <Mabi_Item ID="63042" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Advanced Beeswax Wings" Text_Name1="_LT[xml.itemdb.18992]" Text_Desc1="_LT[xml.itemdb.21665]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Attr_ActionFlag="1" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="2" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="1" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" SmartSearchFlag="china;" />
+
+===== ID = 63072 =====
+  Text_Name0 = Dungeon Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.19022]   (键=19022 → 中文=地下城蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.21695]
+  Category   = /usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 501   Attr_ActionFlag = 1   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_dungeon_wing   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="63072" DB_StoreType="1" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Text_Name1="_LT[xml.itemdb.19022]" Text_Desc1="_LT[xml.itemdb.21695]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="1" Attr_Type="501" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" AuctionSearchFlag="korea;china;usa;taiwan;" />
+
+===== ID = 63081 =====
+  Text_Name0 = Dungeon Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.19031]   (键=19031 → 中文=地下城蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.21704]
+  Category   = /usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 501   Attr_ActionFlag = 3   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_dungeon_wing   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="63081" DB_StoreType="1" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Text_Name1="_LT[xml.itemdb.19031]" Text_Desc1="_LT[xml.itemdb.21704]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="501" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" />
+
+===== ID = 63294 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.50871]   (键=50871 → 中文=밀랍 날개)
+  Text_Desc1 = _LT[xml.itemdb.50872]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/
+  Price_Buy  = 0   Price_Sell = 
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 1   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="63294" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.50871]" Text_Desc1="_LT[xml.itemdb.50872]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Attr_ActionFlag="1" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+
+===== ID = 63494 =====
+  Text_Name0 = Beeswax Wings S
+  Text_Name1 = _LT[xml.itemdb.60762]   (键=60762 → 中文=蜜蜡翅膀 S)
+  Text_Desc1 = _LT[xml.itemdb.60763]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/party_enable/
+  Price_Buy  = 0   Price_Sell = 
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 14   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="63494" DB_StoreType="1" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/party_enable/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;" Text_Name0="Beeswax Wings S" Locale="korea" Text_Name1="_LT[xml.itemdb.60762]" Text_Desc1="_LT[xml.itemdb.60763]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Attr_ActionFlag="14" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="27" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" SmartSearchFlag="korea;" AuctionSearchFlag="korea;china;usa;taiwan;" />
+
+===== ID = 85025 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.45052]   (键=45052 → 中文=蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.45057]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 1000   Attr_ActionFlag = 3   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot;  expire=&quot;10080&quot;/&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85025" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot;  expire=&quot;10080&quot;/&gt;" Text_Name0="Beeswax Wings" Locale="japan" Text_Name1="_LT[xml.itemdb.45052]" Text_Desc1="_LT[xml.itemdb.45057]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+
+===== ID = 85026 =====
+  Text_Name0 = Dungeon Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.20457]   (键=20457 → 中文=地下城蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.23124]
+  Category   = /usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 501   Attr_ActionFlag = 3   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_dungeon_wing   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85026" DB_StoreType="1" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Locale="korea" Text_Name1="_LT[xml.itemdb.20457]" Text_Desc1="_LT[xml.itemdb.23124]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="501" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" />
+
+===== ID = 85033 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.20464]   (键=20464 → 中文=蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.23131]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 3   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85033" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.20464]" Text_Desc1="_LT[xml.itemdb.23131]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+
+===== ID = 85034 =====
+  Text_Name0 = Dungeon Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.20465]   (键=20465 → 中文=地下城蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.23132]
+  Category   = /usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 3   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_dungeon_wing   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85034" DB_StoreType="2" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Text_Name1="_LT[xml.itemdb.20465]" Text_Desc1="_LT[xml.itemdb.23132]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="3" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" />
+
+===== ID = 85101 =====
+  Text_Name0 = Premium Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.40312]   (键=40312 → 中文=优质蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.40316]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/
+  Price_Buy  = 5000   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 0
+  Attr_Type  = 1000   Attr_ActionFlag = 1   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x2
+  RAW_NODE   =
+  <Mabi_Item ID="85101" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/no_hotkey/dungeon_select/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Premium Beeswax Wing" Text_Name1="_LT[xml.itemdb.40312]" Text_Desc1="_LT[xml.itemdb.40316]" Bundle_Type="1" Bundle_Max="0" Price_Buy="5000" Price_Sell="0" Attr_ActionFlag="1" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="2" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="41" App_Color2="41" App_Color3="41" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" SmartSearchFlag="china;" />
+
+===== ID = 85533 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.51526]   (键=51526 → 中文=蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.51530]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 14   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85533" DB_StoreType="1" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.51526]" Text_Desc1="_LT[xml.itemdb.51530]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="14" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" SmartSearchFlag="korea;" AuctionSearchFlag="korea;china;usa;taiwan;" />
+
+===== ID = 85534 =====
+  Text_Name0 = Dungeon Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.51527]   (键=51527 → 中文=地下城蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.51531]
+  Category   = /usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 14   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;
+  InvImage   = item_dungeon_wing   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85534" DB_StoreType="1" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; trade_limit=&quot;1&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Text_Name1="_LT[xml.itemdb.51527]" Text_Desc1="_LT[xml.itemdb.51531]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="14" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" SmartSearchFlag="korea;" AuctionSearchFlag="korea;china;usa;taiwan;" />
+
+===== ID = 85589 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.35655]   (键=35655 → 中文=蜜蜡翅膀(活动))
+  Text_Desc1 = _LT[xml.itemdb.35659]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 12   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; expire=&quot;43200&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85589" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; expire=&quot;43200&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.35655]" Text_Desc1="_LT[xml.itemdb.35659]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="12" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+
+===== ID = 85597 =====
+  Text_Name0 = Dungeon Beeswax Wing
+  Text_Name1 = _LT[xml.itemdb.35923]   (键=35923 → 中文=地下城蜜蜡翅膀(活动))
+  Text_Desc1 = _LT[xml.itemdb.35933]
+  Category   = /usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 12   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; expire=&quot;43200&quot; /&gt;
+  InvImage   = item_dungeon_wing   FieldMesh = item_dungeon_wing_i
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85597" DB_StoreType="2" Category="/usable/no_hotkey/writelog_use/expiring/warp_scroll/dungeon_select/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; expire=&quot;43200&quot; /&gt;" Text_Name0="Dungeon Beeswax Wing" Text_Name1="_LT[xml.itemdb.35923]" Text_Desc1="_LT[xml.itemdb.35933]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="12" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_dungeon_wing_i" File_InvImage="item_dungeon_wing" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" Food_BlockUseFlag="true" Food_Type="13" Food_Amount="1" Food_AmountFlag="0" Food_Str="0" Food_Int="0" Food_Dex="0" Food_Will="0" Food_Luck="0" Food_Life="0" Food_Mana="0" Food_Stamina="0" Food_Fatness="0" Food_Upper="0" Food_Lower="0" Food_Toxic="0" />
+
+===== ID = 85627 =====
+  Text_Name0 = Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.38397]   (键=38397 → 中文=蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.38400]
+  Category   = /usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/
+  Price_Buy  = 0   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 1000
+  Attr_Type  = 1000   Attr_ActionFlag = 5   Attr_Grade = 0
+  XML        = &lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="85627" DB_StoreType="2" Category="/usable/warp_scroll/beeswax_wings/expiring/writelog_use/notTransServer/" XML="&lt;xml onuse_client=&quot;prepareskill(50003)&quot; /&gt;" Text_Name0="Beeswax Wings" Text_Name1="_LT[xml.itemdb.38397]" Text_Desc1="_LT[xml.itemdb.38400]" Bundle_Type="1" Bundle_Max="1000" Price_Buy="0" Price_Sell="0" Attr_ActionFlag="5" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="3" Taste_Luxury="-5" Taste_Toughness="-5" Taste_Utility="5" Taste_Rarity="-2" Taste_Meaning="5" Taste_Adult="-5" Taste_Maniac="1" Taste_Anime="-9" Taste_Sexy="1" />
+
+===== ID = 90600 =====
+  Text_Name0 = Beeswax
+  Text_Name1 = _LT[xml.itemdb.67819]   (键=67819 → 中文=蜜蜡)
+  Text_Desc1 = _LT[xml.itemdb.67843]
+  Category   = /item/wax/food/cooking/
+  Price_Buy  = 500   Price_Sell = 0
+  Bundle_Type= 1   Bundle_Max = 100
+  Attr_Type  = 1000   Attr_ActionFlag = 0   Attr_Grade = 0
+  XML        = 
+  InvImage   = item_beeswax   FieldMesh = item_c4_cera_i
+  Inv        = 1x1
+  RAW_NODE   =
+  <Mabi_Item ID="90600" DB_StoreType="2" Category="/item/wax/food/cooking/" Text_Name0="Beeswax" Text_Name1="_LT[xml.itemdb.67819]" Text_Desc1="_LT[xml.itemdb.67843]" Bundle_Type="1" Bundle_Max="100" Price_Buy="500" Price_Sell="0" Attr_ActionFlag="0" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_c4_cera_i" File_InvImage="item_beeswax" Inv_XSize="1" Inv_YSize="1" App_WeaponActionType="0" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" SmartSearchFlag="china;" AuctionSearchFlag="korea;china;usa;taiwan;" />
+
+===== ID = 95067 =====
+  Text_Name0 = Nemeton Beeswax Wings
+  Text_Name1 = _LT[xml.itemdb.49438]   (键=49438 → 中文=圣域蜜蜡翅膀)
+  Text_Desc1 = _LT[xml.itemdb.49439]
+  Category   = /usable/script/no_hotkey/quest_item/not_dropable/
+  Price_Buy  = 0   Price_Sell = 
+  Bundle_Type= 0   Bundle_Max = 0
+  Attr_Type  = 1000   Attr_ActionFlag = 2   Attr_Grade = 0
+  XML        = 
+  InvImage   = item_goddess_wing_2   FieldMesh = item_goddess_wing
+  Inv        = 1x3
+  RAW_NODE   =
+  <Mabi_Item ID="95067" DB_StoreType="2" Category="/usable/script/no_hotkey/quest_item/not_dropable/" Text_Name0="Nemeton Beeswax Wings" feature="gfDramaIriaS2" Text_Name1="_LT[xml.itemdb.49438]" Text_Desc1="_LT[xml.itemdb.49439]" Bundle_Type="0" Bundle_Max="0" Price_Buy="0" Attr_ActionFlag="2" Attr_Type="1000" Attr_Grade="0" File_FieldMesh="item_goddess_wing" File_InvImage="item_goddess_wing_2" Inv_XSize="1" Inv_YSize="3" App_WeaponActionType="0" App_WearType="ss" App_UseC4Layer="false" App_Color1="12" App_Color2="0" App_Color3="0" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="0" Taste_Indivisuality="0" Taste_Luxury="0" Taste_Toughness="0" Taste_Utility="0" Taste_Rarity="0" Taste_Meaning="0" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="0" />
+

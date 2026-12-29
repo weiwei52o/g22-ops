@@ -1,0 +1,27 @@
+G22-458 E05 470_SQ.pack 内 local\xml\ItemDB.china.txt 只读索引
+PACK = D:\G22_CENTER\02_Client\Client\package\470_SQ.pack
+PACK_SIZE = 433536262
+PACK_MTIME = 2026-12-27 15:12:00
+NEEDLE = local\xml\ItemDB.china.txt
+MAGIC = PACK
+LSUM=8412 LH=999776 DSIZE=432535942 DATA_START=1000320
+HEADER_OCCURRENCES = 1
+=== 条目匹配结果 ===
+ENTRY = local\xml\itemdb.china.txt
+  FLAG=0x01 SEED=1342058323 OFF=429938318 CS=1930091 US=8593625 ISC=1 INFO@364720 ABS=430938638
+RESULT = FOUND (1)
+
+=== 关键键值抽样对照（包内解码件由 456 探针 pack_probe.ps1 生成，只读）===
+PROBE_SCRIPT = D:\G22_CENTER\07_Deploy\G22-456\scripts\pack_probe.ps1  EXISTS=True
+DECODED_REF  = D:\G22_CENTER\07_Deploy\G22-456\evidence\E03_pack_itemdb_decoded.txt  EXISTS=True
+DECODED_SIZE = 8593625  SHA256 = 053AF0C5DAB3C60346AFB46C0422DD2F743DEFE64F4807457CBECEC9B74C563F
+KEY 18977	蜜蜡翅膀
+KEY 19022	地下城蜜蜡翅膀
+KEY 40312	优质蜜蜡翅膀
+KEY 35655	蜜蜡翅膀(活动)
+KEY 50871	밀랍 날개
+KEY 60762	蜜蜡翅膀 S
+KEY 20456	蜜蜡翅膀
+KEY 20464	蜜蜡翅膀
+KEY 26622	蜜蜡翅膀
+包内解码件键行数与松散表对照：松散表=72075
