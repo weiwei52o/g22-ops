@@ -1,0 +1,9 @@
+# G22-462 三端 main 核对 (ls-remote, 只读)
+# time=2026-12-29 19:11:10
+local HEAD      = e3759c546079f4e859fc22423d773756bc0536ca
+origin(Gitea)   = e3759c546079f4e859fc22423d773756bc0536ca
+github(mirror)  = e3759c546079f4e859fc22423d773756bc0536ca
+threeEndEqual   = True
+tagCount        = 30 (本轮未新建/未移动任何 tag)
+# push receipts: logs/push_gitea.txt, logs/push_github.txt
+# commit chain: 93c591f -> e3759c5 (普通新增提交, 未使用 force/amend/rebase/reset)
