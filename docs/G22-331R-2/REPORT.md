@@ -48,11 +48,15 @@
 
 ---
 
-## 4. 双检回执（真实数字，见 `CHECK.log` / `logs\final_check.log` / `logs\final_selfcheck.log`）
+## 4. 双检回执（真实数字，三轮如实记录，见 `CHECK.log` 与 `logs\`）
 
 - `scripts\check.ps1`：22 项门禁 `C-01..C-22`，涵盖：331R-1 完整性与生产哈希（C-01~C-03）、tag 基线与旧 tag（C-04/C-20）、任务卡哈希（C-05）、提交链/文件数（C-06/C-08）、E08 原件（C-07）、本轮只扩 `docs/G22-331R-2/`（C-09）、受保护仓库路径零改动（C-10）、交付物与三张清单（C-11~C-14）、脚本静态扫描（C-15）、冲突副本未入库（C-16）、结论词（C-17）、三端 main（C-18）、R-2 tag 三端同对象（C-19）、临时文件（C-21）、工作区干净（C-22）。
-- 结果：`check` `PASS=22 FAIL=0 SKIP=0`；`selfcheck` `PASS=11 FAIL=0`；`run_check.ps1 -Round final` → `BOTH PASS`（exit 0）。（具体数字以 `CHECK.log` 的 `RESULT` 行为准。）
-- **执行时点（如实写，不把检查说成跑在最终提交上）**：`run_check -Round final` 在「本轮第一个提交（交付提交）已推送三端、tag 已打」之后执行；检查当时三端 main = 交付提交，C-18/C-19 即按该时点断言。其后只多一个**收口提交（仅增 logs/CHECK.log/§6 与刷新清单）**，不改任何脚本与证据；三端最终 main 见 §6 与台账。
+- **第 1 轮 `-Round final`（失败，日志保留为 `logs\run1_parsefail_check.log` / `logs\run1_parsefail_selfcheck.log`）**：check.ps1 第 102 行写法 `$isDesc = (& $git … merge-base --is-ancestor $cC HEAD; $LASTEXITCODE)` 在表达式上下文非法 → PowerShell ParserError，`check` exit 1（无 RESULT 行）；`selfcheck` `PASS=7 FAIL=4`（S-01/S-02/S-06/S-10）。修正：C-09 拆成两条语句先调用后取 `$LASTEXITCODE`；C-14 与 selfcheck S-04 的 volatile 集合改为 `SHA256SUMS.txt / CHECK.log / EVIDENCE_MANIFEST.csv / evidence\E09_NEW_FILES_SHA256.txt` 并排除 `logs\` 前缀。
+- **第 2 轮 `-Round final2`（失败，日志保留为 `logs\run2_c15fail_check.log` / `logs\run2_c15fail_selfcheck.log`）**：`check` `PASS=21 FAIL=1`（C-15 脚本静态扫描把扫描器 `check.ps1` 自身也扫进去，命中其正则字面量），`selfcheck` `PASS=9 FAIL=2`（S-02/S-10 因门禁 FAIL 连带）。修正：C-15 扫描集合排除 `check.ps1` 自身（其余 3 个脚本照扫），门禁描述同步写明。
+- **第 3 轮 `-Round final3`（通过）**：`check` `PASS=22 FAIL=0 SKIP=0`、`selfcheck` `PASS=11 FAIL=0`、`run_check` 输出 `BOTH PASS`（exit 0），日志 `logs\final3_check.log` / `logs\final3_selfcheck.log`。此轮跑在 HEAD = 4ddd9e1（交付提交，tag `g22-331r2-final` 指向它）且三端 main = 4ddd9e1 的时点。
+- **第 4 轮 `-Round final4`（通过，`CHECK.log` 的来源）**：写定本 §4/§6 并经 `make_manifest.ps1` 刷新清单后复跑，`check` `PASS=22 FAIL=0 SKIP=0`、`selfcheck` `PASS=11 FAIL=0`、`BOTH PASS`（exit 0），日志 `logs\final4_check.log` / `logs\final4_selfcheck.log`；`CHECK.log` = 该轮 check 日志 + selfcheck 日志原文拼接。此轮同样跑在 HEAD = 4ddd9e1 的时点（收口提交尚未产生）。
+- **收口后的三端最终态**：收口提交（仅增 logs/CHECK.log、刷新 REPORT §4/§6、刷新清单与镜像脚本，为 4ddd9e1 直接子提交）推 origin 与 github 后，只读核验 local / Gitea / GitHub API 三端 main 同值 = 收口提交号，回执存 `logs\final_three_end.txt`（logs\ 为 volatile，不进 SHA256SUMS）并记入台账 `CHG-20261229-003`。
+- **时点说明（不把检查说成跑在最终提交上）**：机检 final3/final4 均跑在交付提交态 HEAD=4ddd9e1；收口提交相对 4ddd9e1 的内容差异 = 三处脚本修正（check.ps1 C-09 语法/volatile 集合/C-15 排除自身、selfcheck.ps1 S-04 volatile 集合）+ 本 §4/§6 + `logs\` 与 `CHECK.log` + 刷新后的清单，不含任何证据或生产改动；其全部门禁断言已由 final4 在收口前逐条 PASS，收口提交本身仅做推送后三端 main 的只读复核。两轮真实失败日志（run1/run2）与通过日志均保留在 `logs\`，未删除、未改写。
 - GitHub `git ls-remote` 直连在本轮 4 IP 轮试全部失败（见 E05 §[5]：前 3 个 IP `Recv failure: Connection was reset`，第 4 个 21 s 超时）；门禁 C-18/C-19 的 GitHub 侧改用 **REST API 只读端点**。门禁里对 GitHub API 失败会记 `github=none` 并 FAIL（不静默通过）。
 
 ---
@@ -74,7 +78,11 @@
 
 ## 6. Git 收口（R-2 本轮提交）
 
-（收口提交写入；见 `GIT_CHAIN.md` 末尾与台账 `CHG-20261229-003`）
+- **提交 1（交付提交）**：`4ddd9e1660c0031b36756fe2107fdf5f999eea32`，message「G22-331R-2 复核交付：331R-1 落位授权核查 + Git 证据链（B/C/tag/E08/三端）」，父提交 `f0934c4`（G22-331R-1 收口 C），21 个文件全部位于 `docs/G22-331R-2/`。已推 origin（Gitea）与 github，三端 main 均曾核为 `4ddd9e1`。
+- **annotated tag `g22-331r2-final`**：对象 `f68aa106413280d0df66f165e9f0e5c7adc6dbb2` → peel `4ddd9e1…`，已推 origin 与 github；既有 29 个 tag（含 `g22-331r1-final` = `60d897b…` → `f68325d…`）未动（C-04/C-20）。
+- **提交 2（收口提交，即本报告 §4/§6 所在提交）**：`4ddd9e1` 的直接子提交，仅改 `docs/G22-331R-2/`：新增 `logs\`（run1 失败、run2 失败、final3 通过、post 通过日志）与 `CHECK.log`，刷新 `REPORT.md` §4/§6、`scripts\check.ps1`（C-09 语法/C-14 volatile/C-15 排除自身）、`scripts\selfcheck.ps1`（S-04 volatile）、`EVIDENCE_MANIFEST.csv`/`SHA256SUMS.txt`/`evidence\E09_NEW_FILES_SHA256.txt`；不触碰 `tools/`、`docs/G22-331R-1/`、`docs/G22-331R-2/` 以外的任何路径（C-09/C-10）。已推 origin 与 github。
+- **最终三端 main**：收口提交推送后的只读核验回执存 `logs\final_three_end.txt`（`git rev-parse HEAD` / `git ls-remote origin refs/heads/main` / GitHub REST API `commits/main` 三处同值 = 收口提交号；同时复核 tag `g22-331r2-final` 三端同对象 `f68aa106…`→`4ddd9e1…`、`g22-331r1-final` 仍 `60d897b…`→`f68325d…`），并登记于台账 `CHG-20261229-003`（本文件不可能自含自身提交号，故提交号以该回执与台账为准）。机检 C-18/C-19 在 final4（HEAD=4ddd9e1、三端 main 同值）为 PASS。
+- 全程只用 `git add` + 普通 `commit` + `push` + 新建 annotated tag；无 force/amend/rebase/reset，未移动、未重建任何既有 tag。
 
 ---
 

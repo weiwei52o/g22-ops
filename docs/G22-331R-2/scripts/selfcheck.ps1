@@ -42,9 +42,9 @@ foreach ($l in $sums) {
 S 'S-03' 'SHA256SUMS verifies in full' ($sums.Count -ge 15 -and $bad.Count -eq 0) ('lines=' + $sums.Count + ' bad=' + $bad.Count)
 
 # S-04 checksum coverage
-$volatile = @('SHA256SUMS.txt','CHECK.log','EVIDENCE_MANIFEST.csv','logs\final_check.log','logs\final_selfcheck.log','evidence\E09_NEW_FILES_SHA256.txt')
+$volatile = @('SHA256SUMS.txt','CHECK.log','EVIDENCE_MANIFEST.csv','evidence\E09_NEW_FILES_SHA256.txt')
 $all = @(Get-ChildItem -LiteralPath $Deliver -Recurse -File | ForEach-Object { $_.FullName.Substring($Deliver.Length + 1) })
-$expectCov = @($all | Where-Object { $volatile -notcontains $_ })
+$expectCov = @($all | Where-Object { $volatile -notcontains $_ -and -not $_.StartsWith('logs\') })
 $listed = @($sums | ForEach-Object { $_.Split('*', 2)[1].Trim() })
 $notCov = @($expectCov | Where-Object { $listed -notcontains $_ })
 S 'S-04' 'checksum list covers every non-volatile file' ($notCov.Count -eq 0) ('expect=' + $expectCov.Count + ' listed=' + $listed.Count + ' missing=' + ($notCov -join ','))

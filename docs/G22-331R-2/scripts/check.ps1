@@ -99,7 +99,8 @@ $nc = @(& $git -C $repo -c core.quotepath=false show --name-only --format='' $cC
 Gate 'C-08' 'commit B = 17 files, commit C = 5 files' ($nb -eq 17 -and $nc -eq 5) ('B=' + $nb + ' C=' + $nc)
 
 # C-09 this round only adds docs/G22-331R-2/ under f0934c4..HEAD
-$isDesc = (& $git -C $repo merge-base --is-ancestor $cC HEAD; $LASTEXITCODE)
+& $git -C $repo merge-base --is-ancestor $cC HEAD
+$isDesc = $LASTEXITCODE
 $changed = @(& $git -C $repo -c core.quotepath=false diff --name-only ($cC + '..HEAD') | Where-Object { $_.Trim() })
 $outside = @($changed | Where-Object { -not $_.StartsWith('docs/G22-331R-2/') })
 Gate 'C-09' 'R-2 commits only touch docs/G22-331R-2/ (f0934c4 is ancestor of HEAD)' ($isDesc -eq 0 -and $changed.Count -gt 0 -and $outside.Count -eq 0) ('is ancestor=' + $isDesc + ' changed=' + $changed.Count + ' outside=' + $outside.Count + ' head=' + (Short7 (& $git -C $repo rev-parse HEAD)))
@@ -142,21 +143,22 @@ foreach ($l in $sumLines) {
 Gate 'C-13' 'SHA256SUMS.txt verifies every listed file' ($sumLines.Count -ge 15 -and $sumBad.Count -eq 0) ('lines=' + $sumLines.Count + ' bad=' + $sumBad.Count)
 
 # C-14 coverage: every non-volatile deliverable file is listed in SHA256SUMS
-$volatile = @('SHA256SUMS.txt','CHECK.log','EVIDENCE_MANIFEST.csv','logs\final_check.log','logs\final_selfcheck.log','evidence\E09_NEW_FILES_SHA256.txt')
+# volatile = self-referential manifests / gate log / logs\ directory / E09 snapshot
+$volatile = @('SHA256SUMS.txt','CHECK.log','EVIDENCE_MANIFEST.csv','evidence\E09_NEW_FILES_SHA256.txt')
 $all = @(Get-ChildItem -LiteralPath $Deliver -Recurse -File | ForEach-Object { $_.FullName.Substring($Deliver.Length + 1) })
-$expectCov = @($all | Where-Object { $volatile -notcontains $_ })
+$expectCov = @($all | Where-Object { $volatile -notcontains $_ -and -not $_.StartsWith('logs\') })
 $listed = @($sumLines | ForEach-Object { $_.Split('*', 2)[1].Trim() })
 $notCov = @($expectCov | Where-Object { $listed -notcontains $_ })
 Gate 'C-14' 'SHA256SUMS covers every non-volatile deliverable file' ($notCov.Count -eq 0 -and $expectCov.Count -ge $listed.Count) ('files=' + $all.Count + ' expect=' + $expectCov.Count + ' listed=' + $listed.Count + ' missing=' + ($notCov -join ','))
 
 # C-15 R-2 scripts contain no process/server control command
-$scan = @(Get-ChildItem (Join-Path $Deliver 'scripts') -File -Filter '*.ps1')
+$scan = @(Get-ChildItem (Join-Path $Deliver 'scripts') -File -Filter '*.ps1' | Where-Object { $_.Name -ne 'check.ps1' })
 $bad = @()
 foreach ($f in $scan) {
     $tx = Get-Content -LiteralPath $f.FullName -Raw
     if ($tx -match '(?i)\b(Start-Process|Stop-Process|taskkill|Stop-Service|Start-Service|Restart-Service|Restart-Computer|shutdown)\b') { $bad += $f.Name }
 }
-Gate 'C-15' 'no R-2 script contains a process/server control command' ($bad.Count -eq 0) ('scanned=' + $scan.Count + ' bad=' + ($bad -join ','))
+Gate 'C-15' 'no R-2 script (except the scanner check.ps1 itself) contains a process/server control command' ($bad.Count -eq 0) ('scanned=' + $scan.Count + ' bad=' + ($bad -join ','))
 
 # C-16 sync-conflict duplicate stays untracked and out of the tree
 $tree = @(& $git -C $repo -c core.quotepath=false ls-tree -r --name-only HEAD)

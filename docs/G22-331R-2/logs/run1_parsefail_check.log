@@ -1,0 +1,5 @@
+[31;1mParserError: [0mD:\G22_CENTER\07_Deploy\G22-331R-2\scripts\check.ps1:102[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m 102 | [0m $isDesc = (& $git -C $repo merge-base --is-ancestor $cC HEAD[36;1m;[0m $LASTEX …[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                                                             ~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mMissing closing ')' in expression.[0m
