@@ -1,0 +1,9 @@
+FieldQuestServer.xml zone1/zone2  (L31-32, 1-based)
+BEFORE (ch1=house, SHA256 B37DBC9E758B16FEE75DDC773421475C9C72AA0F0CF86493E00AB2F851DF704B, 17312 B)
+		<QuestZone ID="1" __locale="china" Position="(5037,103600,104500);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410100" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Fianna.mint" Sequence="Raid_Fianna_seq1.mint;" />
+		<QuestZone ID="2" __locale="china" Position="(301,77000,90000);" Radius="8000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410101" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Gemini.mint" Sequence="Raid_Gemini_seq1.mint;" />
+		<!--中级BOSS-->
+AFTER  (staged, SHA256 C08BC5EC33B40DD05C26DE3DBA2EBAF07BC16FD675FBD3D8AAE3768881010AEB, 17308 B)
+		<QuestZone ID="1" __locale="china" Position="(5037,103600,104500);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410100" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Fianna.mint" Sequence="Raid_Fianna_seq1.mint" />
+		<QuestZone ID="2" __locale="china" Position="(301,77000,90000);" Radius="8000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410101" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Gemini.mint" Sequence="Raid_Gemini_seq1.mint" />
+		<!--中级BOSS-->
