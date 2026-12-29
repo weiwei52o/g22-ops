@@ -132,3 +132,26 @@ NOTE            = 判定依据为 ls-remote 实取值 + GitHub REST API（commit
 PUSH_RECIPE     = -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.112.4（github.com:443 多次 reset 后由该 IP 成功）
 
 边界复核：生产零写入（Production 今日 0 文件改写）、服务零启停（进程 0 / 端口 0）、未执行任何 BAT、未动 ACL/数据库/计划任务、未启动或登录天翼云盘、未触碰 1111 / 123123、未建测试服或隔离实例。
+
+================================================================
+G22-454 GIT RECEIPT-2（最终态：第二提交 + r1 tag 已双端就位）
+TIME             = 
+2026-12-29 09:41:55 +08:00
+LOCAL_HEAD       = 
+0ad1b09559cf7d55813c85f36b304de7191a581f
+GITEA_MAIN       = 
+0ad1b09559cf7d55813c85f36b304de7191a581f
+GITEA_TAG_final  = 
+cb0051994e99a401bc3f02fef4678b335a8ad8fb
+（指向 d0f4ae11c53fec46056f52590a75486f7ee6343e，历史 tag，不移动）
+GITEA_TAG_final_r1 = 
+a55ab757c8957653f54d59b03c5f0b3e435b459b
+（指向 
+0ad1b09559cf7d55813c85f36b304de7191a581f
+，本轮最终 tag）
+GITHUB_MAIN_API  = 0ad1b09559cf7d55813c85f36b304de7191a581f（REST commits/main 实取）
+GITHUB_TAG_final_API = cb0051994e99a401bc3f02fef4678b335a8ad8fb（REST git/ref/tags 实取）
+GITHUB_TAG_final_r1_API = a55ab757c8957653f54d59b03c5f0b3e435b459b -> commit 0ad1b09559cf7d55813c85f36b304de7191a581f
+FOUR_WAY_MATCH   = 是（本地 HEAD = Gitea main = GitHub main = r1 tag 指向同一提交；final tag 仍指向 d0f4ae1 未移动）
+NOTE             = 1) 不以 "Everything up-to-date" 判定成功，一律以 ls-remote + REST API 实取值判定；
+                   2) github.com:443 本轮多次 reset/超时，最终由 140.82.112.4 与 140.82.116.4 完成，未使用 force。
