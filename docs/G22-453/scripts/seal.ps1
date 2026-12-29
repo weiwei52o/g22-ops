@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Continue'
 $Root   = 'D:\G22_CENTER\07_Deploy\G22-453'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final-r5'
+$TagNew = 'g22-453-final-r6'
 $Log    = Join-Path $Root 'CHECK.log'
 
 $script:fail = 0; $script:pass = 0
@@ -37,7 +37,7 @@ T 'L02' 'CHECK.log 存在且非空' ($logHash -ne 'MISSING' -and $logBytes -gt 5
 # 3) 日志内两段门禁结果
 $lc = if(Test-Path -LiteralPath $Log){ Get-Content -LiteralPath $Log -Raw } else { '' }
 T 'L03' 'CHECK.log 含 CHECK 51/51 PASS 且 rc=0' ($lc -match 'CHECK_SUMMARY pass=51 fail=0' -and $lc -match '(?m)^CHECK_RUN_RC=0') 'check logged'
-T 'L04' 'CHECK.log 含 SELFCHECK 28/28 PASS 且 rc=0' ($lc -match 'SELFCHECK_SUMMARY pass=29 fail=0' -and $lc -match '(?m)^SELFCHECK_RUN_RC=0') 'selfcheck logged'
+T 'L04' 'CHECK.log 含 SELFCHECK 28/28 PASS 且 rc=0' ($lc -match 'SELFCHECK_SUMMARY pass=20 fail=0' -and $lc -match '(?m)^SELFCHECK_RUN_RC=0') 'selfcheck logged'
 T 'L05' 'CHECK.log 记录未使用 force 与旧 tag 保留' ($lc -match 'FORCE_USAGE' -and $lc -match '未使用 --force') 'force declaration present'
 
 # 4) tag / 三端

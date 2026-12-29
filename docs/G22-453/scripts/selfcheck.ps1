@@ -7,7 +7,7 @@ $Ev     = Join-Path $Root 'evidence'
 $Prod   = 'D:\G22_CENTER\01_Server\Production'
 $Repo   = 'D:\G22_CENTER\04_Repository\g22-ops'
 $GitExe = 'C:\Program Files\Git\cmd\git.exe'
-$TagNew = 'g22-453-final-r5'
+$TagNew = 'g22-453-final-r6'
 
 $script:fail = 0
 $script:pass = 0
@@ -30,10 +30,15 @@ $evInCommit = ([regex]::Matches($filesInCommit,'docs/G22-453/evidence/E\d+.*')).
 T 'S03' 'HEAD 提交内含 13 件证据文件' ($evInCommit -eq 13) "count=$evInCommit"
 $tagSha = ((GitAt $Repo @('rev-list','-n','1',$TagNew)) -join '').Trim()
 T 'S04' '新 tag 存在且指向 HEAD' ($tagSha -eq $head -and $tagSha -match '^[0-9a-f]{40}$') "tag=$tagSha"
-foreach($old in @('g22-453-final-r4','g22-453-final-r3','g22-453-final-r2','g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')){
+# 旧 tag 聚合断言（固定 1 条，避免 tag 数量变化导致断言总数漂移）
+$oldTags = @('g22-453-final-r5','g22-453-final-r4','g22-453-final-r3','g22-453-final-r2','g22-453-final-r1','g22-453-final','g22-450-final','g22-452-final','g22-452-final-r1','g22-452-final-r2','g22-452-final-r3','g22-452-final-r3-1')
+$oldBad = @(); $oldDetail = @()
+foreach($old in $oldTags){
   $s = ((GitAt $Repo @('rev-list','-n','1',$old)) -join '').Trim()
-  T ('S05.' + $old) "旧 tag $old 仍在且未指向 HEAD" ($s -match '^[0-9a-f]{40}$' -and $s -ne $head) "sha=$($s.Substring(0,8))"
+  if(-not ($s -match '^[0-9a-f]{40}$') -or $s -eq $head){ $oldBad += $old }
+  $oldDetail += "$old=$($s.Substring(0, [Math]::Min(8,$s.Length)))"
 }
+T 'S05' "既有 $($oldTags.Count) 个旧 tag 全部存在且均未指向 HEAD（未移动/未覆盖）" ($oldBad.Count -eq 0) ($oldDetail -join ' ')
 
 # ---------- S2 三端一致 ----------
 $originMain = ((GitAt $Repo @('ls-remote','origin','refs/heads/main')) -join '')
