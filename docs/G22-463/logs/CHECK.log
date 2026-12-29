@@ -44,3 +44,50 @@ PASS|S5:noDeleteSemis|G419-05 文档维持'不批准删除'裁定
 SKIP|S6:git|pre-commit round, git gates deferred to post-push round
 # G22-463 SELFCHECK end 2026-12-29 19:39:01 FAIL=0
 Round1 result: check_exit=0 selfcheck_exit=0 (0=全部 PASS)
+
+--- Round 2 (post-push, HEAD=b8ef57278563821f27ca2adb14616a1b2652ee7f) 2026-12-29 19:39:25 ---
+# G22-463 CHECK start 2026-12-29 19:39:25
+# BaseDir=D:\G22_CENTER\07_Deploy\G22-463
+# Prod=D:\G22_CENTER\01_Server\Production (read-only)
+PASS|G1:REPORT.md|REPORT.md size=11425
+PASS|G1:P1_CANDIDATE_MANIFEST.csv|P1_CANDIDATE_MANIFEST.csv size=1708
+PASS|G1:P1_API_EVIDENCE.md|P1_API_EVIDENCE.md size=6642
+PASS|G1:P1_CANDIDATE_APPLY.md|P1_CANDIDATE_APPLY.md size=5440
+PASS|G1:EFFECTTOOL_INVESTIGATION.md|EFFECTTOOL_INVESTIGATION.md size=6102
+PASS|G1:G419-05_ENGINE_EVIDENCE.md|G419-05_ENGINE_EVIDENCE.md size=5215
+PASS|G1:AUCTION_COORDINATOR_REVIEW.md|AUCTION_COORDINATOR_REVIEW.md size=6206
+PASS|G1:SERVER_STOP_TIMELINE.md|SERVER_STOP_TIMELINE.md size=5726
+PASS|G1:BLOCKED_ITEMS.md|BLOCKED_ITEMS.md size=4233
+PASS|G1:EVIDENCE_MANIFEST.csv|EVIDENCE_MANIFEST.csv size=1828
+PASS|G1:SHA256SUMS.txt|SHA256SUMS.txt size=5105
+PASS|G2:rows|manifest rows=4
+PASS|G2:cols|rows with !=12 columns=0
+PASS|G3:candidate\house\prop_event.mint|candidate\house\prop_event.mint -> New hash/bytes match
+PASS|G3:candidate\ch1\prop_event.mint|candidate\ch1\prop_event.mint -> New hash/bytes match
+PASS|G3:candidate\house\comReward.mint|candidate\house\comReward.mint -> New hash/bytes match
+PASS|G3:candidate\ch1\comReward.mint|candidate\ch1\comReward.mint -> New hash/bytes match
+PASS|G4:prodOrig|production 4 targets == Orig = 4/4 (candidate NOT deployed)
+PASS|G5:rollback|rollback 4 files == Orig = 4/4
+PASS|G6:itemdb|itemdb unchanged = 4/4
+PASS|G7:fieldquest|FieldQuestServer 7 copies unchanged = 7/7
+PASS|G8:noServerProc|server-like processes = 0 (0 expected)
+PASS|G9:noDmp|dmp written >= 18:00 today = 0
+PASS|G10:sumsCover|files=54 entries=54 missing=0
+PASS|G10:sumsMatch|hash mismatches=0
+# G22-463 CHECK end 2026-12-29 19:39:35 FAIL=0
+# G22-463 SELFCHECK start 2026-12-29 19:39:35
+PASS|S1:checkReadOnly|write verbs found in check.ps1 = 
+PASS|S2:notDeployed|production files carrying candidate hash = 0
+PASS|S3:docs11|docs present&nonempty = 11/11
+PASS|S4:evidenceCount|manifest rows=16 files=16
+PASS|S4:evidenceHash|evidence hash mismatch/missing = 0
+PASS|S5:noClaimSolved|断言式'已查明/确认关闭'行数 = 0 (0 expected; 仅在禁止口径中出现才允许)
+PASS|S5:hasUnknown|SERVER_STOP_TIMELINE 含 UNKNOWN 归属口径
+PASS|S5:blockedAuth|BLOCKED_ITEMS 列出待授权项
+PASS|S5:noDeleteSemis|G419-05 文档维持'不批准删除'裁定
+PASS|S6:headParent|HEAD=b8ef572 parent=15e58e7 delta=1 (ordinary single commit expected)
+PASS|S6:tagCount|tags=30 (baseline 30, must not change)
+PASS|S6:cleanTree|unexpected dirty entries = 0
+PASS|S6:noForceWord|commit message 不含 force/amend/rebase 字样
+# G22-463 SELFCHECK end 2026-12-29 19:39:35 FAIL=0
+Round2 result: check_exit=0 selfcheck_exit=0 (0=全部 PASS)

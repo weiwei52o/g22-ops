@@ -1,0 +1,19 @@
+===== G22-463 PUSH_RECEIPT =====
+记录时间: 2026-12-29 19:39:44
+
+提交 C1 (内容提交)
+  SHA256(commit) : b8ef57278563821f27ca2adb14616a1b2652ee7f
+  parent         : 15e58e79ec60473b2da468e2c369b04d262a768d
+  changed        : 50 files, +848 insertions (docs/G22-463 全部交付物)
+  message        : G22-463: P1候选修复包(comReward/prop_event)与六项只读取证交付；11份文档+16份证据+4份diff+工具脚本+Round1双检 
+
+push #1 Gitea (origin = http://192.168.1.2:3000/wenwen/g22-ops.git)
+  15e58e7..b8ef572  main -> main
+
+push #2 GitHub (github = https://github.com/weiwei52o/g22-ops.git)
+  15e58e7..b8ef572  main -> main
+
+远端核对（推送后实测）
+  local  HEAD            : b8ef57278563821f27ca2adb14616a1b2652ee7f
+  origin refs/heads/main : b8ef57278563821f27ca2adb14616a1b2652ee7f	refs/heads/main
+  github refs/heads/main : b8ef57278563821f27ca2adb14616a1b2652ee7f	refs/heads/main

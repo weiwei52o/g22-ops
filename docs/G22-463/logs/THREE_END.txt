@@ -1,0 +1,9 @@
+===== G22-463 三端 main 核对 =====
+
+C1 = b8ef57278563821f27ca2adb14616a1b2652ee7f（内容提交，推送后实测）
+  local  : b8ef57278563821f27ca2adb14616a1b2652ee7f
+  origin : b8ef57278563821f27ca2adb14616a1b2652ee7f  (Gitea 192.168.1.2:3000)
+  github : b8ef57278563821f27ca2adb14616a1b2652ee7f  (github.com/weiwei52o/g22-ops)
+  equal  : True  (三处逐字比对一致)
+
+后续 logs-only 提交（CHECK.log/回执/本文件）不改变内容树；其自身一致性见下一段追加。
