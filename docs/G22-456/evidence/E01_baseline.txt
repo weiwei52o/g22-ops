@@ -1,0 +1,35 @@
+﻿G22-456 / P0 基线证据（E01）
+采集时间：2026-12-29 11:12:50 +08:00
+本文件只读采集：未写生产、未启停服务、未运行任何 BAT。
+
+--- 1. G22-455 最终基线（三端）---
+本地 HEAD            = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+本地 tag 455-final-r1 = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+本地 tag 455-final    = 100946e4fb7d607932a8566a1c6ed0ce3511226c
+Gitea main           = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+Gitea tag 455-final-r1= 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+GitHub main          = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+
+--- 2. 修改前文件基线（备份件即修改前原件，哈希可复核）---
+备份目录 = D:\G22_CENTER\03_Project_Memory\_backups\g22_456_20261229_110903
+备份目录存在 = True
+youyou_ch1.mint | 13896 B | 2026-12-23 21:53:20 | 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+youyou_house.mint | 13896 B | 2026-12-23 21:53:20 | 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+youyou_newshop.mint | 13896 B | 2026-12-23 21:53:20 | 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+三条备份同哈希 8FC4DABA…FFCF2，与 G22-455 登记的现役哈希一致 → 修改前状态已固定。
+
+--- 3. 现役文件修改后状态（本次核对时刻）---
+D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint | 13880 B | 2026-12-29 11:11:28 | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\enternpc\youyou.mint | 13880 B | 2026-12-29 11:11:28 | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+D:\g22\_newshop\server\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint | 13880 B | 2026-12-29 11:11:28 | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+
+--- 4. 路径别名核查（本轮新发现）---
+D:\g22\_newshop\server | 属性=Directory, ReparsePoint | 类型=Junction | 指向=D:\G22_CENTER\01_Server\Production
+结论：\g22\_newshop\server 是 Junction → D:\G22_CENTER\01_Server\Production。
+      历史上「ch1 / house / _newshop 三处同哈希」其实是 2 个物理文件 + 1 个别名，本轮只需改 2 个物理文件。
+
+--- 5. 服务进程与监听端口（只读枚举）---
+相关进程数 = 0
+重点端口监听数 = 0（11000-11005/8000/8080/3306）
+
+结论：本轮未启动/停止任何服务；修改仅在磁盘，需下次开服才加载生效（实机效果 NOT TESTED）。

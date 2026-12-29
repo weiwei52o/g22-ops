@@ -1,0 +1,71 @@
+﻿G22-456 / P2+P3+P4 修改后核验
+采集时间：2026-12-29 11:12:15 +08:00
+断言由 scripts\verify_after.ps1 逐条实测，任一条不成立即记 FAIL。
+
+ch1-01 | PASS | 文件字节数 = 13880（-16，两处「点卷」→「珍品」各 -1 字符×2B，两行文案净 -12B…） | size=13880
+ch1-02 | PASS | SHA256 = 91377D44…2FEF | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+ch1-03 | PASS | UF-16LE BOM 保留（FF FE） | FF FE
+ch1-04 | PASS | 行数仍为 150（不含末尾空段） | lines=150
+ch1-05 | PASS | 换行全是 CRLF（CRLF 数 = 行数） | crlf=150
+ch1-06 | PASS | L128 与批准文本逐字节一致 | [	_desc += "这里是骑士团留下的旧物间，我替他们看着。<br/>";]
+ch1-07 | PASS | L129 与批准文本逐字节一致 | [	_desc += "缺什么补给，跟我说一声就好。<br/>";]
+ch1-08 | PASS | 「回忆」字样残留 = 0 | count=0
+ch1-09 | PASS | 「踏入其中」残留 = 0 | count=0
+ch1-10 | PASS | @enter 残留 = 0 | count=0
+ch1-11 | PASS | 「内文点卷」残留 = 0 | count=0
+ch1-12 | PASS | 「内文珍品」= 2 处（AddTab + tabname） | count=2
+ch1-13 | PASS | AddTab 行数 = 4 | count=4
+ch1-14 | PASS | AddItemEx 行数 = 75（不增不减） | count=75
+ch1-15 | PASS | 商店/离开按钮保留（@shop + @bye） | @shop/@bye 均在
+ch1-16 | PASS | OpenNPCShop(me) 调用仍在 | 命中 1 次=
+ch1-17 | PASS | 与修改前备份逐行比对：差异行 = 正好 4 行且为 16/111/128/129 | diff=16,111,128,129
+ch1-18 | PASS | 75 条 AddItemEx 逐条与修改前完全一致 | count=75
+ch1-19 | PASS | 75 个商品 ID 序列（按序）哈希登记 | ids=75 sha256=7B002C402A35DB44AA7E93298BEFF7219C6F7813364692A0CA99344E922328C5
+ch1-20 | PASS | 40000019 未添加（任务要求暂不上架） | 命中=0
+ch1-21 | PASS | 92393/92394/92395 价格行与修改前一致 | 该三条仍在 75 条之内且逐条一致（见 ch1-18）
+
+house-01 | PASS | 文件字节数 = 13880（-16，两处「点卷」→「珍品」各 -1 字符×2B，两行文案净 -12B…） | size=13880
+house-02 | PASS | SHA256 = 91377D44…2FEF | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+house-03 | PASS | UF-16LE BOM 保留（FF FE） | FF FE
+house-04 | PASS | 行数仍为 150（不含末尾空段） | lines=150
+house-05 | PASS | 换行全是 CRLF（CRLF 数 = 行数） | crlf=150
+house-06 | PASS | L128 与批准文本逐字节一致 | [	_desc += "这里是骑士团留下的旧物间，我替他们看着。<br/>";]
+house-07 | PASS | L129 与批准文本逐字节一致 | [	_desc += "缺什么补给，跟我说一声就好。<br/>";]
+house-08 | PASS | 「回忆」字样残留 = 0 | count=0
+house-09 | PASS | 「踏入其中」残留 = 0 | count=0
+house-10 | PASS | @enter 残留 = 0 | count=0
+house-11 | PASS | 「内文点卷」残留 = 0 | count=0
+house-12 | PASS | 「内文珍品」= 2 处（AddTab + tabname） | count=2
+house-13 | PASS | AddTab 行数 = 4 | count=4
+house-14 | PASS | AddItemEx 行数 = 75（不增不减） | count=75
+house-15 | PASS | 商店/离开按钮保留（@shop + @bye） | @shop/@bye 均在
+house-16 | PASS | OpenNPCShop(me) 调用仍在 | 命中 1 次=
+house-17 | PASS | 与修改前备份逐行比对：差异行 = 正好 4 行且为 16/111/128/129 | diff=16,111,128,129
+house-18 | PASS | 75 条 AddItemEx 逐条与修改前完全一致 | count=75
+house-19 | PASS | 75 个商品 ID 序列（按序）哈希登记 | ids=75 sha256=7B002C402A35DB44AA7E93298BEFF7219C6F7813364692A0CA99344E922328C5
+house-20 | PASS | 40000019 未添加（任务要求暂不上架） | 命中=0
+house-21 | PASS | 92393/92394/92395 价格行与修改前一致 | 该三条仍在 75 条之内且逐条一致（见 house-18）
+
+newshop(junction->Production)-01 | PASS | 文件字节数 = 13880（-16，两处「点卷」→「珍品」各 -1 字符×2B，两行文案净 -12B…） | size=13880
+newshop(junction->Production)-02 | PASS | SHA256 = 91377D44…2FEF | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+newshop(junction->Production)-03 | PASS | UF-16LE BOM 保留（FF FE） | FF FE
+newshop(junction->Production)-04 | PASS | 行数仍为 150（不含末尾空段） | lines=150
+newshop(junction->Production)-05 | PASS | 换行全是 CRLF（CRLF 数 = 行数） | crlf=150
+newshop(junction->Production)-06 | PASS | L128 与批准文本逐字节一致 | [	_desc += "这里是骑士团留下的旧物间，我替他们看着。<br/>";]
+newshop(junction->Production)-07 | PASS | L129 与批准文本逐字节一致 | [	_desc += "缺什么补给，跟我说一声就好。<br/>";]
+newshop(junction->Production)-08 | PASS | 「回忆」字样残留 = 0 | count=0
+newshop(junction->Production)-09 | PASS | 「踏入其中」残留 = 0 | count=0
+newshop(junction->Production)-10 | PASS | @enter 残留 = 0 | count=0
+newshop(junction->Production)-11 | PASS | 「内文点卷」残留 = 0 | count=0
+newshop(junction->Production)-12 | PASS | 「内文珍品」= 2 处（AddTab + tabname） | count=2
+newshop(junction->Production)-13 | PASS | AddTab 行数 = 4 | count=4
+newshop(junction->Production)-14 | PASS | AddItemEx 行数 = 75（不增不减） | count=75
+newshop(junction->Production)-15 | PASS | 商店/离开按钮保留（@shop + @bye） | @shop/@bye 均在
+newshop(junction->Production)-16 | PASS | OpenNPCShop(me) 调用仍在 | 命中 1 次=
+newshop(junction->Production)-17 | PASS | 与修改前备份逐行比对：差异行 = 正好 4 行且为 16/111/128/129 | diff=16,111,128,129
+newshop(junction->Production)-18 | PASS | 75 条 AddItemEx 逐条与修改前完全一致 | count=75
+newshop(junction->Production)-19 | PASS | 75 个商品 ID 序列（按序）哈希登记 | ids=75 sha256=7B002C402A35DB44AA7E93298BEFF7219C6F7813364692A0CA99344E922328C5
+newshop(junction->Production)-20 | PASS | 40000019 未添加（任务要求暂不上架） | 命中=0
+newshop(junction->Production)-21 | PASS | 92393/92394/92395 价格行与修改前一致 | 该三条仍在 75 条之内且逐条一致（见 newshop(junction->Production)-18）
+
+SUMMARY FAIL_COUNT = 0

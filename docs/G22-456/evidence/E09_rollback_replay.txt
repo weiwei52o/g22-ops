@@ -1,0 +1,15 @@
+﻿G22-456 / 回滚与可复算性验证（E09）
+采集时间：2026-12-29 11:12:36 +08:00
+
+方法：把备份件复制到 %TEMP% 沙箱路径，用同一支 apply_fix.ps1 再执行一次，
+      检验「备份 + 同一补丁 = 现役文件」是否逐字节成立；生产文件全程未被该测试写入。
+说明：这一步证明补丁可复算（正推），真实回滚方向是「用备份覆盖现役」，见 ROLLBACK.md R-01。
+
+沙箱文件 = C:\Users\youyou\AppData\Local\Temp\g22_456_replay\youyou.mint
+备份件 SHA256 = 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+重放补丁后 SHA256 = 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+现役 ch1   SHA256 = 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+重放结果 == 现役文件 = True
+
+apply_fix.ps1 输出（沙箱执行，逐行）：
+System.Object[]

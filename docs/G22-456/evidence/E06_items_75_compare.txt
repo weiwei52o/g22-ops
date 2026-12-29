@@ -1,0 +1,93 @@
+﻿G22-456 / P4 商品保护：75 条 AddItemEx 清单（修改后）与修改前逐条比对
+
+修改前条数=75  修改后条数=75
+逐条一致=True
+
+序号 | AddItemEx 原文 | 与修改前一致
+ 1 | npcshop.AddItemEx(tabname, `id:51001 count:1 price:1000`);	//生命药水 10 点 | YES
+ 2 | npcshop.AddItemEx(tabname, `id:51002 count:1 price:1500`);	//生命药水 30 点 | YES
+ 3 | npcshop.AddItemEx(tabname, `id:51003 count:1 price:2000`);	//生命药水 50 点 | YES
+ 4 | npcshop.AddItemEx(tabname, `id:51004 count:1 price:3000`);	//生命药水 100 点 | YES
+ 5 | npcshop.AddItemEx(tabname, `id:51006 count:1 price:1000`);	//魔法药水 10 点 | YES
+ 6 | npcshop.AddItemEx(tabname, `id:51007 count:1 price:1500`);	//魔法药水 30 点 | YES
+ 7 | npcshop.AddItemEx(tabname, `id:51011 count:1 price:1000`);	//体力药水 10 点 | YES
+ 8 | npcshop.AddItemEx(tabname, `id:51012 count:1 price:1500`);	//体力药水 30 点 | YES
+ 9 | npcshop.AddItemEx(tabname, `id:51021 count:1 price:1500`);	//生命魔法药水 10 点 | YES
+10 | npcshop.AddItemEx(tabname, `id:51170 count:1 price:20000`);	//生命药水 500 点 | YES
+11 | npcshop.AddItemEx(tabname, `id:63000 count:5 price:5000`);	//凤凰羽毛 | YES
+12 | npcshop.AddItemEx(tabname, `id:63056 count:1 price:10000`);	//远程铁匠铺修理券 | YES
+13 | npcshop.AddItemEx(tabname, `id:60005 count:10 price:3000`);	//绷带 | YES
+14 | npcshop.AddItemEx(tabname, `id:63002 count:100 price:5000`);	//木柴 | YES
+15 | npcshop.AddItemEx(tabname, `id:60006 count:10 price:2000`);	//粗线团 | YES
+16 | npcshop.AddItemEx(tabname, `id:52003 count:10 price:1500`);	//铁钉 | YES
+17 | npcshop.AddItemEx(tabname, `id:85033 count:1000 price:100000`);   //蜜蜡翅膀 | YES
+18 | npcshop.AddItemEx(tabname, `id:85034 count:1000 price:100000`);   //地下城蜜蜡翅膀 | YES
+19 | npcshop.AddItemEx(tabname, `id:85636 count:1 price:500000`);   //修理保护药水 | YES
+20 | npcshop.AddItemEx(tabname, `id:63206 count:1 price:1000`);   //修理保护药水 | YES
+21 | npcshop.AddItemEx(tabname, `id:85871 count:1 price:10000`);   //修理保护药水 | YES
+22 | npcshop.AddItemEx(tabname, `id:51047 count:1 price:10000`);   //修理保护药水 | YES
+23 | npcshop.AddItemEx(tabname, `id:85038 count:1 price:5000000`);   //修理保护药水 | YES
+24 | npcshop.AddItemEx(tabname, `id:91210 count:1 price:100000`);   //修理保护药水 | YES
+25 | npcshop.AddItemEx(tabname, `id:85632 count:5 price:100000`);   //修理保护药水 | YES
+26 | npcshop.AddItemEx(tabname, `id:91562 count:1 price:10000`);   //修理保护药水 | YES
+27 | npcshop.AddItemEx(tabname, `id:63068 count:1 price:10000`);   //修理保护药水 | YES
+28 | npcshop.AddItemEx(tabname, `id:63024 count:1 price:50000`);   //染色药水 | YES
+29 | npcshop.AddItemEx(tabname, `id:63069 count:1 price:50000`);   //金属染色药水 | YES
+30 | npcshop.AddItemEx(tabname, `id:63320 count:1 price:50000`);   //宠物染色药水 | YES
+31 | npcshop.AddItemEx(tabname, `id:63730 count:1 price:50000`);   //乐器染色药水 | YES
+32 | npcshop.AddItemEx(tabname, `id:63275 count:1 price:50000`);   //moxing染色药水 | YES
+33 | npcshop.AddItemEx(tabname, `id:63059 count:1 price:5000`);   //修理保护药水 | YES
+34 | npcshop.AddItemEx(tabname, `id:85691 count:1 price:10000000`);   //修理保护药水 | YES
+35 | npcshop.AddItemEx(tabname, `id:92018 count:1 price:10000000`);   //修理保护药水 | YES
+36 | npcshop.AddItemEx(tabname, `id:85692 count:10 price:5000000`);   //魔法释放保护药水 | YES
+37 | npcshop.AddItemEx(tabname, `id:85699 count:1 price:1000000`);   //组合卡复活卷 30日 | YES
+38 | npcshop.AddItemEx(tabname, `id:91469 count:1 price:5000000`);   //黑龙气息 可染冰龙 | YES
+39 | npcshop.AddItemEx(tabname, `id:85104 count:1 price:5000000`);   //忘却的秘药 | YES
+40 | npcshop.AddItemEx(tabname, `id:85103 count:1 price:100000`);   //提升装备熟练度的生锈锤子 | YES
+41 | npcshop.AddItemEx(tabname, `id:85566 count:10 price:100000000`);   //高级鉴定工具 | YES
+42 | npcshop.AddItemEx(tabname, `id:85567 count:10 price:150000000`);   //格瑞德尼的鉴定工具 | YES
+43 | npcshop.AddItemEx(tabname, `id:85574 count:1 price:2000000`);   //复原之精灵药水 | YES
+44 | npcshop.AddItemEx(tabname, `id:85644 count:1 price:100000`);   //角色名/聊天文字颜色变更药水 | YES
+45 | npcshop.AddItemEx(tabname, `id:63396 count:1 price:100000`);   //角色名/聊天文字颜色变更药水 | YES
+46 | npcshop.AddItemEx(tabname, `id:63397 count:1 price:1000000`);   //角色名/聊天文字颜色变更药水 | YES
+47 | npcshop.AddItemEx(tabname, `id:91077 count:5 price:100000`);   //世界频道号角 | YES
+48 | npcshop.AddItemEx(tabname, `id:85665 count:5 price:1000000`);   //集结号角 | YES
+49 | npcshop.AddItemEx(tabname, `id:85664 count:1 price:500000`);   //强效精灵武器修复药 | YES
+50 | npcshop.AddItemEx(tabname, `id:85645 count:1 price:5000000`);   //铁匠改造 复原工具 | YES
+51 | npcshop.AddItemEx(tabname, `id:85578 count:1 price:1000000`);   //铁匠改造 复原工具 | YES
+52 | npcshop.AddItemEx(tabname, `id:91412 count:1 price:10000000`);   //铁匠改造 复原工具 | YES
+53 | npcshop.AddItemEx(tabname, `id:85684 count:10 price:10000000`);   //铁匠改造 复原工具 | YES
+54 | npcshop.AddItemEx(tabname, `id:85685 count:100 price:10000000`);   //铁匠改造 复原工具 | YES
+55 | npcshop.AddItemEx(tabname, `id:92019 count:1 price:1000000`);   //铁匠改造 复原工具 | YES
+56 | npcshop.AddItemEx(tabname, `id:91177 count:1 price:1000000`);   //铁匠改造 复原工具 | YES
+57 | npcshop.AddItemEx(tabname, `id:85630 count:1 price:1000000`);   //铁匠改造 复原工具 | YES
+58 | npcshop.AddItemEx(tabname, `id:91074 count:1 price:500000`);   //铁匠改造 复原工具 | YES
+59 | npcshop.AddItemEx(tabname, `id:86016 count:2 price:5000000`);   //铁匠改造 复原工具 | YES
+60 | npcshop.AddItemEx(tabname, `id:85993 count:10 price:500000`);   //铁匠改造 复原工具 | YES
+61 | npcshop.AddItemEx(tabname, `id:85991 count:10 price:10000`);   //铁匠改造 复原工具 | YES
+62 | npcshop.AddItemEx(tabname, `id:85992 count:10 price:10000`);   //铁匠改造 复原工具 | YES
+63 | npcshop.AddItemEx(tabname, `id:94144 count:1 price:1000000`); | YES
+64 | npcshop.AddItemEx(tabname, `id:94145 count:1 price:1000000`); | YES
+65 | npcshop.AddItemEx(tabname, `id:52351 count:1 price:4000000`); | YES
+66 | npcshop.AddItemEx(tabname, `id:52352 count:1 price:4000000`); | YES
+67 | npcshop.AddItemEx(tabname, `id:52353 count:1 price:4000000`); | YES
+68 | npcshop.AddItemEx(tabname, `id:52350 count:1 price:10000000`); | YES
+69 | npcshop.AddItemEx(tabname, `id:93338 count:1 price:100000000`); | YES
+70 | npcshop.AddItemEx(tabname, `id:93339 count:1 price:100000000`); | YES
+71 | npcshop.AddItemEx(tabname, `id:92392 count:1 price:400000000`); | YES
+72 | npcshop.AddItemEx(tabname, `id:92393 count:1 price:2000000000`); | YES
+73 | npcshop.AddItemEx(tabname, `id:92394 count:1 price:2000000000`); | YES
+74 | npcshop.AddItemEx(tabname, `id:92395 count:1 price:2000000000`); | YES
+75 | npcshop.AddItemEx(tabname, `id:92396 count:1 price:1000000000`); | YES
+
+16 件便民商品（G22-455 认定）是否全部保留：9 档药水 + 51170 + 63000 + 63056 + 60005 + 63002 + 60006 + 52003
+  id 51170 命中 = 1
+  id 63000 命中 = 1
+  id 63056 命中 = 1
+  id 60005 命中 = 1
+  id 63002 命中 = 1
+  id 60006 命中 = 1
+  id 52003 命中 = 1
+
+任务要求：不添加 40000019；92393/92394/92395 价格不变；其他商品 ID/价格/数量不改 —— 均由「逐条一致=YES」覆盖。
+40000019 在现役文件出现次数 = 0

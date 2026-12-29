@@ -1,0 +1,14 @@
+﻿G22-456 / 环境与基线
+采集时间：2026-12-29 11:12:15 +08:00
+
+用户 = youyou
+主机 = DESKTOP-IAI62H7
+pwsh = 7.6.4
+管理员 = False
+仓库 HEAD = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+tag g22-455-final-r1 = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+Gitea main = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+--- 路径别名核查 ---
+D:\g22\_newshop\server | Directory, ReparsePoint | Junction -> D:\G22_CENTER\01_Server\Production
+结论：\g22\_newshop\server 是 Junction 指向 D:\G22_CENTER\01_Server\Production，因此「ch1 / house / _newshop 三处」实际为 2 个物理文件 + 1 个别名路径。
+--- 相关进程（只读枚举）---
