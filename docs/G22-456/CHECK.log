@@ -508,3 +508,156 @@ RUN#11  selfcheck.ps1  2026-12-29 11:17:49 +08:00
 汇总：29 条断言，PASS=29，FAIL=0
 退出码 = 0
 
+
+================================================================================
+RUN#12  收口回执（append-only，历史段零改动）  2026-12-29 11:20:41 +08:00
+--------------------------------------------------------------------------------
+1) 交付提交
+   HEAD（本地 main）  = 37017bff4d290076d4df31e92e7a1c52febb188d
+   说明               = docs(G22-456): 幽幽 NPC 两行文案与内文珍品改名定点修正 + 470_SQ.pack sq00443 只读核验
+   入库               = 23（6 文档 + 9 证据 + 7 脚本 + CHECK.log；CHECK.log 受 .gitignore 第61行 *.log 影响，用 git add -f 纳入）
+2) tag
+   g22-456-final（annotated obj） = 2c27d9c245a8aee5a31b0603e5a2be1c488de1e9
+   g22-456-final^{} -> commit     = 37017bff4d290076d4df31e92e7a1c52febb188d
+3) 三端 main 一致性（实测取值）
+   本地  main   = 37017bff4d290076d4df31e92e7a1c52febb188d
+   Gitea main   = 37017bff4d290076d4df31e92e7a1c52febb188d   (git ls-remote origin refs/heads/main)
+   GitHub main  = 37017bff4d290076d4df31e92e7a1c52febb188d   (REST /git/refs/heads/main)
+4) GitHub 文件清单（REST /git/trees/<main>?recursive=1）
+   docs/G22-456 下 tree 条目 = 26（23 文件 + 3 目录项），E03 与 CHECK.log 均在其中
+   抽样 blob SHA 与本地 HEAD 逐项相等：
+     edc6f61773f1c4edf20d2e4bc6dd277cc85f85d4  evidence/E03_pack_itemdb_decoded.txt  size=8593625
+     31661d4ebfa89ba4f9d98e76f2d01603e54c5bc8  CHECK.log                              size=34247
+     b3498f73d1dd44f5f2d572021fb07bb2abf789e0  SHA256SUMS.txt                         size=1936
+     2378c3dd6b56f410a4ec44a72bfe111ee0560026  REPORT.md                              size=12698
+   => GitHub 端 8.6MB 解码件与 CHECK.log 完整落库，非截断。
+5) 旧 tag 未移动（Gitea 解引用实测）
+   g22-455-final^{}    = 100946e4fb7d607932a8566a1c6ed0ce3511226c
+   g22-455-final-r1^{} = 224fa71d4cd3ed161dfa4abaa58ba1416d54f46d
+   g22-454-final / -r1 / -r2 等历史 tag 未做任何写操作（未 push、未 -f）。
+6) 生产与客户端现状（收口时点复核，未再写入）
+   Production\GameServer64_ch1\...\youyou.mint   13,880 B  91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+   Production\GameServer64_house\...\youyou.mint 13,880 B  91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+   D:\g22\_newshop\server\GameServer64_ch1\...   13,880 B  同哈希（Junction 别名，非第三份物理文件）
+   Client\package\470_SQ.pack  433,536,262 B  126FE3C8E0140FF3D083E7551ED38B8BC0E3192903F17A66D6BBCADEF1FF016A  mtime 2026-12-27 15:12:00（未改）
+7) 未实施事项（保持未批准状态）
+   40000019 上架 / 92393-92395 调价 / pack 韩文 23 行修正 / NPC 头顶名称显示 —— 均未实施，NOT TESTED。
+8) 门禁结论（承 RUN#10 / RUN#11）
+   check.ps1 71/71 PASS exit 0 ；selfcheck.ps1 29/29 PASS exit 0
+================================================================================
+==============================================================================
+RUN#13  check.ps1  2026-12-29 11:20:58 +08:00
+主机=DESKTOP-IAI62H7 用户=youyou pwsh=5.1.19041.6456
+==============================================================================
+[C01] PASS  ch1 youyou.mint 存在  | D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint
+[C02] PASS  house youyou.mint 存在  | D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\enternpc\youyou.mint
+[C03] PASS  newshop 路径（Junction）存在  | D:\g22\_newshop\server\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint
+[C04] PASS  ch1 哈希 = 91377D44…  | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+[C05] PASS  house 哈希 = 91377D44…  | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+[C06] PASS  newshop（同体）哈希 = 91377D44…  | 91377D4481A0B67B2F1CEA844562A4D73D52FA7D58B77E4793AA6660B8962FEF
+[C07] PASS  ch1 字节 = 13880  | 13880
+[C08] PASS  house 字节 = 13880  | 13880
+[ch1-09] PASS  ch1 行数 = 150  | 150
+[ch1-10] PASS  ch1 L128 = 批准文本  | 	_desc += "这里是骑士团留下的旧物间，我替他们看着。<br/>";
+[ch1-11] PASS  ch1 L129 = 批准文本  | 	_desc += "缺什么补给，跟我说一声就好。<br/>";
+[ch1-12] PASS  ch1 内文珍品 = 2  | 2
+[ch1-13] PASS  ch1 内文点卷 = 0  | 0
+[ch1-14] PASS  ch1 回忆 = 0  | 0
+[ch1-15] PASS  ch1 踏入其中 = 0  | 0
+[ch1-16] PASS  ch1 @enter = 0  | 0
+[ch1-17] PASS  ch1 AddTab = 4  | 4
+[ch1-18] PASS  ch1 AddItemEx = 75  | 75
+[ch1-19] PASS  ch1 40000019 未添加  | 0
+[ch1-20] PASS  ch1 @shop/@bye 按钮保留  | @shop,@bye
+[ch1-21] PASS  ch1 OpenNPCShop(me) 保留  | ok
+[ch1-22] PASS  ch1 换行全 CRLF  | crlf=150 lines=150
+[ch1-23] PASS  ch1 UTF-16LE BOM 保留  | FF FE
+[ch1-24] PASS  ch1 与备份差异行正好 16,111,128,129  | 16,111,128,129
+[ch1-25] PASS  ch1 75 条商品逐条与修改前一致  | count=75
+[house-09] PASS  house 行数 = 150  | 150
+[house-10] PASS  house L128 = 批准文本  | 	_desc += "这里是骑士团留下的旧物间，我替他们看着。<br/>";
+[house-11] PASS  house L129 = 批准文本  | 	_desc += "缺什么补给，跟我说一声就好。<br/>";
+[house-12] PASS  house 内文珍品 = 2  | 2
+[house-13] PASS  house 内文点卷 = 0  | 0
+[house-14] PASS  house 回忆 = 0  | 0
+[house-15] PASS  house 踏入其中 = 0  | 0
+[house-16] PASS  house @enter = 0  | 0
+[house-17] PASS  house AddTab = 4  | 4
+[house-18] PASS  house AddItemEx = 75  | 75
+[house-19] PASS  house 40000019 未添加  | 0
+[house-20] PASS  house @shop/@bye 按钮保留  | @shop,@bye
+[house-21] PASS  house OpenNPCShop(me) 保留  | ok
+[house-22] PASS  house 换行全 CRLF  | crlf=150 lines=150
+[house-23] PASS  house UTF-16LE BOM 保留  | FF FE
+[house-24] PASS  house 与备份差异行正好 16,111,128,129  | 16,111,128,129
+[house-25] PASS  house 75 条商品逐条与修改前一致  | count=75
+[C26-youyou_ch1.mint] PASS  备份件 youyou_ch1.mint 存在且哈希 = 8FC4DABA…  | 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+[C26-youyou_house.mint] PASS  备份件 youyou_house.mint 存在且哈希 = 8FC4DABA…  | 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+[C26-youyou_newshop.mint] PASS  备份件 youyou_newshop.mint 存在且哈希 = 8FC4DABA…  | 8FC4DABAF3D5F507F7D43A09535681BC7D2821D32E9C79B5BED8BDCB878FFCF2
+[C27] PASS  备份清单 BACKUP_MANIFEST.txt 存在  | ok
+[C28] PASS  470_SQ.pack 存在  | D:\G22_CENTER\02_Client\Client\package\470_SQ.pack
+[C29] PASS  470_SQ.pack SHA256 未变（126FE3C8…）  | 126FE3C8E0140FF3D083E7551ED38B8BC0E3192903F17A66D6BBCADEF1FF016A
+[C30] PASS  470_SQ.pack 字节 = 433536262  | 433536262
+[C31] PASS  470_SQ.pack 修改时间仍为 2026-12-27 15:12:00  | 2026-12-27 15:12:00
+[C32] PASS  E03 解码件哈希 = 053AF0C5…  | E03
+[C33] PASS  无 G22 服务进程在跑
+[C34] PASS  重点端口无监听（11000-11005/3306）
+[C35] PASS  ch1\data 下今天仅 youyou.mint 一个文件被改  | D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\script\Zhengzong\enternpc\youyou.mint
+[C36] PASS  house\data 下今天仅 youyou.mint 一个文件被改  | D:\G22_CENTER\01_Server\Production\GameServer64_house\data\script\Zhengzong\enternpc\youyou.mint
+[C37] PASS  仓库内无 Production 改动
+[C38-g22-455-final] PASS  旧 tag g22-455-final 仍存在（未被移动/删除）
+[C38-g22-455-final-r1] PASS  旧 tag g22-455-final-r1 仍存在（未被移动/删除）
+[C38-g22-454-final-r2] PASS  旧 tag g22-454-final-r2 仍存在（未被移动/删除）
+[C40-REPORT.md] PASS  交付文档 REPORT.md 存在
+[C40-CHANGELOG.md] PASS  交付文档 CHANGELOG.md 存在
+[C40-EVIDENCE_MANIFEST.csv] PASS  交付文档 EVIDENCE_MANIFEST.csv 存在
+[C40-ROLLBACK.md] PASS  交付文档 ROLLBACK.md 存在
+[C40-FIX_PLAN.md] PASS  交付文档 FIX_PLAN.md 存在
+[C41] PASS  evidence 目录 9 件证据齐全  | 9
+[C42] PASS  scripts 目录 7 支脚本齐全  | apply_fix.ps1,check.ps1,collect_baseline.ps1,pack_probe.ps1,regen_sha256.ps1,selfcheck.ps1,verify_after.ps1
+[C43] PASS  SHA256SUMS 全部 MATCH（21 条）
+[C44] PASS  REPORT 明确标注 NOT TESTED  | ok
+[C45] PASS  REPORT 含 Junction 发现  | ok
+[C46] PASS  REPORT 含 23 行韩文观察  | ok
+[C47] PASS  REPORT 声明未上架 40000019  | ok
+
+汇总：71 条断言，PASS=71，FAIL=0
+退出码 = 0
+
+==============================================================================
+RUN#14  selfcheck.ps1  2026-12-29 11:21:00 +08:00
+主机=DESKTOP-IAI62H7 用户=youyou pwsh=5.1.19041.6456
+==============================================================================
+[S01-REPORT.md] PASS  存在 REPORT.md
+[S01-CHANGELOG.md] PASS  存在 CHANGELOG.md
+[S01-EVIDENCE_MANIFEST.csv] PASS  存在 EVIDENCE_MANIFEST.csv
+[S01-ROLLBACK.md] PASS  存在 ROLLBACK.md
+[S01-FIX_PLAN.md] PASS  存在 FIX_PLAN.md
+[S01-SHA256SUMS.txt] PASS  存在 SHA256SUMS.txt
+[S01-CHECK.log] PASS  存在 CHECK.log
+[S02] PASS  evidence 文件数 = 9  | E01_baseline.txt,E02_pack_probe_470SQ.txt,E03_pack_itemdb_decoded.txt,E04_post_change_checks.txt,E05_diff_before_after.txt,E06_items_75_compare.txt,E07_env_baseline.txt,E08_pack_vs_loose.txt,E09_rollback_replay.txt
+[S03] PASS  E01–E09 命名齐全
+[S04] PASS  脚本数 = 7  | apply_fix.ps1,check.ps1,collect_baseline.ps1,pack_probe.ps1,regen_sha256.ps1,selfcheck.ps1,verify_after.ps1
+[S05] PASS  7 支脚本命名齐全
+[S06] PASS  交付目录内所有文件（除 CHECK.log/自身）均登记进 SHA256SUMS
+[S07] PASS  SHA256SUMS 无多余条目
+[S08] PASS  SHA256SUMS 条目数 = 文件数  | listed=21 files=21
+[S09] PASS  SHA256SUMS 全部 MATCH
+[S10] PASS  CHECK.log 含 RUN# 段
+[S11] PASS  CHECK.log 含 check.ps1 记录
+[S12] PASS  CHECK.log 含 selfcheck.ps1 记录
+[S13] PASS  CHECK.log 存在 check 全 PASS 的汇总行
+[S14] PASS  CHECK.log 记录了退出码
+[S15] PASS  REPORT 与 CHANGELOG 记同一新哈希
+[S16] PASS  REPORT 与 ROLLBACK 记同一旧哈希
+[S17] PASS  四份文档都提到 13880/13896 字节变化
+[S18] PASS  FIX_PLAN 标注 40000019 未实施（挂起）
+[S19] PASS  EVIDENCE_MANIFEST 覆盖 E01–E09
+[S20] PASS  EVIDENCE_MANIFEST 内每件证据的 SHA256 与实际一致
+[S21] PASS  REPORT 声明未启停服务
+[S22] PASS  REPORT 声明未改客户端 Pack
+[S23] PASS  REPORT 声明未进入 G22-457
+
+汇总：29 条断言，PASS=29，FAIL=0
+退出码 = 0
+
