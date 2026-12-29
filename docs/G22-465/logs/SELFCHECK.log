@@ -1,10 +1,10 @@
-=== G22-465 SELFCHECK 2026-12-29 20:54:22 ===
+=== G22-465 SELFCHECK 2026-12-29 20:55:20 ===
 [G0] PASS  git 可用：git version 2.56.1.windows.2
-    HEAD   = 552ecf2eb0cbc0b6d716cb5752b4b6920813c45c
-    parent = d75032125477e870b8e4a60f27bc2749e6c54f4b
+    HEAD   = fa376cb78b8075dcbd6ead7b721342727dc18f2f
+    parent = 85827ae24e7b28105db80f0e4202ab1da469d9f3
 [G0b] PASS  除已知脏文件外工作区干净；意外 0
 [G1] PASS  tag 总数 = 30（基线 30，未新建/未移动）
 [G2] PASS  最近提交信息无危险动词；命中 
-[G3] PASS  HEAD parent 与预期一致：d75032125477e870b8e4a60f27bc2749e6c54f4b
-[G5] PASS  三端 main：local 552ecf2 / gitea 552ecf2 / github 552ecf2
+[G3] PASS  HEAD parent 与预期一致：85827ae24e7b28105db80f0e4202ab1da469d9f3
+[G5] PASS  三端 main：local fa376cb / gitea fa376cb / github fa376cb
 === 结论：全部 PASS ===
