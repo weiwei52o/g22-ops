@@ -1,0 +1,83 @@
+宽松口径 A: 实例=40401 唯一ID=38101
+宽松口径 D: 实例=40390 唯一ID=38090
+宽松口径 D 缺 11 个: 50100041,50100042,50100043,50100044,50100045,50100046,50100047,50100048,50100049,50100050,50100051
+
+===== 50100041 与相邻 50100040/50100052 定义原文（A 组） =====
+<Mabi_Item ID="50100040" DB_StoreType="2" Category="/item/usable/script/script_keep_bundle/destroyable/" Text_Name0="Box" Text_Name1="_LT[xml.itemdb.sq02509]" Text_Desc1="_LT[xml.itemdb.sq02510]" Bundle_Type="1" Bundle_Max="50000" Price_Buy="1000" Price_Sell="0" Attr_ActionFlag="5" Attr_Type="1001" Attr_Grade="0" File_FieldMesh="item_gift_001" File_InvImage="item_box_mikugift_fruit" Inv_XSize="2" Inv_YSize="2" App_WeaponActionType="0" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="-4" Taste_Indivisuality="1" Taste_Luxury="-2" Taste_Toughness="-7" Taste_Utility="6" Taste_Rarity="-8" Taste_Meaning="4" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="-5" />
+<Mabi_Item ID="50100041" DB_StoreType="2" Category="/item/usable/script/script_keep_bundle/destroyable/" Text_Name0="Box" Text_Name1="_LT[xml.itemdb.sq02511]" Text_Desc1="_LT[xml.itemdb.sq02512]" Bundle_Type="1" Bundle_Max="50000" Price_Buy="1000" Price_Sell="0" Attr_ActionFlag="5" Attr_Type="1001" Attr_Grade="0" File_FieldMesh="item_gift_001" File_InvImage="SQbox_X2Y2_blue_000" Inv_XSize="2" Inv_YSize="2" App_WeaponActionType="0" App_UseC4Layer="false" App_Color1="12" App_Color2="12" App_Color3="12" App_ColorOrder="0" App_SittingType="0" Taste_Beauty="-4" Taste_Indivisuality="1" Taste_Luxury="-2" Taste_Toughness="-7" Taste_Utility="6" Taste_Rarity="-8" Taste_Meaning="4" Taste_Adult="0" Taste_Maniac="0" Taste_Anime="0" Taste_Sexy="-5" />
+
+===== NPC.xml / Production.xml / ItemDropType.xml 三端实例 =====
+--- NPC.xml ---
+  D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\NPC.xml  4193470  6E97F1DD4704BEF274AA142DBA9FDB44A8C0FDA2FC8F6CE2D94DFC6FE8C5F52D  2025-09-03 18:21:04
+  D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\NPC.xml  4193470  6E97F1DD4704BEF274AA142DBA9FDB44A8C0FDA2FC8F6CE2D94DFC6FE8C5F52D  2025-09-03 18:21:04
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\NPC.xml  4305540  456B33A6B0D96EAFB55F3AB4BA596EB3F56F34F9970BB3C84EC58A08F796B5EE  2026-12-27 12:20:32
+  D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\NPC.xml  4305536  81F5067B9C83076DB20BFFCDF4D2AE559B7B14118AC3370FAA222A3AFA6A019F  2026-12-27 12:56:02
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\NPC.xml  4307088  C6053AE73F18E0E9F35108D31AB267C96FF200398E5C8C21C9DBBCD201BE5D50  2024-08-05 19:18:36
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\NPC.xml  4307088  C6053AE73F18E0E9F35108D31AB267C96FF200398E5C8C21C9DBBCD201BE5D50  2024-08-05 19:18:36
+  D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\npc.xml  3562336  59CAE7B67EDDBACBA849723E0A434FB1E5AE4003B0634A6ED9E34BECF012A575  2016-05-09 13:22:35
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch1\data\db\NPC.xml  4303984  D9192280AD5D8F24A2775C235C91E1506002465D282FEAC6593FF31C83D1F972  2026-12-15 20:46:43
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch2\data\db\NPC.xml  4303984  D9192280AD5D8F24A2775C235C91E1506002465D282FEAC6593FF31C83D1F972  2026-12-15 20:46:43
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch3\data\db\NPC.xml  4303984  D9192280AD5D8F24A2775C235C91E1506002465D282FEAC6593FF31C83D1F972  2026-12-15 20:46:44
+  D:\G22_CENTER\01_Server\Production\NpcClient_house\data\db\NPC.xml  4303984  D9192280AD5D8F24A2775C235C91E1506002465D282FEAC6593FF31C83D1F972  2026-12-15 20:46:44
+--- Production.xml ---
+  D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\Production.xml  1630930  FB64290E69434728BABA1090A0BDC61386AFDF4ABC250728FF93E9D71DA0CA1A  2025-08-25 16:04:27
+  D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\Production.xml  1630930  FB64290E69434728BABA1090A0BDC61386AFDF4ABC250728FF93E9D71DA0CA1A  2025-08-25 16:04:27
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\Production.xml  1638120  A78F7531CD4A58530687F32901B3ABE9F42772B73A4D32F5754D2B32D5067191  2026-12-15 12:01:43
+  D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\Production.xml  1638120  A78F7531CD4A58530687F32901B3ABE9F42772B73A4D32F5754D2B32D5067191  2026-12-15 12:01:43
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\Production.xml  1638120  A78F7531CD4A58530687F32901B3ABE9F42772B73A4D32F5754D2B32D5067191  2024-05-29 21:58:26
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\Production.xml  1638120  A78F7531CD4A58530687F32901B3ABE9F42772B73A4D32F5754D2B32D5067191  2024-05-29 21:58:26
+  D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\production.xml  910202  24F6878AEEF32A3C7AA761EB8DBF81731C5E52141EEAE223F6D08C052FA3D562  2016-05-09 13:22:36
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch1\data\db\Production.xml  1630930  FB64290E69434728BABA1090A0BDC61386AFDF4ABC250728FF93E9D71DA0CA1A  2025-08-25 16:04:27
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch2\data\db\Production.xml  1630930  FB64290E69434728BABA1090A0BDC61386AFDF4ABC250728FF93E9D71DA0CA1A  2025-08-25 16:04:27
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch3\data\db\Production.xml  1630930  FB64290E69434728BABA1090A0BDC61386AFDF4ABC250728FF93E9D71DA0CA1A  2025-08-25 16:04:27
+  D:\G22_CENTER\01_Server\Production\NpcClient_house\data\db\Production.xml  1630930  FB64290E69434728BABA1090A0BDC61386AFDF4ABC250728FF93E9D71DA0CA1A  2025-08-25 16:04:27
+--- ItemDropType.xml ---
+  D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\ItemDropType.xml  849262  C34D795073F2CB207327D9F5605B85638E7778ABE231DB4B03D63F688ED13FF3  2025-08-30 00:56:00
+  D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\ItemDropType.xml  849262  C34D795073F2CB207327D9F5605B85638E7778ABE231DB4B03D63F688ED13FF3  2025-08-30 00:56:00
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\ItemDropType.xml  849460  BB6B9E9BDBA5ADDD1EAD1D6F14472DD966D4981D924AE9035293A0C9FB07D997  2026-12-02 18:51:45
+  D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\ItemDropType.xml  849460  BB6B9E9BDBA5ADDD1EAD1D6F14472DD966D4981D924AE9035293A0C9FB07D997  2026-12-02 18:51:45
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\ItemDropType.xml  795418  5503F1600F7674E7A76E90DE2AFE2A3CF9EC8DD2C4C182B97E1A81554113E237  2024-06-03 00:27:49
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\ItemDropType.xml  795418  5503F1600F7674E7A76E90DE2AFE2A3CF9EC8DD2C4C182B97E1A81554113E237  2024-06-03 00:27:49
+  D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\itemdroptype.xml  775892  6C88C6295529BC78A1B8A57EB1D9DF6D852B9B132D73F49AD75747FF43F316DB  2016-05-09 13:22:34
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch1\data\db\ItemDropType.xml  849460  BB6B9E9BDBA5ADDD1EAD1D6F14472DD966D4981D924AE9035293A0C9FB07D997  2026-12-02 18:51:45
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch2\data\db\ItemDropType.xml  849460  BB6B9E9BDBA5ADDD1EAD1D6F14472DD966D4981D924AE9035293A0C9FB07D997  2026-12-02 18:51:45
+  D:\G22_CENTER\01_Server\Production\NpcClient_ch3\data\db\ItemDropType.xml  849460  BB6B9E9BDBA5ADDD1EAD1D6F14472DD966D4981D924AE9035293A0C9FB07D997  2026-12-02 18:51:45
+  D:\G22_CENTER\01_Server\Production\NpcClient_house\data\db\ItemDropType.xml  849460  BB6B9E9BDBA5ADDD1EAD1D6F14472DD966D4981D924AE9035293A0C9FB07D997  2026-12-02 18:51:45
+--- MabiAuctionCategory.xml ---
+  D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\MabiAuctionCategory.xml  19966  B27A893B4B6EB4517D32C56081590D592A369178757E2E886263BB185B5345DE  2019-08-23 14:06:25
+  D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\MabiAuctionCategory.xml  19966  B27A893B4B6EB4517D32C56081590D592A369178757E2E886263BB185B5345DE  2019-08-23 14:06:25
+  D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\MabiAuctionCategory.xml  19966  B27A893B4B6EB4517D32C56081590D592A369178757E2E886263BB185B5345DE  2019-08-23 14:06:25
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\MabiAuctionCategory.xml  19966  B27A893B4B6EB4517D32C56081590D592A369178757E2E886263BB185B5345DE  2019-08-23 14:06:25
+  D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\MabiAuctionCategory.xml  19966  B27A893B4B6EB4517D32C56081590D592A369178757E2E886263BB185B5345DE  2019-08-23 14:06:25
+--- MabiAuctionSearchOption.xml ---
+
+===== 可执行文件内是否出现这些表名（ASCII/UTF16） =====
+--- NPC.xml ---
+  GameSystemD64.dll  ascii=False utf16=True
+  GameSystemD64.dll  ascii=False utf16=True
+  PleioneD.dll  ascii=False utf16=True
+  PleioneD.dll  ascii=False utf16=True
+  PleioneD.dll  ascii=False utf16=True
+  PleioneD.dll  ascii=False utf16=True
+--- Production.xml ---
+--- ItemDropType.xml ---
+--- MabiAuctionCategory.xml ---
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+--- MabiAuctionSearchOption.xml ---
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD64.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True
+  StandardD.dll  ascii=False utf16=True

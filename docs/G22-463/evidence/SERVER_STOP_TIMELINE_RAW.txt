@@ -1,0 +1,108 @@
+===== 查询窗口 2026-12-29 18:20:00 ~ 19:20:00 =====
+--- System ---
+  事件数=7
+  18:25:58  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 自动启动 更改为 按需启动。
+  18:32:00  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 按需启动 更改为 自动启动。
+  18:42:23  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 自动启动 更改为 按需启动。
+  18:48:25  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 按需启动 更改为 自动启动。
+  18:58:48  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 自动启动 更改为 按需启动。
+  19:04:51  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 按需启动 更改为 自动启动。
+  19:15:15  id=7040  Service Control Manager  Background Intelligent Transfer Service 服务的启动类型从 自动启动 更改为 按需启动。
+--- Application ---
+  事件数=46
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12906) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12907) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12908) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12909) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12910) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12911) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12912) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12913) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12914) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12915) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12916) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12917) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12918) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12920) allocated
+  18:27:00  id=11  MabiEventLog  601 character id (1110016)+(12919) allocated
+  18:27:01  id=11  MabiEventLog  601 character id (1110016)+(12923) allocated
+  18:27:01  id=11  MabiEventLog  601 character id (1110016)+(12924) allocated
+  18:27:01  id=11  MabiEventLog  627 beholder enter static region. account:"npc003" id:'0x3000ca00000049' region:(3105)
+  18:27:16  id=11  MabiEventLog  601 character id (1110016)+(12926) allocated
+  18:27:31  id=11  MabiEventLog  601 character id (1110016)+(12928) allocated
+  18:27:31  id=11  MabiEventLog  601 character id (1110016)+(12930) allocated
+  18:27:46  id=11  MabiEventLog  601 character id (1110016)+(12932) allocated
+  18:28:01  id=11  MabiEventLog  601 character id (1110016)+(12934) allocated
+  18:28:01  id=11  MabiEventLog  601 character id (1110016)+(12936) allocated
+  18:28:16  id=11  MabiEventLog  601 character id (1110016)+(12938) allocated
+  18:28:30  id=11  MabiEventLog  1467 "止呼噜药(103)" is TodaySmugglerProduct
+  18:28:30  id=11  GameServer  1467 "止呼噜药(103)" is TodaySmugglerProduct
+  18:28:31  id=11  MabiEventLog  601 character id (1110016)+(12940) allocated
+  18:28:31  id=11  MabiEventLog  601 character id (1110016)+(12942) allocated
+  18:28:46  id=11  MabiEventLog  601 character id (1110016)+(12944) allocated
+  18:31:51  id=11  MabiEventLog  1625 "讨伐雪人(97)" |3200,156855,199430| end
+  18:31:51  id=11  MabiEventLog  602 character id (1110016)+(12192) deallocated
+  18:31:51  id=11  MabiEventLog  602 character id (1110016)+(12197) deallocated
+  18:31:51  id=11  MabiEventLog  602 character id (1110016)+(12196) deallocated
+  18:31:51  id=11  MabiEventLog  602 character id (1110016)+(12194) deallocated
+  18:31:51  id=11  MabiEventLog  602 character id (1110016)+(12193) deallocated
+  18:31:51  id=11  MabiEventLog  602 character id (1110016)+(12195) deallocated
+  18:32:20  id=11  MabiEventLog  1625 "讨伐猛犸象(99)" |3200,334575,200970| end
+  18:32:20  id=11  MabiEventLog  602 character id (1110016)+(12198) deallocated
+  18:42:20  id=16394  Microsoft-Windows-Security-SPP  脱机下级迁移成功。
+  18:42:49  id=11  MabiEventLog  1871 @80900003 [npc003.(4503599627937779/0)npc003@频道1] reputation id (6), triggerid : (61), gained exp : (400.0000), cur level : (9), etcstr
+  18:42:49  id=11  MabiEventLog  1872 @80900003 [npc003.(4503599627937779/0)npc003@频道1] reputation id (6), before level : (8) cur level : (9), etcstring : ""
+  18:42:51  id=16384  Microsoft-Windows-Security-SPP  安排软件保护服务在 2027-01-27T05:29:50Z 时重新启动成功。原因: RulesEngine。
+  18:44:29  id=11  Coordinator  Game Server [2] disconnected
+  18:44:29  id=11  Coordinator  Game Server [1] disconnected
+  18:44:29  id=11  MabiEventLog  Connection closed from Coordi Server
+
+===== 关机/重启类事件（当日全天） =====
+  无事件: No events were found that match the specified selection criteria.
+
+===== PowerShell 操作日志 4104 脚本块中是否含停止类命令（窗口内） =====
+  无 4104 事件: No events were found that match the specified selection criteria.
+
+===== 进程创建审计 4688（若开启） =====
+  无 4688（未开启审计或无权限）: To access the 'Security' log start PowerShell with elevated user rights.  Error: Attempted to perform an unauthorized operation.
+
+===== 计划任务运行记录（窗口内） =====
+  无记录: No events were found that match the specified selection criteria.
+
+===== 当前进程（是否仍在运行） =====
+  无相关进程在运行
+
+===== 各服务端最后写入时间（关键日志） =====
+  窗口内被写文件数=4
+  18:28:21  \NpcClient_ch3\Log\Common\npc00320261229.cri
+  18:37:13  \NpcClient_ch2\Log\Common\npc00220261229.noti
+  18:37:16  \NpcClient_ch3\Log\Common\npc00320261229.noti
+  18:44:29  \LoginServer64\BLOG\20261229\blog.mabinogi.2026122918
+
+===== 启停脚本是否存在/是否留日志 =====
+  00_一键启动全部.bat  239  mtime=2026-12-23 22:20:24
+  01_数据服_XMLDB.bat  342  mtime=2026-12-23 22:20:24
+  02_消息服_Messenger.bat  368  mtime=2026-12-23 22:20:24
+  03_认证服_Authenticator.bat  367  mtime=2026-12-23 22:20:24
+  04_登录服_LoginServer.bat  426  mtime=2026-12-23 22:20:24
+  04b_拍卖行_Auction.bat  479  mtime=2026-12-23 22:20:24
+  05_协调服_Coordinator.bat  399  mtime=2026-12-23 22:20:24
+  05b_商城_Redis_CashShop.bat  959  mtime=2026-12-23 22:20:24
+  06_主频道_CH1.bat  479  mtime=2026-12-23 22:20:24
+  07_房屋服_HOUSE.bat  467  mtime=2026-12-23 22:20:24
+  08_NPC客端_CH1.bat  337  mtime=2026-12-23 22:20:24
+  08b_NPC客端_HOUSE.bat  354  mtime=2026-12-23 22:20:24
+  08c_NPC客端_CH2.bat  348  mtime=2026-12-23 22:20:24
+  08d_NPC客端_CH3.bat  348  mtime=2026-12-23 22:20:24
+  09_停止全部服务端.bat  384  mtime=2026-12-23 22:20:24
+  91_频道诊断_带控制台日志.bat  204  mtime=2026-12-23 22:36:00
+  93_diag_inner.bat  299  mtime=2026-12-23 22:36:00
+  99_绑定CPU核心.bat  210  mtime=2026-12-23 22:20:24
+  清空日志.bat  3981  mtime=2026-12-23 22:20:24
+  Mabinogi_Server_Port_Rules.bat  6230  mtime=2026-12-23 22:20:24
+  D:\G22_CENTER\01_Server\Production\09_停止全部服务端.bat  mtime=2026-12-23 22:20:24
+  D:\G22_CENTER\03_Project_Memory\_backups\20261130_npchouse_test\bat_pause_fix\09_停止全部服务端.bat  mtime=2026-11-30 13:30:36
+  D:\G22_CENTER\04_Repository\g22-ops\server_root\09_停止全部服务端.bat  mtime=2026-12-23 22:20:24
+  D:\G22_CENTER\07_Deploy\G22-396\_verify\g22-ops-github\server_root\09_停止全部服务端.bat  mtime=2026-12-26 07:27:00
+  D:\G22_CENTER\07_Deploy\G22-397\_verify\g22-ops-github\server_root\09_停止全部服务端.bat  mtime=2026-12-26 08:08:35
+  D:\G22_CENTER\08_Original_Backups\G22-330_repo_server_root_before\server_root\09_停止全部服务端.bat  mtime=2026-11-30 21:22:21

@@ -1,0 +1,472 @@
+===== UpdateTool 函数原文（含制表符标记） =====
+item UpdateTool(character me, character player, string _data, int _iskorea)
+{
+<TAB>player.RemoveItemCls(30000011);
+
+<TAB>string _damagedata = "0=:0:";
+<TAB>string _leftdata,_rigtdata;
+<TAB>int _find = _data.Find("|117|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|123|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|124|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|125|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|137|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|153|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>
+<TAB>string _usedata = _damagedata + "," + _data;
+<TAB>
+<TAB>item _item = player.AddItemEx("id:30000011", false);
+<TAB>string _mied = GetToolMied(_damagedata, _data, _iskorea);
+<TAB>_item.SetExtraDesc(_mied);
+<TAB>_item.SetString("SCORE", _usedata);
+<TAB>player.InventorySynchItem(_item);
+<TAB>return _item;
+}
+server string GetToolMied(string _damagedata, string _effectdata, int _iskorea)
+{
+<TAB>string _desc = "";
+<TAB>
+<TAB>meta_array _dmglist = SplitString(_damagedata, ":");
+<TAB>int _count1 = _dmglist.GetSize() - 2;
+<TAB>meta_array _efflist = SplitString(_effectdata, "|");
+<TAB>int _count2 = _efflist.GetSize();
+<TAB>int _total = _count1 + _count2;
+<TAB>
+<TAB>_desc = "<color=5>";
+<TAB>if (_total > 200){_desc += "对深渊族追加伤害增加40%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 40%\n";}}
+<TAB>else if (_total > 140){_desc += "对深渊族追加伤害增加30%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 30%\n";}}
+<TAB>else if (_total > 100){_desc += "对深渊族追加伤害增加20%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 20%\n";}}
+<TAB>else if (_total > 50){_desc += "对深渊族追加伤害增加10%\n";if (_iskorea > 0){_desc += "심연족에게 추가 피해 증가 10%\n";}}
+<TAB>_desc += "\n";
+<TAB>_desc += "已激活皮肤:"+ToString(_count1)+".\n";if (_iskorea > 0){_desc = "활성화된 문자 :"+ToString(_count1)+".\n";}
+<TAB>_desc += "已激活特效:"+ToString(_count2)+".";if (_iskorea > 0){_desc = "활성화된 레시피:"+ToString(_count2)+".";}
+<TAB>
+<TAB>return _desc;
+}
+/////////////////////////////////////////////////////////////////////////////////////////////
+server int NeedEffect(character me, character player, item _item)
+{
+<TAB>int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+<TAB>string _temp1,_temp2;
+<TAB>
+<TAB>string _tempdata = _item.GetString("SCORE") + "";
+<TAB>meta_array _templist = SplitString(_tempdata, ",");
+<TAB>int _size = _templist.GetSize();
+<TAB>string _data = "";if (_size > 1){_data = (string)_templist.Get(1);}
+<TAB>meta_array _list = SplitString(_data, "|");
+<TAB>_size = _list.GetSize();
+<TAB>int _maxcount = 149;//最大数量
+<TAB>int _maxindex = 155;//最大索引
+<TAB>int _needcount = _maxcount - _size;
+<TAB>
+<TAB>_temp1 = "配方已全部激活";if (_iskorea > 0){_temp1 = "레시피가 모두 활성화되었습니다.";}
+<TAB>if (_needcount < 1){player.ShowTalkMessage(me, _temp1);return 1;}
+<TAB>
+<TAB>string _desc = "　";
+<TAB>int _idx,_value1;
+<TAB>int _needpage = (_needcount - 1) / 15 + 1;
+<TAB>for (_idx=1; _idx<_needpage+1; _idx++)
+<TAB>{
+<TAB><TAB>_value1 = 100 + _idx;
+<TAB><TAB>_desc += "<button title='Page "+ToString(_idx)+"' keyword='@page"+ToString(_value1)+"'/>";
+<TAB>}
+<TAB>_desc += "<button title='Back' keyword='@back'/>";
+<TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>player.ShowTalkMessage(me, _desc);
+<TAB>string _select = player.SelectInTalk();
+<TAB>if (_select == `@back`){return 1;}
+<TAB>if (_select == `@end`){return 0;}
+<TAB>string _kindstr = _select.Right(2);
+<TAB>int _kindid = _kindstr.GetInteger();
+<TAB>if (_kindid < 0 || _kindid > 10){return 0;}
+<TAB>
+<TAB>int _start = (_kindid - 1) * 15;
+<TAB>int _end = _kindid * 15 - 1;
+<TAB>int _count = 0;
+<TAB>int _find;
+<TAB>string _check,_nick;
+<TAB>_desc = "";
+<TAB>_desc += "　<listbox page_size = '15' title = 'Select Effect' cancel = '@end'>";
+<TAB>for (_idx=0; _idx<_maxindex; _idx++)
+<TAB>{
+<TAB><TAB>_check = "|" + ToString(_idx) + "|";
+<TAB><TAB>_find = _data.Find(_check);
+<TAB><TAB>if (_find > -1){continue;}
+<TAB><TAB>_nick = GetEffectNick(_idx);
+<TAB><TAB>if (_nick == ""){continue;}
+<TAB><TAB>if (_count > _end){break;}
+<TAB><TAB>if (_count < _start){_count++;continue;}
+<TAB><TAB>_desc += "<button title='"+_nick+"' keyword='@use0' />";
+<TAB><TAB>_count++;
+<TAB>}
+<TAB>_desc += "</listbox>";
+<TAB>player.ShowTalkMessage(me, _desc);
+<TAB>_select = player.SelectInTalk();
+
+<TAB>return 1;
+}
+server int WeaponEffect(character me, character player, item _item)
+{
+<TAB>int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+<TAB>string _temp1,_temp2;
+
+<TAB>string _tempdata = _item.GetString("SCORE") + "";
+<TAB>meta_array _templist = SplitString(_tempdata, ",");
+<TAB>int _size = _templist.GetSize();
+<TAB>string _data = "";if (_size > 1){_data = (string)_templist.Get(1);}
+<TAB>meta_array _list = SplitString(_data, "|");
+<TAB>_size = _list.GetSize();
+<TAB>
+<TAB>_temp1 = "未激活特效配方";if (_iskorea > 0){_temp1 = "비활성화 효과 레시피";}
+<TAB>if (_size < 1){player.EndTalk(me, _temp1);return 1;}
+<TAB>
+<TAB>_temp1 = "请选择武器";if (_iskorea > 0){_temp1 = "무기를 선택하세요";}
+<TAB>player.ShowTalkMessage(me, _temp1+"<selectitem title='Select' stringid='*/weapon/*' />");
+<TAB>string _makekey = player.SelectInTalk();
+<TAB>if (_makekey == `@cancel`){return 0;}
+<TAB>int _findidx = _makekey.Find(`:`);
+<TAB>if (_findidx < 0){player.EndTalk(me, "Error");return 0;}
+<TAB>string _itemdata = _makekey.Mid(_findidx + 1);
+<TAB>item cItem = player.FindItem(_itemdata.GetQuadWord());
+<TAB>if (cItem.IsNull()){player.EndTalk(me, "Error");return 0;}
+<TAB>
+<TAB>string _desc = "";
+<TAB>_temp1 = "请选择攻击特效";if (_iskorea > 0){_temp1 = "공격 효과 선택하세요";}
+<TAB>_desc = _temp1;
+<TAB>if (_size < 17){_desc += GetEffectUseable(me, player, _list, 0, 16);}
+<TAB>if (_size > 16){_desc += "<button title='Page 1' keyword='@page00'/>";_desc += "<button title='Page 2' keyword='@page01'/>";}
+<TAB>if (_size > 32){_desc += "<button title='Page 3' keyword='@page02'/>";}
+<TAB>if (_size > 48){_desc += "<button title='Page 4' keyword='@page03'/>";}
+<TAB>if (_size > 64){_desc += "<button title='Page 5' keyword='@page04'/>";}
+<TAB>if (_size > 80){_desc += "<button title='Page 6' keyword='@page05'/>";}
+<TAB>if (_size > 96){_desc += "<button title='Page 7' keyword='@page06'/>";}
+<TAB>if (_size > 112){_desc += "<button title='Page 8' keyword='@page07'/>";}
+<TAB>if (_size > 128){_desc += "<button title='Page 9' keyword='@page08'/>";}
+<TAB>if (_size > 144){_desc += "<button title='Page 10' keyword='@page09'/>";}
+<TAB>if (_size > 160){_desc += "<button title='Page 11' keyword='@page10'/>";}
+<TAB>_desc += "<button title='Back' keyword='@back'/>";
+<TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>player.ShowTalkMessage(me, _desc);
+<TAB>string _select = player.SelectInTalk();
+<TAB>if (_select == `@back`){return 1;}
+<TAB>if (_select == `@end`){return 0;}
+<TAB>string _page = _select.Left(5);
+<TAB>string _kindstr;
+<TAB>int _kindid,_value1,_value2;
+<TAB>if (_page == "@page")
+<TAB>{
+<TAB><TAB>_kindstr = _select.Right(2);
+<TAB><TAB>_kindid = _kindstr.GetInteger();
+<TAB><TAB>_value1 = _kindid * 16;
+<TAB><TAB>_value2 = (_kindid + 1) * 16;
+<TAB><TAB>_desc = _temp1;
+<TAB><TAB>_desc += GetEffectUseable(me, player, _list, _value1, _value2);
+<TAB><TAB>player.ShowTalkMessage(me, _desc);
+<TAB><TAB>_select = player.SelectInTalk();
+<TAB><TAB>if (_select == `@end`){return 1;}
+<TAB>}
+<TAB>_kindstr = _select.Right(3);
+<TAB>_kindid = _kindstr.GetInteger();
+<TAB>if (_kindid < 0 || _kindid > 160){return 0;}
+<TAB>
+<TAB>string _effnick = GetEffectNick(_kindid);
+<TAB>_desc = "<color=1>攻击特效变更: "+_effnick;if (_iskorea > 0){_desc = "<color=1>공격 효과 변경: "+_effnick;}
+<TAB>cItem.SetExtraDesc(_desc);
+<TAB>cItem.SetU32("EFF_T", _kindid);
+<TAB>player.InventorySynchItem(cItem);
+<TAB>player.ShowTalkMessage(me, "Finish");
+<TAB>
+<TAB>return 0;
+}
+server string GetEffectUseable(character me, character player, meta_array _list, int _start, int _end)
+{
+<TAB>int _size = _list.GetSize();
+<TAB>string _desc = "";
+<TAB>string _nick;
+<TAB>int _idx,_value1,_value2;
+<TAB>_desc += "　<listbox page_size = '16' title = 'Select Effect' cancel = '@end'>";
+<TAB>for (_idx=_start; _idx<_end; _idx++)
+<TAB>{
+<TAB><TAB>if (_idx >= _size){break;}
+<TAB><TAB>_value1 = ((string)_list.Get(_idx)).GetInteger();
+<TAB><TAB>_value2 = 1000 + _value1;
+<TAB><TAB>_nick = GetEffectNick(_value1);
+<TAB><TAB>_desc += "<button title='"+_nick+"' ";
+<TAB><TAB>_desc += "keyword='@use"+ToString(_value2)+"' />";
+<TAB>}
+<TAB>_desc += "</listbox>";
+<TAB>return _desc;
+}
+server string GetEffectNick(int _index)
+{
+<TAB>string _desc = "";
+<TAB>switch(_index)
+<TAB>{
+<TAB><TAB>case(0){_desc = "火花A";}case(1){_desc = "火花B";}case(2){_desc = "火花C";}case(3){_desc = "火花D";}case(4){_desc = "火花E";}
+<TAB><TAB>case(5){_desc = "火花F";}case(6){_desc = "火花G";}case(7){_desc = "爆发A";}case(8){_desc = "爆发B";}case(9){_desc = "爆发C";}
+<TAB><TAB>case(10){_desc = "爆发D";}case(11){_desc = "爆发E";}case(12){_desc = "爆发F";}case(13){_desc = "羽毛A";}case(14){_desc = "羽毛B";}
+<TAB><TAB>case(15){_desc = "羽毛C";}case(16){_desc = "羽毛D";}case(17){_desc = "羽毛E";}case(18){_desc = "羽毛F";}case(19){_desc = "金光A";}
+<TAB><TAB>case(20){_desc = "金光B";}case(21){_desc = "光之粉";}case(22){_desc = "花瓣";}case(23){_desc = "黑雾";}case(24){_desc = "红骷髅";}
+<TAB><TAB>case(25){_desc = "优雅的蝴蝶";}case(26){_desc = "七彩之星";}case(27){_desc = "雷火";}case(28){_desc = "渡鸦";}case(29){_desc = "黑鸦";}
+<TAB><TAB>case(30){_desc = "白鸦";}case(31){_desc = "可爱之星";}case(32){_desc = "水泡";}case(33){_desc = "水滴";}case(34){_desc = "深渊之力";}
+<TAB><TAB>case(35){_desc = "花之风暴";}case(36){_desc = "烈火";}case(37){_desc = "幽魂";}case(38){_desc = "万圣节幽灵";}case(39){_desc = "万圣节糖果";}
+<TAB><TAB>case(40){_desc = "碎片";}case(41){_desc = "寒冬之泪";}case(42){_desc = "心型";}case(43){_desc = "冰锥";}case(44){_desc = "音乐光华";}
+<TAB><TAB>case(45){_desc = "黑洞";}case(46){_desc = "珠宝";}case(47){_desc = "幻想迷雾";}case(48){_desc = "闪烁的泉水";}case(49){_desc = "热气腾腾";}
+<TAB><TAB>case(50){_desc = "死亡气息";}case(51){_desc = "染料";}case(52){_desc = "色彩";}case(53){_desc = "余音绕梁";}case(54){_desc = "刀刃";}
+<TAB><TAB>case(55){_desc = "金光一击";}case(56){_desc = "疾风";}case(57){_desc = "爆竹";}case(58){_desc = "魅惑之香";}case(59){_desc = "银河";}
+<TAB><TAB>case(60){_desc = "叶之旅";}case(61){_desc = "浪涛";}case(62){_desc = "海边散步";}case(63){_desc = "梦魔";}case(64){_desc = "星之碎片";}
+<TAB><TAB>case(65){_desc = "蓝炎爆发";}case(66){_desc = "粉星";}case(67){_desc = "火焰喷射";}case(68){_desc = "雷击";}case(69){_desc = "毒雾";}
+<TAB><TAB>case(70){_desc = "黑雾";}case(71){_desc = "元素之火";}case(72){_desc = "元素之雷";}case(73){_desc = "元素之冰";}case(74){_desc = "棉花糖云";}
+<TAB><TAB>case(75){_desc = "甜蜜步伐";}case(76){_desc = "圣诞";}case(77){_desc = "雪花";}case(78){_desc = "风之壁障";}case(79){_desc = "蓝色旋涡";}
+<TAB><TAB>case(80){_desc = "吹雪";}case(81){_desc = "红色雷团";}case(82){_desc = "次元光波";}case(83){_desc = "扑通扑通";}case(84){_desc = "醇香咖啡豆";}
+<TAB><TAB>case(85){_desc = "黑炎爆发";}case(86){_desc = "红炎爆发";}case(87){_desc = "青炎爆发";}case(88){_desc = "红色闪电";}case(89){_desc = "黄色闪电";}
+<TAB><TAB>case(90){_desc = "黑暗闪电";}case(91){_desc = "大灾变地狱火";}case(92){_desc = "永恒之地狱火";}case(93){_desc = "恶魔地狱火";}case(94){_desc = "梦幻泡泡";}
+<TAB><TAB>case(95){_desc = "手里剑乱射";}case(96){_desc = "玻璃蝴蝶";}case(97){_desc = "玻璃水晶";}case(98){_desc = "血雾";}case(99){_desc = "青雾";}
+<TAB><TAB>case(100){_desc = "猩红之爪";}case(101){_desc = "圣光普照";}case(102){_desc = "五雷轰顶";}case(103){_desc = "火墙";}case(104){_desc = "海蝴蝶";}
+<TAB><TAB>case(105){_desc = "海蓝闪电";}case(106){_desc = "黑暗物质";}case(107){_desc = "黑色漩涡";}case(108){_desc = "白色暴击";}case(109){_desc = "月光之尘";}
+<TAB><TAB>case(110){_desc = "时间之轮";}case(111){_desc = "守护月球";}case(112){_desc = "亚凡光波";}case(113){_desc = "血夜";}case(114){_desc = "鲜血爆发";}
+<TAB><TAB>case(115){_desc = "冰晶";}case(116){_desc = "红色五雷轰顶";}case(117){_desc = "";}case(118){_desc = "蓝色爱心爆发";}case(119){_desc = "紫色爱心爆发";}
+<TAB><TAB>case(120){_desc = "黑暗普照";}case(121){_desc = "虚无普照";}case(122){_desc = "次元方块";}case(123){_desc = "";}case(124){_desc = "";}
+<TAB><TAB>case(125){_desc = "";}case(126){_desc = "一闪";}case(127){_desc = "月下一闪";}case(128){_desc = "灵魂粉碎";}case(129){_desc = "残酷的灵魂粉碎";}
+<TAB><TAB>case(130){_desc = "影龙";}case(131){_desc = "火龙";}case(132){_desc = "大黑雾";}case(133){_desc = "花艺师A";}case(134){_desc = "绝对窒息";}
+<TAB><TAB>case(135){_desc = "花艺师B";}case(136){_desc = "粉色风刃";}case(137){_desc = "";}case(138){_desc = "爱怜悯";}case(139){_desc = "心电图";}
+<TAB><TAB>case(140){_desc = "水之波动";}case(141){_desc = "水雾";}case(142){_desc = "红色暴击";}case(143){_desc = "电流冲击";}case(144){_desc = "青焰";}
+<TAB><TAB>case(145){_desc = "死亡之眼";}case(146){_desc = "沙尘暴";}case(147){_desc = "绝对致命";}case(148){_desc = "沙暴";}case(149){_desc = "黑刺";}
+<TAB><TAB>case(150){_desc = "火焰喷发";}case(151){_desc = "雷奈落";}case(152){_desc = "寒气";}case(153){_desc = "";}case(154){_desc = "光彩";}
+<TAB>}
+<TAB>return _desc;
+}
+server int AddEffect(character me, character player, item _item)
+{
+<TAB>int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+<TAB>string _temp1,_temp2;
+
+<TAB>string _desc = "请选择激活方式";
+<TAB>_desc += "<button title='激活单个' keyword='@one'/>";
+<TAB>_desc += "<button title='全部激活' keyword='@all'/>";
+<TAB>_desc += "<button title='Back' keyword='@back'/>";
+<TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>if (_iskorea > 0)
+<TAB>{
+<TAB><TAB>_desc = "활성화 방법을 선택하십시오.";
+<TAB><TAB>_desc += "<button title='개별 활성화' keyword='@one'/>";
+<TAB><TAB>_desc += "<button title='모두 활성화' keyword='@all'/>";
+<TAB><TAB>_desc += "<button title='Back' keyword='@back'/>";
+<TAB><TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>}
+<TAB>player.ShowTalkMessage(me, _desc);
+<TAB>string _select = player.SelectInTalk();
+<TAB>if (_select == `@end`){return 0;}
+<TAB>if (_select == `@back`){return 1;}
+<TAB>int _open = 0;
+<TAB>if (_select == `@all`){_open = AddAllEffect(me, player, _item);return _open;}
+
+<TAB>_temp1 = "请选择特效药水";if (_iskorea > 0){_temp1 = "특효약을 선택하세요";}
+<TAB>player.ShowTalkMessage(me, _temp1+"<selectitem title='Select' stringid='*/effectwater/*' />");
+<TAB>string _makekey = player.SelectInTalk();
+<TAB>if (_makekey == `@cancel`){return 0;}
+<TAB>int _findidx = _makekey.Find(`:`);
+<TAB>if (_findidx < 0){player.EndTalk(me, "Error");return 0;}
+<TAB>string _itemdata = _makekey.Mid(_findidx + 1);
+<TAB>item cItem = player.FindItem(_itemdata.GetQuadWord());
+<TAB>if (cItem.IsNull()){player.EndTalk(me, "Error");return 0;}
+<TAB>
+<TAB>string _tempdata = _item.GetString("SCORE") + "";
+<TAB>meta_array _templist = SplitString(_tempdata, ",");
+<TAB>int _size = _templist.GetSize();
+<TAB>string _damagedata = "";if (_size > 0){_damagedata = (string)_templist.Get(0);}
+<TAB>string _effectdata = "";if (_size > 1){_effectdata = (string)_templist.Get(1);}
+<TAB>
+<TAB>int _itemid = cItem.GetClassId();
+<TAB>int _useindex = (_itemid % 1000) - 100;
+<TAB>string _check = "|"+ToString(_useindex) + "|";
+<TAB>int _find = _effectdata.Find(_check);
+<TAB>_temp1 = "无法重复激活";if (_iskorea > 0){_temp1 = "다시 활성화할 수 없음";}
+<TAB>if (_find > -1){player.ShowTalkMessage(me, _temp1);return 1;}
+<TAB>
+<TAB>item _itemcheck = player.FindItem(_itemdata.GetQuadWord());
+<TAB>if (_itemcheck.IsNull()){player.EndTalk(me, "Error");return 0;}
+<TAB>
+<TAB>player.DestroyItem(_itemcheck);
+<TAB>
+<TAB>meta_array _list = SplitString(_effectdata, "|");
+<TAB>_size = _list.GetSize() + 1;
+<TAB>
+<TAB>string _frt = "";if (_size < 2){_frt = "|";}
+<TAB>string _usedata = _damagedata + "," + _frt + _effectdata + ToString(_useindex) + "|";
+<TAB>_item.SetString("SCORE", _usedata);
+<TAB>string _mied = GetToolMied(_damagedata, _effectdata + ToString(_useindex) + "|", _iskorea);
+<TAB>_item.SetExtraDesc(_mied);
+<TAB>player.InventorySynchItem(_item);
+<TAB>
+<TAB>if (AddTotem(me, player, _usedata) < 1){return 0;}
+<TAB>
+<TAB>player.ShowTalkMessage(me, "Finish");
+<TAB>return 1;
+}
+server int AddAllEffect(character me, character player, item _item)
+{
+<TAB>int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+<TAB>string _temp1,_temp2;
+<TAB>
+<TAB>string _tempdata = _item.GetString("SCORE") + "";
+<TAB>meta_array _templist = SplitString(_tempdata, ",");
+<TAB>int _size = _templist.GetSize();
+<TAB>string _damagedata = "";if (_size > 0){_damagedata = (string)_templist.Get(0);}
+<TAB>string _effectdata = "";if (_size > 1){_effectdata = (string)_templist.Get(1);}
+<TAB>
+<TAB>int _idx,_itemid,_find;
+<TAB>string _check;
+<TAB>int _count = 0;
+<TAB>for (_idx=0; _idx<160; _idx++)
+<TAB>{
+<TAB><TAB>_itemid = 30000100 + _idx;
+<TAB><TAB>if (player.GetItemNoWithClassId(_itemid) < 1){continue;}
+<TAB><TAB>_check = "|"+ToString(_idx) + "|";
+<TAB><TAB>_find = _effectdata.Find(_check);
+<TAB><TAB>if (_find > -1){continue;}
+<TAB><TAB>_count++;
+<TAB>}
+
+<TAB>string _desc = "";
+<TAB>_desc += "可激活数量: "+ToString(_count);
+<TAB>if (_count > 0){_desc += "<br/>是否全部激活?";_desc += "<button title='全部激活' keyword='@go'/>";}
+<TAB>_desc += "<button title='Back' keyword='@back'/>";
+<TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>if (_iskorea > 0)
+<TAB>{
+<TAB><TAB>_desc = "";
+<TAB><TAB>_desc += "활성화 가능 수량: "+ToString(_count);
+<TAB><TAB>if (_count > 0){_desc += "<br/>모두 활성화 여부?";_desc += "<button title='모두 활성화' keyword='@go'/>";}
+<TAB><TAB>_desc += "<button title='Back' keyword='@back'/>";
+<TAB><TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>}
+<TAB>player.ShowTalkMessage(me, _desc);
+<TAB>string _select = player.SelectInTalk();
+<TAB>if (_select == `@end`){return 0;}
+<TAB>if (_select == `@back`){return 1;}
+<TAB>
+<TAB>string _enddata = "";
+<TAB>_count = 0;
+<TAB>for (_idx=0; _idx<160; _idx++)
+<TAB>{
+<TAB><TAB>_itemid = 30000100 + _idx;
+<TAB><TAB>if (player.GetItemNoWithClassId(_itemid) < 1){continue;}
+<TAB><TAB>_check = "|"+ToString(_idx) + "|";
+<TAB><TAB>_find = _effectdata.Find(_check);
+<TAB><TAB>if (_find > -1){continue;}
+<TAB><TAB>player.RemoveItemCls(_itemid, 1);
+<TAB><TAB>_count++;
+<TAB><TAB>_enddata += ToString(_idx) + "|";
+<TAB>}
+<TAB>
+<TAB>meta_array _list = SplitString(_effectdata, "|");
+<TAB>_size = _list.GetSize();
+<TAB>int _total = _size + _count;
+<TAB>
+<TAB>string _frt = "";if (_size < 1){_frt = "|";}
+<TAB>string _usedata = _damagedata + "," + _frt + _effectdata + _enddata;
+<TAB>_item.SetString("SCORE", _usedata);
+<TAB>string _mied = GetToolMied(_damagedata, _effectdata + _enddata, _iskorea);
+<TAB>_item.SetExtraDesc(_mied);
+<TAB>player.InventorySynchItem(_item);
+<TAB>
+<TAB>if (AddTotem(me, player, _usedata) < 1){return 0;}
+<TAB>
+<TAB>player.ShowTalkMessage(me, "Finish");
+<TAB>return 0;
+}
+////////////////////////////////////////////////////////////////////////////////
+
+
+===== 调用点上下文（UpdateTool( 出现处） =====
+--- offset=1073 ---
+et())
+<TAB>{
+<TAB><TAB>player.EndTalk(me, "");
+<TAB><TAB>return;
+<TAB>}
+<TAB>
+<TAB>if (player.GetItemNoWithClassId(30000011) < 1){player.EndTalk(me, "");return;}
+
+<TAB>int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+<TAB>string _temp1,_temp2;
+<TAB>
+<TAB>object_list cItemList = player.GetItemList(30000011);
+<TAB>int _size = cItemList.GetSize();if (_size < 1){player.EndTalk(me, "Error");return;}
+<TAB>item _item = (item)cItemList.GetValue(0);
+<TAB>if (!_item.IsValid()){player.EndTalk(me, "Error");return;}
+<TAB>
+<TAB>string _data = _item.GetString("SCORE") + "";
+<TAB>int _find = _data.Find(",");
+<TAB>if (_find < 0){_item = UpdateTool(me, player, _data, _iskorea);}
+<TAB>
+<TAB>string _desc = "";
+<TAB>_desc += "　";
+<TAB>_desc += "<button title='特效激活' keyword='@addgo'/>";
+<TAB>_desc += "<button title='武器赋予特效' keyword='@weapon'/>";
+<TAB>_desc += "<button title='未激活特效' keyword='@need'/>";
+<TAB>_desc += "<button title='皮肤激活' keyword='@nums'/>";
+<TAB>_desc += "<button title='设置伤害皮肤' keyword='@setword'/>";
+<TAB>_desc += "<button title='未激活皮肤' keyword='@needword'/>";
+<TAB>_desc += "<button title='特效纹章' keyword='@totem'/>";
+<TAB>_desc += "<button title='Close' keyword='@end'/>";
+<TAB>if (_iskorea > 0)
+<TAB>{
+<TAB><TAB>_desc = "　";
+<TAB><TAB>_desc += "<button title='효과 활성화' k
+--- offset=17163 ---
+V7", 9);//智
+<TAB>_item.SetU32("UCTCV8", 10);//敏
+<TAB>_item.SetU32("UCTCV9", 3);//意
+<TAB>_item.SetU32("UCTCV10", 1);//防
+<TAB>_item.SetU32("UCTCV11", 13);//魔防
+<TAB>//总值
+<TAB>_item.SetU16("UCTVI1", _base5);
+<TAB>_item.SetU16("UCTVI2", _base2);
+<TAB>_item.SetU16("UCTVI3", _base2);
+<TAB>_item.SetU16("UCTVI4", _base2);
+<TAB>_item.SetU16("UCTVI5", _base3);
+<TAB>_item.SetU16("UCTVI6", _base1);
+<TAB>_item.SetU16("UCTVI7", _base1);
+<TAB>_item.SetU16("UCTVI8", _base1);
+<TAB>_item.SetU16("UCTVI9", _base1);
+<TAB>_item.SetU16("UCTVI10", _base4);
+<TAB>_item.SetU16("UCTVI11", _base4);
+<TAB>player.InventorySynchItem(_item);
+<TAB>return 1;
+}
+//置换手册
+server item UpdateTool(character me, character player, string _data, int _iskorea)
+{
+<TAB>player.RemoveItemCls(30000011);
+
+<TAB>string _damagedata = "0=:0:";
+<TAB>string _leftdata,_rigtdata;
+<TAB>int _find = _data.Find("|117|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|123|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;}
+<TAB>_find = _data.Find("|124|");
+<TAB>if (_find > -1){_leftdata = _data.Left(_find);_rigtdata = _data.Mid(_find+4);_data = _leftdata + _rigtdata;
+
+===== 全库 30000011 引用（ch1 .mint） =====
+[1] comDamage.mint:838: cItemList = _player.GetItemList(30000011);
+[2] comDamage.mint:838: cItemList = _player.GetItemList(30000011);
+[3] jinjienpc.mint:268: if (player.GetItemNoWithClassId(30000011) < 1)
+[4] jinjienpc.mint:281: if (player.GetItemNoWithClassId(30000011) < 1)
+[5] jinjienpc.mint:342: if (player.GetItemNoWithClassId(30000011) > 0){player.EndTalk(me, "Error");return;}
+[6] jinjienpc.mint:344: item _item = player.AddItemEx("id:30000011", true);
+[7] effecttool.mint:22: if (player.GetItemNoWithClassId(30000011) < 1){player.EndTalk(me, "");return;}
+[8] effecttool.mint:27: object_list cItemList = player.GetItemList(30000011);
+[9] effecttool.mint:470: player.RemoveItemCls(30000011);
+[10] effecttool.mint:489: item _item = player.AddItemEx("id:30000011", false);
+30000011 命中行数=10
+
+===== itemdb 中 30000011 定义（ch1 server ItemDB） =====
+itemdb文件: D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml  44076995

@@ -1,0 +1,61 @@
+扫描文件数=8608
+
+===== 各 API 调用/返回值捕获统计（大小写敏感，ch1 全库） =====
+  AddItemEx                调用=9419  被赋值接收=0  样本=
+  AddItemWithEffect        调用=448  被赋值接收=0  样本=
+  AddItem                  调用=39831  被赋值接收=0  样本=
+  DoStript                 调用=21509  被赋值接收=0  样本=
+  RcvItemWithRewardView    调用=160  被赋值接收=0  样本=
+  RcvItem                  调用=1193  被赋值接收=0  样本=
+  RemoveItemCls            调用=4920  被赋值接收=0  样本=
+
+===== rewardview 分布：DoStript 命令串内=14805  AddItemEx 参数内=22 =====
+  样本: item50100039.mint:23 :: player.AddItemEx("id:40000040 count:1 rewardview:true", true);
+  样本: item50100039.mint:25 :: player.AddItemEx("id:85567 count:300 rewardview:true", true);
+  样本: item50100039.mint:27 :: player.AddItemEx("id:85566 count:300 rewardview:true", true);
+
+===== AddItemEx + lock: 反引号写法先例 3 处 =====
+  puzzle_HalloweenBossEvent.mint:1110 :: cChar.AddItemEx(`id:70028 lock:chest`, false);	// 열쇠 2개 지급
+  puzzle_HalloweenBossEvent.mint:1114 :: cChar.AddItemEx(`id:70028 lock:chest`, false);	// 열쇠 2개 지급
+  puzzle_HalloweenBossEvent.mint:1115 :: cChar.AddItemEx(`id:70028 lock:chest`, false); // 열쇠 3개 지급
+
+===== RemoveItemCls 返回值被接收（int 实扣）样本 4 处 =====
+  bryce.mint:566 :: int iCouponRemoved = player.RemoveItemCls(52036, iCouponNum);
+  austeyn.mint:717 :: int iCouponRemoved = player.RemoveItemCls(52036, iCouponNum);
+  Jocelin.mint:584 :: int iCouponRemoved = player.RemoveItemCls(52036, iCouponNum);
+  bebhinn.mint:645 :: int iCouponRemoved = player.RemoveItemCls(52036, iCouponNum);
+
+===== jinjienpc.mint 330-360 行（30000011 先建后判空先例） =====
+  330:     {
+  331:         _desc = "";
+  332:         _desc += "공격 효과 매뉴얼은 무기에 공격 시 효과를 부여할 수 있는 도구이다<br/>";
+  333:         _desc += "사용 시 특효 약물 활성화 매뉴얼의 특효 레시피 필요<br/>";
+  334:         _desc += "또한 안내서에는 속성이 제공되며, 레시피 활성화가 많을수록 속성이 높습니다.";
+  335:         _desc += "<button title='이리 줘' keyword='@go' />";
+  336:         _desc += "<button title='Close' keyword='@end' />";
+  337:     }
+  338:     player.ShowTalkMessage(me, _desc);
+  339:     string _select = player.SelectInTalk();
+  340:     if (_select == `@end`){player.EndTalk(me, "");return;}
+  341:     
+  342:     if (player.GetItemNoWithClassId(30000011) > 0){player.EndTalk(me, "Error");return;}
+  343:     
+  344:     item _item = player.AddItemEx("id:30000011", true);
+  345:     
+  346:     _desc = "<color=5>已激活特效:0";if (_iskorea > 0){_desc = "<color=5>활성화된 레시피:0";}
+  347:     _item.SetExtraDesc(_desc);
+  348:     
+  349:     _item.SetU16(`ISBSTR`, 1);
+  350:     _item.SetU16(`ISBDEX`, 1);
+  351:     _item.SetU16(`ISBINT`, 1);
+  352:     _item.SetU16(`ISBWILL`, 1);
+  353:     _item.SetFloat("ISBMANA", 1);
+  354:     _item.SetFloat("ISBLIFE", 1);
+  355:     _item.SetFloat("ISBSTAM", 1);
+  356:     player.OnUpdateItem(_item);
+  357: }
+  358: //AP兑换
+  359: server void OnApcharge(character me, character player)
+  360: {
+  361:     int _iskorea = 0;if (player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+  362:     string _temp1,_temp2;

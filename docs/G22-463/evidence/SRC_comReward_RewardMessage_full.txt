@@ -1,0 +1,71 @@
+AddSaodangData(_player, "2007002");}
+		RewardMessage(_player, _needcount, _keyid);
+		ActivityReward(_chest);
+	}
+}
+//神之混乱
+server void ConfusionReward(dungeon2 _dungeon, dungeon2puzzle _puzzle)
+{
+	int _hard = 0;_dungeon.GetData("HardLevel", _hard);
+	if (_hard < 10 || _hard > 15){return;}
+	object_list _charList = _dungeon.GetPlayerList();
+	dword _count = _dungeon.GetPlayerCount();
+	
+	int _iRandom;
+	int _rate = 1;if (_hard > 11){_rate = 2;}if (_hard > 14){_rate = 3;}
+	//5阶鉴定
+	int _metal5score = 200 + _rate * 100;
+	//4阶鉴定
+	int _metalscore = 2000 + _rate * 1000;
+	//纳乐印章
+	int _coinscore = 1100 + _rate * 300;
+	//money
+	int _moneyscore = 1000000 + 500000 * _rate + Random(1000000);
+	//远古银币
+	int _coinmoneyscore = _rate + 1;
+	//神器
+	int _relicscore = 4000 + _rate * 6000;
+	
+	int _idx;
+	int _keyid = 40100013;
+	int _needcount = 50;
+	character _player;
+	dungeon2chest _chest;
+	for (_idx=0; _idx<_count; _idx++)
+	{
+		_player = (character)_charList.GetValue(_idx);
+		if (!_player.IsValid()){continue;}
+		
+		//创建宝箱
+		_chest = _puzzle.AddChestWithAngle("box"+ToString(_idx), true, 450, _idx*40, _idx*40 + 180, "");
+		_chest.SetUnlockKeyID(_keyid);
+		_chest.AddItem("id:2004 count:"+ToString(_moneyscore));
+		_chest.AddItem("id:40000042 count:"+ToString(_coinmoneyscore));
+		_chest.AddItem("id:40011019");//神圣权能
+		_iRandom = Random(10000);
+		if (_iRandom < 500)
+		{
+			_chest.AddItem("id:40040001 count:10");//头衔升级卷A
+			_chest.AddItem("id:40040002 count:10");//头衔升级卷B
+		}
+		_iRandom = Random(10000);
+		if (_iRandom < _metalscore){_chest.AddItem("id:40010002");}//4阶鉴定
+		_iRandom = Random(10000);
+		if (_iRandom < _metal5score){_chest.AddItem("id:40010003");}//5阶鉴定
+		_iRandom = Random(10000);
+		if (_iRandom < _coinscore){_chest.AddItem("id:50110001");}//纳乐印章
+		
+		//神器
+		if (_relicscore > 10000){_chest.AddItem("id:50100037");_relicscore = _relicscore - 10000;}
+		if (_relicscore > 10000){_chest.AddItem("id:50100037");_relicscore = _relicscore - 10000;}
+		_iRandom = Random(10000);
+		if (_iRandom < _relicscore){_chest.AddItem("id:50100037");}
+		
+		_iRandom = Random(10000);
+		if (_iRandom < 1000){_chest.AddItem("id:40040013");}
+		_iRandom = Random(10000);
+		if (_iRandom < 1000){_chest.AddItem("id:40040013");}
+		_iRandom = Random(10000);
+		if (_iRandom < 1000){_chest.AddItem("id:40040013");}
+		_iRandom = Random(10000);
+		if (_iRandom

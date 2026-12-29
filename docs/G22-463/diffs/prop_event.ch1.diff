@@ -1,0 +1,140 @@
+diff --git "a/D:\\G22_CENTER\\07_Deploy\\G22-463\\tools\\_tmp_utf8\\prop_event.ch1.orig.utf8.txt" "b/D:\\G22_CENTER\\07_Deploy\\G22-463\\tools\\_tmp_utf8\\prop_event.ch1.cand.utf8.txt"
+index 3e4f7e6..ebaedca 100644
+--- "a/D:\\G22_CENTER\\07_Deploy\\G22-463\\tools\\_tmp_utf8\\prop_event.ch1.orig.utf8.txt"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-463\\tools\\_tmp_utf8\\prop_event.ch1.cand.utf8.txt"
+@@ -3976,14 +3976,13 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 		if (me.GetItemNoWithClassId(_itemClassId)	< 30)
+ 		{
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+ 
+-		// 아이템을 삭제한다.
+-		me.RemoveItemCls(_itemClassId, 30);
++		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(1000);
+ 		string giftId;
+ 		int count;
+ 		int dummycnt = Random(5);
+@@ -4048,24 +4047,29 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 					count = 10;
+ 				}
+ 			}
+ 		}
+ 
+ 		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
+-		me.DoStript(`additemex(id:`+giftId+` count:`+ToString(count)+` rewardview:true)`);
++		item _gift = me.AddItemEx(`id:`+giftId+` count:`+ToString(count)+` rewardview:true`, true);
++		if (_gift.IsNull())
++		{
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
++		me.RemoveItemCls(_itemClassId, 30);
+ 	}
+ 	else if (IsCurrentEvent(`newyear2008japan`) && IsFeatureEnable(`gfAutumnEvent2013`) && GetLocale().LowerCase()==`usa`) //소원나무 쪽지 교환수량 변경(미국)
+ 	{
+ 		if (me.GetItemNoWithClassId(_itemClassId)	< 15)
+ 		{
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+ 
+-		// 아이템을 삭제한다.
+-		me.RemoveItemCls(_itemClassId, 15);
++		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(1000);
+ 		string giftId;
+ 		int count;
+ 		int dummycnt = Random(5);
+@@ -4130,24 +4134,29 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 					count = 10;
+ 				}
+ 			}
+ 		}
+ 
+ 		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
+-		me.DoStript(`additemex(id:`+giftId+` count:`+ToString(count)+` rewardview:true)`);
++		item _gift = me.AddItemEx(`id:`+giftId+` count:`+ToString(count)+` rewardview:true`, true);
++		if (_gift.IsNull())
++		{
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
++		me.RemoveItemCls(_itemClassId, 15);
+ 	}
+ 	else if (IsFeatureEnable(`gfAutumnEvent2013`)) //한국 가을 나무 이벤트 피쳐가 켜져있으면 보상 리스트와 쪽지 개수를 다르게 적용
+ 	{
+ 		if (me.GetItemNoWithClassId(_itemClassId)	< 30)
+ 		{
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+ 
+-		// 아이템을 삭제한다.
+-		me.RemoveItemCls(_itemClassId, 30);
++		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(1000);
+ 		string giftId;
+ 		int count;
+ 		int dummycnt = Random(5);
+@@ -4212,24 +4221,29 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 					count = 10;
+ 				}
+ 			}
+ 		}
+ 
+ 		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
+-		me.DoStript(`additemex(id:`+giftId+` count:`+ToString(count)+` rewardview:true)`);
++		item _gift = me.AddItemEx(`id:`+giftId+` count:`+ToString(count)+` rewardview:true`, true);
++		if (_gift.IsNull())
++		{
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
++		me.RemoveItemCls(_itemClassId, 30);
+ 	}
+ 	else
+ 	{
+ 		if (me.GetItemNoWithClassId(_itemClassId)	< 50)
+ 		{
+ 			me.ShowCaption(["event.prop_event.299"]);
+ 			return;
+ 		}
+ 
+-		// 아이템을 삭제한다.
+-		me.RemoveItemCls(_itemClassId, 50);
++		// 아이템 삭제는 아래에서 선물 지급 성공 후에 처리한다.
+ 
+ 		// 선물을 확률에 맞춰서 준다.
+ 		int rate = Random(200);
+ 		int giftId;
+ 
+ 		if (rate <= 40)
+@@ -4242,13 +4256,19 @@ server void OnExchangeWishToGift(character me, int _itemClassId)
+ 		}
+ 		else
+ 		{
+ 			giftId = 51071;			// 오미쿠지
+ 		}
+ 
+-		me.RcvItemWithRewardView(me, giftId);
++		item _gift = me.AddItemEx(`id:`+ToString(giftId)+` count:1 rewardview:true`, true);
++		if (_gift.IsNull())
++		{
++			me.ShowCaption(["event.prop_event.299"]);
++			return;
++		}
++		me.RemoveItemCls(_itemClassId, 50);
+ 
+ 		me.ShowCaption(["event.prop_event.300"]);
+ 	}
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////

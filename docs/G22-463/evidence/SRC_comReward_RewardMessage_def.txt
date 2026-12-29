@@ -1,0 +1,87 @@
+on2chest _chest)
+{
+	
+}
+////////////////////////////////////////////////////////////////////////////////////
+server void RewardMessage(character _player, int _needcount, int _keyid)
+{
+	//已存在钥匙
+	if (_player.GetItemNoWithClassId(_keyid) > 0)
+	{
+		_player.RemoveItemCls(_keyid);
+		_player.AddItemWithEffect("id:"+ToString(_keyid)+" lock:chest");
+	}
+	
+	int _iskorea = 0;if (_player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+	string _temp1,_temp2;
+	_temp1 = "星辰矿石不足\n无法铸造钥匙";if (_iskorea > 0){_temp1 = "성신 광석 부족\n열쇠를 주조할 수 없습니다";}
+	//钥匙材料不足
+	if (_player.GetItemNoWithClassId(40000041) < _needcount)
+	{
+		_player.ShowCaptionEx(_temp1, "region", 9000, 0);
+		return;
+	}
+	//创建钥匙
+	_player.RemoveItemCls(40000041, _needcount);
+	_player.AddItemWithEffect("id:"+ToString(_keyid)+" lock:chest");
+	_temp1 = "已消耗";if (_iskorea > 0){_temp1 = "소모됨";}
+	_temp2 = "星辰矿石铸造钥匙";if (_iskorea > 0){_temp2 = "성신 광석 주조 열쇠";}
+	_player.ShowCaptionEx(_temp1+ToString(_needcount)+_temp2, "region", 9000, 0);
+}
+////////////////////////////////////////////////////////////////////////////////////
+server void AddSaodangData(character player, string _index)
+{
+	object_list cItemList = player.GetItemList(50002009);
+	int _size = cItemList.GetSize();if (_size < 1){return;}
+	item _item = (item)cItemList.GetValue(0);
+	if (!_item.IsValid()){return;}
+	
+	string _data = _item.GetString("SCORE") + "";
+	int _find = _data.Find(_index);
+	if (_find > -1){return;}
+	
+	string _usedata = _data + "|" + _index;
+	_item.SetString("SCORE", _usedata);
+	player.InventorySynchItem(_item);
+}
+////////////////////////////////////////////////////////////////////////////////////
+server meta_array SplitString(string orgStr, string spltStr)
+{
+	return SplitStringEx(orgStr, spltStr);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

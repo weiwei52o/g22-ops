@@ -1,0 +1,61 @@
+diff --git "a/D:\\G22_CENTER\\01_Server\\Production\\GameServer64_ch1\\data\\script\\dungeon2\\comReward.mint" "b/D:\\G22_CENTER\\07_Deploy\\G22-463\\candidate\\ch1\\comReward.mint"
+index a1ccc00..7d88317 100644
+--- "a/D:\\G22_CENTER\\01_Server\\Production\\GameServer64_ch1\\data\\script\\dungeon2\\comReward.mint"
++++ "b/D:\\G22_CENTER\\07_Deploy\\G22-463\\candidate\\ch1\\comReward.mint"
+@@ -1082,31 +1082,51 @@ server void ActivityReward(dungeon2chest _chest)
+ {
+ 	
+ }
+ ////////////////////////////////////////////////////////////////////////////////////
+ server void RewardMessage(character _player, int _needcount, int _keyid)
+ {
++	int _iskorea = 0;if (_player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
++	string _temp1,_temp2;
+ 	//已存在钥匙
+ 	if (_player.GetItemNoWithClassId(_keyid) > 0)
+ 	{
+ 		_player.RemoveItemCls(_keyid);
+-		_player.AddItemWithEffect("id:"+ToString(_keyid)+" lock:chest");
++		item _newkey = _player.AddItemEx("id:"+ToString(_keyid)+" lock:chest", false);
++		if (_newkey.IsNull())
++		{
++			//原钥匙已删除：立即补回不加锁的原钥匙，避免丢道具（补回后若仍失败，行为等同改动前）
++			_player.AddItemEx("id:"+ToString(_keyid), false);
++			_temp1 = "背包已满\n无法转换钥匙";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n열쇠를 변환할 수 없습니다";}
++			_player.ShowCaptionEx(_temp1, "region", 9000, 0);
++			return;
++		}
+ 	}
+ 	
+-	int _iskorea = 0;if (_player.GetItemNoWithClassId(40101006) > 0){_iskorea = 1;}
+-	string _temp1,_temp2;
+ 	_temp1 = "星辰矿石不足\n无法铸造钥匙";if (_iskorea > 0){_temp1 = "성신 광석 부족\n열쇠를 주조할 수 없습니다";}
+ 	//钥匙材料不足
+ 	if (_player.GetItemNoWithClassId(40000041) < _needcount)
+ 	{
+ 		_player.ShowCaptionEx(_temp1, "region", 9000, 0);
+ 		return;
+ 	}
+ 	//创建钥匙
+-	_player.RemoveItemCls(40000041, _needcount);
+-	_player.AddItemWithEffect("id:"+ToString(_keyid)+" lock:chest");
++	item _castkey = _player.AddItemEx("id:"+ToString(_keyid)+" lock:chest", false);
++	if (_castkey.IsNull())
++	{
++		_temp1 = "背包已满\n无法铸造钥匙";if (_iskorea > 0){_temp1 = "가방이 가득 찼습니다\n열쇠를 주조할 수 없습니다";}
++		_player.ShowCaptionEx(_temp1, "region", 9000, 0);
++		return;
++	}
++	int _removed = _player.RemoveItemCls(40000041, _needcount);
++	if (_removed < _needcount)
++	{
++		//材料实扣不足（并发/异常）：回收刚创建的钥匙，保证"不扣材料不给钥匙"
++		_player.RemoveItemCls(_keyid);
++		return;
++	}
+ 	_temp1 = "已消耗";if (_iskorea > 0){_temp1 = "소모됨";}
+ 	_temp2 = "星辰矿石铸造钥匙";if (_iskorea > 0){_temp2 = "성신 광석 주조 열쇠";}
+ 	_player.ShowCaptionEx(_temp1+ToString(_needcount)+_temp2, "region", 9000, 0);
+ }
+ ////////////////////////////////////////////////////////////////////////////////////
+ server void AddSaodangData(character player, string _index)

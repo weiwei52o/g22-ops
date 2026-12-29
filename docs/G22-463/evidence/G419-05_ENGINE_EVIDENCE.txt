@@ -1,0 +1,61 @@
+===== FieldQuestServer.xml 实例 =====
+D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\FieldQuestServer.xml  17312 B  B37DBC9E758B16FEE75DDC773421475C9C72AA0F0CF86493E00AB2F851DF704B  mtime=2024-08-11 00:41:50
+D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\FieldQuestServer.xml  17312 B  B37DBC9E758B16FEE75DDC773421475C9C72AA0F0CF86493E00AB2F851DF704B  mtime=2024-08-11 00:41:50
+D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\FieldQuestServer.xml  17312 B  B37DBC9E758B16FEE75DDC773421475C9C72AA0F0CF86493E00AB2F851DF704B  mtime=2024-08-11 00:41:50
+D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\FieldQuestServer.xml  17312 B  B37DBC9E758B16FEE75DDC773421475C9C72AA0F0CF86493E00AB2F851DF704B  mtime=2024-08-11 00:41:50
+D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\FieldQuestServer.xml  17298 B  C32A436F18FF6F96619F465A18B613E0EEEE785700B1F36706792BD66B0E176C  mtime=2024-08-10 02:55:14
+D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\FieldQuestServer.xml  14286 B  053865E77A015913BE07AE84297DB49745BE6F0EBF9BE7EC44765AD6434311B9  mtime=2024-08-05 22:18:45
+D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\fieldquestserver.xml  89372 B  A796E253ABA0273F69E82BBC5BD68452B680C60D6504E985A0F822660F8B8345  mtime=2016-05-09 13:22:33
+
+===== 属性值以分号结尾的行（正则 ;" 或 ;\s*"） =====
+L31: <QuestZone ID="1" __locale="china" Position="(5037,103600,104500);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410100" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Fianna.mint" Sequence="Raid_Fianna_seq1.mint;" />
+L32: <QuestZone ID="2" __locale="china" Position="(301,77000,90000);" Radius="8000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="20:00~20:10;23:00~23:10;" CompleteExpireTime="5" ExpireTime="170" ShareQuestId="410101" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Raid_Gemini.mint" Sequence="Raid_Gemini_seq1.mint;" />
+L34: <QuestZone ID="3" __locale="china" Position="(56,23900,12800);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="19:00~19:10;21:00~21:10;22:00~22:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410016" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="g21_Disciple_Raid_Level4.mint" Sequence="g21_Disciple_Raid_Level4_seq_1.mint" />
+L35: <QuestZone ID="4" __locale="china" Position="(402,77426,26966);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="19:00~19:10;21:00~21:10;22:00~22:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410017" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Abyss_Sephiroth_Boss_Level4.mint" Sequence="Abyss_Sephiroth_Boss_Level4_seq_1.mint" />
+L36: <QuestZone ID="5" __locale="china" Position="(302,121524,95984);" Radius="12000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="19:00~19:10;21:00~21:10;22:00~22:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410018" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="g21_boss_ndg_Level4.mint" Sequence="g21_boss_ndg_Level4_seq_1.mint" />
+L38: <QuestZone ID="38" __locale="china" Position="(3100,249628,325863);" Radius="18000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410012" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="BlackDragon_raid.mint" Sequence="BlackDragon_raid_seq_1.mint" />
+L39: <QuestZone ID="40" __locale="china" Position="(3100,308800,324800);" Radius="17000" CompleteExpireTime="5" ExpireTime="60" ShareQuestId="410013" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="BlackDragon_raid_cash.mint" Sequence="BlackDragon_raid_seq_1.mint" />
+L41: <QuestZone ID="41" __locale="china" EventName="!drama_no_whitedragon" Position="(3200,409331,232067);" Radius="18000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410011" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="WhiteDragon_raid.mint" Sequence="WhiteDragon_raid_seq_1.mint" />
+L42: <QuestZone ID="43" __locale="china" EventName="!drama_no_whitedragon" Position="(3200,170400,155200);" Radius="5000" CompleteExpireTime="5" ExpireTime="60" ShareQuestId="410010" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="WhiteDragon_raid_cash.mint" Sequence="WhiteDragon_raid_seq_1.mint" />
+L43: <QuestZone ID="93" __locale="china" Position="(3300,340304,174862);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410001" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="GiantLion_raid.mint" Sequence="GiantLion_raid_seq_1.mint" />
+L44: <QuestZone ID="95" __locale="china" Position="(3300,74192,108486);" Radius="20000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410002" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="GiantCrocodile_raid.mint" Sequence="GiantCrocodile_raid_seq_1.mint" />
+L45: <QuestZone ID="97" __locale="china" Position="(3200,156855,199430);(3200,263044,154352);(3200,334575,200970);(3200,368296,150029);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="30" ShareQuestId="410003" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="Yeti_raid.mint" Sequence="Yeti_raid_seq_1.mint" />
+L46: <QuestZone ID="99" __locale="china" Position="(3200,156855,199430);(3200,263044,154352);(3200,334575,200970);(3200,368296,150029);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="30" ShareQuestId="410004" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="Mammoth_raid.mint" Sequence="Mammoth_raid_seq_1.mint" />
+L47: <QuestZone ID="101" __locale="china" Position="(3101,60689,62419);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410005" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="Ifrit_raid.mint" Sequence="Ifrit_raid_seq_1.mint" />
+L48: <QuestZone ID="103" __locale="china" Position="(3100,265984,303725);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410005" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="Ifrit_raid.mint" Sequence="Ifrit_raid_seq_1.mint" />
+L49: <QuestZone ID="105" __locale="china" Position="(3001,291949,219805);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410006" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="GiantSandWorm_raid.mint" Sequence="GiantSandWorm_raid_seq_1.mint" />
+L50: <QuestZone ID="107" __locale="china" Position="(3001,323923,318340);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410007" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="PlainDragon_raid.mint" Sequence="PlainDragon_raid_seq_1.mint" />
+L51: <QuestZone ID="109" __locale="china" Position="(3400,185866,189208);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410008" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="RedDragon_raid.mint" Sequence="RedDragon_raid_seq_1.mint" />
+L52: <QuestZone ID="111" __locale="china" Position="(3001,357890,256823);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="10" ExpireTime="60" ShareQuestId="410009" EnableRankView="true" AnnounceAllCharacter="false" ScriptFileName="DesertDragon_raid.mint" Sequence="DesertDragon_raid_seq_1.mint" />
+L53: <QuestZone ID="133" __locale="china" Position="(5022,164514,108009);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410014" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="Mokkurkalfi_raid.mint" Sequence="Mokkurkalfi_raid_seq_1.mint" />
+L54: <QuestZone ID="135" __locale="china" Position="(5022,217715,139359);" Radius="15000" Day="mon;tue;wed;thu;fri;sat;sun;" Time="09:00~09:10;12:00~12:10;15:00~15:10;18:00~18:10;21:00~21:10;03:00~03:10;" CompleteExpireTime="5" ExpireTime="50" ShareQuestId="410015" EnableRankView="true" AnnounceAllCharacter="true" ScriptFileName="SylvanDragon_raid.mint" Sequence="SylvanDragon_raid_seq_1.mint" />
+命中行数=21 / 总行数=56
+
+===== 母本/归档区是否含该文件 =====
+归档区无 FieldQuestServer.xml
+
+===== 生产全树 XML 中 ;" 形态出现频次（前 20 文件） =====
+D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\NpcClient_ch2\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\NpcClient_ch1\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\NpcClient_house\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\NpcClient_ch3\data\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\publish\itemdb.xml  hits=29992
+D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\itemdb.xml  hits=13039
+D:\G22_CENTER\01_Server\Production\GameServer64_ch1\data\db\Race.xml  hits=8917
+D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\Race.xml  hits=8917
+D:\G22_CENTER\01_Server\Production\AuctionServer\data\db\Race.xml  hits=8916
+D:\G22_CENTER\01_Server\Production\Coordinator64\data\db\Race.xml  hits=8916
+D:\G22_CENTER\01_Server\Production\LoginServer64\data\db\Race.xml  hits=8913
+D:\G22_CENTER\01_Server\Production\LoginServer64\data_2025原版\db\Race.xml  hits=8913
+D:\G22_CENTER\01_Server\Production\MabiPacker\G20服务端原始data\db\race.xml  hits=5244
+D:\G22_CENTER\01_Server\Production\GameServer64_house\data\db\Title.xml  hits=1898
+含尾分号形态的 XML 文件数=444 / 扫描XML总数=59603
+
+===== 日志中 FieldQuest 相关报错 =====
+含 FieldQuestServer 字样的日志文件数=0

@@ -1,0 +1,2370 @@
+//////
+server void OnExchangeWishToGift(character me, int _itemClassId)
+// : 일본 신년 이벤트 때에 소원나무에 소원 쪽지를 넣고 '예'를 선택한 경우
+//	 개수에 맞게 선물을 주어야 한다.
+////////////////////////////////////////////////////////////////////////////////
+{
+	// 패킷 조작을 통한 아이템 변조 방어 구문 추가 (18-04-16 : 황정민)
+	if (_itemClassId != 51070)
+	{
+		return;
+	}
+	
+	if (IsCurrentEvent(`newterm_event_2013_korea`) && GetLocale().LowerCase() !=`korea`) //소원나무 이벤트 명 추가 (해외)
+	{
+		if (me.GetItemNoWithClassId(_itemClassId)	< 30)
+		{
+			me.ShowCaption(["event.prop_event.299"]);
+			return;
+		}
+
+		// 아이템을 삭제한다.
+		me.RemoveItemCls(_itemClassId, 30);
+
+		// 선물을 확률에 맞춰서 준다.
+		int rate = Random(1000);
+		string giftId;
+		int count;
+		int dummycnt = Random(5);
+
+		if (rate <= 10) // 1% - 달걀 가방
+		{
+			giftId = `41117`; 
+			count = 1;
+		}
+		else if (10 < rate && rate <= 20) // 1% - 멜빵 가방
+		{
+			giftId = `41008`;
+			count = 1;
+		}
+		else if (20 < rate && rate <= 70) // 5% - 응축된 새도우 크리스탈 (거래 가능) 3개
+		{
+			giftId = `85077`;
+			count = 3;
+		}
+		else if (70 < rate && rate <= 160) // 9% - 이동 속도 40% 증가 포션 2개
+		{
+			giftId = `91582`;
+			count = 2;
+		}
+		else if (160 < rate && rate <= 330) // 17% - 최고급 옷감 10개
+		{
+			giftId = `60022`;
+			count = 10;
+		}
+		else if (330 < rate && rate <= 500) // 17% - 최고급 가죽 10개
+		{
+			giftId = `60026`;
+			count = 10;
+		}
+		else // 나머지 50%는 더미 포지션에서 동일 확률로 다시 돌림
+		{
+			switch(dummycnt)
+			{
+				case(0) // 담갈색송이버섯 15개
+				{
+					giftId = `50275`;
+					count = 15;
+				}
+				case(1) // 생명력 300 포션 SE
+				{
+					giftId = `51126`;
+					count = 7;
+				}
+				case(2) // 마나 300 포션 SE
+				{
+					giftId = `51131`;
+					count = 7;
+				}
+				case(3) // 스태미나 300 포션 SE
+				{
+					giftId = `51134`;
+					count = 7;
+				}
+				case(4) // 부상 100 포션 SE
+				{
+					giftId = `51138`;
+					count = 10;
+				}
+			}
+		}
+
+		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
+		me.DoStript(`additemex(id:`+giftId+` count:`+ToString(count)+` rewardview:true)`);
+	}
+	else if (IsCurrentEvent(`newyear2008japan`) && IsFeatureEnable(`gfAutumnEvent2013`) && GetLocale().LowerCase()==`usa`) //소원나무 쪽지 교환수량 변경(미국)
+	{
+		if (me.GetItemNoWithClassId(_itemClassId)	< 15)
+		{
+			me.ShowCaption(["event.prop_event.299"]);
+			return;
+		}
+
+		// 아이템을 삭제한다.
+		me.RemoveItemCls(_itemClassId, 15);
+
+		// 선물을 확률에 맞춰서 준다.
+		int rate = Random(1000);
+		string giftId;
+		int count;
+		int dummycnt = Random(5);
+
+		if (rate <= 10) // 1% - 달걀 가방
+		{
+			giftId = `41117`; 
+			count = 1;
+		}
+		else if (10 < rate && rate <= 20) // 1% - 멜빵 가방
+		{
+			giftId = `41008`;
+			count = 1;
+		}
+		else if (20 < rate && rate <= 70) // 5% - 응축된 새도우 크리스탈 (거래 가능) 3개
+		{
+			giftId = `85077`;
+			count = 3;
+		}
+		else if (70 < rate && rate <= 160) // 9% - 이동 속도 40% 증가 포션 2개
+		{
+			giftId = `91582`;
+			count = 2;
+		}
+		else if (160 < rate && rate <= 330) // 17% - 최고급 옷감 10개
+		{
+			giftId = `60022`;
+			count = 10;
+		}
+		else if (330 < rate && rate <= 500) // 17% - 최고급 가죽 10개
+		{
+			giftId = `60026`;
+			count = 10;
+		}
+		else // 나머지 50%는 더미 포지션에서 동일 확률로 다시 돌림
+		{
+			switch(dummycnt)
+			{
+				case(0) // 담갈색송이버섯 15개
+				{
+					giftId = `50275`;
+					count = 15;
+				}
+				case(1) // 생명력 300 포션 SE
+				{
+					giftId = `51126`;
+					count = 7;
+				}
+				case(2) // 마나 300 포션 SE
+				{
+					giftId = `51131`;
+					count = 7;
+				}
+				case(3) // 스태미나 300 포션 SE
+				{
+					giftId = `51134`;
+					count = 7;
+				}
+				case(4) // 부상 100 포션 SE
+				{
+					giftId = `51138`;
+					count = 10;
+				}
+			}
+		}
+
+		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
+		me.DoStript(`additemex(id:`+giftId+` count:`+ToString(count)+` rewardview:true)`);
+	}
+	else if (IsFeatureEnable(`gfAutumnEvent2013`)) //한국 가을 나무 이벤트 피쳐가 켜져있으면 보상 리스트와 쪽지 개수를 다르게 적용
+	{
+		if (me.GetItemNoWithClassId(_itemClassId)	< 30)
+		{
+			me.ShowCaption(["event.prop_event.299"]);
+			return;
+		}
+
+		// 아이템을 삭제한다.
+		me.RemoveItemCls(_itemClassId, 30);
+
+		// 선물을 확률에 맞춰서 준다.
+		int rate = Random(1000);
+		string giftId;
+		int count;
+		int dummycnt = Random(5);
+
+		if (rate <= 10) // 1% - 달걀 가방
+		{
+			giftId = `41117`; 
+			count = 1;
+		}
+		else if (10 < rate && rate <= 20) // 1% - 멜빵 가방
+		{
+			giftId = `41008`;
+			count = 1;
+		}
+		else if (20 < rate && rate <= 70) // 5% - 응축된 새도우 크리스탈 (거래 가능) 3개
+		{
+			giftId = `85077`;
+			count = 3;
+		}
+		else if (70 < rate && rate <= 160) // 9% - 이동 속도 40% 증가 포션 2개
+		{
+			giftId = `91582`;
+			count = 2;
+		}
+		else if (160 < rate && rate <= 330) // 17% - 최고급 옷감 10개
+		{
+			giftId = `60022`;
+			count = 10;
+		}
+		else if (330 < rate && rate <= 500) // 17% - 최고급 가죽 10개
+		{
+			giftId = `60026`;
+			count = 10;
+		}
+		else // 나머지 50%는 더미 포지션에서 동일 확률로 다시 돌림
+		{
+			switch(dummycnt)
+			{
+				case(0) // 담갈색송이버섯 15개
+				{
+					giftId = `50275`;
+					count = 15;
+				}
+				case(1) // 생명력 300 포션 SE
+				{
+					giftId = `51126`;
+					count = 7;
+				}
+				case(2) // 마나 300 포션 SE
+				{
+					giftId = `51131`;
+					count = 7;
+				}
+				case(3) // 스태미나 300 포션 SE
+				{
+					giftId = `51134`;
+					count = 7;
+				}
+				case(4) // 부상 100 포션 SE
+				{
+					giftId = `51138`;
+					count = 10;
+				}
+			}
+		}
+
+		// 랜덤 확률에 따라 책정된 보상 아이템을 지급
+		me.DoStript(`additemex(id:`+giftId+` count:`+ToString(count)+` rewardview:true)`);
+	}
+	else
+	{
+		if (me.GetItemNoWithClassId(_itemClassId)	< 50)
+		{
+			me.ShowCaption(["event.prop_event.299"]);
+			return;
+		}
+
+		// 아이템을 삭제한다.
+		me.RemoveItemCls(_itemClassId, 50);
+
+		// 선물을 확률에 맞춰서 준다.
+		int rate = Random(200);
+		int giftId;
+
+		if (rate <= 40)
+		{
+			giftId = 91050;			// 후쿠부쿠로
+		}
+		else if (rate <= 100)
+		{
+			giftId = 12039;			// 오마모리
+		}
+		else
+		{
+			giftId = 51071;			// 오미쿠지
+		}
+
+		me.RcvItemWithRewardView(me, giftId);
+
+		me.ShowCaption(["event.prop_event.300"]);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnPutItemCherryTree(prop _cherrytree, character me, item _item)
+// : 꽃놀이 이벤트 나무에 아이템을 넣을 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	if (IsCurrentEvent(`blossom2008_japan`))
+	{
+		if (me.HaveKeyword(`cherry_tree_2`) && _item.GetClassId() == 73164 && me.GetItemNoWithClassId(73164) >= 1)
+		{
+			me.RemoveKeyword(`cherry_tree_2`);
+			me.AddKeyword(`cherry_tree_3`);
+			me.RemoveItemCls(73164);
+			me.RcvItem(me, 73165);
+			me.ShowCaption(["event.prop_event.301"]);
+			return;
+		}
+		// 아이템이 회복약이 아니면 사념파를 내고 끝낸다.
+		if (_item.GetClassId() != 73164)		// 나무 회복약
+		{
+			me.ShowCaption(["event.prop_event.302"]);
+			return;
+		}
+	 }
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchCherryTreeScript(character me, object _object, string& msg)
+// : 꽃놀이 이벤트 나무에 아이템을 터치할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	if (IsCurrentEvent(`blossom2008_japan`))
+	{
+		if (me.HaveKeyword(`cherry_tree`) && !me.HaveQuestTemplate(201112) && !me.IsQuestTried(201112))
+		{
+			me.AddKeyword(`cherry_tree_0`);
+			me.AddGameQuest(201112, 0.1);
+		}
+
+		me.ShowCaption(["event.prop_event.303"]);
+	}
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchShadowAltar(
+	character me,
+	object _object,
+	string& msg)
+// : PropDB.data에 기술된 Action에 대한 스크립트 함수의 예
+////////////////////////////////////////////////////////////////////////////////
+{
+}
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnHitShadowTree(
+	character me,
+	object _object,
+	string& msg)
+// : 그림자세계 포워르의 열매 때렸을 때 스테이트마다 떨어지는 열매 설정
+////////////////////////////////////////////////////////////////////////////////
+{
+	prop _prop = GetPropFromObject(_object);
+	int _random1 = Random(100);
+	int _random2 = Random(100);
+	if (!_prop.IsNull())
+	{
+		string propstate = _prop.GetState();
+
+		if (_random1 < 33)
+		{
+			if (propstate == `pink`)
+			{
+				me.GenerateAndDropItem(`id:50074`, me);
+				if (_random2 < 35)
+				{
+					_prop.ChangeState(`empty`);
+				}
+			}
+			else if (propstate == `orange`)
+			{
+				me.GenerateAndDropItem(`id:50075`, me);
+				if (_random2 < 35)
+				{
+					_prop.ChangeState(`empty`);
+				}
+			}
+			else if (propstate == `red`)
+			{
+				me.GenerateAndDropItem(`id:50076`, me);
+				if (_random2 < 35)
+				{
+					_prop.ChangeState(`empty`);
+				}
+			}
+			else if (propstate == `violet`)
+			{
+				me.GenerateAndDropItem(`id:50077`, me);
+				if (_random2 < 40)
+				{
+					_prop.ChangeState(`empty`);
+				}
+			}
+			if (propstate == `green`)
+			{
+			}
+			else if (propstate == `empty`)
+			{
+			}
+		}
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnHitSkiNoticeProp(
+	character me,
+	object _object,
+	string& msg)
+// : PropDB.data에 기술된 Action에 대한 스크립트 함수의 예
+////////////////////////////////////////////////////////////////////////////////
+{
+	if ((me.GetPositionX() >= 224225 - 500 && me.GetPositionX() <= 224225 + 500)
+		&& (me.GetPositionY() >= 217860 - 500 && me.GetPositionY() <= 217860 + 500))
+	{
+		me.Move(3200, 198468, 186497);
+	}
+}
+////////////////////////////////////////////////////////////////////////////////
+server void OnHitSkijumpNoticeProp(
+	character me,
+	object _object,
+	string& msg)
+// : PropDB.data에 기술된 Action에 대한 스크립트 함수의 예
+////////////////////////////////////////////////////////////////////////////////
+{
+	if ((me.GetPositionX() >= 236499 - 500 && me.GetPositionX() <= 236499 + 500)
+		&& (me.GetPositionY() >= 223234 - 500 && me.GetPositionY() <= 223234 + 500))
+	{
+		me.Move(3200, 237141, 245380);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchMouseholeDoorOutside(
+	character me,
+	object _object,
+	string& msg)
+// : PropDB.data에 기술된 Action에 대한 스크립트 함수의 예
+////////////////////////////////////////////////////////////////////////////////
+{
+	if(me.IsRiding())
+	{
+		me.ShowCaption(["event.prop_event.310"]);
+	}
+	else if (me.IsInConditionWithName(`UseItemMiniPotion`))
+	{
+		me.SetConditionRemainTimeWithName(`UseItemMiniPotion`, 1800000);
+		me.WarpToEventBox(`InsideOfTreasure`);
+		me.ShowCaption(["event.prop_event.311"]);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.312"]);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchMouseholeDoorInside(
+	character me,
+	object _object,
+	string& msg)
+// : PropDB.data에 기술된 Action에 대한 스크립트 함수의 예
+////////////////////////////////////////////////////////////////////////////////
+{
+	me.WarpToEventBox(`OutsideOfTreasure`);
+
+	if (me.IsInConditionWithName(`UseItemMiniPotion`))
+	{
+		me.SetConditionRemainTimeWithName(`UseItemMiniPotion`, 3000);
+		me.ShowCaption(["event.prop_event.313"]);
+	}
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchBruinac(character me, object _object, string& msg)
+// : 꽃놀이 이벤트 나무에 아이템을 터치할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	dungeon2 _dungeon = me.FindDungeon2();
+//	dungeon2puzzle _puzzle = me.GetDungeon2Puzzle();
+	int missionID = 0;
+	if (!_dungeon.IsNull())
+	{
+		missionID = _dungeon.GetLinkedQuest();
+	}
+	if (me.IsSparkHighVoltageState())
+	{
+		me.ShowCaptionEx(["event.prop_event.308"], `region`);
+		me.PlayCutScene(`C3G11_S#7_2_jenna_rage`);
+		me.AddKeyword(`g11_15`);
+		me.RemoveKeyword(`g11_14`);
+//		me.DoStript(`additemex(id:40311 rewardview:true)`);
+		me.DoStript(`additemex(id:75414 rewardview:true)`);
+//		_puzzle.Complete();
+		_dungeon.Complete();
+	}
+	else
+	{
+		me.ShowCaptionEx(["event.prop_event.309"], `region`);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchTreasuredungeonProp(character me, object _object, string& msg)
+// : 트레저 던전 입구 클릭시
+////////////////////////////////////////////////////////////////////////////////
+{
+	// DebugOut(`[PropEvent] OnTouchFaliasWaprProp`);
+
+	prop _prop = GetPropFromObject(_object);
+	party _party = me.GetParty();
+	DebugOut(`여기까진들어왔나`);
+	if(_party.GetMemberNo() <= 1|| !_party.IsValid())  //파티가 아니거나 나 혼자 파티일 경우
+	{
+		if (me.GetJobId()==104)
+		{
+			// 이전 입장 퀘스트가 남아있을지 모르니 삭제한다.
+			me.RemoveQuestTemplate(760001);
+			
+			//int missionID = me.FindShadowMission();
+			//DebugOut(`재능 체크하고 들어왔다.`);
+
+			// 들어갈 수 있는 그림자 미션이 없어야 그림자 미션으로 보내준다.
+			//if (missionID == 0)
+			//{
+				DebugOut(`그림자 미션 갖고 있는지 체크한다.`);
+				// 파티일 경우 혼자일 때만 들여보낸다.
+				if(_party.IsValid())
+				{
+					DebugOut(`파티 체크`);
+					int PlayerCnt = _party.GetMemberNo();
+					if(PlayerCnt == 1)
+					{
+						// 프랍을 없애준다.
+						//_prop.SetCountDown(500);
+
+						// 혼자일 때만 들여보낸다. (범위, 프랍ID)
+						//me.EnterDungeon2Directly(1000, _prop);
+						DebugOut(`던전 생성중`);
+						
+						// Temporal 퀘스트로 미션을 먼저 추가하고 
+						// CreateAndEnterDungeon2 에서는 미션 id를 입력하지 않고 던전 생성 및 입장만 진행한다.
+						me.AddShadowMission(760001, true, true);
+						
+						// 위에서 미션생성을 했기때문에 미션 아이디를 입력하지 않는다.
+						me.CreateAndEnterDungeon2(1000, 0);
+						return;
+					}
+					else
+					{
+						me.ShowMessageView(["event.prop_event.338"]);
+						return;
+					}
+				}
+				else
+				{
+					// 프랍을 없애준다.
+					//_prop.SetCountDown(500);
+
+					// 혼자일 때만 들여보낸다.
+					//me.EnterDungeon2Directly(1000, _prop);
+						
+					// Temporal 퀘스트로 미션을 먼저 추가하고 
+					// CreateAndEnterDungeon2 에서는 미션 id를 입력하지 않고 던전 생성 및 입장만 진행한다.
+					me.AddShadowMission(760001, true, true);
+					
+					// 위에서 미션생성을 했기때문에 미션 아이디를 입력하지 않는다.
+					me.CreateAndEnterDungeon2(1000, 0);
+					return;
+				}
+			//}
+			// 들어갈 수 있는 그림자 미션이 있을 경우
+			//else
+			//{
+			//	me.ShowMessageView("기존에 있는 그림자 미션을 클리어 하고 입장해 주세요.");
+			//	return;
+			//}
+		}
+		else
+		{
+			me.ShowMessageView(["event.prop_event.339"]);
+			return;
+		}
+
+	}
+	else
+	{
+		me.ShowMessageView(["event.prop_event.340"]);
+		return;
+	}
+	// 클릭한 사람이 같다.
+//	if (me.WarpToFalias())
+//	{
+		// 프랍을 없애준다.
+//		_prop.SetCountDown(500);
+//	}
+//	else
+//	{
+//		me.ShowMessageView("다른 사람의 포탈은 사용할 수 없습니다.");
+		// DebugOut(`[PorpEvent] 오너가 아니다. (`+owner+` / `+ me.GetOriginalName());
+//	}
+	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchDragonPropEvent(character me, object _object, string& msg)
+// : 이벤트용 야생의 새끼 드래곤 터치시 44421
+////////////////////////////////////////////////////////////////////////////////
+{
+	if(me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_dragon_event`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.347"]);
+		return;
+	}	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchDragonPropWild(character me, object _object, string& msg)
+// : 이벤트용 온순한 새끼 드래곤 터치시 44422
+////////////////////////////////////////////////////////////////////////////////
+{
+	if(me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_gentledragon_event`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.348"]);
+		return;
+	}	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchDragonPropGentle(character me, object _object, string& msg)
+// : 이벤트용 귀여운 새끼 드래곤 터치시 44423
+////////////////////////////////////////////////////////////////////////////////
+{
+	if(me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_lovelydragon_event`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.349"]);
+		return;
+	}	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchDragonPropLovely(character me, object _object, string& msg)
+// : 이벤트용 사나운 새끼 드래곤 터치시 44424
+////////////////////////////////////////////////////////////////////////////////
+{
+	if(me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_wilddragon_event`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.350"]);
+		return;
+	}	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchDragonPropTamed(character me, object _object, string& msg)
+// : 이벤트용 긷들여진 새끼 드래곤 터치시 44842
+////////////////////////////////////////////////////////////////////////////////
+{
+	if(me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_tameddragon_event`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.351"]);
+		return;
+	}	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchFaliasWarpProp(character me, object _object, string& msg)
+// : 팔리아스 워프 게이트 클릭시
+////////////////////////////////////////////////////////////////////////////////
+{
+	// DebugOut(`[PropEvent] OnTouchFaliasWaprProp`);
+
+	prop _prop = GetPropFromObject(_object);
+	party _party = me.GetParty();
+
+	if (_prop.GetExtraData(["event.prop_event.314"]) == ["event.prop_event.315"])
+	{
+		// 팔리아스에서 되돌아가는 용도
+		string lastPos = _prop.GetExtraData(["event.prop_event.316"]);
+
+		if (me.WarpToPosition(lastPos))
+		{
+			// DebugOut(`[PropEvent] 팔리아스에서 되돌아가기 성공`);
+		}
+		else
+		{
+			// DebugOut(`[PropEvent] 팔리아스에서 되돌아가기 실패`);
+		}
+	}
+	else
+	{
+		// 파티 리더이거나 파티에 가입하지 않을 경우에만 이동 가능
+		if (me.IsPartyLeader() ||  !_party.IsValid())
+		{
+			// 프랍을 만든 캐릭 이름
+			string owner = _prop.GetExtraData(["event.prop_event.317"]);
+
+			if (owner == me.GetOriginalName())
+			{
+				int missionID = me.FindShadowMission();
+
+				// 들어갈 수 있는 그림자 미션이 있는지 먼저 체크한 후, 그림자 미션으로 먼저 보내준다.
+				if (!missionID == 0)
+				{
+					// 793012 미션 들여보낸다.
+					// 793014 최종장 들여보낸다.
+					if(missionID == 793012 || missionID == 793014)
+					{
+						if (me.HaveQuestTemplate(293025) && me.GetCompletedQuestObjectiveCount(293025)==0 && !me.HaveKeyword(`g12_18`))
+						{
+							me.AddKeyword(`g12_18`);
+						}
+
+						// 파티일 경우 혼자일 때만 들여보낸다.
+						if(_party.IsValid())
+						{
+							int PlayerCnt = _party.GetMemberNo();
+							if(PlayerCnt == 1)
+							{
+								// 프랍을 없애준다.
+								_prop.SetCountDown(500);
+
+								// 혼자일 때만 들여보낸다. (범위, 프랍ID)
+								me.EnterDungeon2Directly(1000, _prop);
+								return;
+							}
+							else
+							{
+								me.ShowMessageView(["event.prop_event.326"]);
+								return;
+							}
+						}
+						else
+						{
+							// 프랍을 없애준다.
+							_prop.SetCountDown(500);
+
+							// 혼자일 때만 들여보낸다.
+							me.EnterDungeon2Directly(1000, _prop);
+							return;
+						}
+					}
+				}
+
+				// 클릭한 사람이 같다.
+				if (me.WarpToFalias())
+				{
+					// 프랍을 없애준다.
+					_prop.SetCountDown(500);
+				}
+				else
+				{
+					// DebugOut(`[PorpEvent] 워프에 실패했다.`);
+				}
+			}
+			else
+			{
+				me.ShowMessageView(["event.prop_event.325"]);
+				// DebugOut(`[PorpEvent] 오너가 아니다. (`+owner+` / `+ me.GetOriginalName());
+			}
+		}
+		else
+		{
+			me.ShowMessageView(["event.prop_event.327"]);
+		}
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchConfessional(character me, object _object, string& msg)
+// : 고해소 클릭시
+////////////////////////////////////////////////////////////////////////////////
+{
+	// DebugOut(`[PropEvent] OnTouchConfessional`);
+
+	// 메인 스트림 키워드 g12_09~g12_20, 혹은 g12_complete이면 입장이 가능하다.
+	// 메인 스트림 키워드 g12_08일 경우 퀘스트에 진행 상황에 따라 입장이 가능하다.
+
+	if(me.HaveQuestTemplate(293009) && me.GetCompletedQuestObjectiveCount(293009) == 2 && me.HaveKeyword(`g12_08`))
+	{
+		// 고해소에 처음 들어갈 수 있는 상황이 되면 입장 키워드를 준다.
+		if(!me.HaveKeyword(`g12_09_2`))
+		{
+			me.AddKeyword(`g12_09_2`);
+		}
+		// 맨손 & 천옷 계열 & 로브 장착 상황에서 입장이 가능하다.
+		if(me.HaveKeyword(`g12_09_2`))
+		{
+			object_list cItemList1, cItemList2, cItemList3, cItemList4;
+			item _weapon1, _weapon2, _cloth, _robe;
+
+			cItemList1 = me.GetItemListInPocket(10);	// 무기 슬롯 1번
+			cItemList2 = me.GetItemListInPocket(11);	// 무기 슬롯 2번
+			cItemList3 = me.GetItemListInPocket(5);	// 의상
+			cItemList4 = me.GetItemListInPocket(9);	// 로브
+
+			_weapon1 = (item)cItemList1.GetValue(0);
+			_weapon2 = (item)cItemList2.GetValue(0);
+			_cloth = (item)cItemList3.GetValue(0);
+			_robe = (item)cItemList4.GetValue(0);
+
+			// 무기 장착하고 있으면 못 들어간다.
+			if(_weapon1.IsNull() && _weapon2.IsNull())
+			{
+				// 천옷을 입고 있어야 한다.
+				if(!_cloth.IsNull() && _cloth.GetClass().CheckStringID(`(*/cloth/*)|(*/agelimit_cloth/*)`))
+				{
+					// 로브를 입고 있어야 한다.
+					if(!_robe.IsNull())
+					{
+						me.WarpToConfessional(467, 792);
+						me.SetDirection(0);
+					}
+					else
+					{
+						me.ShowCaption(["event.prop_event.319"]);
+					}
+				}
+				else
+				{
+					me.ShowCaption(["event.prop_event.320"]);
+				}
+			}
+			else
+			{
+				me.ShowCaption(["event.prop_event.321"]);
+			}
+		}
+	}
+	// G16 맥베드 297007 두번째 목표때 입장 시켜준다.	
+	else if(me.HaveQuestTemplate(297006) && me.GetCompletedQuestObjectiveCount(297006) == 2)
+	{	
+		me.WarpToConfessional(467, 792);
+		me.SetDirection(0);	
+	}
+	// G12 클리어 후, 맨손 & 천옷 계열 & 로브 장착 상황에서 입장이 가능하다.
+	else if(me.HaveKeyword(`g12_complete`))
+	{
+		object_list cItemList1, cItemList2, cItemList3, cItemList4;
+		item _weapon1, _weapon2, _cloth, _robe;
+
+		cItemList1 = me.GetItemListInPocket(10);	// 무기 슬롯 1번
+		cItemList2 = me.GetItemListInPocket(11);	// 무기 슬롯 2번
+		cItemList3 = me.GetItemListInPocket(5);	// 의상
+		cItemList4 = me.GetItemListInPocket(9);	// 로브
+
+		_weapon1 = (item)cItemList1.GetValue(0);
+		_weapon2 = (item)cItemList2.GetValue(0);
+		_cloth = (item)cItemList3.GetValue(0);
+		_robe = (item)cItemList4.GetValue(0);
+
+		// 무기 장착하고 있으면 못 들어간다.
+		if(_weapon1.IsNull() && _weapon2.IsNull())
+		{
+			// 천옷을 입고 있어야 한다.
+			if(!_cloth.IsNull() && _cloth.GetClass().CheckStringID(`(*/cloth/*)|(*/agelimit_cloth/*)`))
+			{
+				// 로브를 입고 있어야 한다.
+				if(!_robe.IsNull())
+				{
+					me.WarpToConfessional(467, 792);
+					me.SetDirection(0);
+				}
+				else
+				{
+					me.ShowCaption(["event.prop_event.319"]);
+				}
+			}
+			else
+			{
+				me.ShowCaption(["event.prop_event.320"]);
+			}
+		}
+		else
+		{
+			me.ShowCaption(["event.prop_event.321"]);
+		}
+	}
+				
+
+	else
+	{
+		me.ShowCaption(["event.prop_event.318"]);
+	}
+	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchConfessionalOut(character me, object _object, string& msg)
+// : 고해소 클릭시
+////////////////////////////////////////////////////////////////////////////////
+{
+	// DebugOut(`[PropEvent] OnTouchConfessional`);
+	// 고해소 밖으로 나간다.r:421 x:6340 y:6193
+	me.Move(421, 6340, 6193);
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchBalloon(character me, object _object, string& msg)
+// : 풍선을 터치할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	int deedid = 53;
+
+	if (me.IsPet()) return;
+	
+	dungeon2 _dungeon;
+	dungeon2puzzle _propPuzzle;
+	int missionID = 0;
+	dword puzzle_num = 0;
+
+	_dungeon = me.FindDungeon2();	
+	if (!_dungeon.IsNull())
+	{
+		missionID = _dungeon.GetLinkedQuest();
+		if (missionID == 712000)
+		{
+			_dungeon.GetData(`propPuzzle`, _propPuzzle);
+			_dungeon.SetData(`propToucher`, me);
+
+			prop _ThisProp = GetPropFromObject(_object);
+			_dungeon.SetData(`touchedProp`, _ThisProp);
+			_propPuzzle.CallFunction(`OnDragonNightEnd`); 
+			//OnInitMission/puzzle_spawn.mint에 원래 있던 OnDragonNightEnd(전혀 상관없는 )함수를 오버라이드하여 712000민트에서 콜하도록 처리. 
+			//여기에 들어있으면 관리가 어려워서? 결론은 다시 돌아가주세요!
+			return;
+		}
+	}
+
+	if(me.GetTitle() == 60001 ||
+		me.IsEnableDeed(deedid)) 
+	{
+		int itemid = 12124 + Random(3);
+		
+		item balloon;
+		balloon = me.AddItemEx(`id:` + ToString(itemid) + ` usestack:false`, false);
+		
+		if (balloon.IsValid())
+		{
+			me.DoneDeed(deedid);
+			
+			string message = balloon.GetLocalName() + ["event.prop_event.322"];
+			me.ShowCaption(message);
+			
+			// 성공 모션을 보여준다.
+			me.Stop();
+			me.SetMotionType(14,2,false); // Category, Element, loop
+			
+			balloon.SetBalloonRevivalExpireTime(24*60*60*1000);
+			me.InventorySynchItem(balloon);
+		}
+		else
+		{
+			me.ShowCaption(["event.prop_event.323"]);
+		}
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.324"]);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchItemEnhanceProp(character me, object _object, string& msg)
+// : 아이템 강화용 프랍을 터치할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	if (me.IsPet())
+	{
+		me.ShowCaption(["event.prop_event.328"]);
+	}
+	else
+	{
+		if(IsFeatureEnable(`gfUserCreatedDungeon`))
+		{
+			// 알반 던전 투입 이후 개조의 모루 로직 변경
+			prop anvil = GetPropFromObject(_object);
+			if(anvil.CheckFastStringID(`/ucd_enhance/`))
+			{
+				// 아튼 시미니의 모루일 경우
+				if(me.CheckVaildUCDEnhanceAnvil(_object))
+				{
+					qword idUsingPlayer = 0;
+					// 현재 사용하는 사람이 없을 경우
+					if(!anvil.GetExtraData(`UCD_USING`, idUsingPlayer))
+					{
+						// 두 명이 동시에 못 열게 하기 위해, 프랍에 데이터를 세팅한다. 일종의 Lock.
+						// 릴리즈 시 코드에서 지워준다.
+						anvil.SetExtraData(`UCD_USING`, me.GetObjectID()); 
+
+						// 이 id는 코드에서 모루 종류를 식별하는데 사용한다.
+						me.SetDataU64(`AVLID`, anvil.GetObjectID());
+
+						// 사용 가능한 모루여야 뷰가 열린다.
+						me.OpenItemEnhanceViewEx(anvil.GetObjectID());
+						me.ShowMessageView("特别改造最高20等级,　改造台1~6等级,　等级7~20请移步NPC锻造师进行");
+
+						dungeon2 _dungeon;
+						dungeon2puzzle _puzzle;
+						int missionID = 0;
+						dword puzzle_num = 0;
+
+						_dungeon = me.FindDungeon2();	
+						if (!_dungeon.IsNull())
+						{
+							missionID = _dungeon.GetLinkedQuest();
+							if (!_dungeon.IsNull())
+							{
+								object_list cCharList = _dungeon.GetPlayerList();
+								dword PlayerCnt = _dungeon.GetPlayerCount();
+								character cChar;
+								int i;
+								for (i = 0 ; i< PlayerCnt; i++)
+								{
+									cChar = (character)cCharList.GetValue(i);
+									if(cChar.IsValid())
+									{
+										cChar.ShowCaptionEx(["event.prop_event.364"]<<me.GetDisplayName(), `region`, 5000, 0);
+									}
+								}
+							}
+							
+						}
+					}
+					else
+					{
+						if(idUsingPlayer != me.GetObjectID())
+						{
+							me.ShowCaption(["event.prop_event.365"]);
+						}
+					}
+				}
+				else
+				{
+					me.ShowCaption(["event.prop_event.366"]);
+				}
+			}
+			else
+			{
+				// 아튼 시미니의 모루가 아니더라도, 모루프랍의 id를 저장해야한다.
+				me.SetDataU64(`AVLID`, anvil.GetObjectID());
+				me.OpenItemEnhanceViewEx(anvil.GetObjectID());
+				me.ShowMessageView("特别改造最高20等级,　改造台1~6等级,　等级7~20请移步NPC锻造师进行");
+			}
+		}
+		else
+		{
+			me.OpenItemEnhanceView();
+			me.ShowMessageView("特别改造最高20等级,　改造台1~6等级,　等级7~20请移步NPC锻造师进行");
+		}
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchStageDungerEnterDoor(character me, object _object, string& msg)
+// : 무대 던전 입장 투명문 터치할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	me.OpenStageDungeonEnterView();
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server bool OnHitFarmingZone_01(
+	character me,
+	object _object,
+	string& msg)
+// : 파밍존 나무 타격할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	//DebugOut(`Prop_Hit_Event_Link_Success`);
+
+	prop FarmingZoneTree = GetPropFromObject(_object);
+	//DebugOut(`from prop_event: `+FarmingZoneTree.GetEntityName());
+	if (!FarmingZoneTree.IsNull())
+	{
+		string propstate = FarmingZoneTree.GetState();
+		if (propstate == `breakable`)
+		{
+			int activepocket = 10;
+			if (me.GetActiveWeaponSet() == 2)
+			{
+				activepocket = 11;
+			}
+			
+			object_list cItemList = me.GetItemListInPocket(activepocket);	// 현재 활성화중인 무기 슬롯에 존재하는 모든 아이템
+			item _weapon = (item)cItemList.GetValue(0);	// 현재 활성화중인 무기 슬롯에 있는 무기
+
+			string WeaponStringId=_weapon.GetClass().GetStringID().LowerCase();
+
+			// 자이언트 이거나 도끼를 들고 있으면...  /axe/가 아닌 이유는 장작용 도끼가 /axe_for_firewood/ 여서...
+			if(me.IsGiant() || WeaponStringId.Find(`/axe`)>=0) 
+			{
+				fieldevent startEvent = me.StartFieldEvent(`farming_zone1`);
+				if (startEvent.IsValid())
+				{
+					// 이벤트 시작에 성공
+					//DebugOut(`Event_Start_Success`);
+					startEvent.SetData(`FarmingZoneTree`, FarmingZoneTree);
+					FarmingZoneTree.ChangeState(`brokentree`, me);
+					return false;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				//DebugOut(`Use Axe Please`);
+				me.ShowCaption(["event.prop_event.329"].SelectRandom(), 0);
+				return false;
+			}
+		}
+		else if (propstate == `brokentree`)
+		{
+			//DebugOut(`Not Ready`);
+			//me.ShowCaption(`이미 부러진 나무다.`, 0);
+			///////////테스트용////////////			
+			if(me.GetTitle() == 60001)
+			{
+				FarmingZoneTree.ChangeState(`breakable`, me);
+			}
+			///////////////////////////////////////
+			return false;
+		}
+	}
+	//DebugOut(`Event_Start_Fail`);
+	return false;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server bool OnHitFarmingZone_02(
+	character me,
+	object _object,
+	string& msg)
+// : 파밍존 나무 타격할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	//DebugOut(`Prop_Hit_Event_Link_Success`);
+
+	prop FarmingZoneTree = GetPropFromObject(_object);
+	//DebugOut(`from prop_event: `+FarmingZoneTree.GetEntityName());
+	if (!FarmingZoneTree.IsNull())
+	{
+		string propstate = FarmingZoneTree.GetState();
+		if (propstate == `breakable`)
+		{
+			int activepocket = 10;
+			if (me.GetActiveWeaponSet() == 2)
+			{
+				activepocket = 11;
+			}
+			
+			object_list cItemList = me.GetItemListInPocket(activepocket);	// 현재 활성화중인 무기 슬롯에 존재하는 모든 아이템
+			item _weapon = (item)cItemList.GetValue(0);	// 현재 활성화중인 무기 슬롯에 있는 무기
+
+			string WeaponStringId=_weapon.GetClass().GetStringID().LowerCase();
+
+			// 자이언트 이거나 도끼를 들고 있으면...  /axe/가 아닌 이유는 장작용 도끼가 /axe_for_firewood/ 여서...
+			if(me.IsGiant() || WeaponStringId.Find(`/axe`)>=0) 
+			{
+				fieldevent startEvent = me.StartFieldEvent(`farming_zone2`);
+				if (startEvent.IsValid())
+				{
+					// 이벤트 시작에 성공
+					//DebugOut(`Event_Start_Success`);
+					startEvent.SetData(`FarmingZoneTree`, FarmingZoneTree);
+					FarmingZoneTree.ChangeState(`brokentree`, me);
+					return false;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				//DebugOut(`Use Axe Please`);
+				me.ShowCaption(["event.prop_event.330"].SelectRandom(), 0);
+				return false;
+			}
+		}
+		else if (propstate == `brokentree`)
+		{
+			//DebugOut(`Not Ready`);
+			//me.ShowCaption(`이미 부러진 나무다.`, 0);
+			///////////테스트용////////////			
+			if(me.GetTitle() == 60001)
+			{
+				FarmingZoneTree.ChangeState(`breakable`, me);
+			}
+			///////////////////////////////////////
+			return false;
+		}
+	}
+	//DebugOut(`Event_Start_Fail`);
+	return false;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server bool OnHitFarmingZone_03(
+	character me,
+	object _object,
+	string& msg)
+// : 파밍존 나무 타격할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	//DebugOut(`Prop_Hit_Event_Link_Success`);
+
+	prop FarmingZoneTree = GetPropFromObject(_object);
+	//DebugOut(`from prop_event: `+FarmingZoneTree.GetEntityName());
+	if (!FarmingZoneTree.IsNull())
+	{
+		string propstate = FarmingZoneTree.GetState();
+		if (propstate == `breakable`)
+		{
+			int activepocket = 10;
+			if (me.GetActiveWeaponSet() == 2)
+			{
+				activepocket = 11;
+			}
+			
+			object_list cItemList = me.GetItemListInPocket(activepocket);	// 현재 활성화중인 무기 슬롯에 존재하는 모든 아이템
+			item _weapon = (item)cItemList.GetValue(0);	// 현재 활성화중인 무기 슬롯에 있는 무기
+
+			string WeaponStringId=_weapon.GetClass().GetStringID().LowerCase();
+
+			// 자이언트 이거나 도끼를 들고 있으면...  /axe/가 아닌 이유는 장작용 도끼가 /axe_for_firewood/ 여서...
+			if(me.IsGiant() || WeaponStringId.Find(`/axe`)>=0) 
+			{
+				fieldevent startEvent = me.StartFieldEvent(`farming_zone3`);
+				if (startEvent.IsValid())
+				{
+					// 이벤트 시작에 성공
+					//DebugOut(`Event_Start_Success`);
+					startEvent.SetData(`FarmingZoneTree`, FarmingZoneTree);
+					FarmingZoneTree.ChangeState(`brokentree`, me);
+					return false;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				//DebugOut(`Use Axe Please`);
+				me.ShowCaption(["event.prop_event.331"].SelectRandom(), 0);
+				return false;
+			}
+		}
+		else if (propstate == `brokentree`)
+		{
+			//DebugOut(`Not Ready`);
+			//me.ShowCaption(`이미 부러진 나무다.`, 0);
+			///////////테스트용////////////			
+			if(me.GetTitle() == 60001)
+			{
+				FarmingZoneTree.ChangeState(`breakable`, me);
+			}
+			///////////////////////////////////////
+			return false;
+		}
+	}
+	//DebugOut(`Event_Start_Fail`);
+	return false;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server bool OnHitFarmingZone_04(
+	character me,
+	object _object,
+	string& msg)
+// : 파밍존 나무 타격할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	//DebugOut(`Prop_Hit_Event_Link_Success`);
+
+	prop FarmingZoneTree = GetPropFromObject(_object);
+	//DebugOut(`from prop_event: `+FarmingZoneTree.GetEntityName());
+	if (!FarmingZoneTree.IsNull())
+	{
+		string propstate = FarmingZoneTree.GetState();
+		if (propstate == `breakable`)
+		{
+			int activepocket = 10;
+			if (me.GetActiveWeaponSet() == 2)
+			{
+				activepocket = 11;
+			}
+			
+			object_list cItemList = me.GetItemListInPocket(activepocket);	// 현재 활성화중인 무기 슬롯에 존재하는 모든 아이템
+			item _weapon = (item)cItemList.GetValue(0);	// 현재 활성화중인 무기 슬롯에 있는 무기
+
+			string WeaponStringId=_weapon.GetClass().GetStringID().LowerCase();
+
+			// 자이언트 이거나 도끼를 들고 있으면...  /axe/가 아닌 이유는 장작용 도끼가 /axe_for_firewood/ 여서...
+			if(me.IsGiant() || WeaponStringId.Find(`/axe`)>=0) 
+			{
+				fieldevent startEvent = me.StartFieldEvent(`farming_zone4`);
+				if (startEvent.IsValid())
+				{
+					// 이벤트 시작에 성공
+					//DebugOut(`Event_Start_Success`);
+					startEvent.SetData(`FarmingZoneTree`, FarmingZoneTree);
+					FarmingZoneTree.ChangeState(`brokentree`, me);
+					return false;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				//DebugOut(`Use Axe Please`);
+				me.ShowCaption(["event.prop_event.332"].SelectRandom(), 0);
+				return false;
+			}
+		}
+		else if (propstate == `brokentree`)
+		{
+			//DebugOut(`Not Ready`);
+			//me.ShowCaption(`이미 부러진 나무다.`, 0);
+			///////////테스트용////////////			
+			if(me.GetTitle() == 60001)
+			{
+				FarmingZoneTree.ChangeState(`breakable`, me);
+			}
+			///////////////////////////////////////
+			return false;
+		}
+	}
+	//DebugOut(`Event_Start_Fail`);
+	return false;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server bool OnHitFarmingZone_05(
+	character me,
+	object _object,
+	string& msg)
+// : 파밍존 나무 타격할 때
+////////////////////////////////////////////////////////////////////////////////
+{
+	//DebugOut(`Prop_Hit_Event_Link_Success`);
+
+	prop FarmingZoneTree = GetPropFromObject(_object);
+	//DebugOut(`from prop_event: `+FarmingZoneTree.GetEntityName());
+	if (!FarmingZoneTree.IsNull())
+	{
+		string propstate = FarmingZoneTree.GetState();
+		if (propstate == `breakable`)
+		{
+			int activepocket = 10;
+			if (me.GetActiveWeaponSet() == 2)
+			{
+				activepocket = 11;
+			}
+			
+			object_list cItemList = me.GetItemListInPocket(activepocket);	// 현재 활성화중인 무기 슬롯에 존재하는 모든 아이템
+			item _weapon = (item)cItemList.GetValue(0);	// 현재 활성화중인 무기 슬롯에 있는 무기
+
+			string WeaponStringId=_weapon.GetClass().GetStringID().LowerCase();
+
+			// 자이언트 이거나 도끼를 들고 있으면...  /axe/가 아닌 이유는 장작용 도끼가 /axe_for_firewood/ 여서...
+			if(me.IsGiant() || WeaponStringId.Find(`/axe`)>=0) 
+			{
+				fieldevent startEvent = me.StartFieldEvent(`farming_zone5`);
+				if (startEvent.IsValid())
+				{
+					// 이벤트 시작에 성공
+					//DebugOut(`Event_Start_Success`);
+					startEvent.SetData(`FarmingZoneTree`, FarmingZoneTree);
+					FarmingZoneTree.ChangeState(`brokentree`, me);
+					return false;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				//DebugOut(`Use Axe Please`);
+				me.ShowCaption(["event.prop_event.333"].SelectRandom(), 0);
+				return false;
+			}
+		}
+		else if (propstate == `brokentree`)
+		{
+			//DebugOut(`Not Ready`);
+			//me.ShowCaption(`이미 부러진 나무다.`, 0);
+			///////////테스트용////////////			
+			if(me.GetTitle() == 60001)
+			{
+				FarmingZoneTree.ChangeState(`breakable`, me);
+			}
+			///////////////////////////////////////
+			return false;
+		}
+	}
+	//DebugOut(`Event_Start_Fail`);
+	return false;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnHitDramaTrashcanProp(
+	character me,
+	object _object,
+	string& msg)
+// : 드라마 S2 1화 이멘마하 쓰레기통 쳤을 때 불리는 함수
+////////////////////////////////////////////////////////////////////////////////
+{
+	// DebugOut(`dramatrashcanprop.`);
+	prop _prop = GetPropFromObject(_object);
+	if (!_prop.IsNull())
+	{
+		if(me.HaveKeyword(`drama_zero01_085`)) //드라마 키워드 있는지 체크
+		{
+			int posX = _prop.GetPositionX();
+			int posY = _prop.GetPositionY(); //프랍 좌표 체크 - 좌표가 속한 지역에 따라 랜덤으로 쓰레기를 드랍한다. 
+			me.ShowCaption(["event.prop_event.342"].SelectRandom()); //랜덤셋 필요
+
+			if(37500<=posX&&posX<=44000&&36250<=posY&&posY<=42500) //광장 지역 - 일반쓰레기, 음식쓰레기, 버려진 빈 병
+			{
+
+				int rand = Random(100);
+					if (rand < 10)
+					{
+						me.GenerateAndDropItem(`id:95005`, me);
+					}
+					else if (rand < 20)
+					{
+						me.GenerateAndDropItem(`id:95009`, me);
+					}
+					else if (rand < 30)
+					{
+						me.GenerateAndDropItem(`id:95006`, me);
+					}
+			}
+
+			else
+			{
+				if(posX<40800) //이멘마하 서쪽 - 일반쓰레기, 음식쓰레기, 폐지
+				{
+					int rand = Random(100);
+					if (rand < 10)
+					{
+						me.GenerateAndDropItem(`id:95005`, me);
+
+					}
+					else if (rand < 20)
+					{
+						me.GenerateAndDropItem(`id:95009`, me);
+					}
+					else if (rand < 30)
+					{
+						me.GenerateAndDropItem(`id:95007`, me);
+					}
+				}
+				else //이멘마하 동쪽 - 일반쓰레기, 빈병, 헌옷
+				{
+					int rand = Random(100);
+					if (rand < 10)
+					{
+						me.GenerateAndDropItem(`id:95005`, me);
+					}
+					else if (rand < 20)
+					{
+						me.GenerateAndDropItem(`id:95006`, me);
+					}
+					else if (rand < 30)
+					{
+						me.GenerateAndDropItem(`id:95008`, me);
+					}
+				}
+			}
+		}
+		else
+		{
+			int rand = Random(1000000);
+			if(rand == 0)
+			{
+				if(Random(2)==0)
+				{
+					me.GenerateAndDropItem(`id:40013 col1:e8e8e8 col2:e8e8e8 col3:e8e8e8`, me);
+				}
+				else
+				{
+					me.GenerateAndDropItem(`id:40014 col1:e8e8e8 col2:e8e8e8 col3:e8e8e8`, me);
+				}
+			}
+			else if(rand < 10000)
+			{
+				if(Random(2)==0)
+				{
+					me.GenerateAndDropItem(`id:52005`, me);
+				}
+				else
+				{
+					me.GenerateAndDropItem(`id:52006`, me);
+				}
+			}
+			else if(rand < 200000)
+			{
+				int rand2 = Random(6);
+				if(rand2 < 2)
+				{
+					me.GenerateAndDropItem(`id:52002`, me);
+				}
+				else if(rand2 < 4)
+				{
+					me.GenerateAndDropItem(`id:52003`, me);
+				}
+				else if(rand2 < 5)
+				{
+					me.GenerateAndDropItem(`id:52004`, me);
+				}
+				else
+				{
+					me.GenerateAndDropItem(`id:2000 count:1~5`, me);
+				}
+			}
+		}
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchHalloweenCasketProp(
+	character me,
+	object _object,
+	string& msg)
+// : 농장 프랍, 할로윈 관 을 클릭했을때 불리우는 함수
+////////////////////////////////////////////////////////////////////////////////
+{
+	prop mazeprop = GetPropFromObject(_object);
+	if (mazeprop.IsNull())
+	{
+		return;
+	}
+
+	string propstate = mazeprop.GetState();
+
+	if (propstate == `closed`)
+	{
+		mazeprop.ChangeState(`open`);
+	}
+	else if (propstate == `open`)
+	{
+		mazeprop.ChangeState(`closed`);
+	}
+
+}
+/**/
+
+////////////////////////////////////////////////////////////////////////////////
+server bool OnTouchPropSheep(
+	character me,
+	object _object,
+	string& msg)
+// : 유저가 어떤 동작을 해서 상태 변화를 쿼리할 때 불리는 함수
+////////////////////////////////////////////////////////////////////////////////
+{
+
+	int i=0;
+	int iRandom = Random(100); //0이상 100미만의 난수 0-99
+	string msg1 = ["event.prop_event.352"];	//생명력이
+	string msg2 = ["event.prop_event.353"];	//마나가
+	string msg3 = ["event.prop_event.354"];	//스태미나가
+	string msg4 = ["event.prop_event.355"];	//부상률이
+	string msg5 = ["event.prop_event.356"];	//일부 회복되었다.
+	string msg6 = ["event.prop_event.357"];	//모두 회복되었다.
+	string msg7 = ["event.prop_event.358"];	//이동 속도가 증가하였다.
+	string msg8 = ["event.prop_event.359"];	//이동 속도가 폭발적으로 증가하였다.
+	string msg9 = ["event.prop_event.360"];	//아무 일도 일어나지 않았다.
+	string msg10 = ["event.prop_event.361"];	//골드를 획득했다.
+	string msg11 = ["event.prop_event.362"];	//경험치를 획득했다.
+
+
+	prop _prop = GetPropFromObject(_object);
+	bool isUsable = _prop.IsUsableCharacter(me);
+
+	if (isUsable) //소환자와 소환자의 파티를 체크한다.
+	{
+		me.ShowEffect(`halfgod_transform_end`);	//터치하면 이펙트 반짝
+
+		if (iRandom < 14) //14% Nothing exp money
+		{
+			int iRandom2 = Random(10);	//7:3
+			if(iRandom2 < 3)	//30%
+			{
+				int iRandom3 = Random(2);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.GenerateAndDropItem(`id:2000 count:100~200`, me);
+							me.ShowCaption(msg10);
+						}
+						case(1)
+						{
+							int Exp = Random(6) * 100 + 500;	// 500~1000
+							me.GainExp(Exp);
+							me.ShowCaption(msg11);
+						}
+					}
+				}
+				_prop.SetCountDown(500);
+				return true;
+			}
+
+			if(iRandom2 >= 3 && iRandom2 < 10)	//70%
+			{
+				me.ShowCaption(msg9);
+				_prop.SetCountDown(500);
+				return true;
+			}
+		}
+
+		else
+		if (iRandom < 34) //20% Life recovery
+		{
+			int iRandom2 = Random(10);	//7:3
+			if(iRandom2 < 3)	//30%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetLife(me.GetLife() + 100);
+							me.ShowCaption(msg1 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Life:` + ToString(me.GetLife()) + `+100`);
+							}
+						}
+						case(1)
+						{
+							me.SetLife(me.GetLife() + 150);
+							me.ShowCaption(msg1 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Life:` + ToString(me.GetLife()) + `+150`);
+							}
+						}
+						case(2)
+						{
+							me.SetLife(me.GetLifeMax());
+							me.ShowCaption(msg1 + msg6);
+						}
+					}				
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+
+			if(iRandom2 >= 3 && iRandom2 < 10)	//70%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetLife(me.GetLife() + 30);
+							me.ShowCaption(msg1 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Life:` + ToString(me.GetLife()) + `+30`);
+							}
+						}
+						case(1)
+						{
+							me.SetLife(me.GetLife() + 40);
+							me.ShowCaption(msg1 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Life:` + ToString(me.GetLife()) + `+40`);
+							}
+						}
+						case(2)
+						{
+							me.SetLife(me.GetLife() + 50);
+							me.ShowCaption(msg1 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Life:` + ToString(me.GetLife()) + `+50`);
+							}
+						}
+					}
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+		}
+
+		else
+		if (iRandom < 54) //20% Stamina recovery
+		{
+			int iRandom2 = Random(10);	//7:3
+			if(iRandom2 < 3)	//30%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetStamina(me.GetStamina() + 100);
+							me.ShowCaption(msg3 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Stamina:` + ToString(me.GetStamina()) + `+100`);
+							}
+						}
+						case(1)
+						{
+							me.SetStamina(me.GetStamina() + 150);
+							me.ShowCaption(msg3 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Stamina:` + ToString(me.GetStamina()) + `+150`);
+							}
+						}
+						case(2)
+						{
+							me.SetStamina(me.GetStaminaMax());
+							me.SetFood(me.GetStaminaMax());
+							me.ShowCaption(msg3 + msg6);
+						}
+					}				
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+
+			if(iRandom2 >= 3 && iRandom2 < 10)	//70%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetStamina(me.GetStamina() + 30);
+							me.SetFood(me.GetFood() + 30);
+							me.ShowCaption(msg3 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Stamina:` + ToString(me.GetStamina()) + `+30`);
+							}
+						}
+						case(1)
+						{
+							me.SetStamina(me.GetStamina() + 40);
+							me.SetFood(me.GetFood() + 50);
+							me.ShowCaption(msg3 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Stamina:` + ToString(me.GetStamina()) + `+40`);
+							}
+						}
+						case(2)
+						{
+							me.SetStamina(me.GetStamina() + 50);
+							me.SetFood(me.GetFood() + 100);
+							me.ShowCaption(msg3 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Stamina:` + ToString(me.GetStamina()) + `+50`);
+							}
+						}
+					}
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+		}
+
+		else
+		if (iRandom < 68) //14% Mana recovery
+		{
+			int iRandom2 = Random(10);	//7:3
+			if(iRandom2 < 3)	//30%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetMana(me.GetMana() + 100);
+							me.ShowCaption(msg2 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Mana:` + ToString(me.GetMana()) + `+100`);
+							}
+						}
+						case(1)
+						{
+							me.SetMana(me.GetMana() + 150);
+							me.ShowCaption(msg2 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Mana:` + ToString(me.GetMana()) + `+150`);
+							}
+						}
+						case(2)
+						{
+							me.SetMana(me.GetManaMax());
+							me.ShowCaption(msg2 + msg6);
+						}
+					}				
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+
+			if(iRandom2 >= 3 && iRandom2 < 10)	//70%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetMana(me.GetMana() + 30);
+							me.ShowCaption(msg2 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Mana:` + ToString(me.GetMana()) + `+30`);
+							}
+						}
+						case(1)
+						{
+							me.SetMana(me.GetMana() + 40);
+							me.ShowCaption(msg2 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Mana:` + ToString(me.GetMana()) + `+40`);
+							}
+						}
+						case(2)
+						{
+							me.SetMana(me.GetMana() + 50);
+							me.ShowCaption(msg2 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Mana:` + ToString(me.GetMana()) + `+50`);
+							}
+						}
+					}
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+		}
+
+		else
+		if (iRandom < 78) //10% Wond recovery
+		{
+			int wound = me.GetWound();
+			int iRandom2 = Random(10);	//7:3
+			if(iRandom2 < 3)	//30%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetWound(me.GetWound() + 100);
+							me.ShowCaption(msg4 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Wound:` + ToString(me.GetWound()) + `+100`);
+							}
+						}
+						case(1)
+						{
+							me.SetWound(me.GetWound() + 150);
+							me.ShowCaption(msg4 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Wound:` + ToString(me.GetWound()) + `+150`);
+							}
+						}
+						case(2)
+						{
+							me.SetWound(me.GetLifeMax());
+							me.ModifyLife(wound);
+							me.ShowCaption(msg4 + msg6);
+						}
+					}				
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+
+			if(iRandom2 >= 3 && iRandom2 < 10)	//70%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.SetWound(me.GetWound() + 30);
+							me.ShowCaption(msg4 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Wound:` + ToString(me.GetWound()) + `+30`);
+							}
+						}
+						case(1)
+						{
+							me.SetWound(me.GetWound() + 40);
+							me.ShowCaption(msg4 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Wound:` + ToString(me.GetWound()) + `+40`);
+							}
+						}
+						case(2)
+						{
+							me.SetWound(me.GetWound() + 50);
+							me.ShowCaption(msg4 + msg5);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `현재 Wound:` + ToString(me.GetWound()) + `+50`);
+							}
+						}
+					}
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+		}
+
+		else
+		if (iRandom < 98) //20% Moving speed up
+		{
+			int iRandom2 = Random(10);	//7:3
+			if(iRandom2 < 3)	//30%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.AddCondition(329, 10000, `MOVESPD:f:50`);	//이동 속도 %증가 (덧셈 연산)
+							me.ShowCaption(msg8);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `Move Speed Up + 50`);
+							}
+						}
+						case(1)
+						{
+							me.AddCondition(329, 10000, `MOVESPD:f:60`);
+							me.ShowCaption(msg8);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `Move Speed Up + 60`);
+							}
+						}
+						case(2)
+						{
+							me.AddCondition(329, 10000, `MOVESPD:f:70`);
+							me.ShowCaption(msg8);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `Move Speed Up + 70`);
+							}
+						}
+					}				
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+
+			if(iRandom2 >= 3 && iRandom2 < 10)	//70%
+			{
+				int iRandom3 = Random(3);
+				{
+					switch(iRandom3)
+					{
+						case(0)
+						{
+							me.AddCondition(329, 10000, `MOVESPD:f:30`);
+							me.ShowCaption(msg7);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `Move Speed Up + 30`);
+							}
+						}
+						case(1)
+						{
+							me.AddCondition(329, 10000, `MOVESPD:f:35`);
+							me.ShowCaption(msg7);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `Move Speed Up + 35`);
+							}
+						}
+						case(2)
+						{
+							me.AddCondition(329, 10000, `MOVESPD:f:40`);
+							me.ShowCaption(msg7);
+							if(me.IsDevcatTitle())
+							{
+								me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `Move Speed Up + 40`);
+							}
+						}
+					}
+				}
+				_prop.SetCountDown(1);
+				return true;
+			}
+		}
+		else //2% Blessing fo you
+		{
+			int iRandom2 = Random(10);	//9:1
+			if(iRandom2 < 1)	//10%
+			{
+				me.SetHolyAll(true);
+				me.ShowCaption(["puzzle.prop.fountain.13"]);
+				_prop.SetCountDown(1);
+				return true;
+			}
+
+			if(iRandom2 >= 1 && iRandom2 < 10)	//90%
+			{
+				//장비품중 아무거나 하나에 축복
+				object_list cItemList;
+				object_list	cTotalList;
+				if (me.GetItemListInPocket(5).GetSize()!=0 && !((item)me.GetItemListInPocket(5).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(5));
+				}
+				if (me.GetItemListInPocket(6).GetSize()!=0 && !((item)me.GetItemListInPocket(6).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(6));
+				}
+				if (me.GetItemListInPocket(7).GetSize()!=0 && !((item)me.GetItemListInPocket(7).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(7));
+				}
+				if (me.GetItemListInPocket(8).GetSize()!=0 && !((item)me.GetItemListInPocket(8).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(8));
+				}
+				if (me.GetItemListInPocket(9).GetSize()!=0 && !((item)me.GetItemListInPocket(9).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(9));
+				}
+				if (me.GetItemListInPocket(10).GetSize()!=0 && !((item)me.GetItemListInPocket(10).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(10));
+				}
+				if (me.GetItemListInPocket(11).GetSize()!=0 && !((item)me.GetItemListInPocket(11).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(11));
+				}
+				if (me.GetItemListInPocket(12).GetSize()!=0 && !((item)me.GetItemListInPocket(12).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(12));
+				}
+				if (me.GetItemListInPocket(13).GetSize()!=0 && !((item)me.GetItemListInPocket(13).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(13));
+				}
+				if (me.GetItemListInPocket(16).GetSize()!=0 && !((item)me.GetItemListInPocket(16).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(16));
+				}
+				if (me.GetItemListInPocket(17).GetSize()!=0 && !((item)me.GetItemListInPocket(17).GetValue(0)).GetHoly())
+				{
+					cTotalList.Merge(me.GetItemListInPocket(17));
+				}
+
+				if (cTotalList.GetSize()!=0)
+				{
+					item cItem = (item)cTotalList.GetValue(Random(cTotalList.GetSize()));
+					cItem.SetHoly(true);
+					
+					//DebugOut(["puzzle.prop.fountain.14"]+ToString(cTotalList.GetSize()) + ["puzzle.prop.fountain.15"]+ cItem.GetLocalName());
+					
+					if (cItem.GetHoly())
+					{
+						me.ShowCaption(["puzzle.prop.fountain.23"]<< cItem.GetLocalName());
+						_prop.SetCountDown(1);
+						return true;
+					}
+				}
+				//DebugOut(`fountain.mint::OnTouchProp() 축복걸데가 없소`);
+				return false;
+			}
+		}
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.363"]);
+		if(me.IsDevcatTitle())
+		{
+			me.ShowMessageView(`데브켓이라면 IsDev_Test Massage View On 출력 \n` + `소환자 또는 소환자의 파티원이 아니어서 사용할 수 없다.\n Only Summoner Or Party Member`);
+		}
+		return true;
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchPinkbeanProp(character me, object _object, string& msg)
+// : 메이플스토리 이벤트 에린에 남기로 한 핑크빈 터치시 45562
+////////////////////////////////////////////////////////////////////////////////
+{
+	if (me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_farm_pinkbean`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.351"]);
+		return;
+	}	
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnHitEnnDungeonTree(
+	character me,
+	object _object,
+	string& msg)
+// : 엔 던전의 나무를 쳤을 때 발동할 스크립트
+////////////////////////////////////////////////////////////////////////////////
+{
+	prop _prop = GetPropFromObject(_object);
+	int _random1 = Random(100);
+	int _random2 = Random(100);
+	if (!_prop.IsNull())
+	{
+		string propstate = _prop.GetState();
+
+		if (_random1 < 33)
+		{
+			if (propstate == `activation`)
+			{
+				me.GenerateAndDropItem(`id:63298`, me);	//조화의 가루
+				if (_random2 < 44)
+				{
+					_prop.ChangeState(`inactivation`);
+					me.ShowCaption(["event.prop_event.372"]);	//조화의 나무가 다시 잠들었다.
+				}
+			}
+		}
+	}
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchEnnDungeonOrgel(
+	character me,
+	object _object,
+	string& msg)
+// : 엔 던전의 오르골을 만졌을 때 발동할 스크립트
+////////////////////////////////////////////////////////////////////////////////
+{
+	prop _prop = GetPropFromObject(_object);
+	
+	if (!_prop.IsNull())
+	{
+		// 던전 난이도 받아오기 1,2,3
+		int difficulty = _prop.GetExtraData(`dif`).GetInteger();
+		int additionalRate = 0;
+
+		// 난이도별 성공률 추가 보정 수치 설정
+		if (difficulty == 1){additionalRate=0;}
+		else if(difficulty == 2){additionalRate=20;}
+		else if(difficulty == 3){additionalRate=50;}
+		else{}
+
+		//던전 난이도와 추가 성공률 데이터를 기입하여 에코스톤UI 오픈
+		me.OpenEchostoneCombineView((dword)difficulty,(dword)additionalRate);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+server void OnHitEarenCrystal(character me, object _object, string& msg)
+// 체인 슬래시 재능 시나리오 에아렌이 봉인된 크리스탈 터치 시
+// 2017/06	by cieljang
+////////////////////////////////////////////////////////////////////////////////
+{
+	prop _prop = GetPropFromObject(_object);
+
+	if (!_prop.IsNull())
+	{
+		// 던전 정보를 받아온다
+		dungeon2 _dungeon = me.FindDungeon2();
+		int missionID = 0;
+		dword puzzle_num = 0;
+		dungeon2puzzle _puzzle = me.GetDungeon2Puzzle();
+		missionID = _dungeon.GetLinkedQuest();
+		_dungeon.GetData(`puzzle_num`, puzzle_num);
+		_dungeon.GetData(`puzzle_data`, _puzzle);
+
+		string noti_message = ["event.prop_event.373"];
+
+		// 데브캣 타이틀 달고 있으면 바로 대화해서 pass 가능
+		if (me.IsDevcatTitle())	{ me.TalkToNPC(`_earen_mission`); }
+
+		// 튜토리얼 진행 중에는 크리스탈을 터치해도 대화할 수 없다는 안내 캡션 출력
+		else if ( (missionID == 797503) && (puzzle_num == 4 || puzzle_num == 5 || puzzle_num == 6) )	{ me.ShowCaption(noti_message); }
+		else if ( (missionID == 797504) && (puzzle_num == 3 || puzzle_num == 4 || puzzle_num == 5) )	{ me.ShowCaption(noti_message); }
+		else if ( (missionID == 797505) && (puzzle_num == 3 || puzzle_num == 4 || puzzle_num == 5) )	{ me.ShowCaption(noti_message); }
+		else if ( (missionID == 797506) && (puzzle_num == 3 || puzzle_num == 4 || puzzle_num == 5) )	{ me.ShowCaption(noti_message); }
+
+		// 그 외의 상황에서는 에아렌과 대화를 시켜준다. prop state 변경은 earen.mint에서 한다.
+		else	{ me.TalkToNPC(`_earen_mission`); }
+	}
+}
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchEaselProp(character me, object _object, string& msg)
+// : 낭만 농장 소녀의 이젤 터치시 45562
+////////////////////////////////////////////////////////////////////////////////
+{
+	if (me.IsInMyPrivateFarm())
+	{
+		me.TalkToNPC(`_farm_easel`);
+	}
+	else
+	{
+		me.ShowCaption(["event.prop_event.374"]);
+		return;
+	}	
+}
+////////////////////////////////////////////////////////////////////////////////
+server void OnTouchDyeClothProp(character me, object _object, string& msg)
+// : 로맨틱 아일랜드 염색천에 염색 앰플 부었을 때 처리
+////////////////////////////////////////////////////////////////////////////////
+{
+
+	prop _prop = GetPropFromObject(_object);
+	
+	int activepocket = 10;
+	if (me.GetActiveWeaponSet() == 2)
+	{
+		activepocket = 11;
+	}
+
+	// 착용 중인 장비 검사
+	object_list cItemList = me.GetItemListInPocket(activepocket);	// 현재 활성화중인 무기 슬롯에 존재하는 모든 아이템
+	item _weapon = (item)cItemList.GetValue(0);	// 현재 활성화중인 무기 슬롯에 있는 무기
+
+	string WeaponStringId=_weapon.GetClass().GetStringID().LowerCase();
+
+
+	// 천연 염료 염색 앰플을 끼고 있는 지 찾는다 
+	if (!WeaponStringId.Find(`/dye_bottle/`) >= 0)
+	{
+		me.ShowCaption(["event.prop_event.375"]);	//염료가 없자나
+		return;
+	}
+
+	// 천연 염료 염색 앰플을 가지고 있구나
+	else
+	{
+		if (!_prop.IsNull())
+		{
+			string propstate = _prop.GetState();
+			string motion_name;
+
+			if (WeaponStringId.Find(`/dye_bottle/`) > 0)
+			{
+
+
+				if (propstate == `step1`)
+				{
+					_prop.ChangeState(`step2`);
+					
+						
+				}
+				if (propstate == `step2`)
+				{
+					_prop.ChangeState(`step1`);												
+						
+				}
+
+				
+				if (me.IsHuman() || me.IsElf())
+				{
+					motion_name = `data/gfx/char/human/anim/emotion/uni_natural_emotion_skill_success`;
+				}
+				// 자이언트
+				else
+				{
+					motion_name = `data/gfx/char/giant/anim/emotion/giant_emotion_skill_success`;
+				}
+
+
+				_prop.ShowEffect(`<effect type='joint' effectname='WindBreakerGuard_01' loop='false' scale='2' />`);			
+				
+				
+				//GetColor 함수 인자정보 : 0 = c1, 1 = c2, 2 = c3, c4는 특수 처리라 해당 함수에서는 받아올 수 없음
+				int color = _weapon.GetColor(0);
+				_prop.SetColor(1, color);
+
+				me.ShowCaption(["event.prop_event.376"]);	//컬러가 변경되었다.
+				// 염료 아이템을 삭제한다.
+				me.DestroyItem(_weapon);		
+				//모션 호출을 위해 우선 CompleteLock 컨디션 건다
+				me.AddCondition(377);
+				
+				// 성공 모션을 보여준다.
+				me.Stop();
+				me.PlayMotion(motion_name, false);
+				
+				//다시 컨디션 제거
+				me.RemoveCondition(377);
+
+
+			}
+			//가이드 퀘스트 완료 키워드 지급
+			if(me.HaveKeyword(`naturaldyeing_event_char`)&& !me.HaveKeyword(`naturaldyeing_event_clear`))
+			{
+				
+				me.AddKeyword(`naturaldyeing_event_clear`, true);
+			}
+			
+			//하루에 한 번 두근두근 기념 상자 지급(현실 시간으로 하루 1번)
+			if(me.IsEnableDeed(293))
+			{
+				me.ShowCaption(["event.prop_event.377"], 3000);	//3초 지연 시키고 지급 보상 사념파 출력
+				me.DoStript(`additemex(id:96542 rewardview:true)`);	
+				me.DoStript(`additemex(id:64098 count:3 rewardview:true)`);	
+				me.DoneDeed(293);
+			}
+
+		}
+	}
+
+}
+
