@@ -1,9 +1,17 @@
-# G22-462 三端 main 核对 (ls-remote, 只读)
-# time=2026-12-29 19:11:10
-local HEAD      = e3759c546079f4e859fc22423d773756bc0536ca
-origin(Gitea)   = e3759c546079f4e859fc22423d773756bc0536ca
-github(mirror)  = e3759c546079f4e859fc22423d773756bc0536ca
+# G22-462 三端 main 核对记录（ls-remote, 只读；本文件每次推送后更新，记录"上一次推送"的核对结果）
+# written at 2026-12-29 19:11:51  by G22-462 delivery
+
+[C0 baseline] 93c591fccbd7dd0a8776c4d0deeb589a34ab0b43  (G22-461 收尾, 本轮起点)
+[C1 docs]     e3759c546079f4e859fc22423d773756bc0536ca  origin=同 github=同  equal=True  (20 files, REPORT/OPEN_ISSUES/NEXT_FIX_PLAN/BLOCKED_ITEMS/EVIDENCE_MANIFEST/SHA256SUMS/evidence/tools)
+[C2 checklog] 6b044a61af951de3359b6ad21bb41f0caf15872c  origin=同 github=同  equal=True  (CHECK.log)
+[C3 receipts]6f1cf74e94ff677afbe3397a287533e7f676890d  origin=同 github=同  equal=True  (logs/push_*.txt, logs/final_three_end.txt)
+[C4 this rec] 6f1cf74e94ff677afbe3397a287533e7f676890d  origin=6f1cf74e94ff677afbe3397a287533e7f676890d github=6f1cf74e94ff677afbe3397a287533e7f676890d equal=True
+
+local HEAD      = 6f1cf74e94ff677afbe3397a287533e7f676890d
+origin(Gitea)   = 6f1cf74e94ff677afbe3397a287533e7f676890d
+github(mirror)  = 6f1cf74e94ff677afbe3397a287533e7f676890d
 threeEndEqual   = True
-tagCount        = 30 (本轮未新建/未移动任何 tag)
-# push receipts: logs/push_gitea.txt, logs/push_github.txt
-# commit chain: 93c591f -> e3759c5 (普通新增提交, 未使用 force/amend/rebase/reset)
+tagCount        = 30  (本轮未新建、未移动、未推送任何 tag)
+
+# 说明：C4 提交自身推送后的 ls-remote 三端比对记录在交付目录 07_Deploy\G22-462\logs\final_three_end_last.txt（自引用无法写进自身提交）。
+# 本链只用普通新增提交（add/commit/push），未使用 force / amend / rebase / reset。
